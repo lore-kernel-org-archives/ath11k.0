@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C0FD606A32E
-	for <ath11k@archiver.kernel.org>; Mon, 30 Nov 2026 04:54:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27B9A606A31C
+	for <ath11k@archiver.kernel.org>; Mon, 30 Nov 2026 04:54:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=C98F4mel;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WnANXqE1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EhK7n7lJ;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KyoGlInX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,91 +14,90 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=fcH/kIbVpPKkwi3OIg7/Fs9v+F2Ba+cZUswopWkBwV0=; b=C98F4melYEeHawmLOMRuKbX+cL
-	SfhO9pAg1YRvzDheNSuWyxj1b3Jm69db1A5EVeeqxnnlj13myO6EQiYCQatBm32GzFYiVaVfHncBl
-	3DziiInebQvI4kHmjgI6GUmA2d7YPZ8kyFpEnnGyYEuywQjRuSowE9LIXignPOJaGlh5p9BMJ2eBt
-	u2G5FdkXnAtN7KpZxoPDDYo9OARI9YDfyrGugcAKUOHyM/9r7u372i6e+NZrQdBafXR9ROhOGdtrh
-	AKVJ0SQjxs0EbZf4SkIjaNBn9ktjZBRgHgOB/dRgiIFkNi4haRU00NuBapYG+lygqGrXMpktWUjoX
-	zpgr2fwg==;
+	bh=LkE/6SAvotOfEFN/4B4taEH1z77159ijvFsVz8l7pzM=; b=EhK7n7lJlX4HbiD9LZJswrRVKY
+	mL6gbaCMoOlrpHtshp9+JXBURG1nbYqMUI9Pddc6tHrvV8x7k9SSJ1DZ/Nd+CU3xqSsJ8ZV6iLWeB
+	wgu36hMx+IVsjd+BgIqoGfao0kB4sXMOQx+zOeAwSsJYY3Be9Gl1wt7xzzrHq6CCoICLUOL+aqpcb
+	zmrBHEQ+Ao8XpLu+UePjxAKOvaKhF2eVDCkqiGTRjJzuhzlnaXCAWpw2r05JnDOY+09YSTUT4bGja
+	I2k07UHLQhrfpzfdWpfQ4Hr/vKEFO/DuEwWZPqsmDLDePDRgBQuKVf744TutAgWJtXVnqxDPpRSlN
+	eJ0E0oJQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXtP0-00000003EKt-2lfD;
-	Mon, 30 Nov 2026 04:54:10 +0000
+	id 1xXtP8-00000003EO1-34hW;
+	Mon, 30 Nov 2026 04:54:18 +0000
 Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXtOz-00000003EKW-0GB3
+	id 1xXtP6-00000003EN2-0wdi
 	for ath11k@lists.infradead.org;
-	Mon, 30 Nov 2026 04:54:09 +0000
+	Mon, 30 Nov 2026 04:54:16 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 3177260A58;
-	Mon, 30 Nov 2026 04:54:08 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id AA6C1612EF;
+	Mon, 30 Nov 2026 04:54:15 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796014447;
-	b=cZcQblZ0tUDC2hzg2fSIs+2Fm8pW4UC3GM4yIinHyy3Ktn9Egxl3PInFR51AgBa8S1uK
-	 dn9yWsc1XwtNVulHcfmUBhJYfk+8ohp75kGJ3t2++aKXqhiPEYvbUWAph5mRgGWwV9Lst
-	 Z4KuQPYspUihaL2lbmWm2Z3+UKYGVjwZ9k9JUnO8s6Bw2wf1Pf3NAobaD3X+AMdwFKaEY
-	 E3y5vq67AYN/o/IElDEtlT88eJjUIe/JaiBEN5mMnVixO4+h8vUsF8egpTmoCGHv7RGhu
-	 wBJFmX5tiDstBYTmjzGg9uFHlS8T23ZGOIrX+PAlsOVPVVOJLbqYdweYcXyKbt6BSGQ==
+	t=1796014455;
+	b=LIsXg2oyYnnVWoFgQhf6w6B4I4gOw4oE8L9cWKav9UuAa4wxamhF8YPmXJSBv/rpk4Ix
+	 fiqLCVyInHKEdLkO5k5K+8b3phc5zZRj3jw17X1y7ZvaJXMl4vPI8bMA/ZM9Opbp7PdeE
+	 vwvz/T6VZbpvmuLJdDuNi4ohrIpd7YP0EWNapU0vEPgHStMHeMvPnhHsYyIrYUah9/Qcu
+	 fm8yaKD7fjUWHPa2xSTWjTCV0aZRA97S8nFp4PYRGn9Z8En1K+JsEifodcC0UnauUIaWg
+	 6V5/ENbOOGmn1VFtOH+lQRv2GdomCbEcfDQfEZASGthVYxgm2bfNeCC/5dxQtVsWo/g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796014447;
+	c=relaxed/relaxed; t=1796014455;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=fcH/kIbVpPKkwi3OIg7/Fs9v+F2Ba+cZUswopWkBwV0=;
-	b=YdYqiEQZGgRk9zLmDfLNxiN7R/VKJ7XkNBo3RYpkdJCxlAh65Nsz/V8PhDDhO7iHVkSM
-	 kB6zrnE7h+fBZrwFp6S12+Pf0F6EpSUZQ5ABKS6D/4Lecl9fpnvWzvETNIuy+YPW0cs2X
-	 WqL011Uq7hpXbQAoT812MwmcFAUwuBXSvyrIBsBY/pbCVj1q57Gu3TxsByc07+E8Kc4rX
-	 P+c/mlwOp7GUY6/UeFJtm1XA3kZ+43G4NhIVxTpMavN1omGdE9Zl/t5A8rDnAMqTLsw5k
-	 c6YYpuljf6DtaV1CDk3cSNdRgLrFdXYda7Z/E3megK7uUzU5Qtrbz/8yyp5MamGXd+A==
+	bh=LkE/6SAvotOfEFN/4B4taEH1z77159ijvFsVz8l7pzM=;
+	b=nvqkOVH9WEr/aXtNLofe96pYyO7SPajnJ7nrlYerBk8F6wxnLQX0QT0rw1fsfC6LgCPl
+	 BrQ+6epkLp6YiwgG/HWGnZvXeDN1naRebNYqqsXrH4HeeGYa4LFrUuIi+1ON2zbQTXNtt
+	 qoY0Tx2X1+qdKBsnx2vZeb9VTEkrScBkRP+B7NPow29cL9Qkdt5f2lDua0TgzUorfqr8c
+	 +ABT3C9Q41zHEbUvIPy8WWQkKQ6JGQ1YSeMyLWpaMv7YFOfvit5bAzisfmje6yWr1o4wo
+	 4bS9I1Wv1Act3vHZAIrH4n4gVeQdEk0XOLw0LqIsAj8PJ/yIBqZcICv/hFQgbLecCfw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 253111F00898;
-	Mon, 30 Nov 2026 04:53:59 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 41A2F1F00896;
+	Mon, 30 Nov 2026 04:54:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796014447;
-	bh=fcH/kIbVpPKkwi3OIg7/Fs9v+F2Ba+cZUswopWkBwV0=;
+	s=k20260515; t=1796014455;
+	bh=LkE/6SAvotOfEFN/4B4taEH1z77159ijvFsVz8l7pzM=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=WnANXqE1I9GfIuLuL7E3yzYfRQ/dPTX1ztKTNmVzXE7+K0NQUGqHvdr7J/avxuWVr
-	 8CkRc1YT3nxGM51HSWm58Sf/moMbLKPoLVJEh30mYEI235Uq3j+eUfsY7lytWiqw0d
-	 38yjSdtuGfEvvesXTsXMREt7nDJktdyH2UG8zyIo4mmtTKzvhxFMYtiX8tMYVsrEfT
-	 syswylK0jPy5s3xWDKRFwG5qaL4Gwcjd3UNCo9dIthNEGLmNv4IfdOlUV1+IPGaeBh
-	 FE1diWf9rJLtTHS3Ei0kPL+eR5B4tl3Z8+67h2NRkYAuMIV+LP4sDiId6wmWHs0B/g
-	 1HPs085sAR7mQ==
+	b=KyoGlInXtWJW4mw8cjG7llE1a/5OWV2o+Gu/PCkTz2cRk4LIOHmXyi64xJHQse0o0
+	 776sxp7uJ1TjvR/YAVkwkoH2bKCCfCj0cRVUNoqeywlO/oEGPOk49MR5AugKNqZaSA
+	 RswyaBq7a6wpGLUEa8zQjDcflIFTLUEORWqmycREDhFJNgQ5OZbTmwJ9G8g6+bINhK
+	 BroD6gbaU8NRvUimF4JNJepC7RzCcaqX5rglNrSBOvmvbv/+acN7GNhUO/SlHmGptz
+	 /oPPMkb+1t52RKozMySkzXLWuwL5MTrd2QjG6HeMr4wcYG4g5DCb9tzmGChrBzOQVT
+	 4ArnBkUHMXrow==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id AA53E4E699;
-	Mon, 30 Nov 2026 04:53:58 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id C1B164E6A6;
+	Mon, 30 Nov 2026 04:54:02 +0000 (UTC)
 From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
-Date: Sun, 29 Nov 2026 22:53:59 -0600
-Subject: [PATCH ath-next] wifi: ath11k: set the group keys again after a
- channel switch
+Date: Sun, 29 Nov 2026 22:54:03 -0600
+Subject: [PATCH ath-next] wifi: ath11k: don't send the probe request OUI to
+ IPQ6018
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261129-b4-ath11k-csa-group-keys-v1-1-63fbdb792656@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAGYBDWsC/yWMQQqDMBAAvyJ77kI31Yj9SvEQ01W3QpRsLIr49
- 6btcRhmDlCOwgr34oDIb1GZQwa6FOBHFwZGeWYGczWWyDTYlejSSDShV4dDnNcFJ94Vm97yrab
- aVraCnC+Re9l+6wfkBANvCdq/0bV7sU/fM5znB711QZmGAAAA
-X-Change-ID: 20261129-b4-ath11k-csa-group-keys-9f6e37176565
+Message-Id: <20261129-b4-ath11k-ipq6018-prob-req-oui-v1-1-95dd9cb03a7b@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAGoBDWsC/yWNQQ6CMBBFr0Jm7SRMRSxehbigdZTRpC1tISSEu
+ 1N1+fLy398gcRROcKs2iLxIEu8K0KkCOw7uxSiPwqBq1RKpDk2DQx6JPihhamvSGKI3GHlCPwv
+ q7sqWWJ9Vc4ESCZGfsv4OeihDdLxmuP9Nms2bbf72Yd8P2bhycowAAAA=
+X-Change-ID: 20261129-b4-ath11k-ipq6018-prob-req-oui-897ec1e83245
 To: Jeff Johnson <jjohnson@kernel.org>
-Cc: Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>, 
- Baochen Qiang <baochen.qiang@oss.qualcomm.com>, 
+Cc: Baochen Qiang <baochen.qiang@oss.qualcomm.com>, 
  Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>, 
  Jeff Johnson <jeff.johnson@oss.qualcomm.com>, 
  linux-wireless@vger.kernel.org, ath11k@lists.infradead.org, 
  linux-kernel@vger.kernel.org, 
  Christopher Griffin <christophergriffin05@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796014438; l=4273;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796014442; l=4461;
  i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
- bh=2tZ0Ub1P7SDgKF1+uG0GjenmB/jubGeWpTLB90uZJss=;
- b=sV/GAAzqQtSb/EYnMm4vxkFTrgOi3YdqBEooo9+xtoLrPiSRy4RzbGhZ4qzNKsyw/Th2GhrOZ
- G0LppnlE3hUAFruHoMereQgdjlk9oOFJMOWf7ShLhC3rXN58w0yp9Vp
+ bh=f79M9IB8RX4xODFQepyFMslWviz373zQRLfMdp1I27s=;
+ b=YyoSghdYxfB6q7LFN+v4lxhYsjvukeYykxkf0scS0HL2g/q4NNY5408/0FIfM8JqJQ3OkCbfd
+ iWDSs12xihkDvm90JAHlGOEXwF4g2qAuwNQw2mj5dzscOeZx/feL3bX
 X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
  pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
 X-Endpoint-Received: by B4 Relay for
@@ -126,92 +125,106 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Christopher Griffin <christophergriffin05@gmail.com>
 
-After a channel switch an AP vdev goes on sending its group addressed
-frames under the group key index it used before the switch, and the
-firmware does not take the next new group key for them. hostapd rotates
-the group key to the other index, the driver installs it, the firmware
-acknowledges it, and the frames still go out under the old index. A
-station that was associated across the rotation holds both keys and
-notices nothing. A station that joins after it is given the new key
-only and cannot decrypt a single group addressed frame, so no ARP
-request and no DHCP answer sent as a broadcast reaches it, until the
-next rotation gives the old index a new key: a day later with
-hostapd's default.
+IPQ6018 firmware WLAN.HK.2.7.0.1-02409, the build in linux-firmware,
+asserts when an AP vdev is deleted after the chip's other radio was
+started while that vdev existed. Every Wi-Fi reload does both, so with
+this firmware a reload can take the radios down. The q6 reports a
+fatal error in the thread of the radio being torn down, always at
+the same PC, and recovery asserts again:
 
-Seen on IPQ8074 with WLAN.HK.2.9.0.1 and on IPQ6018 with
-WLAN.HK.2.5.0.1, on every BSS of the radio, with the vdev restart of
-ath11k_mac_update_vif_chan() as well as when the vdevs are stopped and
-started again. A monitor shows the group frames under the old key
-index with their packet numbers running on.
+  qcom-wcss-secure-pil cd00000.remoteproc: fatal error received:
+  Thread ID      : 0x00000069  Thread name    : WLAN RT0  Process ID     : 0
+  PC : 0x4acdd5cc
 
-The first group key command after the switch is the one that has no
-effect on the key the firmware transmits with. Setting an unchanged
-key again never moves that key, which is why setting the keys again
-when the first station joins (commit 97acb0259cc9 ("wifi: ath11k: fix
-group data packet drops during rekey")) does not cure a BSS in this
-state. But sent right after the switch, for the keys already in place,
-it costs nothing and the rotation's key that follows is taken. It does
-not restart the packet numbers of the keys either, so stations already
-associated are not disturbed.
+On an Arista W-318 it asserted at 8 of 11 AP teardowns, with the
+board's own board data and with Qualcomm's, and on an Arista C-200 at
+the first one.
 
-Set the group keys of an AP vdev again once it is up on the new
-channel. On IPQ6018 a station that joined after a switch and one
-rotation was deaf in each of three runs without the change and
-decrypted both BSSs of the radio with it; on IPQ8074 both BSSs
-decrypted after each of two switches and rotations with it.
+It does not happen when the driver leaves out the
+WMI_SCAN_PROB_REQ_OUI command it sends at every radio start. Without
+that command the same firmware went through 17 AP teardowns on the
+W-318 with no assert, 11 of them in the condition above, and with this
+change 10 each on a W-318 and a C-200, 7 of them in that condition.
+WLAN.HK.2.5.0.1-03982 takes the command without trouble.
+
+The command sets the OUI of probe requests sent from a random address,
+which only a station's scans use. Don't send it to IPQ6018, and don't
+advertise random address scans there.
 
 The change and this message were written with Claude, an AI coding
 assistant.
 
-Tested-on: IPQ6018 hw1.0 AHB WLAN.HK.2.5.0.1-03982-QCAHKSWPL_SILICONZ-3
-Tested-on: IPQ8074 hw2.0 AHB WLAN.HK.2.9.0.1-02146-QCAHKSWPL_SILICONZ-1
+Tested-on: IPQ6018 hw1.0 AHB WLAN.HK.2.7.0.1-02409-QCAHKSWPL_SILICONZ-1
 Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
 ---
-Found on Arista APs running OpenWrt (a C-360 with IPQ8074, a W-318 and
-a C-200 with IPQ6018), on test networks: elsewhere multicast-to-unicast
-hid it. Tested on those boards with Linux 6.18 and ath11k from
-backports 7.2 carrying the same change, on 2.4 GHz only; not yet on
-5 GHz, on a QCN9074, or with a station associated across the switch.
-On ath-next the patch is compile-tested only.
+Found on Arista W-318 and C-200 APs (IPQ6018) running OpenWrt, when
+moving them from WLAN.HK.2.5.0.1-03982 to 2.7.0.1-02409. Tested on
+both boards with Linux 6.18 and ath11k from backports 7.2 carrying the
+same change; the W-318 and C-200 have run it on 02409 since. On
+ath-next the patch is compile-tested only.
 
-A question for Qualcomm: is it known that the first group key command
-after a vdev restart does not change the key index the firmware
-transmits group frames with, and is it fixed in a later build?
+A question for Qualcomm: is this assert known, and is it fixed in a
+later IPQ6018 build? If it is, the flag can go once linux-firmware
+carries that build.
 ---
- drivers/net/wireless/ath/ath11k/mac.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ drivers/net/wireless/ath/ath11k/core.c | 1 +
+ drivers/net/wireless/ath/ath11k/hw.h   | 2 ++
+ drivers/net/wireless/ath/ath11k/mac.c  | 6 ++++--
+ 3 files changed, 7 insertions(+), 2 deletions(-)
 
+diff --git a/drivers/net/wireless/ath/ath11k/core.c b/drivers/net/wireless/ath/ath11k/core.c
+index 766ae27306f43..0511b559ea201 100644
+--- a/drivers/net/wireless/ath/ath11k/core.c
++++ b/drivers/net/wireless/ath/ath11k/core.c
+@@ -214,6 +214,7 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
+ 		.cfr_support = false,
+ 		.cfr_num_stream_bufs = 0,
+ 		.cfr_stream_buf_size = 0,
++		.scan_prob_req_oui_broken = true,
+ 	},
+ 	{
+ 		.name = "qca6390 hw2.0",
+diff --git a/drivers/net/wireless/ath/ath11k/hw.h b/drivers/net/wireless/ath/ath11k/hw.h
+index 4996536fbd14f..f52b3808b494d 100644
+--- a/drivers/net/wireless/ath/ath11k/hw.h
++++ b/drivers/net/wireless/ath/ath11k/hw.h
+@@ -231,6 +231,8 @@ struct ath11k_hw_params {
+ 	bool cfr_support;
+ 	u32 cfr_num_stream_bufs;
+ 	u32 cfr_stream_buf_size;
++	/* the firmware mishandles WMI_SCAN_PROB_REQ_OUI: don't send it */
++	bool scan_prob_req_oui_broken;
+ };
+ 
+ struct ath11k_hw_ops {
 diff --git a/drivers/net/wireless/ath/ath11k/mac.c b/drivers/net/wireless/ath/ath11k/mac.c
-index 04acd526a3ab9..345a6d7607be2 100644
+index 04acd526a3ab9..2c227a155dab7 100644
 --- a/drivers/net/wireless/ath/ath11k/mac.c
 +++ b/drivers/net/wireless/ath/ath11k/mac.c
-@@ -7854,6 +7854,22 @@ ath11k_mac_update_vif_chan(struct ath11k *ar,
- 				    arvif->vdev_id, ret);
- 			continue;
- 		}
-+
-+		/* After a channel switch the firmware goes on sending group
-+		 * addressed frames under the key index it used before, and
-+		 * the first group key command after the switch does not
-+		 * change that: stations that join after the next rekey could
-+		 * not decrypt them until the rekey after it. Set the group
-+		 * keys again as they are, so that the next new key is taken.
-+		 * This neither restarts their packet numbers nor changes the
-+		 * key in use.
-+		 */
-+		if (arvif->vdev_type == WMI_VDEV_TYPE_AP) {
-+			ret = ath11k_set_group_keys(arvif);
-+			if (ret)
-+				ath11k_warn(ab, "failed to set group keys of vdev %d after channel switch: %d\n",
-+					    arvif->vdev_id, ret);
-+		}
+@@ -6671,7 +6671,8 @@ static int ath11k_mac_op_start(struct ieee80211_hw *hw)
+ 		goto err;
  	}
  
- 	/* Restart the internal monitor vdev on new channel */
+-	if (test_bit(WMI_TLV_SERVICE_SPOOF_MAC_SUPPORT, ar->wmi->wmi_ab->svc_map)) {
++	if (test_bit(WMI_TLV_SERVICE_SPOOF_MAC_SUPPORT, ar->wmi->wmi_ab->svc_map) &&
++	    !ab->hw_params.scan_prob_req_oui_broken) {
+ 		ret = ath11k_wmi_scan_prob_req_oui(ar, ar->mac_addr);
+ 		if (ret) {
+ 			ath11k_err(ab, "failed to set prob req oui: %i\n", ret);
+@@ -10568,7 +10569,8 @@ static int __ath11k_mac_register(struct ath11k *ar)
+ 
+ 	ar->hw->wiphy->max_ap_assoc_sta = ar->max_num_stations;
+ 
+-	if (test_bit(WMI_TLV_SERVICE_SPOOF_MAC_SUPPORT, ar->wmi->wmi_ab->svc_map)) {
++	if (test_bit(WMI_TLV_SERVICE_SPOOF_MAC_SUPPORT, ar->wmi->wmi_ab->svc_map) &&
++	    !ar->ab->hw_params.scan_prob_req_oui_broken) {
+ 		ar->hw->wiphy->features |=
+ 			NL80211_FEATURE_SCAN_RANDOM_MAC_ADDR;
+ 	}
 
 ---
 base-commit: 18d0bedbb5f0538396cb7f763ed9cd1dd69c5b23
-change-id: 20261129-b4-ath11k-csa-group-keys-9f6e37176565
+change-id: 20261129-b4-ath11k-ipq6018-prob-req-oui-897ec1e83245
 
 Best regards,
 --  
