@@ -2,80 +2,81 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1284606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3C4A606A68C
 	for <ath11k@archiver.kernel.org>; Sun,  6 Dec 2026 21:34:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rBlMs7A+;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Bz/VUFpI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sXx3TxBJ;
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=dItJ4Z7+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=/ozcFWqzmTq3J68JTh6Jde+q3LZLYahiii2bRKO3a3o=; b=rBlMs7A+LY8XyJ
-	PNCXFtZdCaaW+4HZb1fCt37xjWX+6Lsa1HpiaMWgfwQi7Z8CzIcZwoRdbViPg9EwCjaZxuBptE/YH
-	UToypwXjy1Y4pLE7hZEo3EbMpMpm6Lv+E3fdAwKxpnX60WgCX4yWOPwOk+7i3HyOamQsRf3TQ/26+
-	qezC15bdU5pQIt7LBWKY3WZDFByRy8DDqzK0Bj7rI3c6HkbaE/R3CrpNJJTm4MIacUgw2wkA9Ue6O
-	365nVwyGp4fSytWtPirmAK/OpQZEAdZkm2T5e1D0aI1K8k/SJ3ZG8lEQ8yZUhp8YgSlhlkCFqoWlO
-	uTRdoncxxiJhLPUXnY3w==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=Q8KD9p4S3XxzDZB4blH53UHRYg5hEOF+XAdDEbVG378=; b=sXx3TxBJREaNuAGOHqsfSG4YS+
+	GN4bEIZSiQY1QX3Ev2C7rQSGWRHjTLSNR9kva64EviviVkNkmmrVH2KNb1LTEERRg4bTJsX+tP8lc
+	aWEnlxk+iQt8hv/59MZOP2MTiR2hy0eV2ELWn2VoGNCKv7JGYuy4TxAFjuWHzc0DIouQ8fJMDnAwy
+	m+pa8MpaqVQ1hVgoN2LJmPnB5MQVuJbsGrVNF7etniiCu58qFC5UZMZrhr9DOIqdsJm+UglVPZZl1
+	I7YUw2/v/SuvsVnpPkWVVSEw34Qes4wweDHFE5BEDEB9ahyibkirWxbXgp/ZKmI5I3WpQRFmm1OGy
+	d+zlpeOg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaJsY-000000045Zr-0A74;
-	Sun, 06 Dec 2026 21:34:42 +0000
-Received: from mail-ed1-x52f.google.com ([2a00:1450:4864:20::52f])
+	id 1xaJsW-000000045Z9-3jh3;
+	Sun, 06 Dec 2026 21:34:40 +0000
+Received: from mail-ed1-x529.google.com ([2a00:1450:4864:20::529])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaJsU-000000045Wm-44aK
+	id 1xaJsT-000000045Wf-2U73
 	for ath11k@lists.infradead.org;
 	Sun, 06 Dec 2026 21:34:40 +0000
-Received: by mail-ed1-x52f.google.com with SMTP id 4fb4d7f45d1cf-6b8a2518f7cso2761789a12.2
-        for <ath11k@lists.infradead.org>; Sun, 06 Dec 2026 13:34:38 -0800 (PST)
+Received: by mail-ed1-x529.google.com with SMTP id 4fb4d7f45d1cf-6b88d143160so2972792a12.1
+        for <ath11k@lists.infradead.org>; Sun, 06 Dec 2026 13:34:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1796592877; x=1797197677; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/ozcFWqzmTq3J68JTh6Jde+q3LZLYahiii2bRKO3a3o=;
-        b=Bz/VUFpILGrFik6x17Vu4wcb8P05aN/jaQyBv9iUp6SEZZ+gs4+RlKU0TjXxbDIyIz
-         ABQiEmO8Iw0FfppHkDAPqiIcY/Dqfvpqk5G+0B0F70wSJRG1KyKX4cIoUCtKxXLhCKGe
-         uMWl7I5z19EZ/vW2T2w0bi5TfEq+wlJXu6KyuV066/V3qFSvvc9B4/aqmmc2DYYIsnJj
-         t1PN3YfRbHj5EfTdLUB0fqRtjRIa6EvIJDh97XdaDOKQoocAIPP4xiTfxSrWgTuBXqry
-         3WPcVSIhUGZ3ZH53uznQR16CblobpIkzVTGKeSEMgGJNQSZw31LZetcyRMM/57u1U+MB
-         ryHQ==
+        d=bairaktaris.de; s=google; t=1796592876; x=1797197676; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Q8KD9p4S3XxzDZB4blH53UHRYg5hEOF+XAdDEbVG378=;
+        b=dItJ4Z7+iszj3ilYivroy7iBvXbWb9b6sHMm7D8Qou4NFrV4yRVAPNZfRhhsq7/H1+
+         oZWCy7+LhDqxYXJKUi0sQ6bTbAxm7r4C8ZoCgN5UWXIVRsiRml1qnhHVBh6Euta0sQ9q
+         bRQqfX9Fb2HJE6kSVZgL8HLp2tMHKM4Drvap0XjwkU9xEMsH04SV6lQ0Hx5Vz2C2sHFx
+         XKXnuJRxEGp2oJUepZiL3shOc29iaDrhJl6n2642g4wt8Bm0FH6IEAck8O3aipkJ/RA/
+         tVbUlwB3Ul5fYgKrC9L54b0CXbVgrXEZ1CybnURqUOV54lXQCzNvV6G4ZpRH2m8P6G+A
+         dP1g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796592877; x=1797197677;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/ozcFWqzmTq3J68JTh6Jde+q3LZLYahiii2bRKO3a3o=;
-        b=1cjZhKooVSl7T1LLrulBXJFEAtnJVwIeoWbU2bQzTGkXQB5QmWeK1UBA4VmwmCsJ35
-         ZaUfT9CRVeOsQ9wO6IFEg/Iy/FULjaE/p5gcUIw5IJ0RO0bfuQXGJ31B9bjAOdiZJLEw
-         iPMi7VyfLFqm+igTmwKksKpnWxuO9f60yijB57dddBkZR1jI9RjBm2Tan5jAWl/uSgWj
-         Oy4v/l+jTt79xIjpZ8WPSw5w9Jzjp3EOJ6m3D2LwyKj3ezHPU7aQsqYhwhquW4QEa4Cv
-         Nq4cYFnN/rXZ5u6NHGLQgQLF7BuZcB3hk/mau0pvPsdDtcJEctqWzGeD9CiFMW+VRD+J
-         tRKA==
-X-Forwarded-Encrypted: i=1; AL+hErHKH8oBEImRO+9K63PSOo9h9HaTzBy4QpGGPq2P5bIcZsGX5nm2iLVBZwhYaPDhC4e/OHCzyfE=@lists.infradead.org
-X-Gm-Message-State: AB4q+uH+J70TmgvEo650sXqVhDrhY4WbYYNszi4+PfyO5JbEhcB32bF3
-	1a1fV1HYdpGmFPhPZkjr9FPPgO/tNmqt+7rDsmfAIf4eMs4fTOmk5zZAjBIRnq5x0w==
-X-Gm-Gg: AZFdTZfjSUV8gz8UIUUli0rq4DilpjDBBYKqTqP7ECwP7UyrVWrxnpSUrfUbPIDTeUj
-	4i1ccnne+yfN/+Q/HCmIv7TM3cwA/idIbEjZWRAONn8eiqeXKz/N0Jr2i7dgbUTY38NnXX8AT3g
-	nnrUyJ8qoPrZm7X8yzNdgGXxeoeTVPrAysFDeOwWbTr5d34Qt+MovozUs5q7/CVysT2W/16zaEh
-	0R9Z1E83ok5o2a7tIAsZ1ybi37aMTrQR/3IhVzYNkOBMk0UCRFgxWZJG7NVJeNOF807yAQW4h1+
-	c++EajHTJFEUZ2QpNSevmcpg2HkRw6rRDCq8xeb/aAGx1S/H6qayoXrCL7/TYL+xH/E9e3Knl7t
-	Ty5k/N4I0qdmFMKuACKRZzPhaSRAlqrhhRrkMXChpJ8Ixqr2gl5IAZq4iq3OUf5qYXPWAsIlFJ7
-	E6I/s/SkkO/4ObUj10+KH+a7AljzTFMKoR7/sdJ38Ipty4/kx3SRtWW/PywU8j09Y8Cf3N4Y/PH
-	oBOAt9Ow20sWk1t3eSvGEkUigGakcge0rqyrUXx0Io0cJ2HqFvVkRX3BgzuLEks8QLUl2XP3HYL
-	RRCzGXbZZHjtTHCzcMiWwrIo7ATtDjEk+KYCLcbAifuu/2g1Q5gj+V4yOzCmxssWtFQsMu3Yvc8
-	zOfyC2hXWfO5ipNZtvJcBEBIlebra02I3b1qRp83QydZnbtwa0+A1ncfZgxJ4TU1L9AaaQfGlo+
-	O6ULvsZwDFd1Q+UNfnjISpf/vPqFwWh4k1slpFVlEupEz/hZQvWdeoHVbTVShWv/Iv/WgnhUIqT
-	eCLNdg05KtKmUKwpDHAYdl3A0Zsnw0JWX1u/n2Y191wrkWo556R/PZY3ji0mNbpndt01niUUJKv
-	BWyInOQmV2YoHf/DotQzWh6fuTNTCYe7ax0ySZKS8cI=
-X-Received: by 2002:a05:6402:e06:b0:6ba:4ca9:86b7 with SMTP id 4fb4d7f45d1cf-6bcc0c4ff83mr4954613a12.21.1796592876877;
-        Sun, 06 Dec 2026 13:34:36 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796592876; x=1797197676;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Q8KD9p4S3XxzDZB4blH53UHRYg5hEOF+XAdDEbVG378=;
+        b=Gms1E7GZqk0xEl/e4xtAGSoCz2LdpmomwUlIQZQjHn/TmmzCgxA2rQw4eXtuD9/Dqo
+         HOUSh+7ugrWrmWpeB14rqZmZiI53x+B+05ilxkEHQ/m1ne2kHetsPoVgGFV5/+8lw0y3
+         tgCBXS9+wXO7VoVXtIJcTSYTi6AeucwfiJg3Wdjg939ZVLcuhGbxtR9gZ/RGPBz8UM0b
+         apk9INMq61TxvQuRGpsCvWC+TrKGgSs+u63NPdKvyTui6yA/vtLbb+0unCe07jelx8MR
+         Z02kdieGfMEbG15qHr6XD1+5Ab1pqBB37Uacles2UCUubPktZnntThSmcTu0y28gy3h6
+         cuyg==
+X-Forwarded-Encrypted: i=1; AL+hErFRTaEqS4FRmpBd6uDTfb6D25q3oLRC8GuvlF2HEp8eWkrUEN9UuuCQYEgvMgb7Dd427BL0zs0=@lists.infradead.org
+X-Gm-Message-State: AB4q+uErbY2WQlowTIqU/hHkRqldnJ3L114hSHevORdtRsQs2RIp304L
+	xQfF9Uo06ksYMwJ+a+Dh4lyHCVdHwdD3nRrQkmMMbbpSD0okVicSgC0uAnUg2ud74EIm/8HRc/a
+	UDe3kfjJ7
+X-Gm-Gg: AZFdTZfTqTUGqM6qhf8/LNRKXxhqBngHYRGSzEacYYCkKk8FQEUvTzaFmVrTfFOmaLo
+	C9bcnf/2SLiRMbcVAh7t6NXaVT/Jkq4j383uBJ/POSRz4CD2ORf1ebJyqpPauucJEToByi18TS1
+	DO6kLOISmxXo9nUqd4QI6y+VCxFLW7trjulpnD7YgTKSj6S8sG6YdpbNXhAWGf5BrhdY0ve5vCu
+	6qtNwfmSmPmfbovvSOEQxKlVTA3/wql1ImglVRBD1FJ/xYLCJNBUjvSaEe3n+3iCUyzlMWKPg8k
+	Uerk/PMXl3fSSgbT5to8uaF+JjJxslnCrRzi8YEs7TNhJvXXY3rKycs9vcn/jz8fA7wFbhorF4Z
+	uKCRFZNqAkLc7qETbs6PgABBDk+w3wfx1uhQPEMmiXv8aE0NT0DoUAE32TYq4Sn3UD2XqB6ow72
+	rpbjvBHMs2qWNdBny9TSFyaQ9NS3qztEVsXcDBg8Rs5SoJK6hjuDXPbeZIP6UlzOD3DQp/00D0T
+	CuKCw0eNKJNLc8Kbd6O8icAAWmiiPj/LyKNSSKYQNmz3OKJ86CliP+nTaYEuyAE5Nf6lsQPb3c5
+	T7oKmGe0B+znd/urxyTHYS5imIMVuUg+BkvBu4r8LWes9L8/1IXPSXTgVQ7+uwMTJnQ6v5zFcl1
+	Q0xPxTwTsE7u0B8PNmV2OX6LzkYWJRfdVWcsOm2R5epBYf4wJYAi6GOSYQP5vaI3dxPenL0L0+U
+	ntnUGnRw16x0bT2cMMmw0gOA5QZqbYztr1/2RK3AU2uSd+WFidbVSR+bJyttxO4EAxZ+taAvgFS
+	na0Yw1RW0WC/8M+0hJzZY/gWIxMT3JBfyztslngkTYWMizH3zIsxHv1CLG3rcYpAry5kADsHWtz
+	r9O881xXr0O8/aeGW6p5QleOGEKgGXLorK25ZamZd/5txq6mkyBhxa21tbdX9FPF
+X-Received: by 2002:a05:6402:249b:b0:6b7:8591:4824 with SMTP id 4fb4d7f45d1cf-6bcc1e1be15mr3922654a12.37.1796592874841;
+        Sun, 06 Dec 2026 13:34:34 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net (p54aff5b2.dip0.t-ipconnect.de. [84.175.245.178])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbeb41a9sm2862046a12.5.2026.12.06.13.34.36
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbeb41a9sm2862046a12.5.2026.12.06.13.34.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 13:34:36 -0800 (PST)
+        Sun, 06 Dec 2026 13:34:34 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Johannes Berg <johannes@sipsolutions.net>
 Cc: linux-wireless@vger.kernel.org,
@@ -87,19 +88,16 @@ Cc: linux-wireless@vger.kernel.org,
 	ath11k@lists.infradead.org,
 	ath12k@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH wireless-next v3 2/8] wifi: mac80211: use the ampdu argument of ieee80211_calc_expected_tx_airtime()
-Date: Sun,  6 Dec 2026 22:34:27 +0100
-Message-ID: <20261206213433.2093409-3-julius@bairaktaris.de>
+Subject: [PATCH wireless-next v3 0/8] wifi: mac80211: TSO and SG for encap offload, and the TID of 802.3 RX frames
+Date: Sun,  6 Dec 2026 22:34:25 +0100
+Message-ID: <20261206213433.2093409-1-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261206213433.2093409-1-julius@bairaktaris.de>
-References: <20261206213433.2093409-1-julius@bairaktaris.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261206_133439_560296_1D7E3F55 
-X-CRM114-Status: UNSURE (   8.52  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261206_133437_655634_FB5E4B49 
+X-CRM114-Status: GOOD (  13.68  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: ath11k@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -111,49 +109,110 @@ List-Help: <mailto:ath11k-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/ath11k>,
  <mailto:ath11k-request@lists.infradead.org?subject=subscribe>
 Sender: "ath11k" <ath11k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Since ieee80211_rate_expected_tx_airtime() was split out,
-ieee80211_calc_expected_tx_airtime() passes true to it and ignores its
-own ampdu argument. ieee80211_tx_dequeue() passes false for a frame on
-the VO queue, which AQL is then charged as part of an A-MPDU: its PHY
-overhead is divided by 2 to 64 instead of charged in full.
+Patch 5 lets a driver offer TSO and scatter-gather on the netdevs that
+send with 802.3 encap offload, without offering them on the 802.11
+path. ath11k uses it in a series for ath-next that lets the TCL segment
+TCP batches, which depends on this patch. Patches 1 to 4 fix the AQL
+airtime estimate, which patch 5 uses to segment a GSO frame for a slow
+station.
 
-Pass ampdu on.
+Patches 6 to 8 count frames received in 802.3 format on their TID: the
+802.3 receive path counted all of them on TID 0. Patch 6 adds the field,
+7 and 8 fill it in ath11k and ath12k.
 
-Found by an LLM review (Claude) of the airtime code.
+What the fixes for released code change:
 
-Fixes: 094dc1619cb0 ("wifi: mac80211: factor out part of ieee80211_calc_expected_tx_airtime")
-Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
----
-v3:
-- No change.
+- Patch 1: a station that sends at a low rate to an mt76x0, mt76x2 or
+  mt7603 radio, which compute RX airtime over a whole A-MPDU, is
+  charged a fraction of its airtime and gets more than its share under
+  airtime fairness. Found by the hosted Sashiko review of v1.
+- Patch 2: every VO frame an AQL driver (mt76, ath10k) sends at an HT
+  or later rate is charged less than its airtime, so the VO queue holds
+  more than the AQL limit. Found by an LLM review (Claude).
+- Patch 3: an estimate of 65536 us or more is charged modulo 65536 us.
+  Without patch 5 that takes an A-MSDU of about 8 KB to a station whose
+  last rate is 1 Mbit/s. Found by an LLM review (Claude).
+- Patch 4: on an MLD vif, AQL estimates with band 0. On a wiphy without
+  2.4 GHz a station whose rate the driver reports only as rate_info is
+  charged 4 us per frame, and on one with 2.4 GHz a legacy rate index
+  is looked up in the 2.4 GHz table. Found by the hosted Sashiko review
+  of v2.
+- Patch 6: the per-TID RX MSDU counters of a station count every 802.3
+  frame on TID 0. Found reading the 802.3 receive path.
 
-v2:
-- New.
+None of them touches memory safety.
 
- net/mac80211/airtime.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Tests, on x86_64:
+- A KUnit test of airtime.c and of the encap TX path (not part of this
+  series), 3 runs each of wireless-next, v2 and v3. wireless-next fails
+  8 of its 10 cases (2 more need the fields of patch 5). v2 fails 5 of
+  12: an MLD vif on a 5 GHz-only wiphy is charged 4 us for 1500 bytes
+  at HE80 MCS7 and at 6 Mbit/s, where a vif on a 5 GHz channel is
+  charged 35 us and 2086 us; a TSO frame the features accept still has
+  its gso_segs rewritten by tcp_gso_segment(); with AQL a GSO frame
+  without a station is not segmented; and GSO_UDP_L4 is accepted in
+  encap_netdev_features. v3 passes all 12.
+- mac80211_hwsim in QEMU with a local change that sets encap offload
+  and encap_netdev_features (not part of this series): a netdev created
+  as station, changed to mesh point and joined to a mesh, TCP for 5 s.
+  No GSO frame reaches its ndo_start_xmit and nothing warns, in 2 of 2
+  runs. A P2P client netdev has TSO and SG.
+- W=1 builds of each patch for x86_64 (gcc) and arm64 (clang 21), with
+  no warnings.
 
-diff --git a/net/mac80211/airtime.c b/net/mac80211/airtime.c
-index 55bc451d4a9de..d3b911fb711af 100644
---- a/net/mac80211/airtime.c
-+++ b/net/mac80211/airtime.c
-@@ -843,7 +843,7 @@ u32 ieee80211_calc_expected_tx_airtime(struct ieee80211_hw *hw,
- 		u32 duration;
- 
- 		duration = ieee80211_rate_expected_tx_airtime(hw, tx_rate, ri,
--							      band, true, len);
-+							      band, ampdu, len);
- 		duration /= 1024;
- 
- 		return max_t(u32, duration, 4);
+Changes in v3:
+- New patch 4. Found by the hosted Sashiko review of v2.
+- Patch 5 (v2 4/7): segment in ieee80211_tx_skb_fixup() only when
+  netif_needs_gso() says so. Found by the hosted Sashiko review of v2.
+  With AQL, segment a GSO frame without a station (group addressed),
+  and accept only TCP segmentation in encap_netdev_features. Found by
+  an LLM review (Claude).
+- Rebased onto wireless-next 59b2054f5e1d.
+Details below the --- of each patch.
+
+v2: https://lore.kernel.org/all/20261128160335.1815537-1-julius@bairaktaris.de/
+v1: https://lore.kernel.org/all/20261122134228.956044-1-julius@bairaktaris.de/
+
+I used Claude (Anthropic) to help write these patches.
+
+Julius Bairaktaris (8):
+  wifi: mac80211: compute the airtime estimate in 64 bits
+  wifi: mac80211: use the ampdu argument of
+    ieee80211_calc_expected_tx_airtime()
+  wifi: mac80211: clamp the AQL airtime estimate before narrowing it
+  wifi: mac80211: need the band only for a legacy rate in the AQL
+    estimate
+  wifi: mac80211: advertise TSO and SG for encap offloaded frames
+  wifi: mac80211: take the TID of an 802.3 frame from the driver
+  wifi: ath11k: pass the TID of a received 802.3 frame to mac80211
+  wifi: ath12k: pass the TID of a received 802.3 frame to mac80211
+
+ drivers/net/wireless/ath/ath11k/dp_rx.c       | 14 +++-
+ drivers/net/wireless/ath/ath11k/hw.c          | 25 +++++++
+ drivers/net/wireless/ath/ath11k/hw.h          |  1 +
+ drivers/net/wireless/ath/ath12k/dp_rx.c       |  2 +
+ drivers/net/wireless/ath/ath12k/hal.h         |  1 +
+ .../wireless/ath/ath12k/wifi7/hal_qcc2072.c   |  8 ++
+ .../wireless/ath/ath12k/wifi7/hal_qcn9274.c   |  9 +++
+ .../wireless/ath/ath12k/wifi7/hal_wcn7850.c   |  9 +++
+ include/net/mac80211.h                        | 25 ++++++-
+ net/mac80211/airtime.c                        | 61 +++++++++++-----
+ net/mac80211/iface.c                          | 28 +++++++
+ net/mac80211/main.c                           |  8 +-
+ net/mac80211/rx.c                             |  3 +
+ net/mac80211/tx.c                             | 73 ++++++++++++++++++-
+ 14 files changed, 243 insertions(+), 24 deletions(-)
+
+
+base-commit: 59b2054f5e1d7f845a07df1504977a05a0c34e8a
 -- 
 2.53.0
 
