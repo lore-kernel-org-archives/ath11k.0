@@ -2,103 +2,95 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB45F606A330
-	for <ath11k@archiver.kernel.org>; Sun,  6 Dec 2026 21:34:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92276606A6B0
+	for <ath11k@archiver.kernel.org>; Sun,  6 Dec 2026 23:04:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MBqwVMyr;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=voTdtYRq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IP6LE4YZ;
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=coG6mX48
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=G6r9MGqC41gculoMB2ULUaTUD7XHcNoJToHi9lNIL7g=; b=MBqwVMyrMyjomn
-	z+hq/4+ynfPKULuHF34CYv9aabyKfyV+ZhoV3uDPqxxSPhxvywoYl3mBd3H8YsF+bKIVgKAgCyhft
-	hKaRwNvpJY/ZvPaGXkQdYdKttYwSp+Lg3R7XUlAXLxrxTsMVMQJLAJoZgv7vTkfXsM3Wj+P1usMsm
-	a/JPUx5zfpiRf7MP6h70Y/PYVMxH3NV+tkwumzsghqruEmhFT/4kOI38AgzjQG1ATxKwm2xDFQ42h
-	nK0kv3jYzxWP+WfVhwxMHUt2PCAu1gBsmAQTJH+7uZ5xNtj5IFxQoUSCPbEQMSfKXR/RcNHta5fQA
-	VzfHto5VMmJogAN9R9dA==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=cG01X/EVm3hrIb5WQAw4OG6nUQExNWcwYlOdPJSSZeA=; b=IP6LE4YZSRbnZeC8WDtJseS0XI
+	BrWuL02vOh8H6+MUwQFOcXex7z+S3BhqAMnF+rUltFGnCPGQUuRHuE0bCiZryt6Iv0rG4wSExsY6j
+	l1+uoQoGLhAX6OlxXbxqAiK2aYL9eRSQrHV9DLLfN9cgomnPFafAc08dKl4j96rshV9rOGhtxXH1g
+	lLHJcMYqbqZ6Sgc0NbuZ31JsYng6DZiVEJ3PIObRYvjHiP4NUYcEW3e7rvpWrUwns/37n2AXzKTvg
+	yub85rsiG+BmOzvBREY7rKNoAzyQ8p54mqUth/vSh4H8TmSMqj6bcwhxdyKLpNnSy5YkvVDZKVj7s
+	3WkQ8YBw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaJsk-0000000461K-1KJe;
-	Sun, 06 Dec 2026 21:34:54 +0000
-Received: from mail-ej1-x635.google.com ([2a00:1450:4864:20::635])
+	id 1xaLHc-00000004Bm4-1t4i;
+	Sun, 06 Dec 2026 23:04:40 +0000
+Received: from mail-ej1-x630.google.com ([2a00:1450:4864:20::630])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaJse-000000045l1-26FM
+	id 1xaLHZ-00000004Blf-0Y0K
 	for ath11k@lists.infradead.org;
-	Sun, 06 Dec 2026 21:34:52 +0000
-Received: by mail-ej1-x635.google.com with SMTP id a640c23a62f3a-c5258ab8cf2so207156766b.1
-        for <ath11k@lists.infradead.org>; Sun, 06 Dec 2026 13:34:47 -0800 (PST)
+	Sun, 06 Dec 2026 23:04:39 +0000
+Received: by mail-ej1-x630.google.com with SMTP id a640c23a62f3a-c553eed3da8so130102966b.1
+        for <ath11k@lists.infradead.org>; Sun, 06 Dec 2026 15:04:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1796592886; x=1797197686; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=G6r9MGqC41gculoMB2ULUaTUD7XHcNoJToHi9lNIL7g=;
-        b=voTdtYRqlP/IcOPxIY8xxnzIsICt1URz2RIHK2x2Phf+Af6o4mHVijco1ueAY4U78w
-         ldbj3C7HjoIwy4unEl9Bg8lV1BJxwRdQalQD7zw1BLrO9ae2pSkoGo6DG19ngGrUjIsh
-         J6L2IFeY321mMuSvLZ4ZFgSpVEa67hOXWKBsweExn3BToBul5UpVR2CIGCoPlQlSk1Xr
-         ylvM63vaYf+DkhCHnveieh47VZpmTTxA51RzU765QBoesIm/Zb4fm1/3vkyfMf+/AOeA
-         bzEWHWVVEjEtIN4Ljd4NTrpoH7sG3lmLE6+8F23fdEarlqKyE/vram240dQLYeEwE5s/
-         uB7A==
+        d=bairaktaris.de; s=google; t=1796598274; x=1797203074; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=cG01X/EVm3hrIb5WQAw4OG6nUQExNWcwYlOdPJSSZeA=;
+        b=coG6mX48AAZ9Se4x58SuaSHKMz+6X8qgoyF65oUla6JHEIKVqtQeuUYfTj8ECH2iY+
+         KVQbsmlMrX17SDkqL7FcUhQrTn/RIdKVwAQ3pT7dUI9wCGmnzpTKnmJUFkLYbdGQc7ur
+         MQ49BQvu/wPD0yIuAugk0XtAJfYdJ8sb9sCLE2UmF+I6V5KWZLu9FkpdkfFqAF0sE/b0
+         KpBzMVB+8HUMg2ReAVcQMZMLqWDSHlej+hwkovzy45GBlx4qHYtXbZCNy/8haa3qLKVn
+         sZh6sI0r5Pk4VQvym4r514Wd2xoQIUYS8Rj77cQDNqHoO97W/iFt6hAWx0g8VzKo+/Zd
+         l+sQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796592886; x=1797197686;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=G6r9MGqC41gculoMB2ULUaTUD7XHcNoJToHi9lNIL7g=;
-        b=TEb2BU8gFNkI4AKhP+ClblM9CsfAE6vcsGKoA+mHWzijtj/e6nqs5nXpP3Q0oFg3/1
-         sKiBzqkrXL6FI99lui3VKh3CNyyXLZ5gHkXoQis/ssxPVhpRJuAfefmMOBy44zVicXNR
-         4gDgUbwQRCtD1blfgzUd10KpUCTyXcB2ANTGw7FYdyF/52qP92XcR5ucX9m/msCm3c/b
-         qglLExDDIZVhcFe/l3vgEFdE6aHANJUKmzw2naQoj3hZp9/UF3EG31/kk5ylcZgQ8Dwg
-         T+T2RU15KuyQpD8yN8BfQP0uRaG58Sz64ix4cibZu/1arZKmnYinJ+UUc+BbTZFICGW+
-         vneg==
-X-Forwarded-Encrypted: i=1; AL+hErHqTtqLhnccrNm/b3fNADPUOC7a4Cc/y7Ro5KeA7uK4H9eC/fj2DcA57Zpg6FVO3PW3bZxvMik=@lists.infradead.org
-X-Gm-Message-State: AB4q+uGtYrx0RS034u1tgd1U6GALjhxZCOkkkIdsuF0B17CG4ougr1gB
-	RT4RLv3dKuFiQgQ/nQYrCeVauGHaTxyF2HOw45zjbhqVU4blXaneTQQOoIBHoVreOw==
-X-Gm-Gg: AZFdTZdOUJM63P03LC5VYZ2U7geEU0ij9OTQvzmhlOxFnkE/S3FXcsZnRolMenMx7I4
-	viC70IUpHcmtrcGWJSC6cxBDoZS4JA0U7mfw0PHf5fRdu6xIzx35r6KQlTyrokQugzvUDJG4EcY
-	q1y/iIJQHPCjoZH12fNkECIIsQEOczAZQ9waqj7yTQdzXTWEK2cBCtwdLYQzLTUK+qc2hhHlhmQ
-	L8rtxQK+kvmEK7Tpm9SMlfAtrgmz6qdN2SXG8ywTQ+zB41uhB5fnFOqzUP+16+19Qi2e4a34PJ4
-	rUhYU2czToEQElnbXR1mgCVwDObQq2IHeFmdNtNUelYkBIyoycAdhPKpIdQZ+yp2NH6cphult8j
-	PEdxlgPGFcgb3QG2mAou+Ah1GlJcrWFXsxo6OxjnojvfGEVPgZ96Mc+tbLUNtfQTnlBblfnkBAf
-	SY1nrP+w/UNyv0n3dtxCpP2069I/XjNteamjsRENGts0b0QDSxI/ikOtG4athTsb2lcUeYoUJsr
-	fmjbjpuFprwBnLOlRcIMuPiaJWtSqZzbIu6DQEJqZ/GkdOt3GtxQTNRMj0AxCnVNGgbMhvUeoqL
-	FLU8I++GDTOLM4fgkveH38t8/bYu/bjEJIBH2UkJDyGk24W9WidVo5LvnPCnbX80VUxsU7Y7bs1
-	B+QCDc+ZsfdOdNxgsy92oqZHY+S+KhsdezXde0COE/KZ3M8AH0Pytfgt2oYPLqf0qb2/l1CluhN
-	+rE6a8PvWxQv9NlOw+TMibbiPM5u/oM/gZ8JIxSTzdZjWDMRj1sP0+d6UTLWUincg2akDFYmI82
-	Fm9YZLGNeqtDkUxIKkUU7/Hv3bsNiWsFUTvv5FQjj8mU92xf0XoNgg4NrOsXLRTBsCXBK+oUMwY
-	RdknA7xSKX5QBKnKc26gbr0kvM86oe2JZwLFM+6nDBE=
-X-Received: by 2002:a05:6402:1955:b0:6b5:875a:c2a0 with SMTP id 4fb4d7f45d1cf-6bcc1c13dd3mr4475033a12.24.1796592886341;
-        Sun, 06 Dec 2026 13:34:46 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796598274; x=1797203074;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=cG01X/EVm3hrIb5WQAw4OG6nUQExNWcwYlOdPJSSZeA=;
+        b=NcA/IZoybdjzFa5mBk6ryA/NauhhQmxYxDWfYLbUYFBJZxg2KjPqn+z8KRjse9KaiA
+         YCxgT2awaO1l9Rga9yZPIVE4k6Kn2+5U0HnaQiX1OgZ6ZzyYC4mEUIbu7Beiaqqqm4bJ
+         OFEQe1XsbHoAwvDCMTQ5FBCSv+0q487+jFKFHO+xRK9wyJqhiJMxJ1rdn1+L+mozjfwc
+         On7hzP+FC5/eS+9pZPw+2BK4SiUPpIhlVz0ZQK3NAzn43qWX05PDn7i3b+GtJQPv1YQB
+         JhQkEuR8p+l+gYZ/F29aSbFQeMpwL03AwEP3LCttSajpcPBl/3MGdyHkK6AU1kHfGENw
+         hjmQ==
+X-Forwarded-Encrypted: i=1; AL+hErEzQ8MlnheOj3uAdWhdAEHaadTeV+b+V6goYSCdoBLu5SpvoRqBLC790AAIHsfsqU1p+JZkK48=@lists.infradead.org
+X-Gm-Message-State: APuU4Z+Jwo1RUgTLLRuxAD01zUMDbuae2mJnNN4zBd0Ce/iaK5TGYzcT
+	dsd7BwOd5Bw1JzlvxqrwmywRPg3yuDBXAInczNCCHe3kLmjYCDNs3NoITLIv/V5N3w==
+X-Gm-Gg: AZFdTZeTb0WEHGg/mpQWl3HowjxL5Nm9iyB29Q89j0SO+CZiIb2wKdte9jZ7CXaha+n
+	VNTO/UdXs/RfF8u2zI0EQhNEDGEmDmrNtrrtS15iepf276PF7StxHrmi5CMhzQ7+ROH3YQWYeXn
+	eaN+5HVjDDXz8KVe9YuwgMFv5Fs1K6HyWueAEporBmwgAceK+3Lxm+MgntiHH3wSaB8c7h7v5Ho
+	DDVtct7MYxM/sm7HlqEkICzfw+IGIynNqX9rhAVR5pgHojHLHSE6yQziXprNgVGFa1fBuWB0jwC
+	le32mX6vYQd2pct36fRwwejg1ifvYEsH3Wb5uvKsKxLmCgOs3eWLXu0gUMclQ25Xs9xnd4Z7Pf6
+	Z1HRAzGY639IBpvqw/M91qp+dsvomahWUcxSSFVNmAQDTSYWYUDxltxG1/qtVl6PjixFRKEa31P
+	iTwXKAU8iY6AROSBjyhgtvqQ5cHuYkmq2SZfrT6LzdIIVKifNu1+MsEGoDpCrYSu6iR2T55YDrA
+	KQHlvSP3NSwyHPwWFzcZiPg0LjKqbMoH9G6Ir9UmchmdHHwhOuKSBS3/3Zl9Sh4kxzu9IQTdTg3
+	ruYYdf1zEVq28yG3FG7UBkt4Lb3nzl2WNp1HoMbA+zCx4dpijsvF1SvPYPF9+7/ZEHHdrjPaJ1U
+	Bke3rVSxGrEwgUGM10lwfh77tzxxK+DIT72+kQfPi72VQubhwXEBSvE/cJU9XNW01OGb3K8nLbC
+	M3qqiyIFppaX6FayRNFpDYiD6fKvpvUU1fvOJenKQ7iKr//DCSoJKa680HnVEfEEtj4gHRFWVjb
+	/OxCZBWsBL/DkJgkU+PmTRNn2uSFmXZEK7vl/ff30+ryhoxOzzECWGaRmOojahY2GcpSvF/4VlX
+	+KP5XuSh+OaXJ3TGJKSonT/SSKGN4B8PRp7Hx6dI4KY=
+X-Received: by 2002:a17:907:8e08:b0:c55:5db6:a65d with SMTP id a640c23a62f3a-c555db6a796mr91024166b.41.1796598274592;
+        Sun, 06 Dec 2026 15:04:34 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net (p54aff5b2.dip0.t-ipconnect.de. [84.175.245.178])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbeb41a9sm2862046a12.5.2026.12.06.13.34.45
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b4013a8sm371375666b.56.2026.12.06.15.04.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 13:34:45 -0800 (PST)
+        Sun, 06 Dec 2026 15:04:34 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Johannes Berg <johannes@sipsolutions.net>
 Cc: linux-wireless@vger.kernel.org,
-	Jeff Johnson <jjohnson@kernel.org>,
-	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
-	Felix Fietkau <nbd@nbd.name>,
-	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
-	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>,
-	ath11k@lists.infradead.org,
-	ath12k@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH wireless-next v3 8/8] wifi: ath12k: pass the TID of a received 802.3 frame to mac80211
-Date: Sun,  6 Dec 2026 22:34:33 +0100
-Message-ID: <20261206213433.2093409-9-julius@bairaktaris.de>
+	linux-kernel@vger.kernel.org,
+	ath11k@lists.infradead.org
+Subject: [PATCH wireless-next] wifi: mac80211: let a restart supersede a running reconfig
+Date: Mon,  7 Dec 2026 00:04:33 +0100
+Message-ID: <20261206230433.619549-1-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261206213433.2093409-1-julius@bairaktaris.de>
-References: <20261206213433.2093409-1-julius@bairaktaris.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261206_133450_476992_0883C995 
-X-CRM114-Status: GOOD (  10.11  )
+X-CRM114-CacheID: sfid-20261206_150437_247834_42AFE73B 
+X-CRM114-Status: GOOD (  23.43  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: ath11k@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -118,137 +110,220 @@ X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ath12k_dp_rx_deliver_msdu() delivers frames with Ethernet decap as
-RX_FLAG_8023, and mac80211 counted all of them on TID 0. Pass the TID
-from the rx descriptor data of the MSDU, or IEEE80211_NUM_TIDS when the
-MPDU has no QoS control. The TID field has 4 bits, so add the QoS
-control valid bit of MPDU_START to struct hal_rx_desc_data.
+A driver whose firmware crashes again while ieee80211_reconfig() runs
+calls ieee80211_restart_hw(), which stops the queues, sets in_reconfig
+and queues restart_work again. The running reconfig carries on: driver
+calls fail on the dead firmware, ieee80211_reconfig_stations() warns for
+every station state it cannot restore, a failing ->start() or
+->add_interface() makes mac80211 shut all interfaces down although a
+restart is already queued, and the end of the reconfig clears
+in_reconfig and wakes the queues that the new request stopped. Until
+the queued restart_work runs, frames are transmitted to the dead
+firmware, and ieee80211_rx_list() no longer drops received frames.
+
+wlcore, for one, gets there: wl12xx_init_fw() sets its state back to on
+when the reconfig adds the first interface again, a firmware error after
+that queues its recovery work, and that work calls ieee80211_restart_hw()
+holding only the driver's own mutex while the reconfig still runs.
+
+Treat a reconfig as superseded when restart_work is pending again, and
+document that a driver may request a restart this way. A failing
+->start() or ->add_interface() then ends the reconfig without the
+failure handling and without a warning; the interfaces rolled back after
+a failing ->add_interface() are not warned about until the queued
+restart adds them again. A station that cannot be restored is not warned
+about either, and at its end the reconfig keeps in_reconfig set and the
+queues stopped for the queued restart. ieee80211_restart_work() sets
+in_reconfig and stops the queues itself as well, since a reconfig that
+ends between the two steps of ieee80211_restart_hw() still clears what
+the first step set. A resume keeps its failure handling, which also ends
+the resume.
 
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
-v3:
-- No change.
+I used Claude (Anthropic) to help write these patches.
 
-v2:
-- Take the TID from rx_info instead of rxcb->tid, which
-  *rx_status = *status overwrote before v1 read it. Found by the
-  hosted Sashiko review of v1.
-- Pass IEEE80211_NUM_TIDS for a frame without QoS control. Found by an
-  LLM review (Claude).
+ include/net/mac80211.h |  9 +++++++
+ net/mac80211/main.c    | 10 ++++++++
+ net/mac80211/util.c    | 56 +++++++++++++++++++++++++++++++++++-------
+ 3 files changed, 66 insertions(+), 9 deletions(-)
 
- drivers/net/wireless/ath/ath12k/dp_rx.c             | 2 ++
- drivers/net/wireless/ath/ath12k/hal.h               | 1 +
- drivers/net/wireless/ath/ath12k/wifi7/hal_qcc2072.c | 8 ++++++++
- drivers/net/wireless/ath/ath12k/wifi7/hal_qcn9274.c | 9 +++++++++
- drivers/net/wireless/ath/ath12k/wifi7/hal_wcn7850.c | 9 +++++++++
- 5 files changed, 29 insertions(+)
-
-diff --git a/drivers/net/wireless/ath/ath12k/dp_rx.c b/drivers/net/wireless/ath/ath12k/dp_rx.c
-index 52838ade1b1d5..cfa539df09d2c 100644
---- a/drivers/net/wireless/ath/ath12k/dp_rx.c
-+++ b/drivers/net/wireless/ath/ath12k/dp_rx.c
-@@ -1409,6 +1409,8 @@ void ath12k_dp_rx_deliver_msdu(struct ath12k_pdev_dp *dp_pdev, struct napi_struc
+diff --git a/include/net/mac80211.h b/include/net/mac80211.h
+index f768ef9184eba..30f4aa13f9869 100644
+--- a/include/net/mac80211.h
++++ b/include/net/mac80211.h
+@@ -5421,6 +5421,15 @@ void ieee80211_free_hw(struct ieee80211_hw *hw);
+  * calling the ->start() operation. The driver will need to reset all
+  * internal state that it has prior to calling this function.
+  *
++ * The driver may also call this function while mac80211 reconfigures the
++ * device for an earlier restart, for example from an operation of that
++ * restart that found the hardware gone again. That reconfiguration is
++ * then superseded: a failing ->start() or ->add_interface() ends it
++ * without shutting the interfaces down and without a warning, a station
++ * that cannot be restored is not warned about, the queues stay stopped
++ * when it ends, and mac80211 starts over with the ->start() operation of
++ * the new restart. This does not apply to the reconfiguration on resume.
++ *
+  * @hw: the hardware to restart
+  */
+ void ieee80211_restart_hw(struct ieee80211_hw *hw);
+diff --git a/net/mac80211/main.c b/net/mac80211/main.c
+index e03c2dbf4fb84..24bcc08a32272 100644
+--- a/net/mac80211/main.c
++++ b/net/mac80211/main.c
+@@ -483,6 +483,16 @@ static void ieee80211_restart_work(struct work_struct *work)
+ 	rtnl_lock();
+ 	/* we might do interface manipulations, so need both */
+ 	wiphy_lock(local->hw.wiphy);
++
++	/*
++	 * ieee80211_restart_hw() set these, but a reconfig that ended after
++	 * it ran and before it queued this work cleared them again.
++	 */
++	ieee80211_stop_queues_by_reason(&local->hw, IEEE80211_MAX_QUEUE_MAP,
++					IEEE80211_QUEUE_STOP_REASON_SUSPEND,
++					false);
++	local->in_reconfig = true;
++
+ 	wiphy_work_flush(local->hw.wiphy, NULL);
  
- 	rx_status = IEEE80211_SKB_RXCB(msdu);
- 	*rx_status = *status;
-+	rx_status->tid = rx_info->qos_ctrl_valid ? rx_info->tid :
-+						    IEEE80211_NUM_TIDS;
- 
- 	/* TODO: trace rx packet */
- 
-diff --git a/drivers/net/wireless/ath/ath12k/hal.h b/drivers/net/wireless/ath/ath12k/hal.h
-index 343e1636b4cc8..0c61a08f4374e 100644
---- a/drivers/net/wireless/ath/ath12k/hal.h
-+++ b/drivers/net/wireless/ath/ath12k/hal.h
-@@ -739,6 +739,7 @@ struct hal_rx_desc_data {
- 	    is_mcbc:1,
- 	    seq_ctl_valid:1,
- 	    fc_valid:1,
-+	    qos_ctrl_valid:1,
- 	    is_to_ds:1,
- 	    is_from_ds:1;
- 	u16 msdu_len;
-diff --git a/drivers/net/wireless/ath/ath12k/wifi7/hal_qcc2072.c b/drivers/net/wireless/ath/ath12k/wifi7/hal_qcc2072.c
-index bad2b60409d91..3f0dfeedcb31d 100644
---- a/drivers/net/wireless/ath/ath12k/wifi7/hal_qcc2072.c
-+++ b/drivers/net/wireless/ath/ath12k/wifi7/hal_qcc2072.c
-@@ -260,6 +260,12 @@ static bool ath12k_hal_rx_desc_get_mpdu_fc_valid_qcc2072(struct hal_rx_desc *des
- 			       RX_MPDU_START_INFO4_MPDU_FCTRL_VALID);
+ 	WARN(test_bit(SCAN_HW_SCANNING, &local->scanning),
+diff --git a/net/mac80211/util.c b/net/mac80211/util.c
+index 155c4b66cfac1..070299fb50230 100644
+--- a/net/mac80211/util.c
++++ b/net/mac80211/util.c
+@@ -1747,6 +1747,16 @@ static void ieee80211_assign_chanctx(struct ieee80211_local *local,
+ 	}
  }
  
-+static bool ath12k_hal_rx_desc_get_mpdu_qos_ctrl_valid_qcc2072(struct hal_rx_desc *desc)
++/*
++ * The driver requested another restart while this reconfig ran, see
++ * ieee80211_restart_hw(): its calls may fail, and the queued restart_work
++ * reconfigures the device again.
++ */
++static bool ieee80211_reconfig_superseded(struct ieee80211_local *local)
 +{
-+	return !!le32_get_bits(desc->u.qcc2072.mpdu_start.info4,
-+			       RX_MPDU_START_INFO4_MPDU_QOS_CTRL_VALID);
++	return work_pending(&local->restart_work);
 +}
 +
- static u16 ath12k_hal_rx_desc_get_mpdu_start_seq_no_qcc2072(struct hal_rx_desc *desc)
+ static void ieee80211_reconfig_stations(struct ieee80211_sub_if_data *sdata)
  {
- 	return le32_get_bits(desc->u.qcc2072.mpdu_start.info4,
-@@ -403,6 +409,8 @@ static void ath12k_hal_extract_rx_desc_data_qcc2072(struct hal_rx_desc_data *rx_
- 	rx_desc_data->seq_ctl_valid =
- 				ath12k_hal_rx_desc_get_mpdu_seq_ctl_vld_qcc2072(rx_desc);
- 	rx_desc_data->fc_valid = ath12k_hal_rx_desc_get_mpdu_fc_valid_qcc2072(rx_desc);
-+	rx_desc_data->qos_ctrl_valid =
-+		ath12k_hal_rx_desc_get_mpdu_qos_ctrl_valid_qcc2072(rx_desc);
- 	rx_desc_data->seq_no = ath12k_hal_rx_desc_get_mpdu_start_seq_no_qcc2072(rx_desc);
- 	rx_desc_data->msdu_len = ath12k_hal_rx_desc_get_msdu_len_qcc2072(ldesc);
- 	rx_desc_data->sgi = ath12k_hal_rx_desc_get_msdu_sgi_qcc2072(ldesc);
-diff --git a/drivers/net/wireless/ath/ath12k/wifi7/hal_qcn9274.c b/drivers/net/wireless/ath/ath12k/wifi7/hal_qcn9274.c
-index 0f85ae69b5e0c..060e5ea1f7fdf 100644
---- a/drivers/net/wireless/ath/ath12k/wifi7/hal_qcn9274.c
-+++ b/drivers/net/wireless/ath/ath12k/wifi7/hal_qcn9274.c
-@@ -722,6 +722,13 @@ bool ath12k_hal_rx_desc_get_mpdu_fc_valid_qcn9274(struct hal_rx_desc *desc)
- 			       RX_MPDU_START_INFO4_MPDU_FCTRL_VALID);
+ 	struct ieee80211_local *local = sdata->local;
+@@ -1757,14 +1767,17 @@ static void ieee80211_reconfig_stations(struct ieee80211_sub_if_data *sdata)
+ 	/* add STAs back */
+ 	list_for_each_entry(sta, &local->sta_list, list) {
+ 		enum ieee80211_sta_state state;
++		int err;
+ 
+ 		if (!sta->uploaded || sta->sdata != sdata)
+ 			continue;
+ 
+ 		for (state = IEEE80211_STA_NOTEXIST;
+-		     state < sta->sta_state; state++)
+-			WARN_ON(drv_sta_state(local, sta->sdata, sta, state,
+-					      state + 1));
++		     state < sta->sta_state; state++) {
++			err = drv_sta_state(local, sta->sdata, sta, state,
++					    state + 1);
++			WARN_ON(err && !ieee80211_reconfig_superseded(local));
++		}
+ 	}
  }
  
-+static inline
-+bool ath12k_hal_rx_desc_get_mpdu_qos_ctrl_valid_qcn9274(struct hal_rx_desc *desc)
-+{
-+	return !!le32_get_bits(desc->u.qcn9274_compact.mpdu_start.info4,
-+			       RX_MPDU_START_INFO4_MPDU_QOS_CTRL_VALID);
-+}
-+
- static inline
- u16 ath12k_hal_rx_desc_get_mpdu_start_seq_no_qcn9274(struct hal_rx_desc *desc)
- {
-@@ -1024,6 +1031,8 @@ void ath12k_hal_extract_rx_desc_data_qcn9274(struct hal_rx_desc_data *rx_desc_da
- 	rx_desc_data->seq_ctl_valid =
- 		ath12k_hal_rx_desc_get_mpdu_seq_ctl_vld_qcn9274(rx_desc);
- 	rx_desc_data->fc_valid = ath12k_hal_rx_desc_get_mpdu_fc_valid_qcn9274(rx_desc);
-+	rx_desc_data->qos_ctrl_valid =
-+		ath12k_hal_rx_desc_get_mpdu_qos_ctrl_valid_qcn9274(rx_desc);
- 	rx_desc_data->is_from_ds = ath12k_wifi7_hal_rx_h_from_ds_qcn9274(ldesc);
- 	rx_desc_data->is_to_ds = ath12k_wifi7_hal_rx_h_to_ds_qcn9274(ldesc);
- 	rx_desc_data->seq_no = ath12k_hal_rx_desc_get_mpdu_start_seq_no_qcn9274(rx_desc);
-diff --git a/drivers/net/wireless/ath/ath12k/wifi7/hal_wcn7850.c b/drivers/net/wireless/ath/ath12k/wifi7/hal_wcn7850.c
-index 2d66d71d1b9b3..3751bf8589bac 100644
---- a/drivers/net/wireless/ath/ath12k/wifi7/hal_wcn7850.c
-+++ b/drivers/net/wireless/ath/ath12k/wifi7/hal_wcn7850.c
-@@ -340,6 +340,13 @@ bool ath12k_hal_rx_desc_get_mpdu_fc_valid_wcn7850(struct hal_rx_desc *desc)
- 			       RX_MPDU_START_INFO4_MPDU_FCTRL_VALID);
- }
+@@ -1916,6 +1929,7 @@ int ieee80211_reconfig(struct ieee80211_local *local)
+ 	bool sched_scan_stopped = false;
+ 	bool suspended = local->suspended;
+ 	bool in_reconfig = false;
++	bool superseded;
  
-+static inline
-+bool ath12k_hal_rx_desc_get_mpdu_qos_ctrl_valid_wcn7850(struct hal_rx_desc *desc)
-+{
-+	return !!le32_get_bits(desc->u.wcn7850.mpdu_start.info4,
-+			       RX_MPDU_START_INFO4_MPDU_QOS_CTRL_VALID);
-+}
+ 	lockdep_assert_wiphy(local->hw.wiphy);
+ 
+@@ -1973,6 +1987,8 @@ int ieee80211_reconfig(struct ieee80211_local *local)
+ 	 * the error.
+ 	 */
+ 	res = drv_start(local);
++	if (res && !suspended && ieee80211_reconfig_superseded(local))
++		return 0;
+ 	if (res) {
+ 		if (suspended)
+ 			WARN(1, "Hardware became unavailable upon resume. This could be a software issue prior to suspend or a hardware issue.\n");
+@@ -2013,7 +2029,8 @@ int ieee80211_reconfig(struct ieee80211_local *local)
+ 		/* in HW restart it exists already */
+ 		WARN_ON(local->resuming);
+ 		res = drv_add_interface(local, sdata);
+-		if (WARN_ON(res)) {
++		if (res) {
++			WARN_ON(!ieee80211_reconfig_superseded(local));
+ 			RCU_INIT_POINTER(local->monitor_sdata, NULL);
+ 			synchronize_net();
+ 			kfree(sdata);
+@@ -2030,8 +2047,10 @@ int ieee80211_reconfig(struct ieee80211_local *local)
+ 		if (sdata->vif.type != NL80211_IFTYPE_AP_VLAN &&
+ 		    ieee80211_sdata_running(sdata)) {
+ 			res = drv_add_interface(local, sdata);
+-			if (WARN_ON(res))
++			if (res) {
++				WARN_ON(!ieee80211_reconfig_superseded(local));
+ 				break;
++			}
+ 		}
+ 	}
+ 
+@@ -2050,10 +2069,22 @@ int ieee80211_reconfig(struct ieee80211_local *local)
+ 			    ieee80211_sdata_running(sdata))
+ 				drv_remove_interface(local, sdata);
+ 		}
++		/*
++		 * The interfaces rolled back are no longer in the driver, the
++		 * others are as after a restart request; operations on them
++		 * until the queued restart runs must not warn.
++		 */
++		if (!suspended && ieee80211_reconfig_superseded(local)) {
++			local->reconfig_failure = true;
++			return 0;
++		}
+ 		ieee80211_handle_reconfig_failure(local);
+ 		return res;
+ 	}
+ 
++	/* all running interfaces are in the driver again */
++	local->reconfig_failure = false;
 +
- static inline
- u16 ath12k_hal_rx_desc_get_mpdu_start_seq_no_wcn7850(struct hal_rx_desc *desc)
- {
-@@ -620,6 +627,8 @@ void ath12k_hal_extract_rx_desc_data_wcn7850(struct hal_rx_desc_data *rx_desc_da
- 	rx_desc_data->seq_ctl_valid =
- 		ath12k_hal_rx_desc_get_mpdu_seq_ctl_vld_wcn7850(rx_desc);
- 	rx_desc_data->fc_valid = ath12k_hal_rx_desc_get_mpdu_fc_valid_wcn7850(rx_desc);
-+	rx_desc_data->qos_ctrl_valid =
-+		ath12k_hal_rx_desc_get_mpdu_qos_ctrl_valid_wcn7850(rx_desc);
- 	rx_desc_data->seq_no = ath12k_hal_rx_desc_get_mpdu_start_seq_no_wcn7850(rx_desc);
- 	rx_desc_data->msdu_len = ath12k_hal_rx_desc_get_msdu_len_wcn7850(ldesc);
- 	rx_desc_data->sgi = ath12k_hal_rx_desc_get_msdu_sgi_wcn7850(ldesc);
+ 	/* add channel contexts */
+ 	list_for_each_entry(ctx, &local->chanctx_list, list)
+ 		if (ctx->replace_state != IEEE80211_CHANCTX_REPLACES_OTHER)
+@@ -2349,7 +2380,13 @@ int ieee80211_reconfig(struct ieee80211_local *local)
+ 	if (local->open_count && (!suspended || reconfig_due_to_wowlan))
+ 		drv_reconfig_complete(local, IEEE80211_RECONFIG_TYPE_RESTART);
+ 
+-	if (local->in_reconfig) {
++	/*
++	 * A restart requested meanwhile stopped the queues and needs RX kept
++	 * off until its own reconfig has run.
++	 */
++	superseded = ieee80211_reconfig_superseded(local);
++
++	if (local->in_reconfig && !superseded) {
+ 		in_reconfig = local->in_reconfig;
+ 		local->in_reconfig = false;
+ 		barrier();
+@@ -2363,9 +2400,10 @@ int ieee80211_reconfig(struct ieee80211_local *local)
+ 		}
+ 	}
+ 
+-	ieee80211_wake_queues_by_reason(hw, IEEE80211_MAX_QUEUE_MAP,
+-					IEEE80211_QUEUE_STOP_REASON_SUSPEND,
+-					false);
++	if (!superseded)
++		ieee80211_wake_queues_by_reason(hw, IEEE80211_MAX_QUEUE_MAP,
++						IEEE80211_QUEUE_STOP_REASON_SUSPEND,
++						false);
+ 
+ 	if (in_reconfig) {
+ 		list_for_each_entry(sdata, &local->interfaces, list) {
+
+base-commit: 59b2054f5e1d7f845a07df1504977a05a0c34e8a
 -- 
 2.53.0
-
 
