@@ -2,80 +2,80 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 062CC606A683
-	for <ath11k@archiver.kernel.org>; Sun,  6 Dec 2026 16:44:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EDD3606A6BE
+	for <ath11k@archiver.kernel.org>; Sun,  6 Dec 2026 16:44:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UJqpNmqU;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=WZW97bib
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=idGywCyZ;
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=G75W2CwR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=aZlbIxGsDEyhK4ynKt7AuFAmZ0I6UzFECmecyWRW5VY=; b=UJqpNmqULtuy5F
-	4Lc/o1niQGpoHb0Gj4P349N1kqdUDEn2JSDI84LmPq5zjSz+n7hgicKMoA7bepDK8LFwC7TNvA09l
-	qKQQdrsax1XGxKUgdVeFdDulMy0PugAUhP1yOKmGMg2odkSdlHEdC2WYMh/8/OhYL/y0YEN1CLOFk
-	TWZUaPueChqPRn848HKg//Zhauybug581RCDrRxsdVZdYtukBR26SfqM2xbTv441Ho9QnQCHGMzLy
-	1e9H432doSizZknfszK5Fy744c7W8fRlqz8mYbd+9IDgELzn6yvJ8LvuMVeqYdZgPe6DC9D3XRgsE
-	7r3pl+OlyLxsLafDoMFg==;
+	List-Owner; bh=DGxwbACC2S+cvgCclWBr5SLPCTqKSLf20knmGk5bL60=; b=idGywCyZZaefnW
+	wA7RDoOmPKMFgjXjlyae+jemNzKH8R6SbwBVj9w1W35tDlyb0fnVHl2enOF5LzJKomUVViTm300Ks
+	98raxpS9mGBHUkjLoyYpcgJXk3xsCI948VPvvF+Xnm0+Ctne2+Rnx3WZNRr905qdVUXEG2f7Il99n
+	Ff4yUtEQxYzYLHJ/JeCz/GGojcDSXa3l7VedlxmfDyWzlFSK0sMCD7Ai/OG277QgzxDXOvnyIDf11
+	VyRva1nqcrdpEcxdcAP9v8eylRk7lqqvcltZiGiYmBXONmOrIBM9h6r6NZpSrD5Na9Uztom9d5lRP
+	z9oUznyY98yfMj/ZuhoQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaFLZ-00000003lLR-0WnV;
-	Sun, 06 Dec 2026 16:44:21 +0000
-Received: from mail-ed1-x52e.google.com ([2a00:1450:4864:20::52e])
+	id 1xaFLb-00000003lOx-14ep;
+	Sun, 06 Dec 2026 16:44:23 +0000
+Received: from mail-ed1-x531.google.com ([2a00:1450:4864:20::531])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaFLW-00000003lJR-0oyc
+	id 1xaFLX-00000003lK2-4AHU
 	for ath11k@lists.infradead.org;
-	Sun, 06 Dec 2026 16:44:19 +0000
-Received: by mail-ed1-x52e.google.com with SMTP id 4fb4d7f45d1cf-6b47c1a3c74so3110128a12.3
-        for <ath11k@lists.infradead.org>; Sun, 06 Dec 2026 08:44:17 -0800 (PST)
+	Sun, 06 Dec 2026 16:44:21 +0000
+Received: by mail-ed1-x531.google.com with SMTP id 4fb4d7f45d1cf-6b894a5ce3dso3474662a12.2
+        for <ath11k@lists.infradead.org>; Sun, 06 Dec 2026 08:44:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1796575456; x=1797180256; darn=lists.infradead.org;
+        d=bairaktaris.de; s=google; t=1796575458; x=1797180258; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=aZlbIxGsDEyhK4ynKt7AuFAmZ0I6UzFECmecyWRW5VY=;
-        b=WZW97bibuNKzy+dwJZFecZdd7UWGZJeedcKwoIRQWjcKnRT2dNUMfez9EENxS6tBKE
-         qoSTb6q+lR2E+HgWEnnP7k4cER1GAMBbWwuvmMqbnvlicGT4TMNMFUjnHaGf+Td2vQwH
-         60oumd6OOjHOxSP55pf47ZZ1oLPYqLoyrW87Y9IVGH6KHXz5fTAmMUz/DQB9/nEbfZkk
-         8b7YgVOg5q593wKoSpLOs7O8FsBXaf/zVNUtUlw3i6O7cHkNKwGVWXwTSHYTNL7PDTOr
-         dZW4pN4uE3bvTECqJs7RaoUl9JWCs4wVVM3E0kplVUdJFIULX3nF60vFBlTbDB4CbXyZ
-         y03g==
+        bh=DGxwbACC2S+cvgCclWBr5SLPCTqKSLf20knmGk5bL60=;
+        b=G75W2CwR7XYFwGO+3P5uGWU0TeiL9ObrlHdjVBjINRbQLyU5KS0ijR6rUZ3wG+MwLV
+         MWNwR/aUtkptwdyPE3MSEcC6T+qGMi6dB0tzLaf0IWKyP0y/RDAyXoEz6rxZBSpYffZ+
+         yZDIxOPvdFb5MHogNI29KpDWmErNRY3ZQsUl9vcz+yqOT0Xo82xJLuzqtHodxs0buq+y
+         NJnwzBz2HFpxs910Any2ErrhnqY0oGChEkj0WL/JCO854tYFrNSxy9HI2uAZ4EQ7phRK
+         kJkxH6dc2vdFuKcUiLhVspcb70VBX2t/ZocCtb48IvXY+PtpTo07cENxLdcB/beUvVAA
+         Lm0g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796575456; x=1797180256;
+        d=1e100.net; s=20260707; t=1796575458; x=1797180258;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aZlbIxGsDEyhK4ynKt7AuFAmZ0I6UzFECmecyWRW5VY=;
-        b=GL9lrRuCouv0MBQGlf36mkOBPhp4wMDtGtWFUZstFiL6vniIw3S4PdALa59TUjeeEA
-         Em6+fwFKMeQ361+6UQs8Hk8YtyOmFtHr09RpVj+przJP7bip5u9L1Y0aLQWOUQCLcumj
-         6BYttxiTd6IMlnn4IkcjF4iUPM7sJb0x2Na05axM+FZ6hns2k1l9uyGWtCFxQDdu4iiA
-         PlQHRIw0sGIoNKrpl0fWmZcMKrb6AnMxjJw67Do/sBZjpS6r9o1FZ6QyBdlznSV25qQA
-         5lRq6xZmqZ0VK1tyYcppuLfpj83SqylkkD8gtbDW0qP4lrGupOaceAXM2ydCxjxL/BUn
-         OAaA==
-X-Forwarded-Encrypted: i=1; AL+hErHJ6SnW7eb5U93NrQHymzcoEkd/2+oqW5mAXhDphYtSKWdnNEhc3SJpFdNa3Vt/y7H6iANU8oY=@lists.infradead.org
-X-Gm-Message-State: AB4q+uHV43uDmMCCAzLKerJdpfpGswED6oJQB30NPoGN4WAF4lN6Vmp7
-	80PS5LALOst3+qA9t2i9HKGCEXW4S73I70AsEANtADYqX7/LZedmVxhFLVQX/zJLnw==
-X-Gm-Gg: AZFdTZdfvK/1SlKV8KdK0CwXAmWbp6ugqcIDXOKl4PjPn/G7igDdQrxWiAb+6HEzV2J
-	m8vn7HsSgq0HIG43yOXr8aSazCmKSOg01Z5Lqv5XWJq/yMFS2hMENzT6mvXL79bWutM01DKx6jI
-	q3AIyDEld+HW6Gzdeh4olFTUpgPkF2+pf/Y4CArTu26ucU4AWJADzrBv/EbEeAqMMjd1nV40Dpn
-	k7lrC7BtbpkdXZWJ/8D2GjErXwLqdFH3CZlBuFzN/wOc311uVJ+S9HEr686wE/c2t8EKUQH5lrH
-	Cbdk3bdZ7mpQqNqjbSmo0he3vweu7e3tYmtzWzFPxmLTZoNXARrFoU/l2uGJa1lXKhUOlTgk0cl
-	pFaLiztnFGBcwouaDMPiFEgejc9sohq7Dr6j2Ks7vk25Kft/katGyKcqJ6EdlQkSKI1Vcem6hjq
-	T831kBCfXJwDHdwTMx4whCcTBzbdc5aPEE+D7dMG3EeasxZaXLDTFwTcgSQbxVfDPYScps8Ayf+
-	6WXjNtvLpvHQdgw6oIUr0Krh8uCdodF/acplleygvKXCQSda+YVZGPsB0Tx4keZaoUrM3mp6SV9
-	tP5c5ZnFn70KwWTcgFCqY59g+4Lm61w2cG7v3RL6D1mKQg1kLKBfHsqfg2fK4IRAfgUae4OSO9q
-	Ub9slc716SrP7IAJFdCHRxEHwqGZpLwyEcgxN16NHirexdW0fofq6boch/0l2sJSXJZqh0vOVys
-	ktLayNWYfGQyyrZTrf/eMwF96YuNchMpar9fs8KDhXbJax60JK/y2nbvjtOdEt9zgYo1IrrnEp7
-	NF4KJR0JDvEYEghPIC/kvq0embcGBnL5QJg8lZ++iei88o63WUvPWASywEZ6uoSU4Pf1aJ2znM/
-	bhmhR99/I8PdHq/t/qseKcuCYzE+EgeBhefmtztMtMVByLgBXIS9n3pWPJhXep6aOg==
-X-Received: by 2002:a05:6402:1ed6:b0:6ba:649a:34c1 with SMTP id 4fb4d7f45d1cf-6bcc2253034mr3821901a12.35.1796575456063;
-        Sun, 06 Dec 2026 08:44:16 -0800 (PST)
+        bh=DGxwbACC2S+cvgCclWBr5SLPCTqKSLf20knmGk5bL60=;
+        b=h+o7WZnayLmgNw1aQQw9OQ4Zgo8xEwOORaMIQalNge9zdvMnyy8mMK0AveHevdxzPH
+         db8JUw8gFQih+cb+bNaVMzMExr59+vAjhFKa5jNawvWcxy+bHqlbEiMz8rXxgXZQ1/sE
+         tibvLbH2VY/x9oU469x9jTT2tyj3EAXt/6mlHiG5uoZV555d6vKQuFhzXaEzEyIY+wHF
+         rU1cG+BmP8uH8nWEJGzu+XfLFTP0foRkodxVkP/r4CTdiD5gNWuknZxEB/T8rvoYPin7
+         sgLLBB3DpjYOaMR7TVc0yNjVAiCXjYiTlszEjc5A7u30LnRpwrO3/3JcbQ81dTCWE/zK
+         mYkQ==
+X-Forwarded-Encrypted: i=1; AL+hErFTgGeVNszxWkKG12uF3F4vMrI3i8yoccd6Q3rqeUQQits1IQJ+dwaEkRHJVQCXVD7N79rAB5w=@lists.infradead.org
+X-Gm-Message-State: AB4q+uGTXXet4k/HjqiqnBUWjqm/2YgX08CI5p5/vJ53u/7Xy0cGxjAi
+	B7K2K/dBAAaxx0/W56J2eQjWUmc0LwKmMs7esYcPaf3P/OBaXbbtFHlV26BbbMCW8Q==
+X-Gm-Gg: AZFdTZfRAXOMeZDt78Xl1Gb0+2tpZQMlLOG6FXsySUuFom9dE17RlUW1KisXJ0lJv4U
+	GMRo72/z1CfiFkpxhAo50wLcfPdn+wHIIaJIB0IqZ4lypb332DrFsoy45Ko/HvFmNuoqCnzoVdR
+	zigZdbEzfiLqbED/eG1nO3no36lye+zaw+A1uQx59LiJqBLmmq9oMw2cYCMOaiGatxqcmqr4eUZ
+	yR67CGPp5+6EQBOPlLm1aBv1EIngQN5JVxUgwaJHC4Jpu9C3GKF3Ln3DAlxBGS2I6Sr5etlOStO
+	YmFWyQi0quZfO/TDRX7FXieh9zrQnpN3v9IyUFO5lO2Tb+qhwzXq8NstOvOeZgx48xgD0vc36xW
+	9QSTfPDzyJMAFVagQCML8jH3SeFqExkyyYFlgpTeCrdX+4qWsqNgMfox2ICZcIjlmL6HAFqWdSs
+	3gSXM9khv8fIzgod68c76Gq+wDlEHXcBzmclwRMFkaKAtqfOPTY+UTmQ6nGjISDFblq25ftk3td
+	+uB2ZTLAwlgTWFZ1KcVpH79iPx3MGFgxGmGYqplPep5unp+kXyJdEYqXFXMvbV9k4kxcHOWNhlH
+	I+nWR4kQJsFXhiPGC/L/2TChc90cxEVBPzPZWfi6locITp56+zpa2e4JuhbA1JoJ2ossDismGRl
+	LgP2kvvcxtH/iB9nf/mdW8V/uqJmPy5Jj/UywrgE9rVhoiwcK47GuHSPWS5U4YCU9oy9Ehj+O/C
+	UzY7O1cHRaBd1lKgjW+RLxMUo49rtQmyjkfjl5z0kwaU3a59LPV7gLidkshWMh6btzsxZB4v02I
+	I3GaVki+ha+bDr+NBUhAwKMu5l04EZn8zv22ZaaFv3d43tM4iKuH4XGPeMLbl2uaXWdnz4j6FFg
+	sywmqUCdu/7igxoCvwoHG9zEG4aVt14VTojotKP9n37AA4GiwTuJ3gKShP4rppFy
+X-Received: by 2002:a05:6402:3716:b0:6bb:6a9:b1b7 with SMTP id 4fb4d7f45d1cf-6bcc0bf952amr3856643a12.6.1796575457775;
+        Sun, 06 Dec 2026 08:44:17 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net (p54aff5b2.dip0.t-ipconnect.de. [84.175.245.178])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbff5263sm2708639a12.24.2026.12.06.08.44.14
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbff5263sm2708639a12.24.2026.12.06.08.44.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 08:44:14 -0800 (PST)
+        Sun, 06 Dec 2026 08:44:16 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: linux-wireless@vger.kernel.org,
@@ -106,9 +106,9 @@ Cc: linux-wireless@vger.kernel.org,
 	Maharaja Kennadyrajan <quic_mkenna@quicinc.com>,
 	Govindaraj Saminathan <quic_gsamin@quicinc.com>,
 	Sathishkumar Muruganandam <quic_murugana@quicinc.com>
-Subject: [PATCH ath-next v4 01/14] wifi: ath11k: only trust the RX checksum of a frame the hardware checked
-Date: Sun,  6 Dec 2026 17:43:59 +0100
-Message-ID: <20261206164412.2654357-2-julius@bairaktaris.de>
+Subject: [PATCH ath-next v4 02/14] wifi: ath12k: only trust the RX checksum of a frame the hardware checked
+Date: Sun,  6 Dec 2026 17:44:00 +0100
+Message-ID: <20261206164412.2654357-3-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261206164412.2654357-1-julius@bairaktaris.de>
 References: <20261206164412.2654357-1-julius@bairaktaris.de>
@@ -116,8 +116,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261206_084418_363065_BE58832D 
-X-CRM114-Status: GOOD (  20.46  )
+X-CRM114-CacheID: sfid-20261206_084420_088987_78C58A97 
+X-CRM114-Status: GOOD (  14.58  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: ath11k@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -137,241 +137,164 @@ X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ath11k_dp_rx_h_csum_offload() marks every received MSDU
-CHECKSUM_UNNECESSARY unless the attention TLV reports an IP or TCP/UDP
+ath12k_wifi7_dp_rx_h_csum_offload() marks every received MSDU
+CHECKSUM_UNNECESSARY unless the MSDU end TLV reports an IP or TCP/UDP
 checksum failure. Those bits report a checksum the hardware computed
 and found wrong, so both are also clear for a frame whose transport
 checksum it never computed: any protocol other than TCP and UDP, such
-as ICMP, ICMPv6 or GRE, and a TCP or UDP frame whose headers it did not
-parse within the first 256 bytes. An IP fragment carries only part of
-the datagram its checksum covers.
+as ICMP, ICMPv6 or GRE, a TCP or UDP frame whose headers it did not
+parse, and an IP fragment, which carries only part of the datagram its
+checksum covers. A frame that ath12k_wifi7_dp_rx_h_defrag() reassembles
+from 802.11 fragments keeps the descriptor of its first fragment, of
+which only the MSDU length is rewritten, so its flags say nothing about
+the payload of the later fragments. icmp_rcv() then takes the checksum
+as verified, and a UDP datagram whose IP fragments all carry
+CHECKSUM_UNNECESSARY keeps it after reassembly.
 
-The descriptor also describes only the MSDU the hardware received. A
-frame that ath11k_dp_rx_h_defrag() reassembles from 802.11 fragments
-keeps the descriptor of its first fragment, of which only the MSDU
-length is rewritten, so the flags say nothing about the payload of the
-later fragments. With raw decap (frame_mode=0 or crypto_mode=1) an
-A-MSDU reaches mac80211 as one MPDU; when it spans several RX buffers
-and ath11k_dp_rx_msdu_coalesce() moves it into a larger buffer,
-ieee80211_amsdu_to_8023s() hands that skb, ip_summed included, to the
-last subframe.
-
-The stack then skips the checks it would make: icmp_rcv() takes the
-checksum as verified, and reassembly keeps CHECKSUM_UNNECESSARY when
-every fragment carries it, so a UDP datagram that arrives in IP
-fragments is never checked. By the code this holds for every ath11k
-chip and frame mode and for any frame an associated peer sends.
-
-The MSDU start TLV carries the flags that say what the hardware parsed:
-TCP, UDP, IP fragment, and whether the fixed IP header and the TCP/UDP
-header were parsed. Mark a frame CHECKSUM_UNNECESSARY only when it is
-TCP or UDP, not a fragment, and both headers were parsed, and never for
-a reassembled 802.11 frame or a raw A-MSDU;
-ath10k_htt_rx_get_csum_state() already leaves a frame that is neither
-TCP nor UDP to the stack. The flags sit in a different descriptor
-layout on each chip family, so add a hw_ops accessor for the MSDU start
-word that holds them.
+ath11k has the same check. Extract the protocol, fragment and
+header-parsed flags of the MSDU end TLV with the other descriptor
+fields on each chip, from the last buffer of the MSDU like the other
+MSDU end fields, and mark a frame CHECKSUM_UNNECESSARY only when it is
+TCP or UDP, not a fragment, its IP and TCP/UDP headers were parsed, and
+it was not reassembled from 802.11 fragments. Unlike ath11k, ath12k
+needs no case for a raw A-MSDU: nothing in the driver sets
+ATH12K_FLAG_RAW_MODE.
 
 Found by an LLM review (Claude) of the code.
 
-Fixes: d5c65159f289 ("ath11k: driver for Qualcomm IEEE 802.11ax devices")
+Fixes: d889913205cf ("wifi: ath12k: driver for Qualcomm Wi-Fi 7 devices")
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- drivers/net/wireless/ath/ath11k/dp_rx.c | 61 ++++++++++++++++++++++++-
- drivers/net/wireless/ath/ath11k/hw.c    | 22 +++++++++
- drivers/net/wireless/ath/ath11k/hw.h    |  1 +
- 3 files changed, 82 insertions(+), 2 deletions(-)
+ drivers/net/wireless/ath/ath12k/hal.h               |  1 +
+ drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c       | 11 ++++++++++-
+ drivers/net/wireless/ath/ath12k/wifi7/hal_qcc2072.c | 11 +++++++++++
+ drivers/net/wireless/ath/ath12k/wifi7/hal_qcn9274.c | 12 ++++++++++++
+ drivers/net/wireless/ath/ath12k/wifi7/hal_wcn7850.c | 12 ++++++++++++
+ 5 files changed, 46 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/ath/ath11k/dp_rx.c b/drivers/net/wireless/ath/ath11k/dp_rx.c
-index 6d95f7b343a55..a2c359cc8e927 100644
---- a/drivers/net/wireless/ath/ath11k/dp_rx.c
-+++ b/drivers/net/wireless/ath/ath11k/dp_rx.c
-@@ -1860,18 +1860,75 @@ static struct sk_buff *ath11k_dp_rx_get_msdu_last_buf(struct sk_buff_head *msdu_
- 	return NULL;
- }
- 
-+static bool ath11k_dp_rx_h_is_raw_amsdu(struct ath11k_base *ab,
-+					struct sk_buff *msdu)
-+{
-+	struct ath11k_skb_rxcb *rxcb = ATH11K_SKB_RXCB(msdu);
-+	struct ieee80211_hdr *hdr = (struct ieee80211_hdr *)msdu->data;
-+
-+	if (ath11k_dp_rx_h_msdu_start_decap_type(ab, rxcb->rx_desc) !=
-+	    DP_RX_DECAP_TYPE_RAW)
-+		return false;
-+
-+	/*
-+	 * Neither an MPDU the hardware delivered as several MSDUs nor a frame
-+	 * too short to tell is taken as a single MSDU.
-+	 */
-+	if (!rxcb->is_first_msdu || !rxcb->is_last_msdu)
-+		return true;
-+
-+	if (msdu->len < sizeof(hdr->frame_control))
-+		return true;
-+
-+	if (!ieee80211_is_data_qos(hdr->frame_control))
-+		return false;
-+
-+	if (msdu->len < ieee80211_hdrlen(hdr->frame_control))
-+		return true;
-+
-+	return *ieee80211_get_qos_ctl(hdr) & IEEE80211_QOS_CTL_A_MSDU_PRESENT;
-+}
-+
- static void ath11k_dp_rx_h_csum_offload(struct ath11k *ar, struct sk_buff *msdu)
+diff --git a/drivers/net/wireless/ath/ath12k/hal.h b/drivers/net/wireless/ath/ath12k/hal.h
+index b30a8039b2eca..0fba8dbbf7b1d 100644
+--- a/drivers/net/wireless/ath/ath12k/hal.h
++++ b/drivers/net/wireless/ath/ath12k/hal.h
+@@ -741,6 +741,7 @@ struct hal_rx_desc_data {
+ 	    is_decrypted:1,
+ 	    ip_csum_fail:1,
+ 	    l4_csum_fail:1,
++	    l4_csum_checked:1,
+ 	    is_first_msdu:1,
+ 	    is_last_msdu:1,
+ 	    mesh_ctrl_present:1,
+diff --git a/drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c b/drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c
+index 473887ed4bb1c..fa591a03ecefb 100644
+--- a/drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c
++++ b/drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c
+@@ -344,7 +344,16 @@ int ath12k_wifi7_dp_rx_tid_delete_handler(struct ath12k_base *ab,
+ static void ath12k_wifi7_dp_rx_h_csum_offload(struct sk_buff *msdu,
+ 					      struct hal_rx_desc_data *rx_info)
  {
- 	struct ath11k_skb_rxcb *rxcb = ATH11K_SKB_RXCB(msdu);
- 	struct rx_attention *rx_attention;
- 	bool ip_csum_fail, l4_csum_fail;
-+	u32 info2;
- 
- 	rx_attention = ath11k_dp_rx_get_attention(ar->ab, rxcb->rx_desc);
- 	ip_csum_fail = ath11k_dp_rx_h_attn_ip_cksum_fail(rx_attention);
- 	l4_csum_fail = ath11k_dp_rx_h_attn_l4_cksum_fail(rx_attention);
-+	info2 = ar->ab->hw_params.hw_ops->rx_desc_get_msdu_start_info2(rxcb->rx_desc);
-+
-+	msdu->ip_summed = CHECKSUM_NONE;
-+
-+	/*
-+	 * The descriptor describes one MSDU as the hardware received it. A
-+	 * frame reassembled from 802.11 fragments keeps the descriptor of its
-+	 * first fragment, and mac80211 splits a raw A-MSDU into subframes the
-+	 * descriptor does not describe one by one.
-+	 */
-+	if (rxcb->is_frag || ath11k_dp_rx_h_is_raw_amsdu(ar->ab, msdu))
-+		return;
-+
-+	if (ip_csum_fail || l4_csum_fail)
-+		return;
-+
+-	msdu->ip_summed = (rx_info->ip_csum_fail || rx_info->l4_csum_fail) ?
 +	/*
 +	 * The failure bits only report a checksum the hardware computed, so
-+	 * they are also clear for a frame it did not check. It checks the
-+	 * TCP or UDP checksum of a frame whose IP and TCP/UDP headers it
-+	 * parsed; an IP fragment does not carry the whole datagram the
-+	 * checksum covers.
++	 * they are also clear for a frame it did not check: anything but a
++	 * TCP or UDP frame whose headers it parsed, and an IP fragment. A
++	 * frame reassembled from 802.11 fragments keeps the descriptor of its
++	 * first fragment, which does not describe the later ones.
 +	 */
-+	if (!(info2 & (RX_MSDU_START_INFO2_TCP | RX_MSDU_START_INFO2_UDP)) ||
-+	    (info2 & RX_MSDU_START_INFO2_IP_FRAG) ||
-+	    !(info2 & RX_MSDU_START_INFO2_IP_FIXED_HDR_VALID) ||
-+	    !(info2 & RX_MSDU_START_INFO2_IP_TCP_UDP_HDR_VALID))
-+		return;
- 
--	msdu->ip_summed = (ip_csum_fail || l4_csum_fail) ?
--			  CHECKSUM_NONE : CHECKSUM_UNNECESSARY;
-+	msdu->ip_summed = CHECKSUM_UNNECESSARY;
++	msdu->ip_summed = (ATH12K_SKB_RXCB(msdu)->is_frag ||
++			   rx_info->ip_csum_fail || rx_info->l4_csum_fail ||
++			   !rx_info->l4_csum_checked) ?
+ 			   CHECKSUM_NONE : CHECKSUM_UNNECESSARY;
  }
  
- int ath11k_dp_rx_crypto_mic_len(struct ath11k *ar, enum hal_encrypt_type enctype)
-diff --git a/drivers/net/wireless/ath/ath11k/hw.c b/drivers/net/wireless/ath/ath11k/hw.c
-index 93f9a03c48dc0..096366b85849e 100644
---- a/drivers/net/wireless/ath/ath11k/hw.c
-+++ b/drivers/net/wireless/ath/ath11k/hw.c
-@@ -272,6 +272,11 @@ static u8 ath11k_hw_ipq8074_rx_desc_get_decap_type(struct hal_rx_desc *desc)
- 			 __le32_to_cpu(desc->u.ipq8074.msdu_start.info2));
+diff --git a/drivers/net/wireless/ath/ath12k/wifi7/hal_qcc2072.c b/drivers/net/wireless/ath/ath12k/wifi7/hal_qcc2072.c
+index bad2b60409d91..10a8e3e78fdf3 100644
+--- a/drivers/net/wireless/ath/ath12k/wifi7/hal_qcc2072.c
++++ b/drivers/net/wireless/ath/ath12k/wifi7/hal_qcc2072.c
+@@ -347,6 +347,16 @@ static bool ath12k_hal_rx_h_l4_cksum_fail_qcc2072(struct hal_rx_desc *desc)
+ 			       RX_MSDU_END_INFO13_TCP_UDP_CKSUM_FAIL);
  }
  
-+static u32 ath11k_hw_ipq8074_rx_desc_get_msdu_start_info2(struct hal_rx_desc *desc)
++static bool ath12k_hal_rx_h_l4_csum_checked_qcc2072(struct hal_rx_desc *desc)
 +{
-+	return __le32_to_cpu(desc->u.ipq8074.msdu_start.info2);
++	u32 info11 = __le32_to_cpu(desc->u.qcc2072.msdu_end.info11);
++
++	return (info11 & (RX_MSDU_END_INFO11_TCP | RX_MSDU_END_INFO11_UDP)) &&
++	       !(info11 & RX_MSDU_END_INFO11_IP_FRAG) &&
++	       (info11 & RX_MSDU_END_INFO11_IP_FIXED_HDR_VALID) &&
++	       (info11 & RX_MSDU_END_INFO11_IP_TCP_UDP_HDR_VALID);
 +}
 +
- static u8 ath11k_hw_ipq8074_rx_desc_get_mesh_ctl(struct hal_rx_desc *desc)
+ static bool ath12k_hal_rx_h_ip_cksum_fail_qcc2072(struct hal_rx_desc *desc)
  {
- 	return FIELD_GET(RX_MSDU_START_INFO2_MESH_CTRL_PRESENT,
-@@ -449,6 +454,11 @@ static u8 ath11k_hw_qcn9074_rx_desc_get_decap_type(struct hal_rx_desc *desc)
- 			 __le32_to_cpu(desc->u.qcn9074.msdu_start.info2));
+ 	return !!le32_get_bits(desc->u.qcc2072.msdu_end.info13,
+@@ -421,6 +431,7 @@ static void ath12k_hal_extract_rx_desc_data_qcc2072(struct hal_rx_desc_data *rx_
+ 	rx_desc_data->msdu_done = ath12k_hal_rx_h_msdu_done_qcc2072(ldesc);
+ 	rx_desc_data->l4_csum_fail = ath12k_hal_rx_h_l4_cksum_fail_qcc2072(ldesc);
+ 	rx_desc_data->ip_csum_fail = ath12k_hal_rx_h_ip_cksum_fail_qcc2072(ldesc);
++	rx_desc_data->l4_csum_checked = ath12k_hal_rx_h_l4_csum_checked_qcc2072(ldesc);
+ 	rx_desc_data->is_decrypted = ath12k_hal_rx_h_is_decrypted_qcc2072(ldesc);
+ 	rx_desc_data->err_bitmap = ath12k_hal_rx_h_mpdu_err_qcc2072(ldesc);
+ }
+diff --git a/drivers/net/wireless/ath/ath12k/wifi7/hal_qcn9274.c b/drivers/net/wireless/ath/ath12k/wifi7/hal_qcn9274.c
+index 0f85ae69b5e0c..659d74a857648 100644
+--- a/drivers/net/wireless/ath/ath12k/wifi7/hal_qcn9274.c
++++ b/drivers/net/wireless/ath/ath12k/wifi7/hal_qcn9274.c
+@@ -872,6 +872,17 @@ bool ath12k_hal_rx_h_l4_cksum_fail_qcn9274(struct hal_rx_desc *desc)
+ 			       RX_MSDU_END_INFO13_TCP_UDP_CKSUM_FAIL);
  }
  
-+static u32 ath11k_hw_qcn9074_rx_desc_get_msdu_start_info2(struct hal_rx_desc *desc)
++static inline
++bool ath12k_hal_rx_h_l4_csum_checked_qcn9274(struct hal_rx_desc *desc)
 +{
-+	return __le32_to_cpu(desc->u.qcn9074.msdu_start.info2);
++	u32 info11 = __le32_to_cpu(desc->u.qcn9274_compact.msdu_end.info11);
++
++	return (info11 & (RX_MSDU_END_INFO11_TCP | RX_MSDU_END_INFO11_UDP)) &&
++	       !(info11 & RX_MSDU_END_INFO11_IP_FRAG) &&
++	       (info11 & RX_MSDU_END_INFO11_IP_FIXED_HDR_VALID) &&
++	       (info11 & RX_MSDU_END_INFO11_IP_TCP_UDP_HDR_VALID);
 +}
 +
- static u8 ath11k_hw_qcn9074_rx_desc_get_mesh_ctl(struct hal_rx_desc *desc)
+ static inline
+ bool ath12k_hal_rx_h_ip_cksum_fail_qcn9274(struct hal_rx_desc *desc)
  {
- 	return FIELD_GET(RX_MSDU_START_INFO2_MESH_CTRL_PRESENT,
-@@ -626,6 +636,11 @@ static u8 ath11k_hw_wcn6855_rx_desc_get_decap_type(struct hal_rx_desc *desc)
- 			 __le32_to_cpu(desc->u.wcn6855.msdu_start.info2));
+@@ -1042,6 +1053,7 @@ void ath12k_hal_extract_rx_desc_data_qcn9274(struct hal_rx_desc_data *rx_desc_da
+ 	rx_desc_data->msdu_done = ath12k_hal_rx_h_msdu_done_qcn9274(ldesc);
+ 	rx_desc_data->l4_csum_fail = ath12k_hal_rx_h_l4_cksum_fail_qcn9274(ldesc);
+ 	rx_desc_data->ip_csum_fail = ath12k_hal_rx_h_ip_cksum_fail_qcn9274(ldesc);
++	rx_desc_data->l4_csum_checked = ath12k_hal_rx_h_l4_csum_checked_qcn9274(ldesc);
+ 	rx_desc_data->is_decrypted = ath12k_hal_rx_h_is_decrypted_qcn9274(ldesc);
+ 	rx_desc_data->err_bitmap = ath12k_hal_rx_h_mpdu_err_qcn9274(ldesc);
+ }
+diff --git a/drivers/net/wireless/ath/ath12k/wifi7/hal_wcn7850.c b/drivers/net/wireless/ath/ath12k/wifi7/hal_wcn7850.c
+index 2d66d71d1b9b3..6e103f49bb9f3 100644
+--- a/drivers/net/wireless/ath/ath12k/wifi7/hal_wcn7850.c
++++ b/drivers/net/wireless/ath/ath12k/wifi7/hal_wcn7850.c
+@@ -485,6 +485,17 @@ bool ath12k_hal_rx_h_l4_cksum_fail_wcn7850(struct hal_rx_desc *desc)
+ 			       RX_MSDU_END_INFO13_TCP_UDP_CKSUM_FAIL);
  }
  
-+static u32 ath11k_hw_wcn6855_rx_desc_get_msdu_start_info2(struct hal_rx_desc *desc)
++static inline
++bool ath12k_hal_rx_h_l4_csum_checked_wcn7850(struct hal_rx_desc *desc)
 +{
-+	return __le32_to_cpu(desc->u.wcn6855.msdu_start.info2);
++	u32 info11 = __le32_to_cpu(desc->u.wcn7850.msdu_end.info11);
++
++	return (info11 & (RX_MSDU_END_INFO11_TCP | RX_MSDU_END_INFO11_UDP)) &&
++	       !(info11 & RX_MSDU_END_INFO11_IP_FRAG) &&
++	       (info11 & RX_MSDU_END_INFO11_IP_FIXED_HDR_VALID) &&
++	       (info11 & RX_MSDU_END_INFO11_IP_TCP_UDP_HDR_VALID);
 +}
 +
- static u8 ath11k_hw_wcn6855_rx_desc_get_mesh_ctl(struct hal_rx_desc *desc)
+ static inline
+ bool ath12k_hal_rx_h_ip_cksum_fail_wcn7850(struct hal_rx_desc *desc)
  {
- 	return FIELD_GET(RX_MSDU_START_INFO2_MESH_CTRL_PRESENT,
-@@ -914,6 +929,7 @@ const struct ath11k_hw_ops ipq8074_ops = {
- 	.rx_desc_get_encrypt_type = ath11k_hw_ipq8074_rx_desc_get_encrypt_type,
- 	.rx_desc_get_decap_type = ath11k_hw_ipq8074_rx_desc_get_decap_type,
- 	.rx_desc_get_mesh_ctl = ath11k_hw_ipq8074_rx_desc_get_mesh_ctl,
-+	.rx_desc_get_msdu_start_info2 = ath11k_hw_ipq8074_rx_desc_get_msdu_start_info2,
- 	.rx_desc_get_ldpc_support = ath11k_hw_ipq8074_rx_desc_get_ldpc_support,
- 	.rx_desc_get_mpdu_seq_ctl_vld = ath11k_hw_ipq8074_rx_desc_get_mpdu_seq_ctl_vld,
- 	.rx_desc_get_mpdu_fc_valid = ath11k_hw_ipq8074_rx_desc_get_mpdu_fc_valid,
-@@ -954,6 +970,7 @@ const struct ath11k_hw_ops ipq6018_ops = {
- 	.rx_desc_get_encrypt_type = ath11k_hw_ipq8074_rx_desc_get_encrypt_type,
- 	.rx_desc_get_decap_type = ath11k_hw_ipq8074_rx_desc_get_decap_type,
- 	.rx_desc_get_mesh_ctl = ath11k_hw_ipq8074_rx_desc_get_mesh_ctl,
-+	.rx_desc_get_msdu_start_info2 = ath11k_hw_ipq8074_rx_desc_get_msdu_start_info2,
- 	.rx_desc_get_ldpc_support = ath11k_hw_ipq8074_rx_desc_get_ldpc_support,
- 	.rx_desc_get_mpdu_seq_ctl_vld = ath11k_hw_ipq8074_rx_desc_get_mpdu_seq_ctl_vld,
- 	.rx_desc_get_mpdu_fc_valid = ath11k_hw_ipq8074_rx_desc_get_mpdu_fc_valid,
-@@ -994,6 +1011,7 @@ const struct ath11k_hw_ops qca6390_ops = {
- 	.rx_desc_get_encrypt_type = ath11k_hw_ipq8074_rx_desc_get_encrypt_type,
- 	.rx_desc_get_decap_type = ath11k_hw_ipq8074_rx_desc_get_decap_type,
- 	.rx_desc_get_mesh_ctl = ath11k_hw_ipq8074_rx_desc_get_mesh_ctl,
-+	.rx_desc_get_msdu_start_info2 = ath11k_hw_ipq8074_rx_desc_get_msdu_start_info2,
- 	.rx_desc_get_ldpc_support = ath11k_hw_ipq8074_rx_desc_get_ldpc_support,
- 	.rx_desc_get_mpdu_seq_ctl_vld = ath11k_hw_ipq8074_rx_desc_get_mpdu_seq_ctl_vld,
- 	.rx_desc_get_mpdu_fc_valid = ath11k_hw_ipq8074_rx_desc_get_mpdu_fc_valid,
-@@ -1034,6 +1052,7 @@ const struct ath11k_hw_ops qcn9074_ops = {
- 	.rx_desc_get_encrypt_type = ath11k_hw_qcn9074_rx_desc_get_encrypt_type,
- 	.rx_desc_get_decap_type = ath11k_hw_qcn9074_rx_desc_get_decap_type,
- 	.rx_desc_get_mesh_ctl = ath11k_hw_qcn9074_rx_desc_get_mesh_ctl,
-+	.rx_desc_get_msdu_start_info2 = ath11k_hw_qcn9074_rx_desc_get_msdu_start_info2,
- 	.rx_desc_get_ldpc_support = ath11k_hw_qcn9074_rx_desc_get_ldpc_support,
- 	.rx_desc_get_mpdu_seq_ctl_vld = ath11k_hw_qcn9074_rx_desc_get_mpdu_seq_ctl_vld,
- 	.rx_desc_get_mpdu_fc_valid = ath11k_hw_qcn9074_rx_desc_get_mpdu_fc_valid,
-@@ -1074,6 +1093,7 @@ const struct ath11k_hw_ops wcn6855_ops = {
- 	.rx_desc_get_encrypt_type = ath11k_hw_wcn6855_rx_desc_get_encrypt_type,
- 	.rx_desc_get_decap_type = ath11k_hw_wcn6855_rx_desc_get_decap_type,
- 	.rx_desc_get_mesh_ctl = ath11k_hw_wcn6855_rx_desc_get_mesh_ctl,
-+	.rx_desc_get_msdu_start_info2 = ath11k_hw_wcn6855_rx_desc_get_msdu_start_info2,
- 	.rx_desc_get_ldpc_support = ath11k_hw_wcn6855_rx_desc_get_ldpc_support,
- 	.rx_desc_get_mpdu_seq_ctl_vld = ath11k_hw_wcn6855_rx_desc_get_mpdu_seq_ctl_vld,
- 	.rx_desc_get_mpdu_fc_valid = ath11k_hw_wcn6855_rx_desc_get_mpdu_fc_valid,
-@@ -1114,6 +1134,7 @@ const struct ath11k_hw_ops wcn6750_ops = {
- 	.rx_desc_get_encrypt_type = ath11k_hw_qcn9074_rx_desc_get_encrypt_type,
- 	.rx_desc_get_decap_type = ath11k_hw_qcn9074_rx_desc_get_decap_type,
- 	.rx_desc_get_mesh_ctl = ath11k_hw_qcn9074_rx_desc_get_mesh_ctl,
-+	.rx_desc_get_msdu_start_info2 = ath11k_hw_qcn9074_rx_desc_get_msdu_start_info2,
- 	.rx_desc_get_ldpc_support = ath11k_hw_qcn9074_rx_desc_get_ldpc_support,
- 	.rx_desc_get_mpdu_seq_ctl_vld = ath11k_hw_qcn9074_rx_desc_get_mpdu_seq_ctl_vld,
- 	.rx_desc_get_mpdu_fc_valid = ath11k_hw_qcn9074_rx_desc_get_mpdu_fc_valid,
-@@ -1155,6 +1176,7 @@ const struct ath11k_hw_ops ipq5018_ops = {
- 	.rx_desc_get_encrypt_type = ath11k_hw_qcn9074_rx_desc_get_encrypt_type,
- 	.rx_desc_get_decap_type = ath11k_hw_qcn9074_rx_desc_get_decap_type,
- 	.rx_desc_get_mesh_ctl = ath11k_hw_qcn9074_rx_desc_get_mesh_ctl,
-+	.rx_desc_get_msdu_start_info2 = ath11k_hw_qcn9074_rx_desc_get_msdu_start_info2,
- 	.rx_desc_get_ldpc_support = ath11k_hw_qcn9074_rx_desc_get_ldpc_support,
- 	.rx_desc_get_mpdu_seq_ctl_vld = ath11k_hw_qcn9074_rx_desc_get_mpdu_seq_ctl_vld,
- 	.rx_desc_get_mpdu_fc_valid = ath11k_hw_qcn9074_rx_desc_get_mpdu_fc_valid,
-diff --git a/drivers/net/wireless/ath/ath11k/hw.h b/drivers/net/wireless/ath/ath11k/hw.h
-index 4996536fbd14f..8725e119707b2 100644
---- a/drivers/net/wireless/ath/ath11k/hw.h
-+++ b/drivers/net/wireless/ath/ath11k/hw.h
-@@ -249,6 +249,7 @@ struct ath11k_hw_ops {
- 	u32 (*rx_desc_get_encrypt_type)(struct hal_rx_desc *desc);
- 	u8 (*rx_desc_get_decap_type)(struct hal_rx_desc *desc);
- 	u8 (*rx_desc_get_mesh_ctl)(struct hal_rx_desc *desc);
-+	u32 (*rx_desc_get_msdu_start_info2)(struct hal_rx_desc *desc);
- 	bool (*rx_desc_get_ldpc_support)(struct hal_rx_desc *desc);
- 	bool (*rx_desc_get_mpdu_seq_ctl_vld)(struct hal_rx_desc *desc);
- 	bool (*rx_desc_get_mpdu_fc_valid)(struct hal_rx_desc *desc);
+@@ -638,6 +649,7 @@ void ath12k_hal_extract_rx_desc_data_wcn7850(struct hal_rx_desc_data *rx_desc_da
+ 	rx_desc_data->msdu_done = ath12k_hal_rx_h_msdu_done_wcn7850(ldesc);
+ 	rx_desc_data->l4_csum_fail = ath12k_hal_rx_h_l4_cksum_fail_wcn7850(ldesc);
+ 	rx_desc_data->ip_csum_fail = ath12k_hal_rx_h_ip_cksum_fail_wcn7850(ldesc);
++	rx_desc_data->l4_csum_checked = ath12k_hal_rx_h_l4_csum_checked_wcn7850(ldesc);
+ 	rx_desc_data->is_decrypted = ath12k_hal_rx_h_is_decrypted_wcn7850(ldesc);
+ 	rx_desc_data->err_bitmap = ath12k_hal_rx_h_mpdu_err_wcn7850(ldesc);
+ }
 -- 
 2.53.0
 
