@@ -2,79 +2,79 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0311360A2618
-	for <ath11k@archiver.kernel.org>; Sun,  6 Dec 2026 23:04:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B15E60A2628
+	for <ath11k@archiver.kernel.org>; Sun,  6 Dec 2026 23:04:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bmbzCUZ0;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=pW0qWu7U
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WJ4FZ80R;
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=IJM5/9dp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=Njt0NDBgplh3bt23G6LdvxD4iHMFx96j1BQ/j0jGY2g=; b=bmbzCUZ0M1KoHuGFTgweUviA49
-	Gp2btVwRfJmxKAepJqiqbh2sfaQ/7Vpcaa0/ZW/4ycd9nrvSWEoiQ0ffz42BvBu94xij9PNbRz4Mi
-	By4Al4484LXb0wxWzKm8kbBtGvdwKxpr2kE63sOkwjQslCUWVvaz1qfW5hf5oqPf0qJzxSgUoioTD
-	i4D1j8e5xQVlyreqd0XWDosxT+ugsAGnmXFs/28yXei+dTmktfvsN5BBXPrMkoeVeUjMBk582cVn2
-	0pnoZIjwEjPZb45TbO5YjLNET83dFQ7pYlzvOIl3gMEfc4tVC6uq+J4+zaS8h4rfEE+qRgvKm4bWU
-	5fgc3ITQ==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=eR8F4W3wZKD42mV2TPiRTyWYnXbwQ96l2CtFnmmbiDI=; b=WJ4FZ80RsMBtOH
+	ZHlqxT5pMeWlhc/lJOddL1NuwUCkTzd+Ud91dxKdmcu9cE3C0IXZusOJc8n8axZ1pWlRV2g/kvzYp
+	IBN+5xz57TI9Go08QNTsKkXWo0uJV+tPZM8jt9PIwYQmuRt56y+X+Bn9m9lsvBRwD841ziiZduGqH
+	lWfk0i0ccA+QVJr6pM2ncuqYnvbQpMfppLGt896Iuv1b+KQ3NKMXELb6r48/9e1Fk1jXstn5sa+2V
+	LhaVecaSOmEx7Rhz7X4uRSgsYrsS6FlHv1tmbECm/lcA0lTiHMucKxbV2P8oskOqVigxgWnKP/qS2
+	H0M+fihrN0TC/YLlYZAw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaLHh-00000004Boq-2NGe;
-	Sun, 06 Dec 2026 23:04:45 +0000
-Received: from mail-ej1-x633.google.com ([2a00:1450:4864:20::633])
+	id 1xaLHi-00000004Bph-3D2Y;
+	Sun, 06 Dec 2026 23:04:46 +0000
+Received: from mail-ej1-x629.google.com ([2a00:1450:4864:20::629])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaLHc-00000004Blx-30pO
+	id 1xaLHe-00000004BmZ-1cU9
 	for ath11k@lists.infradead.org;
-	Sun, 06 Dec 2026 23:04:42 +0000
-Received: by mail-ej1-x633.google.com with SMTP id a640c23a62f3a-c5552e47aaaso65642666b.0
-        for <ath11k@lists.infradead.org>; Sun, 06 Dec 2026 15:04:40 -0800 (PST)
+	Sun, 06 Dec 2026 23:04:44 +0000
+Received: by mail-ej1-x629.google.com with SMTP id a640c23a62f3a-c554de631e7so100584966b.2
+        for <ath11k@lists.infradead.org>; Sun, 06 Dec 2026 15:04:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1796598278; x=1797203078; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Njt0NDBgplh3bt23G6LdvxD4iHMFx96j1BQ/j0jGY2g=;
-        b=pW0qWu7U0e/2qlLKfrP/2leLeYvOWJNjFNm2yDrasmyvS2JCQpUU1lh9vST3iC01wf
-         ZUT0QxOsOlwUPLdz1osm/hDgVy1LpQ3iG0CMpil3WWWL7NMuzcY/0w84I9ZVFR4j/R3L
-         /bvBGK/bqDSiFsycLyYWo+7Wkjz+QIgQAVOflReIi3j6k9NdntLlDRvyTdvAsJ0r4+OE
-         LFSyvs0WTx9GMF1ZVlTM6afwWWCLRK4i4tf62su7n+yi/yQnjP/KZKrb6Omh72+JxFjX
-         IvEMHPkWmgortwAuStB+1PPawhu1/oya4iXxjLwAsK2owEf/KtWCgDzAr/PZeZz1UKLR
-         nGJA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796598278; x=1797203078;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=bairaktaris.de; s=google; t=1796598280; x=1797203080; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Njt0NDBgplh3bt23G6LdvxD4iHMFx96j1BQ/j0jGY2g=;
-        b=C/n1ucTA68gs/oOJxYhaktv2Rj08OGr57eM94qTs+5oeQ9fI1DXd+rwGf5SbGtJ3pg
-         V6Bv2JSrDwE3gKQu2uat7WK3+TqmYDIbcu3JbG7FSI2ywzRuMVb9IrwChDByQ4MXeJpt
-         Ur1JkON5ivvT8/tPXLuNSQPhe5Lj5nmboJqS+UR4H+0roS5X3CxCK1yDib0UfFJfLxDY
-         E3O8GOSqcnySEe+NMf0LTCY0BfIrBB5lKYiuqPRf2KAjK+PuWTbg6K0mYHyZDuYQCJpD
-         Ytkx+cD5OxQRlWKbDqqDSuOnW96jiMJIVb4hy0XdvgNWkQZoWd7Mhgv7eii0jHjBX0KR
-         EAaQ==
-X-Gm-Message-State: AB4q+uEjI5XeQPmXSOMDZ1U22VkgfxEye5H/xBaxihKcYX0xHA1QBogB
-	U+wcYQlEnj1nrhJGXnCR30D4pXw+BzmiYD/AMYApQGNYlAjoQKmxBKHmt0qpIc2Xyg==
-X-Gm-Gg: AZFdTZdjKYBriieFdqkI68EcVZ70kS0r9wW4by4NhGT1NmgwiHECmsYxEe9CQI+bAHi
-	YSShy8zcnghqZUs1XWU/s1Wb3iiZfLqcVq6PoYw2RJ/AhOw70+JlJx5jm7eX4qtXSfXdGOlPEcm
-	gIdg9HQubloS9WxAC7FW59lRVgTvGAMdXIgjKsWkUeqXZw6uYzoYkOyARz01mDiAsKB1EDoj1np
-	r8j9iN0cbJ4ca1RNOmI+KSXoXsQVI7xJ+u6h/xux0Y8+9zuw6pIdNq28DpHCY7lVXYt0YYLm/HT
-	52Ba7PpPDi7ESxnxF9RCJRinZ0xam8dBLYHxbSbRHN7Ay55kAC7d/lq/b874c+4s7w5F7hJVXZn
-	Td04Bq92UMlBnuhTJky+tWAYBjTdo0PUgbp02XUVs3YO/egPMWIe/keZsVKkVEuXo2JmvC2tMET
-	F4mTMMusgHfF4tEUpLkDCY8uGqHgpVZE9vD66BohqIlfShts5IB3tRkEMAzPDO4x9k9Pe+yBx6Z
-	gs1yctyur3wiLV+Sv4dSTFfcwm46HOPUVqDoeHc//CCN9dPPE/HQdUmVNTtz471AEBS/T6nbYx8
-	JXz8lmQ+s0bOApqoaNbKbHHFe4fc65L+chKqm+EnlHIK1b7SF7pwfgQ/M2aWIKe2tOzCHUuiq2n
-	4uIhZyTZGRTTpdTWV/PK9SJIthb6buw7i/MOv4+GP04xtZ5IS2a5zVRcdFaZjmG2vEzoZTpEHVf
-	6i3rmMuSWHJzz9selKJcnBcSlxtfPa+AzOhEZD6B1zJ7ReBo/LVjBghpvjecVJTSG6/LrIm3fga
-	SEyx+Kn9zoHvr6Rbgi9YdgSAvdKpMn87pPcoiAJ+Eu3A1J/8Lt23bX2S74bI2SSkSn0LXTvZnK6
-	+e2Y5zzQt0UnBHiqhPZAfgywcCMtwR3PW32Y9dsmRQk=
-X-Received: by 2002:a17:906:c110:b0:c55:61d3:383 with SMTP id a640c23a62f3a-c5561d30531mr44570366b.33.1796598277852;
-        Sun, 06 Dec 2026 15:04:37 -0800 (PST)
+        bh=eR8F4W3wZKD42mV2TPiRTyWYnXbwQ96l2CtFnmmbiDI=;
+        b=IJM5/9dpz8qEvIeEN8eOGGb0pQPorsBV9wCuvoB0pxruTDr/aEAXpeGzLO5JqGLD6J
+         I07GQX55MbpTivqPcah5Mku+EwpcjBD0hDrC7/QPMupE2383bjeecPRdgBGfgrufNkDv
+         ehaHivlmt8nd6WbllcOgFsQr/uug1qqAAUZapJPhsKgAixEy7S0tbNEuczsDKEWQrWeI
+         pWt+YPqnjwB+vRlYfmEECsT25Ak82mtFtJaPLJ5NmPhSIfSE+glXb7T5IUbdS7XQuHbK
+         c25ltjKC8RdwQ4A6Iv213PyizfjYk0Oyx1R14/r3/dEKUPalQ2F0tOWmk82cgp1D+0/Y
+         tK7g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796598280; x=1797203080;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=eR8F4W3wZKD42mV2TPiRTyWYnXbwQ96l2CtFnmmbiDI=;
+        b=KcCq1Dc/1TKtYFoCLT9RGn22lnYcJ0mSR1KCUp1ZJn1tOWBRygSdws8GDBKff1W2jN
+         708KXAtTrb90aAo4tqta0QeHQtNZb3p557AES/mgTe/JZypVFAN8enrHtAiuCOQbttui
+         iutNwqFXVWxdzFvcSQETOohT1rRvhzV/A2D1lNq1yyD8mTZhRGfNkcK/h/5Uw6Xjf3GU
+         muSITDeVjZWQCF63gD7uc3lGKQkCLrLEREYc+UMhWX7A93AJy9eerwhUR3l7NdxAtMRo
+         cwIdYU9ZBSOXgJuLKGaZMc0XQiBtSt8APnBf4KpP8z7xyFvklfz5m34+fWeW/e3GWhbj
+         OoOQ==
+X-Gm-Message-State: APuU4Z+tpcUtjDEhFYHOXQyFY4tgL9f/QqzroWWmNi1BNbeVbMJQ4Q/R
+	GJfxvItCHEb75PiAhTYuDik15dpFTsw2+0R4O7eJ1IVzk9x7uKn/NG2GhQJVXvnGXw==
+X-Gm-Gg: AZFdTZdewxArwWNmlLa/M4mF6MixFrnnAi6vCtryOMwqAShW98BmcC/Ojb+tu7sfyOp
+	2ujeZyRx2pEK1AqLXOYKZMCicG9Btmaxsypz0Z2jReqmRilb65gMlEwbmviUQo7ve4j7pBRBFZ1
+	DiztYMHde5SH2F0gy6aYQ6w8W/yMU7yF5WPOaDlxyyIS7sRwNo2QLQ9EgppuWC/F0kmaSdzDbrp
+	qGAHLusjYK1N8RvCVwKVnhH8yI2CetpijgsMpWf4UDvb7TiJ7mEbGT6nJR6X7wTd8zzQ8R+/Zh1
+	s7xc6/ocwxJPLkC4lBtXTu3sbJI9z5eB7aJp/6zz9GW2DgOWo4m+5c975y/7JRdQGAxl+Na9iDs
+	eC9kfr7+K2osFwrVKDLpHLTB1AbdINbBR7JW7NwP6WTNXtQ/Fyx9FrRfjtlZGY7mdxINXu7sdT3
+	WuiVrwiw26u/8p9306m2/PrVlaseBgBEUASaRGaNGTY25wdkef17pckIHxHMRYcwwTkYumNfYFE
+	zSWvdMnlaCbgrDfzwEEMmHdocwTezBI/ViXcCAlPZ1BpeerSmEIde9mmjmfX5bAM0kBnVGGR7lO
+	Kn0SOUMNVEMco84rG66YFDJNO/WDSXWx//O0ZbuyKIVnQ4ZDjHX89Wp+KWv1wvCEz6GTnIHG6yB
+	CMX3pPJUQaFA0G71ZqeUiaIiCgbEsZslTXX0zSI079s7jwBWZU51z0FTUdIhAGqq0sQHR5YjBpM
+	TeKjbQkNa9cqTsdYVJ2d4xRPcZ4vZD/KB8pkCK9medxDMFTrcFSFRHpNd5JB9jur+UYHiDDCl0L
+	1yPkslrLgHOnQnaSGtjXK1r19EBvP+c1ap8c0I8XD4WJ6Q1vDeX6gitSvgOyGPkJYd2oA3LS3xw
+	5yued8Gzn53Ukz9B5mxuEG0dXHanWA0Stw22zAHxBzQ=
+X-Received: by 2002:a17:907:2da5:b0:c52:76ec:9dde with SMTP id a640c23a62f3a-c5276ec9e81mr442338266b.34.1796598280242;
+        Sun, 06 Dec 2026 15:04:40 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net (p54aff5b2.dip0.t-ipconnect.de. [84.175.245.178])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b2b75fdsm379513966b.3.2026.12.06.15.04.36
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b2b75fdsm379513966b.3.2026.12.06.15.04.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 15:04:36 -0800 (PST)
+        Sun, 06 Dec 2026 15:04:39 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: ath11k@lists.infradead.org,
@@ -106,16 +106,18 @@ Cc: ath11k@lists.infradead.org,
 	Balamurugan Selvarajan <quic_bselvara@quicinc.com>,
 	Bhagavathi Perumal S <quic_bperumal@quicinc.com>,
 	Ramya Gnanasekar <quic_rgnanase@quicinc.com>
-Subject: [PATCH ath-next 00/13] wifi: ath11k/ath12k: reset and teardown fixes
-Date: Mon,  7 Dec 2026 00:04:23 +0100
-Message-ID: <20261206230436.620621-1-julius@bairaktaris.de>
+Subject: [PATCH ath-next 01/13] wifi: ath11k: free the IRQs requested before a failure in PCI IRQ setup
+Date: Mon,  7 Dec 2026 00:04:24 +0100
+Message-ID: <20261206230436.620621-2-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261206230436.620621-1-julius@bairaktaris.de>
+References: <20261206230436.620621-1-julius@bairaktaris.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261206_150440_831648_4C29D4BB 
-X-CRM114-Status: GOOD (  17.83  )
+X-CRM114-CacheID: sfid-20261206_150442_485069_FA2AE563 
+X-CRM114-Status: GOOD (  16.14  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: ath11k@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -127,109 +129,136 @@ List-Help: <mailto:ath11k-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/ath11k>,
  <mailto:ath11k-request@lists.infradead.org?subject=subscribe>
 Sender: "ath11k" <ath11k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Reset and teardown fixes for ath11k, mostly for PCI devices and
-WCN6750, and the matching reset fixes for ath12k, found by an LLM
-review (Claude) of the code. They were written with the firmware crash
-recovery fixes [1] and are sent apart because of that series' size;
-5/13 and 6/13 change ath11k_core_reset() next to the lines that 15/15
-of its v5 changes.
+When ath11k_pcic_ext_irq_config() cannot get or request the IRQ of a
+DP group, it frees the dummy netdevs of the groups set up so far but
+not the IRQs it requested for them, and the NAPI it added stays
+registered until free_netdev(). ath11k_pcic_config_irq() returns the
+error without freeing the CE IRQs, and it returns a failure of the CE
+loop the same way. Both callers, ath11k_pci_probe() and
+ath11k_ahb_probe() for a hybrid bus device, then skip
+ath11k_pcic_free_irq() on their error path, so the handlers stay
+attached to the interrupt lines after the probe has failed.
 
-1/13: the IRQs requested before a failure in the PCI IRQ setup are not
-freed. 2/13: WCN6750 leaves its wake CE interrupt enabled across a
-firmware recovery, which then enables it a second time. 3/13, 4/13: the
-RX replenish timer survives the CE cleanup in the PCI stop and in a
-firmware recovery, and the restart work survives the PCI removal and
-shutdown.
+Unwind what was set up, as commit 8ab38bbac022 ("wifi: ath11k: fix
+resource leak on error in ext IRQ setup") did for the AHB IRQ setup:
+free the IRQs and the NAPI of the failing group and of the groups
+before it, with the IRQ count of the failing group cut to the IRQs it
+requested, and the CE IRQs requested before a CE or DP failure.
 
-5/13, 6/13: ath11k_core_reset() waits for every radio to reach
-ath11k_mac_op_start() before it power cycles the device, but each
-mac80211 restart holds the RTNL there, so with two radios the first
-one gives up after 10 s and reconfigures a firmware that was not reset
-yet; and a reset with a radio that is not started never ends.
+Fixes: 7f4beda2ba03 ("ath11k: pci: add HAL, CE and core initialisation")
+Fixes: d4ecb90b3857 ("ath11k: enable DP interrupt setup for QCA6390")
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+---
+ drivers/net/wireless/ath/ath11k/pcic.c | 36 +++++++++++++++++++++-----
+ 1 file changed, 30 insertions(+), 6 deletions(-)
 
-7/13: ath11k fails station state changes down the list when the
-firmware does not answer, and mac80211 warns on each.
-
-8/13: when the firmware crashes again while mac80211 restarts a radio
-for an earlier crash that the QMI SERVER_EXIT handler recovers (AHB
-devices such as IPQ8074), ath11k does not tell mac80211, which goes on
-against the dead firmware, warns, and on a failing start or interface
-add shuts the interfaces down; if the firmware is back before that
-restart ends, the radio is marked wedged and never restarted. 8/13
-requests another restart at once. That mac80211 then ends the running
-one without warnings or failure handling is the mac80211 patch "wifi:
-mac80211: let a restart supersede a running reconfig", sent to
-linux-wireless with this series.
-
-9/13, 11/13: a reset ends by decrementing reset_count before it
-clears is_reset, so a reset that starts in between has its is_reset
-cleared and runs as if none were in progress. Both drivers now clear
-it first and order the stores before the decrement.
-
-10/13: PCI devices recover from a crash with ath11k_core_reset(). When
-the firmware crashes again while mac80211 restarts a radio for that
-reset, the new reset waits for the one in progress, whose restart goes
-on against the crashed firmware, reports the radio recovered and ends
-that reset; the new reset then skips itself and the firmware stays
-crashed. With 10/13, a crash reported after the firmware of the
-previous reset is back starts a new reset in place of that one, and a
-restart during which the firmware crashed no longer ends the reset.
-12/13 does the same for ath12k. ath12k asks mac80211 for a restart
-only once the firmware is back, and its reset waits for a running
-restart on the wiphy lock before it halts the radios. In both drivers,
-a crash that makes the restart's ->start() or an interface add fail
-still has mac80211 shut the interfaces down, as before; 10/13 and
-12/13 cover a crash after that point.
-
-13/13: as 6/13 for ath11k, an ath12k reset with a hw that is down
-never ends; every later crash then counts as a failed recovery, and
-after five of them no reset runs until the driver is reloaded.
-
-I used Claude (Anthropic) to help write these patches.
-
-[1] https://lore.kernel.org/r/20261121230731.1206043-1-julius@bairaktaris.de
-
-Julius Bairaktaris (13):
-  wifi: ath11k: free the IRQs requested before a failure in PCI IRQ
-    setup
-  wifi: ath11k: disable the wake CE interrupt for a firmware recovery
-  wifi: ath11k: stop the RX replenish retry timer in the CE cleanup
-  wifi: ath11k: cancel the restart work on PCI removal and shutdown
-  wifi: ath11k: power cycle on a reset once the first radio waits
-  wifi: ath11k: end a reset when the radios it restarted are back
-  wifi: ath11k: do not fail a station state change down the list
-  wifi: ath11k: restart a radio whose firmware crashes during its
-    restart
-  wifi: ath11k: clear is_reset before a reset ends
-  wifi: ath11k: do not skip the reset for a crash during a restart
-  wifi: ath12k: clear is_reset before a reset ends
-  wifi: ath12k: do not skip the reset for a crash during a restart
-  wifi: ath12k: end a reset when the radios it restarted are back
-
- drivers/net/wireless/ath/ath11k/ahb.c  |   1 -
- drivers/net/wireless/ath/ath11k/ce.c   |   1 +
- drivers/net/wireless/ath/ath11k/core.c | 158 ++++++++++++++++++++++---
- drivers/net/wireless/ath/ath11k/core.h |  13 +-
- drivers/net/wireless/ath/ath11k/mac.c  | 146 +++++++++++++++++++----
- drivers/net/wireless/ath/ath11k/mhi.c  |   5 +-
- drivers/net/wireless/ath/ath11k/pci.c  |   8 ++
- drivers/net/wireless/ath/ath11k/pcic.c |  47 ++++++--
- drivers/net/wireless/ath/ath11k/qmi.c  |   4 +
- drivers/net/wireless/ath/ath12k/core.c |  91 +++++++++++---
- drivers/net/wireless/ath/ath12k/core.h |   5 +
- drivers/net/wireless/ath/ath12k/mac.c  |  23 ++--
- 12 files changed, 425 insertions(+), 77 deletions(-)
-
-
-base-commit: 68963d5cbe90d8d8a1d96b298ac86774267fa89c
+diff --git a/drivers/net/wireless/ath/ath11k/pcic.c b/drivers/net/wireless/ath/ath11k/pcic.c
+index 2259adc3bbdc6..b13858432c774 100644
+--- a/drivers/net/wireless/ath/ath11k/pcic.c
++++ b/drivers/net/wireless/ath/ath11k/pcic.c
+@@ -332,17 +332,33 @@ static void ath11k_pcic_free_ext_irq(struct ath11k_base *ab)
+ 	}
+ }
+ 
+-void ath11k_pcic_free_irq(struct ath11k_base *ab)
++static void ath11k_pcic_free_ext_irq_grp(struct ath11k_base *ab,
++					 struct ath11k_ext_irq_grp *irq_grp)
++{
++	int j;
++
++	for (j = 0; j < irq_grp->num_irq; j++)
++		free_irq(ab->irq_num[irq_grp->irqs[j]], irq_grp);
++
++	netif_napi_del(&irq_grp->napi);
++	free_netdev(irq_grp->napi_ndev);
++}
++
++static void ath11k_pcic_free_ce_irqs(struct ath11k_base *ab, int max_idx)
+ {
+ 	int i, irq_idx;
+ 
+-	for (i = 0; i < ab->hw_params.ce_count; i++) {
++	for (i = 0; i < max_idx; i++) {
+ 		if (ath11k_ce_get_attr_flags(ab, i) & CE_ATTR_DIS_INTR)
+ 			continue;
+ 		irq_idx = ATH11K_PCI_IRQ_CE0_OFFSET + i;
+ 		free_irq(ab->irq_num[irq_idx], &ab->ce.ce_pipe[i]);
+ 	}
++}
+ 
++void ath11k_pcic_free_irq(struct ath11k_base *ab)
++{
++	ath11k_pcic_free_ce_irqs(ab, ab->hw_params.ce_count);
+ 	ath11k_pcic_free_ext_irq(ab);
+ }
+ EXPORT_SYMBOL(ath11k_pcic_free_irq);
+@@ -636,9 +652,11 @@ static int ath11k_pcic_ext_irq_config(struct ath11k_base *ab)
+ 			if (ret) {
+ 				ath11k_err(ab, "failed request irq %d: %d\n",
+ 					   vector, ret);
++				/* only the IRQs before this one are requested */
++				irq_grp->num_irq = j;
+ 				for (n = 0; n <= i; n++) {
+ 					irq_grp = &ab->ext_irq_grp[n];
+-					free_netdev(irq_grp->napi_ndev);
++					ath11k_pcic_free_ext_irq_grp(ab, irq_grp);
+ 				}
+ 				return ret;
+ 			}
+@@ -649,11 +667,12 @@ static int ath11k_pcic_ext_irq_config(struct ath11k_base *ab)
+ 	return 0;
+ fail_irq:
+ 	/* i ->napi_ndev was properly allocated. Free it also */
++	irq_grp->num_irq = j;
+ 	i += 1;
+ fail_allocate:
+ 	for (n = 0; n < i; n++) {
+ 		irq_grp = &ab->ext_irq_grp[n];
+-		free_netdev(irq_grp->napi_ndev);
++		ath11k_pcic_free_ext_irq_grp(ab, irq_grp);
+ 	}
+ 	return ret;
+ }
+@@ -684,8 +703,10 @@ int ath11k_pcic_config_irq(struct ath11k_base *ab)
+ 
+ 		msi_data = (msi_data_idx % msi_data_count) + msi_irq_start;
+ 		irq = ath11k_pcic_get_msi_irq(ab, msi_data);
+-		if (irq < 0)
++		if (irq < 0) {
++			ath11k_pcic_free_ce_irqs(ab, i);
+ 			return irq;
++		}
+ 
+ 		ce_pipe = &ab->ce.ce_pipe[i];
+ 
+@@ -698,6 +719,7 @@ int ath11k_pcic_config_irq(struct ath11k_base *ab)
+ 		if (ret) {
+ 			ath11k_err(ab, "failed to request irq %d: %d\n",
+ 				   irq_idx, ret);
++			ath11k_pcic_free_ce_irqs(ab, i);
+ 			return ret;
+ 		}
+ 
+@@ -708,8 +730,10 @@ int ath11k_pcic_config_irq(struct ath11k_base *ab)
+ 	}
+ 
+ 	ret = ath11k_pcic_ext_irq_config(ab);
+-	if (ret)
++	if (ret) {
++		ath11k_pcic_free_ce_irqs(ab, ab->hw_params.ce_count);
+ 		return ret;
++	}
+ 
+ 	return 0;
+ }
 -- 
 2.53.0
 
