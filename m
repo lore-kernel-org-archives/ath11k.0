@@ -2,80 +2,80 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46C0960A263B
-	for <ath11k@archiver.kernel.org>; Sun,  6 Dec 2026 16:44:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 843B7606A33D
+	for <ath11k@archiver.kernel.org>; Sun,  6 Dec 2026 16:44:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=F5Dh2Juy;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=MqnJ1hQw
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Pdph0PHf;
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=VW7nrCsh
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=C4/wOMFLubnnLqdSAau8iyZc1KCU1vtPD80JWdQoCsI=; b=F5Dh2Juy9TTXdh
-	ThGnjzw7cZGn9B+xMJuSUy33iKXNqyoFCk8WLPpYK2lM20x1tlQLua65JPvnBzrzgax/dJ48ZZgxf
-	PyumBgnA1xhX2iAj+hXB8LRDOvhiL2zBki/bbwHU2z0gOvInHpzPFtIh3MlFvvL2cGVskDAxFG6M0
-	bjHMbKia20pzzYMAtYPrC+YctTwSD/tzsvypGvOW6XyuyrJs7qKZkIVhMvjA0Gz2s1fPZVdAqBJzn
-	j46WquwCsZOG5z6Odl9XXieSHPXgTA2kxCs0uu3t0O9rwSc/VWnwSXxcFh16ray8MsfDpeIBSEqFJ
-	BEKABLPKsD2kSmyASb/g==;
+	List-Owner; bh=IVI+E4lVvzH0xPK1nGkKBrD6HT0i5I2VokmnzzKBYKc=; b=Pdph0PHfyLJXR4
+	pGTgGDTKXwrvpTug2L3/XnKQxhie3Ijs6WGQPyF5RPMkLAtSFEGjWqJdi6fbepR7XaQK1qR+QEHo7
+	fjkJxNR7HDWaALeN+PdhLgLC8wQ1JdG8+K+mjC/m+zT8cbtZ/dGy5bN8Vd8LO66ewedwF/Y7CeqLa
+	h1QL/WUo1SKQ46ABYwBgLe6LLBwxhLkTO8H4Q9r/TAWzgzcF+wbH9FjnC5BgBIkoROlO/1bf5DSba
+	4juSpBjxatbBV89jz6UYHbdDBZC1nlWhmtuziipjHhYY0a/G8ARBEwkbyOP6eXQLsh8Bs8pcUoQON
+	sbeM5PvhNLkJ27n9KbHw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaFLo-00000003lvi-3D0R;
-	Sun, 06 Dec 2026 16:44:36 +0000
-Received: from mail-ej1-x630.google.com ([2a00:1450:4864:20::630])
+	id 1xaFLs-00000003m50-1voF;
+	Sun, 06 Dec 2026 16:44:40 +0000
+Received: from mail-ed1-x533.google.com ([2a00:1450:4864:20::533])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaFLh-00000003lWj-30xk
+	id 1xaFLj-00000003ldH-3pcM
 	for ath11k@lists.infradead.org;
-	Sun, 06 Dec 2026 16:44:33 +0000
-Received: by mail-ej1-x630.google.com with SMTP id a640c23a62f3a-c527383d51eso254057766b.0
-        for <ath11k@lists.infradead.org>; Sun, 06 Dec 2026 08:44:28 -0800 (PST)
+	Sun, 06 Dec 2026 16:44:36 +0000
+Received: by mail-ed1-x533.google.com with SMTP id 4fb4d7f45d1cf-6b167ffd132so3347684a12.1
+        for <ath11k@lists.infradead.org>; Sun, 06 Dec 2026 08:44:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1796575467; x=1797180267; darn=lists.infradead.org;
+        d=bairaktaris.de; s=google; t=1796575469; x=1797180269; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=C4/wOMFLubnnLqdSAau8iyZc1KCU1vtPD80JWdQoCsI=;
-        b=MqnJ1hQwSHyY3pDVII+S6j7N24aJAP7MXwDmjgSJ+N5INI+RdF974E/okKEmPXAkzR
-         JyJ08OvJh/b2/RTiA+f2lk5zu1uayCGbaQBb4zLp/FzN9+KMQoSXShA7OwPSa1xKkXtg
-         IREFxk9jG7UH3QJ6Sgtn+UmoeJImjA7MgS5ah12wfgIBnxJgzGB1D1M8f5c2CO33NXKU
-         agZn8DR6KaXOOV2rSm4ne6AROKFQ1AI4dMHLNDB7UhkGQBzKBi5b6ZCcPiT3QlkOKz/R
-         QOX/73VNxZOtw+D/5LtKatvKEX+a31jPJXpa+l33R0j6jfAUTf6ucPXmcWGffo1H2ZYk
-         pdRg==
+        bh=IVI+E4lVvzH0xPK1nGkKBrD6HT0i5I2VokmnzzKBYKc=;
+        b=VW7nrCshEPEV5e1yB/JLj/nQhb4M/QWSQ+/i9Jh0xIdZ10PFJJt+dvFu14btJFhvUJ
+         78yQ9D2zwqi/AeduizIGQaV4lXZK3FJBpOzpQ6ddFjoqEpbbCmiwoV+x5WpF+iXszH8L
+         sGGElVMCZIUF5MUep4NTcsE0R/3XtvLNSP708gcspMY16ORK88TdJI9gzaq5oqXatZ6s
+         vGgnYMezWBMxFicMYc2cU5mtW4EwLGX07Vld5ue+QRB052hmgLP58ewcaJFjWwgDiAB7
+         vVr8IS8mwLL8uh8TlMxaobbwprEJ3PSba5n3EnjoqP3+D+WW2g5/H2h07bzZQIfuXbzL
+         SKZg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796575467; x=1797180267;
+        d=1e100.net; s=20260707; t=1796575469; x=1797180269;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=C4/wOMFLubnnLqdSAau8iyZc1KCU1vtPD80JWdQoCsI=;
-        b=NYIm6guttw0zIHpmNxUL3C2A20kCzIGv+mwcGkERtpWAwC58lYJ+X9hwGg1ju6xtdl
-         ylceB6P58I35RwaYDIKflq+C2Pf3D5vl4ZEtzAo4s0ijOUXjOudWhpXIbp8g82Ic9O0y
-         a1zc1RBZ+N7p5IIBrCjcfa3Xqq6uU/yQz+6/gz3MMoPN1Sqi/tuDoL42e/JjCtB13V4H
-         /mnd6ER7E1OwoOgXEilhZ17GtGeHjj9lKKZHyX6wfyyR0ML7qwMb5UUqkrUyPk+QyWhD
-         IvsTSOv6O1f00d51F+g+4UBMPLnEMERKcBkch0nVXr867tplWrYaFbmhPPaz/B1ss9Vv
-         eoHw==
-X-Forwarded-Encrypted: i=1; AL+hErHd+5ohhtIB3s9oOi328URW1lwBEmk7gFAshsQSI8zKnlJ89oH9KQ/xjrxCMkATySRmE0frY3s=@lists.infradead.org
-X-Gm-Message-State: APuU4Z/9ah6TEUuh15rv5ccXHji0wd3GdHsk7fRyBBFFjNAs7toeqccc
-	xdEVe8MVHjeds5R/VNvWSHsNvALaK8rnH5ZZz3sME9RaETbnNBJLGBLMXx99Nt3l1A==
-X-Gm-Gg: AZFdTZe8lj/EbSZPmZFEFhiBul1uNrqx+Vix8KtM1RLusLX17ZIorz+ed8KzNMkStOX
-	ZIZBF1BRw0YeLkix4R84Lttjg7Vbv+cN1xBZnJWeb4n2exxWMkJa++1t3ct1VGtcUxRbOU2Ol2S
-	HoQD+4QuT9GEoPBiuFx1rp4613uTucc5n60V2eq7NVNJvcSasbeJmqImVSt0V555eGCxYMbrcpJ
-	cZSp0DkLlNEUObAqBTESiUw4GiH5b+aN9yM0GE/iFoKPlmvwUqODwinoARHXyHI+yjZfn4lVsBc
-	vMIygwS+eIaieazzTNwfCtxc7yVDqnx1PZRpy3O/N2RtUg4i+m8HvaRw9KyDrjWGWHZylkAIcME
-	syN5WaIcYB+ytrYqhDn2FiZqd1710s94NZb6DD9WbEC1B+4C81alqv0sj5KSldphivT3OojPS5E
-	KKQcuaGCwiyczSd+CrV4ker08casgtelB31G3p1MNZu47CZrvhAI6ppjxUoDfxbxKp5V9MeR1Cx
-	ErmqYKcH+Rez0GBUodbXa4UCTQhY7A2ayL5syyFp17F2R5vZgm7l+TmNUYza9q20z/MW3DE3zqC
-	LTU77V4l9LehV2L4asUFrEbf06loAayrc88hN7jvdZlKpJAJ8zYbWRfPMLxIYwF0otCUA4QRExf
-	0xxHFeDLpJNsExnhcKq3bd+X3yDZYzhCS4sXxtrs6VG3twQTvdLZGF31qOIpCvsOgZ/dCEh+L9M
-	RzCAZMk6bk6aoO90zi6BZ9IqMo/9NRW6M2+GyXuRxrLSEczeNWF4xBbsysJa9JFsAmMjNpT+bCo
-	GSdCAa9R5Qrgiy7vWgAFjmGbjLBm1sRqwNaBeLVhIdRU1RmT96sF8ziLyJccOan/N2BtMj8pHkq
-	SgRTZauIwsAGrGhj1tpsGdhK22SmetVEAnznqaO0anc=
-X-Received: by 2002:a17:907:d91:b0:c55:4a9e:a88f with SMTP id a640c23a62f3a-c554a9eae1amr127992266b.2.1796575467031;
-        Sun, 06 Dec 2026 08:44:27 -0800 (PST)
+        bh=IVI+E4lVvzH0xPK1nGkKBrD6HT0i5I2VokmnzzKBYKc=;
+        b=CCfT5hCFsWZazRvCiwB9hZ3wyDP4VzxV3ExCqwd/wIg/C4TVT4JKbHWYWbdmMmRtwi
+         A4O4Qd8otJ5bs5hfJdNTFrxqAW8DnxdKQlaqOHOohmUU0hITI1wZHHuGi+DE+T8VClSR
+         2HNTjJGWjkU9Rd6tnYzVIbypcjzQEzwEvoFQXyzdgR9ojifga1nbgqJDr96Bu9u2NzWI
+         90JRGxNjrVj1qujp4XU+ktCdtcaQ4GRMl87oESHa1taHHCK8f1oXsZ5ZBHLZ56A8jYYc
+         x5yh1JI+t99itWcaIZL0tsApKDzNRJ3KEf7dnmFJq7N5nuleJpz4EDoBXjtOgn8cALtZ
+         FaeA==
+X-Forwarded-Encrypted: i=1; AL+hErFQcX7DepDpvNQhRWqAwQs4D8tRocTdRVNN25ih8rLTYm3u8Icwbpb24fe7nbnKR4ZBafHZL9g=@lists.infradead.org
+X-Gm-Message-State: AB4q+uFVRDg+2CkWxz8hhk/V69iqje27xmH1EiQX8oFnnL5hqtcxHASC
+	rSbtNRlrrSN0LPgBBcBz82+ShQ9UqUQaB8XXijiNN5QzKvPTqFZl2TfBqdjA9QCNhQ==
+X-Gm-Gg: AZFdTZcvOuwkwbivr6n39OCqQxr0CTmKmXKGXOFPhsc/qXnZ/RL2f5pF9mKLBloScZL
+	q1mB750TCsYDMnLkv8ulvX0cVc0fRZmcIWjRygg3sYr5HSj2r7E6BYOMeQVVrCImSqk92JzcvNV
+	CGJCSTfr914Hlpm3prfAUMQyzwJgGDdUtBei1Qvm9OpTEdTPYQthc/xsmLp9UYzh04BD/jUUnaf
+	eWoi5HingdYcYS9SBEoDAGDkirU2sbl1xSMJMkoV+OE8JPeuAvEO+RZf9DqmBg8FID8aGWzL+kl
+	I1WGkGmzG9yh/h/43ESpPZil0b5pVQxzCBWdWtWtoxX+e9qa+CDsj+QYyjig821dfQ9bHxdl6ED
+	tvxbMwLYouT2Pq6+D0xKv86FGseP67NYnXfbnaoUqA9uISU3+bwxXB+z+Uz3gzaMupofdJIgybB
+	yJcZZLNzid28rPpN64OleC9m/iJ9hQizSgOf4ZiK417573djBDywYIAtRrLpDrV1SvsSZ2ErfQs
+	U57fbh5aD5qQZ1sPad2jSOlhtCHGWxyuIbUkGelnHYuLKiyL4uB+C87y4w25+sKOtqEFN+T3TLF
+	tXohoMNbPF3hbTVFQ5dhy9f4s4PTzX5bjdJBIZT5XUnmuE1qVDDhpwsMaaEG8Din+s41uPTB92l
+	4xw49kVXE5wPmfTiK/LBuiAIEGPPEcia/pyeCP6pvNw06kgy8yjaVvruyCAThHhBVcUIVflpTcN
+	kmqwx6bS4amiVhxPDZJ3LZoFQxBFpSZ1sK39Ex8RR6alkc6qydQbiYdL2JkqEMIL7kDwNw2jcnH
+	KR+OIrCbHxSxVJq/SljGJATQX7kUPpd0VH2UE9Y2nrzeSbpI9FIyNddZNq5JKfY2OfSyPtXsd00
+	lTYxNX32v79QOmUsrjUzJW6QOb88W+P1DL9FbYw8290=
+X-Received: by 2002:a05:6402:1f02:b0:6ba:9025:53c2 with SMTP id 4fb4d7f45d1cf-6bcc192e4admr4528544a12.20.1796575469359;
+        Sun, 06 Dec 2026 08:44:29 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net (p54aff5b2.dip0.t-ipconnect.de. [84.175.245.178])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbff5263sm2708639a12.24.2026.12.06.08.44.25
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbff5263sm2708639a12.24.2026.12.06.08.44.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 08:44:25 -0800 (PST)
+        Sun, 06 Dec 2026 08:44:28 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: linux-wireless@vger.kernel.org,
@@ -106,9 +106,9 @@ Cc: linux-wireless@vger.kernel.org,
 	Maharaja Kennadyrajan <quic_mkenna@quicinc.com>,
 	Govindaraj Saminathan <quic_gsamin@quicinc.com>,
 	Sathishkumar Muruganandam <quic_murugana@quicinc.com>
-Subject: [PATCH ath-next v4 09/14] wifi: ath11k: free the rest of an MSDU whose length ends early
-Date: Sun,  6 Dec 2026 17:44:07 +0100
-Message-ID: <20261206164412.2654357-10-julius@bairaktaris.de>
+Subject: [PATCH ath-next v4 10/14] wifi: ath11k: fix the DMA direction of a reinjected RX buffer
+Date: Sun,  6 Dec 2026 17:44:08 +0100
+Message-ID: <20261206164412.2654357-11-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261206164412.2654357-1-julius@bairaktaris.de>
 References: <20261206164412.2654357-1-julius@bairaktaris.de>
@@ -116,8 +116,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261206_084429_825616_7496DDEF 
-X-CRM114-Status: GOOD (  18.64  )
+X-CRM114-CacheID: sfid-20261206_084432_225194_1E7DDC53 
+X-CRM114-Status: GOOD (  11.92  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: ath11k@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -137,121 +137,166 @@ X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ath11k_dp_rx_msdu_coalesce() copies the buffers of an MSDU that spans
-several into the first one. Its loop takes the next buffer off the list
-before it tests the remaining length:
+ath11k_dp_rx_h_defrag_reo_reinject() maps the defragmented MPDU with
+DMA_TO_DEVICE and hands it to the REO in the RX buffer IDR of the refill
+ring. When the REO returns it, the reap and teardown paths unmap it with
+DMA_FROM_DEVICE like any other RX buffer. The DMA API requires the unmap
+direction to match the map direction, and with CONFIG_DMA_API_DEBUG the
+unmap is reported.
 
-	while ((skb = __skb_dequeue(msdu_list)) != NULL && rem_len > 0) {
+The host writes the buffer before the REO reads it and reads it back
+afterwards, so map it DMA_BIDIRECTIONAL, and unmap every buffer of the
+refill ring through one helper that picks DMA_BIDIRECTIONAL for a buffer
+with is_frag set, which ath11k_dp_rx_h_defrag() sets on the reinjected
+buffer, and DMA_FROM_DEVICE otherwise.
 
-When a buffer with the continuation bit set brings rem_len to 0, the
-next pass takes one more buffer and ends the loop without copying or
-freeing it. The buffers of the MSDU after that one stay on the list,
-and ath11k_dp_rx_process_received_packets() takes each of them for the
-start of an MSDU of its own.
+This is the fix Lorenzo Bianconi posted for ath12k, "wifi: ath12k: fix
+DMA direction for re-injected Rx buffers" (Link below).
 
-Test the length before taking a buffer, and when the loop ends on a
-buffer that still has the continuation bit set, free the buffers up to
-the last one of the MSDU and drop the MSDU, as the pskb_expand_head()
-failure path already does.
-
-The early return for an MSDU length that fits in the first buffer
-leaves the buffers after it on the list in the same way. Free them
-there too and drop the MSDU.
-
-This takes a descriptor whose continuation bit disagrees with the MSDU
-length; with consistent descriptors the last buffer of an MSDU has no
-continuation bit and leaves the loop by its break.
-
-Fixes: d5c65159f289 ("ath11k: driver for Qualcomm IEEE 802.11ax devices")
+Fixes: 86a03dad0f5a ("ath11k: Change DMA_FROM_DEVICE to DMA_TO_DEVICE when map reinjected packets")
+Link: https://lore.kernel.org/all/20261115-ath12k-fix-dma-mapping-for-reinject-packets-v4-1-27efef2890f8@oss.qualcomm.com/
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- drivers/net/wireless/ath/ath11k/dp_rx.c | 41 ++++++++++++++++---------
- 1 file changed, 27 insertions(+), 14 deletions(-)
+ drivers/net/wireless/ath/ath11k/dp_rx.c | 49 +++++++++++--------------
+ 1 file changed, 21 insertions(+), 28 deletions(-)
 
 diff --git a/drivers/net/wireless/ath/ath11k/dp_rx.c b/drivers/net/wireless/ath/ath11k/dp_rx.c
-index b7483c5d40adb..dd1197f849f98 100644
+index dd1197f849f98..066665af6535a 100644
 --- a/drivers/net/wireless/ath/ath11k/dp_rx.c
 +++ b/drivers/net/wireless/ath/ath11k/dp_rx.c
-@@ -1755,6 +1755,20 @@ void ath11k_dp_htt_htc_t2h_msg_handler(struct ath11k_base *ab,
- 	dev_kfree_skb_any(skb);
+@@ -433,6 +433,18 @@ int ath11k_dp_rxbufs_replenish(struct ath11k_base *ab, int mac_id,
+ 	return req_entries - num_remain;
  }
  
-+static void ath11k_dp_rx_free_msdu_bufs(struct sk_buff_head *msdu_list)
++/* A defragmented MPDU is reinjected in the buffer of its first fragment,
++ * which the host writes and the hardware reads, and is reaped like any
++ * other RX buffer. Unmap it in the direction it was mapped.
++ */
++static void ath11k_dp_rx_unmap_buf(struct ath11k_base *ab, struct sk_buff *skb)
 +{
-+	struct sk_buff *skb;
++	struct ath11k_skb_rxcb *rxcb = ATH11K_SKB_RXCB(skb);
 +
-+	/* Free the buffers up to the last one of the MSDU */
-+	while ((skb = __skb_dequeue(msdu_list)) != NULL) {
-+		bool is_continuation = ATH11K_SKB_RXCB(skb)->is_continuation;
-+
-+		dev_kfree_skb_any(skb);
-+		if (!is_continuation)
-+			break;
-+	}
++	dma_unmap_single(ab->dev, rxcb->paddr, skb->len + skb_tailroom(skb),
++			 rxcb->is_frag ? DMA_BIDIRECTIONAL : DMA_FROM_DEVICE);
 +}
 +
- static int ath11k_dp_rx_msdu_coalesce(struct ath11k *ar,
- 				      struct sk_buff_head *msdu_list,
- 				      struct sk_buff *first, struct sk_buff *last,
-@@ -1766,7 +1780,7 @@ static int ath11k_dp_rx_msdu_coalesce(struct ath11k *ar,
- 	int buf_first_hdr_len, buf_first_len;
- 	struct hal_rx_desc *ldesc;
- 	int space_extra, rem_len, buf_len;
--	bool is_continuation;
-+	bool is_continuation = true;
- 	u32 hal_rx_desc_sz = ar->ab->hw_params.hal_desc_sz;
- 
- 	/* As the msdu is spread across multiple rx buffers,
-@@ -1777,9 +1791,8 @@ static int ath11k_dp_rx_msdu_coalesce(struct ath11k *ar,
- 	buf_first_len = DP_RX_BUFFER_SIZE - buf_first_hdr_len;
- 
- 	if (WARN_ON_ONCE(msdu_len <= buf_first_len)) {
--		skb_put(first, buf_first_hdr_len + msdu_len);
--		skb_pull(first, buf_first_hdr_len);
--		return 0;
-+		ath11k_dp_rx_free_msdu_bufs(msdu_list);
-+		return -EINVAL;
+ static int ath11k_dp_rxdma_buf_ring_free(struct ath11k *ar,
+ 					 struct dp_rxdma_ring *rx_ring)
+ {
+@@ -445,8 +457,7 @@ static int ath11k_dp_rxdma_buf_ring_free(struct ath11k *ar,
+ 		/* TODO: Understand where internal driver does this dma_unmap
+ 		 * of rxdma_buffer.
+ 		 */
+-		dma_unmap_single(ar->ab->dev, ATH11K_SKB_RXCB(skb)->paddr,
+-				 skb->len + skb_tailroom(skb), DMA_FROM_DEVICE);
++		ath11k_dp_rx_unmap_buf(ar->ab, skb);
+ 		dev_kfree_skb_any(skb);
  	}
  
- 	ldesc = (struct hal_rx_desc *)last->data;
-@@ -1801,20 +1814,12 @@ static int ath11k_dp_rx_msdu_coalesce(struct ath11k *ar,
- 	space_extra = msdu_len - (buf_first_len + skb_tailroom(first));
- 	if (space_extra > 0 &&
- 	    (pskb_expand_head(first, 0, space_extra, GFP_ATOMIC) < 0)) {
--		/* Free up all buffers of the MSDU */
--		while ((skb = __skb_dequeue(msdu_list)) != NULL) {
--			rxcb = ATH11K_SKB_RXCB(skb);
--			if (!rxcb->is_continuation) {
--				dev_kfree_skb_any(skb);
--				break;
--			}
--			dev_kfree_skb_any(skb);
--		}
-+		ath11k_dp_rx_free_msdu_bufs(msdu_list);
+@@ -2832,9 +2843,7 @@ int ath11k_dp_process_rx(struct ath11k_base *ab, int ring_id,
+ 		spin_unlock_bh(&rx_ring->idr_lock);
+ 
+ 		rxcb = ATH11K_SKB_RXCB(msdu);
+-		dma_unmap_single(ab->dev, rxcb->paddr,
+-				 msdu->len + skb_tailroom(msdu),
+-				 DMA_FROM_DEVICE);
++		ath11k_dp_rx_unmap_buf(ab, msdu);
+ 
+ 		num_buffs_reaped[mac_id]++;
+ 
+@@ -3572,7 +3581,7 @@ static int ath11k_dp_rx_h_defrag_reo_reinject(struct ath11k *ar, struct dp_rx_ti
+ 
+ 	paddr = dma_map_single(ab->dev, defrag_skb->data,
+ 			       defrag_skb->len + skb_tailroom(defrag_skb),
+-			       DMA_TO_DEVICE);
++			       DMA_BIDIRECTIONAL);
+ 	if (dma_mapping_error(ab->dev, paddr))
  		return -ENOMEM;
- 	}
  
- 	rem_len = msdu_len - buf_first_len;
--	while ((skb = __skb_dequeue(msdu_list)) != NULL && rem_len > 0) {
-+	while (rem_len > 0 && (skb = __skb_dequeue(msdu_list)) != NULL) {
- 		rxcb = ATH11K_SKB_RXCB(skb);
- 		is_continuation = rxcb->is_continuation;
- 		if (is_continuation)
-@@ -1839,6 +1844,14 @@ static int ath11k_dp_rx_msdu_coalesce(struct ath11k *ar,
- 			break;
- 	}
- 
-+	/* The MSDU length ended before the buffer that ends the MSDU, or
-+	 * the list before the MSDU length.
-+	 */
-+	if (unlikely(is_continuation)) {
-+		ath11k_dp_rx_free_msdu_bufs(msdu_list);
-+		return -EINVAL;
-+	}
-+
- 	return 0;
+@@ -3638,7 +3647,7 @@ static int ath11k_dp_rx_h_defrag_reo_reinject(struct ath11k *ar, struct dp_rx_ti
+ 	spin_unlock_bh(&rx_refill_ring->idr_lock);
+ err_unmap_dma:
+ 	dma_unmap_single(ab->dev, paddr, defrag_skb->len + skb_tailroom(defrag_skb),
+-			 DMA_TO_DEVICE);
++			 DMA_BIDIRECTIONAL);
+ 	return ret;
  }
  
+@@ -3859,7 +3868,6 @@ ath11k_dp_process_rx_err_buf(struct ath11k *ar, u32 *ring_desc, int buf_id, bool
+ 	struct ath11k_pdev_dp *dp = &ar->dp;
+ 	struct dp_rxdma_ring *rx_ring = &dp->rx_refill_buf_ring;
+ 	struct sk_buff *msdu;
+-	struct ath11k_skb_rxcb *rxcb;
+ 	struct hal_rx_desc *rx_desc;
+ 	u8 *hdr_status;
+ 	u16 msdu_len;
+@@ -3877,10 +3885,7 @@ ath11k_dp_process_rx_err_buf(struct ath11k *ar, u32 *ring_desc, int buf_id, bool
+ 	idr_remove(&rx_ring->bufs_idr, buf_id);
+ 	spin_unlock_bh(&rx_ring->idr_lock);
+ 
+-	rxcb = ATH11K_SKB_RXCB(msdu);
+-	dma_unmap_single(ar->ab->dev, rxcb->paddr,
+-			 msdu->len + skb_tailroom(msdu),
+-			 DMA_FROM_DEVICE);
++	ath11k_dp_rx_unmap_buf(ar->ab, msdu);
+ 
+ 	if (drop) {
+ 		dev_kfree_skb_any(msdu);
+@@ -4324,9 +4329,7 @@ int ath11k_dp_rx_process_wbm_err(struct ath11k_base *ab,
+ 		spin_unlock_bh(&rx_ring->idr_lock);
+ 
+ 		rxcb = ATH11K_SKB_RXCB(msdu);
+-		dma_unmap_single(ab->dev, rxcb->paddr,
+-				 msdu->len + skb_tailroom(msdu),
+-				 DMA_FROM_DEVICE);
++		ath11k_dp_rx_unmap_buf(ab, msdu);
+ 
+ 		num_buffs_reaped[mac_id]++;
+ 		total_num_buffs_reaped++;
+@@ -4394,7 +4397,6 @@ int ath11k_dp_process_rxdma_err(struct ath11k_base *ab, int mac_id, int budget)
+ 	u32 msdu_cookies[HAL_NUM_RX_MSDUS_PER_LINK_DESC];
+ 	enum hal_rx_buf_return_buf_manager rbm;
+ 	enum hal_reo_entr_rxdma_ecode rxdma_err_code;
+-	struct ath11k_skb_rxcb *rxcb;
+ 	struct sk_buff *skb;
+ 	struct hal_reo_entrance_ring *entr_ring;
+ 	void *desc;
+@@ -4449,10 +4451,7 @@ int ath11k_dp_process_rxdma_err(struct ath11k_base *ab, int mac_id, int budget)
+ 			idr_remove(&rx_ring->bufs_idr, buf_id);
+ 			spin_unlock_bh(&rx_ring->idr_lock);
+ 
+-			rxcb = ATH11K_SKB_RXCB(skb);
+-			dma_unmap_single(ab->dev, rxcb->paddr,
+-					 skb->len + skb_tailroom(skb),
+-					 DMA_FROM_DEVICE);
++			ath11k_dp_rx_unmap_buf(ab, skb);
+ 			dev_kfree_skb_any(skb);
+ 
+ 			num_buf_freed++;
+@@ -4923,10 +4922,7 @@ u32 ath11k_dp_rx_mon_mpdu_pop(struct ath11k *ar, int mac_id,
+ 			}
+ 			rxcb = ATH11K_SKB_RXCB(msdu);
+ 			if (!rxcb->unmapped) {
+-				dma_unmap_single(ar->ab->dev, rxcb->paddr,
+-						 msdu->len +
+-						 skb_tailroom(msdu),
+-						 DMA_FROM_DEVICE);
++				ath11k_dp_rx_unmap_buf(ar->ab, msdu);
+ 				rxcb->unmapped = 1;
+ 			}
+ 			if (drop_mpdu) {
+@@ -5555,10 +5551,7 @@ ath11k_dp_rx_full_mon_mpdu_pop(struct ath11k *ar,
+ 
+ 			rxcb = ATH11K_SKB_RXCB(msdu);
+ 			if (!rxcb->unmapped) {
+-				dma_unmap_single(ar->ab->dev, rxcb->paddr,
+-						 msdu->len +
+-						 skb_tailroom(msdu),
+-						 DMA_FROM_DEVICE);
++				ath11k_dp_rx_unmap_buf(ar->ab, msdu);
+ 				rxcb->unmapped = 1;
+ 			}
+ 			if (drop_mpdu) {
 -- 
 2.53.0
 
