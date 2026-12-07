@@ -2,125 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24D63606A31D
-	for <ath11k@archiver.kernel.org>; Mon,  7 Dec 2026 09:24:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6AC4606A31D
+	for <ath11k@archiver.kernel.org>; Mon,  7 Dec 2026 10:03:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=35agrOv6;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=WMSOYd+P;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=DqbnTbuV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=m2Z4WCSB;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rT9DBe3p
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=YhskE5jHl+W6UPsL6lJ+t/qY2W46jBkeUQM/h9nbHw8=; b=35agrOv69l9BYX
-	NpQp0uENH6RvW25M84stAX8go70McM4ld5QjhjMB0ZyVUG9b+6tgHtLmzHDrz6fUXJg+huIlZpM42
-	IRM4qPXmeoVUsJeji6XWo/jXJF8NQ80gGxIfkHe65evke/Cet1DdTg3vVF/1I4uImUHxV32qI8aoA
-	li4UGnEFPNq4vcvKYtDTLstsPQD2xG6h9H6Iim7zCjFbkfkoeMQCMz0tdcSvGz53hXuzpxShg8teM
-	Ss8aYHeXFzYfs8uvoPLCUByxQu75EVw3B1OJk80kb/NZjNsr9w2KFMeQfG/KLNGb7B8eVGkvWuNBl
-	JPA1fXXGgZOpoM3/wQoQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
+	Message-ID:Date:MIME-Version:From:Reply-To:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=Iokc2MyTOjJHhQaLrJIsmjMa984YWXfAz94ExxTv4jw=; b=m2Z4WCSBvp+rFh0bKpoczuVng2
+	qRBA4gri0dKafSX0HwsA+EXWn5n9EzRaNyPRveo7M0WV1mV6dgLA+6K3/4KzrbvQj4bx1XtSie6Ib
+	oJ5Wyr9blmUwCprBcqIb33p7KGRMOH3ETkseeOWEgFbLBfGSs7DvV1n6VbMGLagksVEF5fStwp5ng
+	N/2GzqWr6U4F6ljn428ZvmIvL9wXDY7js4Kd/6ZOw51MTqttpeVmF6SKbnapxuh6F50tEupDYiOsX
+	lYgci9cNahQbtLkFNeIFD+LF9wxBePAUef5u21Ou9vnKPObj6gGGZxpPGxzFPqumzXgAsVpM/A34w
+	H0R4M1qw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaUxI-000000054i1-2wQW;
-	Mon, 07 Dec 2026 09:24:20 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xaVZU-00000005BjL-083F;
+	Mon, 07 Dec 2026 10:03:48 +0000
+Received: from mail-yw1-x1135.google.com ([2607:f8b0:4864:20::1135])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaUxH-000000054f7-0O8d
-	for ath11k@bombadil.infradead.org;
-	Mon, 07 Dec 2026 09:24:19 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:MIME-Version
-	:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
-	Content-Type:Content-ID:Content-Description;
-	bh=YhskE5jHl+W6UPsL6lJ+t/qY2W46jBkeUQM/h9nbHw8=; b=WMSOYd+PK4gwsRTCGyuQdsOO12
-	8jz3UqBhVyRU8eduiHmqKnIREzXLleNIh9O6NWzjV8L/7Zx2z+Vf8fitlbQpZA9uK3QuTzTm6DVGQ
-	BdWck48PjUThDjIGmSHjvCMOjbsBxYEPCMUH4fWMzKyqiYLDbgH8Q1uV/v3rpq5VophkI9DJIKnYH
-	OkfYauIvGbjzZQ7ZUNjvKboX6mzCnFKaJudq5zUw1M/VNRVXb0J66TFZZA/lxdnXsQwlTZ29FdegG
-	IN/qrWjuD2Top0bqcNV3fcpCp1JHinKtyNKIiWyTDQmBJDUFSyJzXvdvdHAJgKveZGz1WS23lC32e
-	uvdaqc3Q==;
-Received: from mail-ed1-x52e.google.com ([2a00:1450:4864:20::52e])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaUxA-0000000GCp8-2kxb
+	id 1xaVZR-00000005Bi9-2WfF
 	for ath11k@lists.infradead.org;
-	Mon, 07 Dec 2026 09:24:16 +0000
-Received: by mail-ed1-x52e.google.com with SMTP id 4fb4d7f45d1cf-6b47c1a3c74so3774250a12.3
-        for <ath11k@lists.infradead.org>; Mon, 07 Dec 2026 01:24:11 -0800 (PST)
+	Mon, 07 Dec 2026 10:03:46 +0000
+Received: by mail-yw1-x1135.google.com with SMTP id 00721157ae682-8b4dd5cb4f6so20676107b3.2
+        for <ath11k@lists.infradead.org>; Mon, 07 Dec 2026 02:03:44 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796637824; cv=none;
+        d=google.com; s=arc-20260327;
+        b=FgK/WmRYuXbEgDxBlM23ISyruMQti08wjo6tZ0uDTXAFn2mLyZPtDqFxlMVClyXIGd
+         yC/afqVTEbZVb1wKQ1grlgeKP1wIgJjcyRL2Kzn6QKbUT0pnmCeibs4tzRLVxSxPxUtm
+         lkpJGm1PBIsMuz5/9LDGx9xEVldK3mh0wY6v2lHGCFvAC1zIYIKayNVovM3pIpvsiZIB
+         m/N9ebkEC8xOI/FLekjAxuxUHuA5hNtkpoFphXZsC5Z6yFkOdAQKFJGYF0xYLEopydUj
+         ZRWrmjtGm+bxlzgOA43qQzTBSabyBtHkb7qV5hyJmGQlPQfM2vcDTqxJE5ay5zX5ian3
+         VBNA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
+        bh=Iokc2MyTOjJHhQaLrJIsmjMa984YWXfAz94ExxTv4jw=;
+        fh=yrmNK2MtBc46W/Pum0yDWO1WU+90n0+9Fgh7cWQv70c=;
+        b=rJtniEkqRzm8zAVETS5thjlxlZ722EbykZt+ve3wqv4Lg3KqhKjfaDTFkMq3dO4SQ2
+         IvlgI9vDuM0cEZfDnf4zQb0InzCOX54EEvs7C7fprb39wjnXZ20CWCTJZk+VvedTFGmO
+         tVssECEEbmpcKnmvkIMuPGdEfuU9LzI/Ww6MmRTi87zzbtpM95d2rpmbMw0GoyXs4WyJ
+         3dmnGqh/8eC4k3JJh/YU29A2BBXyxcB5HuBeL+faV7JixyWNtMDwa0OHbnmlvVtrgjFX
+         2XFku/sv9V3xKm0HDZrNUDEEQYNQZcpZgmYhBv5naeMaTisc2lwSq0grHoDsn6ItqcXJ
+         v7lA==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1796635450; x=1797240250; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YhskE5jHl+W6UPsL6lJ+t/qY2W46jBkeUQM/h9nbHw8=;
-        b=DqbnTbuVjzijkK/Jgrbih7OpCSe93cdGa2PzHKq/E9pzJRo59j6DePcIWBl9gPdZ0q
-         h2lycALw85XdXutyP+8HQV9LKH/FkNXDBaq3+nCp8HNGe03wd8Mm6rvzwLVMgm126vo1
-         xwIleqMOZUjlOHnVYF3WSYuNcZMeyE5ZwMyXbi101DRz+WY5Pw3vSenaKAf5GTRJPIJl
-         2Wy7zHnBq45UvBvAAAyeeRig+cUK1fu59I3d2H7CaISBIFf4G8kaAYh3PTkj5MzWBIKh
-         xeU/IGnq0EYC/h0u1nMUQthZK+TAGdmeAkf2C/TmrKVgmHn3RgPwGuDTQlLpfkxFRbIb
-         PZ4g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796635450; x=1797240250;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+        d=gmail.com; s=20260707; t=1796637824; x=1797242624; darn=lists.infradead.org;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YhskE5jHl+W6UPsL6lJ+t/qY2W46jBkeUQM/h9nbHw8=;
-        b=zXK+DOxTKfT6GMnisg1NGq0wtJ631qi4wJFK2RRDLbffDP1jiFtYfviRZYiRTgKkf0
-         bh68/09f6URsnIn0jmobxvNirfGok7qgjI2Uk+3IQL9R0fLVMyzh7ZdkB9A9gT0/fNTD
-         mLNPG9sXKQMbRe5+898lMHzVtWaerkiKqmrTUM7esxzuTYC30pg8zTmv8kLc/TuaAQrr
-         y0SCO0WAi8BfQaWzZF1hICUsrDrH10RdOukufE0USrMWc0wKhVL5bqmGXh2/KbHrbwnF
-         Gd348EXua+opiGV4Y09zwr5JjIkq8O+FoJ1RmQ8BF76kZ2qMwMmLnVboRJETiwXKGVA9
-         ZA8Q==
-X-Gm-Message-State: AB4q+uGXQBjl7DUllnHy6f8vTqSJ8PKy/0oLFkQNtnK9R4AXQbEX50TA
-	n1y4ONccqMkP6bNFMlWDjKZbpHxcFkx2/NwBOkmGerZtm/W4zGDQiWxIavwSV4jnyw==
-X-Gm-Gg: AZFdTZeuk3BDjEpcshMpPjzbNpqrhRJwYruyps9yAk+o5kqY73MELqAWFo2RFUta0nH
-	cx8D5LELx8E8RB8TrDL/NuHeDod9jXU5gtiEVnHcDePNA12u0K476jqOQwU//KjN6+emuWbhQQ+
-	d3I2AO53KdXEyhJ4Ke6DFyj7+6RwhziPTZ4i0ukJPMQgUkvW+QXvHa7FI287ZiCD9X0oA2ff8RS
-	PRASMbiixSnkhN9LeKaCBZiPc5KYlc6IKesYLAVBfEtjVMXUu0tFJni4ijXciiJTrisMl6c88x9
-	D0HacuIkYqg6HQUrIF44lqBRWXYpkGrrUZldzUetUiHa3RYahYOhMP8djEE6BtYkpTYx97UlXlK
-	vLd9iwwWQxPdwIApR5HO8U0xSvycTG9ufb0GRgfC4qJ+ygRPzP5/XEyQk53q03FM0FgAGnCGvrl
-	8oCjxCvlO6PVbgT3tHITfeZ3u9i8fN2WJHKuBTO4t9WDT7DIW7cAqMFzCAuWI67s4EVlfvdLrH+
-	qFn08K+1R0NpPhQ6R0HYLjqM9lNunXnrIw5gNuj6PFqTVDyn3RtCh8dwhGqNbYygKiPmJJU2/RX
-	Zmd7fbd24gJ66fnlN7cSnpKEvZmfEcaUJG51ryMjoUO2nX7hp9UtUuqjw/wrfbaArmgaBGv0/Fl
-	xG9Q1+3rUv3EyCQEYC+XXZBgAz/iNgi1rCi3inuwH+X0oo5whKDztpfqUHH9afvyV4FYcSGDkg+
-	fNVFjmZfvoUk6vXF3wWDfOP5Y1I2F8ityDpZs4zSSmhQ5CXr7YG/vQ+8tQgiPHFoqJb4fyOyEMH
-	Afk3hSfTXB6dApcVIT1kfoTQ34gawD6pjKEH4O5BeuyH5Nxzm94oam8v29TZG+B7H0xj9o2pdS1
-	5ZDwnf323y4=
-X-Received: by 2002:a05:6402:24a2:b0:6b4:2960:d38e with SMTP id 4fb4d7f45d1cf-6bcc213ef31mr5241067a12.26.1796635449788;
-        Mon, 07 Dec 2026 01:24:09 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([113.30.220.22])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbfba586sm2949125a12.15.2026.12.07.01.24.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 01:24:08 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: Jeff Johnson <jjohnson@kernel.org>,
-	Johannes Berg <johannes@sipsolutions.net>
-Cc: ath11k@lists.infradead.org,
-	ath12k@lists.infradead.org,
-	linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Felix Fietkau <nbd@nbd.name>,
-	Lachlan Hodges <lachlan.hodges@morsemicro.com>,
-	Lee Jones <lee@kernel.org>,
-	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
-	Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>,
-	Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>,
-	P Praneesh <praneesh.p@oss.qualcomm.com>,
-	Sriram R <sriram.ramachandran@oss.qualcomm.com>,
-	Karthikeyan Periyasamy <karthikeyan.periyasamy@oss.qualcomm.com>,
-	John Crispin <john@phrozen.org>
-Subject: [PATCH ath-next v2 2/3] wifi: mac80211: tell a driver the netdev a station's 802.3 frames reach
-Date: Mon,  7 Dec 2026 10:24:03 +0100
-Message-ID: <20261207092404.3302929-3-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261207092404.3302929-1-julius@bairaktaris.de>
-References: <20261207092404.3302929-1-julius@bairaktaris.de>
+        bh=Iokc2MyTOjJHhQaLrJIsmjMa984YWXfAz94ExxTv4jw=;
+        b=rT9DBe3pBvCz1Qgp23nw5Gvr0Co84KhTNGt20WaDpOzOk65ysB/AFqgcqPeo8INC3R
+         7+9Cp2QuMfZ/dwxnSQFE+qQkstSqDvS2joFslIDsmp278F6Co7L2EIDga6jiyCg5bdtl
+         BtzjxlUzAlmyGuMQvvCWUgQCp0xxYFI40g14vIMBGr00BVCIpnutZjaYhUAdGEsnMEa4
+         s1aonLVThwY0MFGg2L0TCubwT4RsKWUEkIzvcIbFOpitVXTAB8OVJF7IeuuPiDX4pU8o
+         yvA6Rx+uY8AxjaUjffZNPaV1a9JTVNVyn/o2bdipqfDeZ/C5qn199SMB0sEqjVFnpVkN
+         xiMQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796637824; x=1797242624;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Iokc2MyTOjJHhQaLrJIsmjMa984YWXfAz94ExxTv4jw=;
+        b=yO+J+eEZMpG4biy/EX05chV12tcLq+nWWENA4ssgj6lrLlWdy27VU5eLX5OXakgabu
+         8IJGa8LpBjP9bXn/zP060erSdtkgrIktenjDCKCXIwQFfBo0O6jPyDxglKPEUtS4f2Yp
+         hLn48q21R2Fo+6XAME4cnfd/btVltuDdcpswweQrqpZ6gdNAd6pgbJndDRX6yrNqO+P0
+         WK77m9HnL9t90iTUlWqpzcxuSmfGtBhyf2fyQ5HtdeGrqD/xNHAHtC6JhVuLjgy61GoJ
+         3I5k4ZnjUZlNxKYypwxnDT1Qc5R1n9fE9NL/FEXvarStepk6IbqjWyrlDnilalPAClQy
+         LkpA==
+X-Gm-Message-State: AB4q+uHfZLCcb2oymui/TpHFbORHImjVgxxFCvHtbVShXlfYPLkAm2jO
+	MQ3VWqqGSD8XpOAeAsEH/IQZiTJgRcINFKOhar21AqlMWLa7d7tTHtExfHqDDbybrI0eI9fuHF6
+	XX1cRIGmxk7UIl4VMMcstZ9pM9eDyxeMV+w==
+X-Gm-Gg: AZFdTZfSjBzOguR8sjWO7eHWCXDWL5TlkrpH+GLMkgRsLSPjG/CGXT5bY4V0nBGi+s7
+	856sM97R5mpIIU3Qcv6C6WoBhWaAt5bFuGky3h9YcLt6mUq867bova4hlUmwGeapFcwvjfTvijX
+	ZGIfVaNysjwx3v/l4yy5sSB3UH5sK1y9PlfunPiBaViSfDylGehlBim4VVpC9jzEDETazVCvbsE
+	dvZbyfB9YgSKjhFWRLIwuoag0wPml1Ecew7yU8Z5O+YzUA+lH8n9vdX6buGqlBZb7UR6Yhocvjq
+	2he+hhAlI8jDA8WFohbP9MsUeipVhqISJElrrBTioCWRUd8ZNR5IeKNL4IcfM3WNor6DbmLu2nd
+	ipVfbOCmiz3nA51ziRIsEzn22zO+747hlGQ==
+X-Received: by 2002:a05:690e:4848:b0:67d:ae91:a650 with SMTP id
+ 956f58d0204a3-67f7242d352mr3393356d50.35.1796637824119; Mon, 07 Dec 2026
+ 02:03:44 -0800 (PST)
+Received: from 16659893159 named unknown by gmailapi.google.com with HTTPREST;
+ Mon, 7 Dec 2026 02:03:43 -0800
+From: Steve Meek <stevemeek82@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Mon, 7 Dec 2026 02:03:43 -0800
+X-Gm-Features: Aa3M54qTB-lF9jEZsShivujLfWb6zvqGKThcwb_6K2k6bFOPrr47pc84tQ9Vjsw
+Message-ID: <CAPzME4bFjaZeyHS1hdF5meDOQp8=mEwF=2HGxiFo6D-MpZTx1w@mail.gmail.com>
+Subject: ath11k: firmware regdb missing UK 5725-5850 MHz for GB
+To: ath11k@lists.infradead.org, linux-wireless@vger.kernel.org
+Cc: Jeff Johnson <jjohnson@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_092414_647379_B20E7DAA 
-X-CRM114-Status: GOOD (  14.68  )
-X-Spam-Score: -0.2 (/)
+X-CRM114-CacheID: sfid-20261207_020345_650401_3627C753 
+X-CRM114-Status: UNSURE (   5.26  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -0.7 (/)
 X-BeenThere: ath11k@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -131,82 +113,42 @@ List-Help: <mailto:ath11k-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/ath11k>,
  <mailto:ath11k-request@lists.infradead.org?subject=subscribe>
 Sender: "ath11k" <ath11k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-2.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,LOCALPART_IN_SUBJECT,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A driver that merges the received frames of a station as GRO on the
-netdev would has to know that netdev: whether GRO is on there, whether
-it builds frame lists, and which host sockets it looks up. The netdev
-is not the vif's for a station on an AP_VLAN interface, and only
-mac80211 knows which one the frames reach: the device of the station's
-fast_rx, which __ieee80211_rx_handle_8023() delivers them to and drops
-them without.
+Hi,
 
-Add ieee80211_sta_rx_netdev(), which returns that device under RCU, or
-NULL while the station has no fast_rx.
+With country GB, ath11k does not offer 5 GHz channels 144-165. The
+firmware's built-in regulatory database maps GB to the EU ETSI domain,
+which ends at 5710 MHz. Ofcom has allowed indoor RLANs in 5725-5850 MHz
+at 200 mW EIRP since 2017 (IR 2030), and wireless-regdb has carried that
+rule for GB since 2021. As ath11k is self-managed, wireless-regdb
+doesn't help and hostapd refuses channel 149 ("Frequency 5745 (primary)
+not allowed for AP mode").
 
-Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
----
-v2: no change since the RFC.
+I see this on an IPQ5018 router (Xunison D50) with both radios:
 
- include/net/mac80211.h | 17 +++++++++++++++++
- net/mac80211/rx.c      |  9 +++++++++
- 2 files changed, 26 insertions(+)
+- IPQ5018 / QCN6122: WLAN.HK.2.7.0.1-01744 (2022-08-04)
+- QCN9074: fw_version 0x290b8862 (2024-09-23)
 
-diff --git a/include/net/mac80211.h b/include/net/mac80211.h
-index f768ef9184eba..ee13014adf7c9 100644
---- a/include/net/mac80211.h
-+++ b/include/net/mac80211.h
-@@ -5484,6 +5484,23 @@ void ieee80211_rx_napi(struct ieee80211_hw *hw,
- 		       struct ieee80211_link_sta *link_sta,
- 		       struct sk_buff *skb, struct napi_struct *napi);
- 
-+/**
-+ * ieee80211_sta_rx_netdev - the netdev the 802.3 frames of a station reach
-+ * @sta: the station
-+ *
-+ * A frame the driver hands over with %RX_FLAG_8023 for @sta enters the stack
-+ * on this netdev: the station's AP_VLAN interface if it is on one, else the
-+ * interface of its vif. A driver that prepares such frames for the receive
-+ * path of the netdev, as merging them the way its GRO would, reads the
-+ * netdev's settings from it.
-+ *
-+ * Must be called under RCU; the netdev may be used until the read side
-+ * critical section ends.
-+ *
-+ * Return: the netdev, or %NULL while frames of @sta take no 802.3 path.
-+ */
-+struct net_device *ieee80211_sta_rx_netdev(struct ieee80211_sta *sta);
-+
- /**
-  * ieee80211_rx - receive frame
-  *
-diff --git a/net/mac80211/rx.c b/net/mac80211/rx.c
-index 69e7114517825..223ab77d4607f 100644
---- a/net/mac80211/rx.c
-+++ b/net/mac80211/rx.c
-@@ -5345,6 +5345,15 @@ static bool ieee80211_prepare_and_rx_handle(struct ieee80211_rx_data *rx,
- 	return true;
- }
- 
-+struct net_device *ieee80211_sta_rx_netdev(struct ieee80211_sta *pubsta)
-+{
-+	struct sta_info *sta = container_of(pubsta, struct sta_info, sta);
-+	struct ieee80211_fast_rx *fast_rx = rcu_dereference(sta->fast_rx);
-+
-+	return fast_rx ? fast_rx->dev : NULL;
-+}
-+EXPORT_SYMBOL(ieee80211_sta_rx_netdev);
-+
- static void __ieee80211_rx_handle_8023(struct ieee80211_hw *hw,
- 				       struct ieee80211_link_sta *link_pubsta,
- 				       struct sk_buff *skb,
--- 
-2.53.0
+The only way round it at the moment is to set the country to US, which
+isn't right for a UK device.
 
+For testing I applied a small driver-side change, based on one already
+used in an OpenWrt fork. It adds a GB 5725-5850 MHz, 80 MHz, NO-OUTDOOR
+rule on top of the rules the firmware sends, only for GB and only where
+the firmware doesn't already cover the band. The 5 GHz radio is now
+running on channel 149 @ 80MHz under GB.
+
+Is Qualcomm planning to update the firmware regdb for GB? If not, would
+a driver-side table like this be acceptable upstream? I'm happy to send
+it as a proper patch if so.
+
+Thanks,
+Steve Meek
 
