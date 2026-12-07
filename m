@@ -2,80 +2,80 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C223606A699
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B9B2606A69E
 	for <ath11k@archiver.kernel.org>; Mon,  7 Dec 2026 07:28:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0UvYTUQQ;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=IHpfI4es
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GdD5B7qj;
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=MT8VpTws
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=uuAiZTY2D5rnBUiXUb5GCFUKvJ51ocC9+4OUY5fQUD4=; b=0UvYTUQQk6RSJe
-	c4h8L4XrIhvClwVR+xvKbY+A1bB6QGaEBR85nhPf+ZpbSrs/4A7bzEiYZ9/WMMF+C9HGsbzJSQKE/
-	RbjAMGBO23IsXRXQlgH7YT7LmV575tuAm6FOKh0KOjSujazPkdmDUZe8EBQg9/XbfG8v24twITJjT
-	CVMQm/l4U13sgFku1HIqXuQuAcNTbTrGy0CKV+uOH4TAqtOgxHaKCFIC/hNDKBstvmFT7IJ6PqK/C
-	aXVHpAYR9itU9yt2kWu9SH9fGIh8Qv7H4atUoOeD9SU3q+qpbeWVKfE4+8JOaeJhX5I7oFMJcptFi
-	XxKqFi+Ein+8C6t/JDtQ==;
+	List-Owner; bh=xgZ3qm8pC5qxo/+LnaPJrKmxUuc3f6KwenENUEYTFFE=; b=GdD5B7qjTJtA4q
+	iNLKJ4UOUbNPmM4F4KSBf3FvXonKoVTINb2oysSHDP9txj/6y500gpVOEd7Gf/UJ+DKqvzDAJxF0v
+	TeZuA21V1ip+grsvlt8CNCsj65ToBE/W4pj76eFy9XByJy8TqYi/pEC8MF52zZqjixsp0bgMuHYKH
+	rs3psiN2Wne7qzhK0cq/rhpgvY3C9RLYPuxf4YM1ChtD5oSC0RcATGI9Ab4S6lOYxiSoTSUn6nyMN
+	Do4L3hgD5Wj28/PrKrao7P38++jxt5jc4cuMcLwBCw8/+LpxlA8+M2ya97YF3u+lDTkAsa0QxMQ4j
+	PaauC6YhGZKKfkmNrGhg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaT8o-00000004mX4-3VQw;
+	id 1xaT8o-00000004mX9-3pfH;
 	Mon, 07 Dec 2026 07:28:06 +0000
-Received: from mail-ej1-x631.google.com ([2a00:1450:4864:20::631])
+Received: from mail-ej1-x629.google.com ([2a00:1450:4864:20::629])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaT8k-00000004mR3-1m8f
+	id 1xaT8l-00000004mS4-3upy
 	for ath11k@lists.infradead.org;
-	Mon, 07 Dec 2026 07:28:04 +0000
-Received: by mail-ej1-x631.google.com with SMTP id a640c23a62f3a-c52640e8b95so377979366b.1
-        for <ath11k@lists.infradead.org>; Sun, 06 Dec 2026 23:28:02 -0800 (PST)
+	Mon, 07 Dec 2026 07:28:06 +0000
+Received: by mail-ej1-x629.google.com with SMTP id a640c23a62f3a-c5336a723adso233195266b.2
+        for <ath11k@lists.infradead.org>; Sun, 06 Dec 2026 23:28:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1796628481; x=1797233281; darn=lists.infradead.org;
+        d=bairaktaris.de; s=google; t=1796628482; x=1797233282; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=uuAiZTY2D5rnBUiXUb5GCFUKvJ51ocC9+4OUY5fQUD4=;
-        b=IHpfI4esPLw4tGRg9r+1LUPyLWeqWVoddEBPN7K2fZpZzEP2AJYw5DJQ/EIFwIDKpk
-         aG3Tq0ZZQOQOJOmELhd9woSTTxifar+yLdpEnkDCMhl8TiPMzuX8wtycYVicvvzEzhSg
-         dVoj12gtzNjA3pSgBkhL9+5XLnuCCO0S+4RlLE8q3KRekOF6XGA7xF1+bkHyQfKTMqzC
-         uAuH0JeHj5BGwxfjl7tEy5wxON60a/dawVbUlZwv+sOwMb9BIt7y2ZF4oRgCNueghuCi
-         IML+bfEr5wXZ2H9YbSZG3MmfuqlTI9ry/as5YHagMrXzVsansOfpoF9fHt2Eum0zq7EB
-         XYEg==
+        bh=xgZ3qm8pC5qxo/+LnaPJrKmxUuc3f6KwenENUEYTFFE=;
+        b=MT8VpTwsaYSNawjIeMQ6Aqes6CNU8x9NtCG4YsPK3uEC+sIYMAu4LTUNIb5xNTyub+
+         Q1MNj2c4r+6S/ttPdMfD1QdiJa7NvCZpB7lhIqfWygNM6ASM6XXqd0ESwM/Rz8zt5k3s
+         84nObN17Wn238WPzOEHV3QA9eKcCwBIYvLAgOnaAkcRkLocrwxyTfanB5niQOyeG4qWK
+         Djl95dwT14f28KtHYEvb+sS+R/rpgDty7jM1bHcSVukIjK0KQYNszo0T60DUp9cCweBF
+         oF7c6GhRJA/K6zrOYbTMTsOr6P4Vs/RuiNEGeyeyUNhTTLqFFmzRtNy7pnssf+YxnQ/3
+         tpeg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796628481; x=1797233281;
+        d=1e100.net; s=20260707; t=1796628482; x=1797233282;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uuAiZTY2D5rnBUiXUb5GCFUKvJ51ocC9+4OUY5fQUD4=;
-        b=S1ElHRBAZcwTTghLAIr95L8mgWkte/BOwY4UaP/JCJs+FzyInl7UM3v+CmHk2PDtcv
-         QcnZrU7xuOLe5tx3p5y42fcUZlMkmmhlgvAHc+U3SiK75EMMAOBsggZ3NrLBf3NEoot7
-         7L6viHoE3FkJk1gOiBz2lDvXk5Hw+oqWgnc13j+wAadDcjIekBRxKenP115T52cI34Yv
-         nFa6sUn7f2b9sWe25CY4Uo2xxZxusLosIYjGRI04FHs5uZpVJ5Q1hTr8zZR2NhCl1aD2
-         3bYCTTSJe+5qva9wuMGdhWpj/QDN83tRmjUm1s/iD0EZ7JWVP4GFjf1BvjHowHB8s5PG
-         wDww==
-X-Gm-Message-State: AB4q+uEoqTQGxpY22lGYZNTdzHU4pgJWghyc2hZd4CCUDkLgqCFzlxHV
-	rLeSrq+W4sESmF95MgTmadOOjhvJIopOSgsebo7GMsmyRIlnB/Iun233V0RNjV32c2WGjhntRJg
-	jyY4yZEBl
-X-Gm-Gg: AZFdTZeouf9Wba5d9w9jP0xAw7Xkfk2NOqx9QY/gLTdS8GLLZ1ZcXatfwvKai+CRNx7
-	773UWG1b7VYDbarWHYHIXSyGHo+KSH7zrkHBg94tbkhnRAp7kFWsFF+kpeCmGhOiuFNPXroPRVF
-	ob6/M9henhme1kd0LjT0GefKi+k1eqpIqxdP+Grl/SCFO3aHSnnwT0W9CY12btAjDvmjmHU/OGk
-	NjkrYa1ylKVZ/n8hPx3hzsXG7QoZT0T9ZnvbuMBGF9UlMBF+MWVDS6lh2ceU4Y6ADfXWZOfeREb
-	FnU/fbzkuz/BrgY+S1d1fHg6aL2qc7uOTxH8+EiiX2H/qyn5HAoDd5pvQrnPNRTk9MeMEzQaRYe
-	BB67SgqIW0WFPf/RprUcc/OtIcn1kc9lbrIBx8XaAF+FuH+SmPaix4K0V3vTG2L3zxyUkyrv+q/
-	atcs9FCPp2F5nIEbMSMZQgaIRgaTmHQogXtrKLO96uTSY2pB2CW00j3vvX2SiqUk0OuQN739X00
-	Iqky4/jmtLLyXqjGrbLBIHH9X8s6nhHptRaFNGcieI8nmLYuwK+iiar7GoB+Ogh1YDv0xgKZKZd
-	CYj3+UakCTbKsiUY6JdoRCbt6hlYEOdTlukS6tn+D0eNLMcCGvRqknZH8b6TBkt0aEbQu8xnglv
-	aCEb+B1bV2DRhA8qku/OUMYwtDs1DR8IPewU29CGld6x+vhKx3btfQEziLAnPadVzrHi7A5inuB
-	j0Sy5TzoBadh/psPgpiyjaqZKI9EzO3uIRqhDk9Bsv7I1z3zzj7YbqEnUFcBXwn0a86K0dftZQT
-	XjotfrpPhcniQ9WUE5XGKPl3t9EshxbpYvvSQynZOqQkzB4mzhDiKbjdnVIv7wKiWVgmQuksY+1
-	mC7ENZiyCYMkRT3uMgRMG56Et7Vd/K/GmSAcQgT//dQ=
-X-Received: by 2002:a17:907:9483:b0:c51:5589:355f with SMTP id a640c23a62f3a-c52619f67fbmr619756566b.5.1796628480845;
-        Sun, 06 Dec 2026 23:28:00 -0800 (PST)
+        bh=xgZ3qm8pC5qxo/+LnaPJrKmxUuc3f6KwenENUEYTFFE=;
+        b=tiu143kM08F642AXILCsNNI3qAv9m4hZZJF+Q1Pp6D3h3xGNwfXQuC5SjNNihM2pjM
+         99YKUHMs6gbqL+3yLa7Z5ymHWlHDkp4ZntQkiXL53KQtOCx5BfrSfNDSjaEl40sC6P3F
+         dDloFqDBeChOxbaTR7zU9h3WlxCqu3yCPLyWnSJxhFTaV3m1H9q3br/DC5vewiyvjBIE
+         eByr66twD6up9Y8yHHhxPh0TYFXPVpN4901xkcyZ02xNjVp5Pq+Gjrd60BO1bNl+mYzQ
+         I3yofDFQP2hBW12NfpGc0fvUSXrRnOETT3PbTtZ1DtDaVjFJWt1N77zlmRcVtYzUuPxT
+         NQAQ==
+X-Gm-Message-State: APuU4Z/zKUKFcfdjqilqbpvyE4nx23UJXET8Hye2PHiZHtMY9J1z/usw
+	vqJ8MG0OEIOTU3CRKCcVfQp9KjgjM7Wg59BCfpPLQMauxPUhyU7ph/StChMTWvlaZJJGmzlobhP
+	uiHWHL//p
+X-Gm-Gg: AZFdTZe5XVB5MAExRXqC33cnasvNOJRxg59A6bzmsae9M6HTSo9t+HAIWN5+FkwaUlh
+	ZdSHiEDWc62aZfHa+yQPgFfcdWoUfW6AOZ0mRWPmeSAxghGYHkhjScyTNNq9X4BDLseovXbxAqJ
+	qfR6XsxZGRULuOcuZilolBuSYAVC5lzyUpsBqJ8/BCAIOyhzY0Ext4Pm2UIIpjmxSSm6sRWEO/S
+	kup7KOwtwt1hbnLlg539z80rJkSaGRINgcJJqp9ikXr9mpHDaE4VOphkply5lYsSFfGgJmo9umb
+	E8FcCueS4GL6aQOk3iKXPrVSWMo3d6ji6BAbhFIdNy7fdljBdJjr0iPdfmgW9CusSc3aRSLTB9+
+	ut1Ndif8j0TUparls2/sObZxIUy4UIbSFtiCvmD/bciMt8q2tSeTHbHpG+mbDsQKD0RflwmnK1l
+	3b6RYgAORkDApwNJJLOEVjxt99WHxY0YHNbGP/JubEodmFy8ERG3Gv+f7vAk1Dqatr5Sj8cdMvn
+	CrcY1mZCMjGaxr0yrF43HtRGacr9MKP+u1cV5Ml2xIICpOWl7gdCkLNcXbt222zrSAKGc3kW1WY
+	yVf0mabMqXu4k/kb8tu5j5v90shlu9/iyVo7KmByNlGwwWDwKFFvGF3J1kA09srBnUHlXKbYKkR
+	HDHFpzpwVsfr8MzGZ1k/1pBYiN58BZLx2WnIDnh84Bp0XeDy0k6YnVQlCYhDopufNBB5xldhd03
+	vokLvyHdRKf0dgM/Nmm/VuQBzG4hxwN4uUXhFK+eZ8KEA5EzEpOHCuPUf3emDwbgL7oOZuUisVv
+	kYada6agUE4kHQT4c4AeRKtyYE7WWzf4ArB2MuWbxEQVudY/fFoxhdr0K0YiOdYTsPEHjuNuYQe
+	4mVkjgtpQFTc14doqP25WsczVyU7tnmihliWhce2bac=
+X-Received: by 2002:a17:907:73c2:b0:c52:1b7a:5e5a with SMTP id a640c23a62f3a-c5261ecb316mr549913866b.5.1796628481948;
+        Sun, 06 Dec 2026 23:28:01 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net (p54aff0c6.dip0.t-ipconnect.de. [84.175.240.198])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b2b92b1sm400830366b.6.2026.12.06.23.27.59
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b2b92b1sm400830366b.6.2026.12.06.23.28.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 23:28:00 -0800 (PST)
+        Sun, 06 Dec 2026 23:28:01 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: ath11k@lists.infradead.org,
@@ -88,9 +88,9 @@ Cc: ath11k@lists.infradead.org,
 	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
 	Mark Ruvald Pedersen <wabsie@gmail.com>,
 	Rosen Penev <rosenp@gmail.com>
-Subject: [PATCH ath-next v2 04/10] wifi: ath11k: set the skb hash of a received frame from the hardware
-Date: Mon,  7 Dec 2026 08:27:45 +0100
-Message-ID: <20261207072751.1536114-5-julius@bairaktaris.de>
+Subject: [PATCH ath-next v2 05/10] wifi: ath11k: sync a cached ring's new entries once per head read
+Date: Mon,  7 Dec 2026 08:27:46 +0100
+Message-ID: <20261207072751.1536114-6-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261207072751.1536114-1-julius@bairaktaris.de>
 References: <20261207072751.1536114-1-julius@bairaktaris.de>
@@ -98,8 +98,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261206_232802_524972_DA81DCC5 
-X-CRM114-Status: GOOD (  18.39  )
+X-CRM114-CacheID: sfid-20261206_232804_715970_7B0CE0C5 
+X-CRM114-Status: GOOD (  21.03  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: ath11k@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -119,217 +119,173 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-mac80211 picks the TXQ flow of a frame by skb_get_hash() in
-fq_flow_idx(), and RPS and the queueing disciplines on the output device
-do the same. ath11k never sets the hash, so every received frame that is
-forwarded or steered is dissected again, though the receive engine has
-already hashed its 5-tuple (flow_id_toeplitz in the MSDU start TLV, with
-the seed ath11k_wmi_pdev_lro_cfg() sets at random).
+The REO destination and TX completion rings are cacheable on the chips
+with alloc_cacheable_memory (IPQ8074, IPQ6018, QCN9074, IPQ5018). The CPU
+takes each entry from the device with a dma_sync_single_for_cpu() of its
+32 bytes when the entry before it is handed out, and prefetches it then.
+That is a call into the DMA layer and a cache invalidation with its
+barrier for every frame received and every frame completed, and a
+prefetch issued a few dozen instructions before the load: in a profile
+of bridged downlink at 900 Mbit/s (IPQ8074, one run) the instruction
+after the first load of a completion entry in
+ath11k_dp_tx_completion_handler() takes 0.70 % of all samples.
 
-Use that hash as an L4 hash for a frame whose descriptor says it is TCP
-or UDP, not an IP fragment, and with the fixed IP header and the TCP/UDP
-header parsed. A zero hash is not used. A boot random value is mixed into
-it, so that it is not a function of the packet alone and a station
-cannot choose the flow queue that a flow of another station shares.
+Invalidate the entries where they become the CPU's, when a read of the
+head pointer moves cached_hp: the whole range from the old head to the
+new one, in one call or two where it wraps, in access_begin and in
+ath11k_hal_srng_dst_num_free(), the two places that move it. An entry is
+read only below cached_hp, so each is invalidated once after the device
+wrote it, and a line the CPU loaded earlier, by a prefetch or
+speculatively, is discarded before its entries are read: the guarantee
+the per-entry sync gave. The range is clamped to the ring. Prefetch the
+entries two cache lines ahead, which may run past the head: such a line
+is discarded again when the head exposes it.
 
-A raw A-MSDU gets no hash: mac80211 splits it into subframes that keep
-the hash of the skb, and the descriptor describes only the first of
-them.
-
-The field is at the same place in the MSDU start TLV of every chip
-family; read it through a new hw_op, and the flags through the MSDU start
-accessor the RX checksum fix added.
+ath11k_hal_srng_dst_num_free() now reads the head with READ_ONCE() and
+orders the entry reads after it with dma_rmb(), as access_begin does.
+Rings in coherent memory are not touched.
 
 Tested-on: IPQ8074 hw2.0 AHB WLAN.HK.2.9.0.1-02146-QCAHKSWPL_SILICONZ-1
 
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
-v2: a raw A-MSDU gets no hash, since its subframes would all carry the
-hash of the first; the MSDU start flags come from the accessor of the RX
-fixes v4 1/14, and the message says one new hw_op, not two.
+v2: no change.
 
- drivers/net/wireless/ath/ath11k/dp_rx.c | 43 +++++++++++++++++++++++++
- drivers/net/wireless/ath/ath11k/hw.c    | 22 +++++++++++++
- drivers/net/wireless/ath/ath11k/hw.h    |  1 +
- 3 files changed, 66 insertions(+)
+ drivers/net/wireless/ath/ath11k/hal.c | 86 ++++++++++++++++++---------
+ 1 file changed, 57 insertions(+), 29 deletions(-)
 
-diff --git a/drivers/net/wireless/ath/ath11k/dp_rx.c b/drivers/net/wireless/ath/ath11k/dp_rx.c
-index cf564502f7d32..c15f1580bd8ea 100644
---- a/drivers/net/wireless/ath/ath11k/dp_rx.c
-+++ b/drivers/net/wireless/ath/ath11k/dp_rx.c
-@@ -6,7 +6,9 @@
- 
- #include <linux/fips.h>
- #include <linux/ieee80211.h>
-+#include <linux/jhash.h>
- #include <linux/kernel.h>
-+#include <linux/net.h>
- #include <linux/skbuff.h>
- #include <net/page_pool/helpers.h>
- #include "core.h"
-@@ -2117,6 +2119,46 @@ static void ath11k_dp_rx_h_csum_offload(struct ath11k *ar, struct sk_buff *msdu)
- 	msdu->ip_summed = CHECKSUM_UNNECESSARY;
+diff --git a/drivers/net/wireless/ath/ath11k/hal.c b/drivers/net/wireless/ath/ath11k/hal.c
+index 98bd9e3f0aae9..e5c35647a1367 100644
+--- a/drivers/net/wireless/ath/ath11k/hal.c
++++ b/drivers/net/wireless/ath/ath11k/hal.c
+@@ -627,34 +627,54 @@ u32 *ath11k_hal_srng_dst_peek(struct ath11k_base *ab, struct hal_srng *srng)
+ 	return NULL;
  }
  
-+static u32 ath11k_rx_hash_seed __read_mostly;
-+
+-static u32 *ath11k_hal_srng_dst_peek_with_dma(struct ath11k_base *ab,
+-					      struct hal_srng *srng, dma_addr_t *paddr)
 +/*
-+ * The receive engine hashes the 5-tuple of a TCP or UDP frame whose IP and L4
-+ * headers it parsed. mac80211's queue selection and the queueing disciplines
-+ * would otherwise dissect the frame again for the same hash.
++ * Hands the CPU the entries of a cached destination ring from word @from up
++ * to word @to, which the head pointer the caller just read shows the device
++ * has written. Every entry the ring hands out passes through here once, after
++ * the head pointer that exposed it was read, so a line of the ring that the
++ * CPU loaded before, by a prefetch or speculatively, is discarded before it is
++ * read. The range is clamped to the ring, whatever the head pointer holds.
 + */
-+static void ath11k_dp_rx_h_hash(struct ath11k *ar, struct sk_buff *msdu)
-+{
-+	const struct ath11k_hw_ops *ops = ar->ab->hw_params.hw_ops;
-+	struct ath11k_skb_rxcb *rxcb = ATH11K_SKB_RXCB(msdu);
-+	u32 info2, hash;
-+
-+	/*
-+	 * mac80211 splits a raw A-MSDU into subframes that keep the hash of
-+	 * the skb, and the descriptor describes only the first of them.
-+	 */
-+	if (ath11k_dp_rx_h_is_raw_amsdu(ar->ab, msdu))
-+		return;
-+
-+	info2 = ops->rx_desc_get_msdu_start_info2(rxcb->rx_desc);
-+	if (!(info2 & (RX_MSDU_START_INFO2_TCP | RX_MSDU_START_INFO2_UDP)) ||
-+	    (info2 & RX_MSDU_START_INFO2_IP_FRAG) ||
-+	    !(info2 & RX_MSDU_START_INFO2_IP_FIXED_HDR_VALID) ||
-+	    !(info2 & RX_MSDU_START_INFO2_IP_TCP_UDP_HDR_VALID))
-+		return;
-+
-+	hash = ops->rx_desc_get_flow_id_toeplitz(rxcb->rx_desc);
-+	if (!hash)
-+		return;
-+
-+	/*
-+	 * Make the hash differ per boot, so that a station cannot aim
-+	 * collisions at the queues of the others.
-+	 */
-+	net_get_random_once(&ath11k_rx_hash_seed, sizeof(ath11k_rx_hash_seed));
-+	skb_set_hash(msdu, jhash_1word(hash, ath11k_rx_hash_seed),
-+		     PKT_HASH_TYPE_L4);
-+}
-+
- int ath11k_dp_rx_crypto_mic_len(struct ath11k *ar, enum hal_encrypt_type enctype)
++static void ath11k_hal_srng_dst_sync(struct ath11k_base *ab,
++				     struct hal_srng *srng, u32 from, u32 to)
  {
- 	switch (enctype) {
-@@ -2588,6 +2630,7 @@ static int ath11k_dp_rx_h_mpdu(struct ath11k *ar,
+-	lockdep_assert_held(&srng->lock);
++	u32 size = srng->ring_size;
+ 
+-	if (srng->u.dst_ring.tp != srng->u.dst_ring.cached_hp) {
+-		*paddr = srng->ring_base_paddr +
+-			  sizeof(*srng->ring_base_vaddr) * srng->u.dst_ring.tp;
+-		return srng->ring_base_vaddr + srng->u.dst_ring.tp;
+-	}
++	if (!(srng->flags & HAL_SRNG_FLAGS_CACHED) || from >= size)
++		return;
+ 
+-	return NULL;
++	to = min(to, size);
++	if (to < from) {
++		dma_sync_single_for_cpu(ab->dev, srng->ring_base_paddr +
++					from * sizeof(u32),
++					(size - from) * sizeof(u32),
++					DMA_FROM_DEVICE);
++		from = 0;
++	}
++	if (to > from)
++		dma_sync_single_for_cpu(ab->dev, srng->ring_base_paddr +
++					from * sizeof(u32),
++					(to - from) * sizeof(u32),
++					DMA_FROM_DEVICE);
+ }
+ 
+-static void ath11k_hal_srng_prefetch_desc(struct ath11k_base *ab,
+-					  struct hal_srng *srng)
++/*
++ * Starts the load of the entries @lines cache lines past word @tp of a cached
++ * ring. A line past the head pointer is discarded again by
++ * ath11k_hal_srng_dst_sync() before its entries are read.
++ */
++static void ath11k_hal_srng_dst_prefetch(struct hal_srng *srng, u32 tp,
++					 u32 lines)
+ {
+-	dma_addr_t desc_paddr;
+-	u32 *desc;
++	u32 ahead = tp + lines * L1_CACHE_BYTES / sizeof(u32);
+ 
+-	/* prefetch only if desc is available */
+-	desc = ath11k_hal_srng_dst_peek_with_dma(ab, srng, &desc_paddr);
+-	if (likely(desc)) {
+-		dma_sync_single_for_cpu(ab->dev, desc_paddr,
+-					(srng->entry_size * sizeof(u32)),
+-					DMA_FROM_DEVICE);
+-		prefetch(desc);
+-	}
++	if (!(srng->flags & HAL_SRNG_FLAGS_CACHED))
++		return;
++
++	if (ahead >= srng->ring_size)
++		ahead -= srng->ring_size;
++	if (ahead < srng->ring_size)
++		prefetch(srng->ring_base_vaddr + ahead);
+ }
+ 
+ u32 *ath11k_hal_srng_dst_get_next_entry(struct ath11k_base *ab,
+@@ -675,9 +695,7 @@ u32 *ath11k_hal_srng_dst_get_next_entry(struct ath11k_base *ab,
+ 	if (srng->u.dst_ring.tp == srng->ring_size)
+ 		srng->u.dst_ring.tp = 0;
+ 
+-	/* Try to prefetch the next descriptor in the ring */
+-	if (srng->flags & HAL_SRNG_FLAGS_CACHED)
+-		ath11k_hal_srng_prefetch_desc(ab, srng);
++	ath11k_hal_srng_dst_prefetch(srng, srng->u.dst_ring.tp, 2);
+ 
+ 	return desc;
+ }
+@@ -692,8 +710,15 @@ int ath11k_hal_srng_dst_num_free(struct ath11k_base *ab, struct hal_srng *srng,
+ 	tp = srng->u.dst_ring.tp;
+ 
+ 	if (sync_hw_ptr) {
+-		hp = *srng->u.dst_ring.hp_addr;
+-		srng->u.dst_ring.cached_hp = hp;
++		hp = READ_ONCE(*srng->u.dst_ring.hp_addr);
++		if (hp != srng->u.dst_ring.cached_hp) {
++			u32 old = srng->u.dst_ring.cached_hp;
++
++			srng->u.dst_ring.cached_hp = hp;
++			/* the entries are read after the head pointer */
++			dma_rmb();
++			ath11k_hal_srng_dst_sync(ab, srng, old, hp);
++		}
+ 	} else {
+ 		hp = srng->u.dst_ring.cached_hp;
  	}
+@@ -835,16 +860,19 @@ void ath11k_hal_srng_access_begin(struct ath11k_base *ab, struct hal_srng *srng)
+ 		hp = READ_ONCE(*srng->u.dst_ring.hp_addr);
  
- 	ath11k_dp_rx_h_csum_offload(ar, msdu);
-+	ath11k_dp_rx_h_hash(ar, msdu);
- 	ret = ath11k_dp_rx_h_undecap(ar, msdu, rx_desc,
- 				     enctype, rx_status, is_decrypted);
- 	if (ret)
-diff --git a/drivers/net/wireless/ath/ath11k/hw.c b/drivers/net/wireless/ath/ath11k/hw.c
-index 096366b85849e..40a9fae52e841 100644
---- a/drivers/net/wireless/ath/ath11k/hw.c
-+++ b/drivers/net/wireless/ath/ath11k/hw.c
-@@ -283,6 +283,11 @@ static u8 ath11k_hw_ipq8074_rx_desc_get_mesh_ctl(struct hal_rx_desc *desc)
- 			 __le32_to_cpu(desc->u.ipq8074.msdu_start.info2));
+ 		if (hp != srng->u.dst_ring.cached_hp) {
++			u32 old = srng->u.dst_ring.cached_hp;
++
+ 			srng->u.dst_ring.cached_hp = hp;
+ 			/* Make sure descriptor is read after the head
+ 			 * pointer.
+ 			 */
+ 			dma_rmb();
++			ath11k_hal_srng_dst_sync(ab, srng, old, hp);
+ 		}
+ 
+-		/* Try to prefetch the next descriptor in the ring */
+-		if (srng->flags & HAL_SRNG_FLAGS_CACHED)
+-			ath11k_hal_srng_prefetch_desc(ab, srng);
++		ath11k_hal_srng_dst_prefetch(srng, srng->u.dst_ring.tp, 0);
++		ath11k_hal_srng_dst_prefetch(srng, srng->u.dst_ring.tp, 1);
++		ath11k_hal_srng_dst_prefetch(srng, srng->u.dst_ring.tp, 2);
+ 	}
  }
  
-+static u32 ath11k_hw_ipq8074_rx_desc_get_flow_id_toeplitz(struct hal_rx_desc *desc)
-+{
-+	return __le32_to_cpu(desc->u.ipq8074.msdu_start.flow_id_toeplitz);
-+}
-+
- static bool ath11k_hw_ipq8074_rx_desc_get_ldpc_support(struct hal_rx_desc *desc)
- {
- 	return FIELD_GET(RX_MSDU_START_INFO2_LDPC,
-@@ -465,6 +470,11 @@ static u8 ath11k_hw_qcn9074_rx_desc_get_mesh_ctl(struct hal_rx_desc *desc)
- 			 __le32_to_cpu(desc->u.qcn9074.msdu_start.info2));
- }
- 
-+static u32 ath11k_hw_qcn9074_rx_desc_get_flow_id_toeplitz(struct hal_rx_desc *desc)
-+{
-+	return __le32_to_cpu(desc->u.qcn9074.msdu_start.flow_id_toeplitz);
-+}
-+
- static bool ath11k_hw_qcn9074_rx_desc_get_ldpc_support(struct hal_rx_desc *desc)
- {
- 	return FIELD_GET(RX_MSDU_START_INFO2_LDPC,
-@@ -647,6 +657,11 @@ static u8 ath11k_hw_wcn6855_rx_desc_get_mesh_ctl(struct hal_rx_desc *desc)
- 			 __le32_to_cpu(desc->u.wcn6855.msdu_start.info2));
- }
- 
-+static u32 ath11k_hw_wcn6855_rx_desc_get_flow_id_toeplitz(struct hal_rx_desc *desc)
-+{
-+	return __le32_to_cpu(desc->u.wcn6855.msdu_start.flow_id_toeplitz);
-+}
-+
- static bool ath11k_hw_wcn6855_rx_desc_get_mpdu_seq_ctl_vld(struct hal_rx_desc *desc)
- {
- 	return !!FIELD_GET(RX_MPDU_START_INFO1_MPDU_SEQ_CTRL_VALID,
-@@ -930,6 +945,7 @@ const struct ath11k_hw_ops ipq8074_ops = {
- 	.rx_desc_get_decap_type = ath11k_hw_ipq8074_rx_desc_get_decap_type,
- 	.rx_desc_get_mesh_ctl = ath11k_hw_ipq8074_rx_desc_get_mesh_ctl,
- 	.rx_desc_get_msdu_start_info2 = ath11k_hw_ipq8074_rx_desc_get_msdu_start_info2,
-+	.rx_desc_get_flow_id_toeplitz = ath11k_hw_ipq8074_rx_desc_get_flow_id_toeplitz,
- 	.rx_desc_get_ldpc_support = ath11k_hw_ipq8074_rx_desc_get_ldpc_support,
- 	.rx_desc_get_mpdu_seq_ctl_vld = ath11k_hw_ipq8074_rx_desc_get_mpdu_seq_ctl_vld,
- 	.rx_desc_get_mpdu_fc_valid = ath11k_hw_ipq8074_rx_desc_get_mpdu_fc_valid,
-@@ -971,6 +987,7 @@ const struct ath11k_hw_ops ipq6018_ops = {
- 	.rx_desc_get_decap_type = ath11k_hw_ipq8074_rx_desc_get_decap_type,
- 	.rx_desc_get_mesh_ctl = ath11k_hw_ipq8074_rx_desc_get_mesh_ctl,
- 	.rx_desc_get_msdu_start_info2 = ath11k_hw_ipq8074_rx_desc_get_msdu_start_info2,
-+	.rx_desc_get_flow_id_toeplitz = ath11k_hw_ipq8074_rx_desc_get_flow_id_toeplitz,
- 	.rx_desc_get_ldpc_support = ath11k_hw_ipq8074_rx_desc_get_ldpc_support,
- 	.rx_desc_get_mpdu_seq_ctl_vld = ath11k_hw_ipq8074_rx_desc_get_mpdu_seq_ctl_vld,
- 	.rx_desc_get_mpdu_fc_valid = ath11k_hw_ipq8074_rx_desc_get_mpdu_fc_valid,
-@@ -1012,6 +1029,7 @@ const struct ath11k_hw_ops qca6390_ops = {
- 	.rx_desc_get_decap_type = ath11k_hw_ipq8074_rx_desc_get_decap_type,
- 	.rx_desc_get_mesh_ctl = ath11k_hw_ipq8074_rx_desc_get_mesh_ctl,
- 	.rx_desc_get_msdu_start_info2 = ath11k_hw_ipq8074_rx_desc_get_msdu_start_info2,
-+	.rx_desc_get_flow_id_toeplitz = ath11k_hw_ipq8074_rx_desc_get_flow_id_toeplitz,
- 	.rx_desc_get_ldpc_support = ath11k_hw_ipq8074_rx_desc_get_ldpc_support,
- 	.rx_desc_get_mpdu_seq_ctl_vld = ath11k_hw_ipq8074_rx_desc_get_mpdu_seq_ctl_vld,
- 	.rx_desc_get_mpdu_fc_valid = ath11k_hw_ipq8074_rx_desc_get_mpdu_fc_valid,
-@@ -1053,6 +1071,7 @@ const struct ath11k_hw_ops qcn9074_ops = {
- 	.rx_desc_get_decap_type = ath11k_hw_qcn9074_rx_desc_get_decap_type,
- 	.rx_desc_get_mesh_ctl = ath11k_hw_qcn9074_rx_desc_get_mesh_ctl,
- 	.rx_desc_get_msdu_start_info2 = ath11k_hw_qcn9074_rx_desc_get_msdu_start_info2,
-+	.rx_desc_get_flow_id_toeplitz = ath11k_hw_qcn9074_rx_desc_get_flow_id_toeplitz,
- 	.rx_desc_get_ldpc_support = ath11k_hw_qcn9074_rx_desc_get_ldpc_support,
- 	.rx_desc_get_mpdu_seq_ctl_vld = ath11k_hw_qcn9074_rx_desc_get_mpdu_seq_ctl_vld,
- 	.rx_desc_get_mpdu_fc_valid = ath11k_hw_qcn9074_rx_desc_get_mpdu_fc_valid,
-@@ -1094,6 +1113,7 @@ const struct ath11k_hw_ops wcn6855_ops = {
- 	.rx_desc_get_decap_type = ath11k_hw_wcn6855_rx_desc_get_decap_type,
- 	.rx_desc_get_mesh_ctl = ath11k_hw_wcn6855_rx_desc_get_mesh_ctl,
- 	.rx_desc_get_msdu_start_info2 = ath11k_hw_wcn6855_rx_desc_get_msdu_start_info2,
-+	.rx_desc_get_flow_id_toeplitz = ath11k_hw_wcn6855_rx_desc_get_flow_id_toeplitz,
- 	.rx_desc_get_ldpc_support = ath11k_hw_wcn6855_rx_desc_get_ldpc_support,
- 	.rx_desc_get_mpdu_seq_ctl_vld = ath11k_hw_wcn6855_rx_desc_get_mpdu_seq_ctl_vld,
- 	.rx_desc_get_mpdu_fc_valid = ath11k_hw_wcn6855_rx_desc_get_mpdu_fc_valid,
-@@ -1135,6 +1155,7 @@ const struct ath11k_hw_ops wcn6750_ops = {
- 	.rx_desc_get_decap_type = ath11k_hw_qcn9074_rx_desc_get_decap_type,
- 	.rx_desc_get_mesh_ctl = ath11k_hw_qcn9074_rx_desc_get_mesh_ctl,
- 	.rx_desc_get_msdu_start_info2 = ath11k_hw_qcn9074_rx_desc_get_msdu_start_info2,
-+	.rx_desc_get_flow_id_toeplitz = ath11k_hw_qcn9074_rx_desc_get_flow_id_toeplitz,
- 	.rx_desc_get_ldpc_support = ath11k_hw_qcn9074_rx_desc_get_ldpc_support,
- 	.rx_desc_get_mpdu_seq_ctl_vld = ath11k_hw_qcn9074_rx_desc_get_mpdu_seq_ctl_vld,
- 	.rx_desc_get_mpdu_fc_valid = ath11k_hw_qcn9074_rx_desc_get_mpdu_fc_valid,
-@@ -1177,6 +1198,7 @@ const struct ath11k_hw_ops ipq5018_ops = {
- 	.rx_desc_get_decap_type = ath11k_hw_qcn9074_rx_desc_get_decap_type,
- 	.rx_desc_get_mesh_ctl = ath11k_hw_qcn9074_rx_desc_get_mesh_ctl,
- 	.rx_desc_get_msdu_start_info2 = ath11k_hw_qcn9074_rx_desc_get_msdu_start_info2,
-+	.rx_desc_get_flow_id_toeplitz = ath11k_hw_qcn9074_rx_desc_get_flow_id_toeplitz,
- 	.rx_desc_get_ldpc_support = ath11k_hw_qcn9074_rx_desc_get_ldpc_support,
- 	.rx_desc_get_mpdu_seq_ctl_vld = ath11k_hw_qcn9074_rx_desc_get_mpdu_seq_ctl_vld,
- 	.rx_desc_get_mpdu_fc_valid = ath11k_hw_qcn9074_rx_desc_get_mpdu_fc_valid,
-diff --git a/drivers/net/wireless/ath/ath11k/hw.h b/drivers/net/wireless/ath/ath11k/hw.h
-index 8725e119707b2..925785c9f6885 100644
---- a/drivers/net/wireless/ath/ath11k/hw.h
-+++ b/drivers/net/wireless/ath/ath11k/hw.h
-@@ -250,6 +250,7 @@ struct ath11k_hw_ops {
- 	u8 (*rx_desc_get_decap_type)(struct hal_rx_desc *desc);
- 	u8 (*rx_desc_get_mesh_ctl)(struct hal_rx_desc *desc);
- 	u32 (*rx_desc_get_msdu_start_info2)(struct hal_rx_desc *desc);
-+	u32 (*rx_desc_get_flow_id_toeplitz)(struct hal_rx_desc *desc);
- 	bool (*rx_desc_get_ldpc_support)(struct hal_rx_desc *desc);
- 	bool (*rx_desc_get_mpdu_seq_ctl_vld)(struct hal_rx_desc *desc);
- 	bool (*rx_desc_get_mpdu_fc_valid)(struct hal_rx_desc *desc);
 -- 
 2.53.0
 
