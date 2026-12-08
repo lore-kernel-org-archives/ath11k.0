@@ -2,64 +2,63 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42C40606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64AC5606A33F
 	for <ath11k@archiver.kernel.org>; Tue,  8 Dec 2026 15:55:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QxWk4cSY;
-	dkim=pass (1024-bit key) header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=ujoyJ8wJ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tlMV9RC7;
+	dkim=pass (1024-bit key) header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=2piLxcfQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=F9BY1FJ93j3T//x1HuPhfRSvKZxbzhDX8fYGcyMhXkE=; b=QxWk4cSYgGlgIw
-	KWT/4Kbo+Jen7nckSuAeNjjtgWOliw3Oli3X3AwfS2pVzG7y+6iQdJ1kHg6BLdBg0YPB41Eq4nRNJ
-	oc6xIRg1snYlU6L8rALoc6vN8NlMPluCqsFFoHvuZ67zTOPN1xa/dZ8/tNuteZavGI4WuxYfh4YAh
-	/5quBJzqTy7xvQPhYGFx6SOUoBOPMCRMfU6I1OTR00iHzl3/l89Rgxq0Xy2rcP5+e9pKsvE7Sloeo
-	rq6wZlpiuN8VHFClstAyNda1evEbT0NrednmUd8vkHuhF397P/ki/Y7UcPxigikAMG41dEX7esDCz
-	wIbBhE1gSxQCqvvoW/SA==;
+	List-Owner; bh=8/0BdzaiMiMXJpNJ1woRgw/zLDtdeSppCfaOm7T2NEo=; b=tlMV9RC7S7O9Je
+	1etOQScZFK+p4+Lc1PNFcSF8MgNIEf0Hc6XQk0HmU6SkHk7JjajbdpUtyP3qqJrFnCD3gHcrQiJKF
+	cd6jykiSEm+p5bqLdKSIemYIrFA5zrj/cIkX+LSuHU5VXAggjR7mOesl4YCIOKIGQahc3+3B7ASP/
+	Qgx2axofHk0S8cDPKwfFY/WVmvULrXwc0F7/jPRRL/+tnYa/PLlwBTaMgmQHqTh1zu3l8VXzR5spK
+	L6hcUCm97lpBJF3dlOr97dRo6F9UwboG3IxWMz4aFCX4wNRfMthhub8t0HCSZ3/2BCmYdbR5Z+BZI
+	agVeEqggbxTqssGpEIIQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaxXZ-00000009Vsm-40Xr;
-	Tue, 08 Dec 2026 15:55:41 +0000
-Received: from mail-m49198.qiye.163.com ([45.254.49.198])
+	id 1xaxXa-00000009VtI-0RKr;
+	Tue, 08 Dec 2026 15:55:42 +0000
+Received: from mail-m49197.qiye.163.com ([45.254.49.197])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaxXO-00000009Vkz-1XDK
+	id 1xaxXU-00000009Vkx-1e87
 	for ath11k@lists.infradead.org;
-	Tue, 08 Dec 2026 15:55:37 +0000
+	Tue, 08 Dec 2026 15:55:38 +0000
 Received: from localhost.localdomain (unknown [121.15.210.154])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 702ddf003;
-	Tue, 8 Dec 2026 23:55:22 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 702ddedce;
+	Tue, 8 Dec 2026 23:55:21 +0800 (GMT+08:00)
 From: Juntao Hu <hujt25@mail2.sysu.edu.cn>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: ath11k@lists.infradead.org,
 	linux-wireless@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Juntao Hu <hujt25@mail2.sysu.edu.cn>
-Subject: [PATCH 3/3] wifi: ath11k: validate wmi_mac_phy_caps and bounds in service ready ext
-Date: Tue,  8 Dec 2026 23:55:18 +0800
-Message-ID: <20261208155518.34544-4-hujt25@mail2.sysu.edu.cn>
+Subject: [PATCH 2/3] wifi: ath11k: validate ext_hal_reg_caps count against num_phy
+Date: Tue,  8 Dec 2026 23:55:17 +0800
+Message-ID: <20261208155518.34544-3-hujt25@mail2.sysu.edu.cn>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261208155518.34544-1-hujt25@mail2.sysu.edu.cn>
 References: <20261208155518.34544-1-hujt25@mail2.sysu.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2565ddebf03a1kunm1e5642b07760
+X-HM-Tid: 0aa2565ddb3f03a1kunm1e5642b0775b
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHUwaVkxDQ08dHUtCHUwdSlYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGEkYVh5NHk1PH0kfQkkYTFYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKSUpVSk5VSUpLVUpOT1lXWRYaDxIVHRRZQVlLVUtVS1VLWQ
 	Y+
 DKIM-Signature: a=rsa-sha256;
-	b=ujoyJ8wJwB/LTvDsx8cwVpTFnhY029XRpt+diqUwP2ZxyHkawQN6mrrkDwtbQavCgGO+f+B5EAQhIhzSZygkvGycBJutOToX36reMCJfXxEjkdQYy3Jjybsbb410MTaiVFNrMqFuRD7uqbE1GB0eGZR563CJRx6cyT14JsY45Eg=; s=default; c=relaxed/relaxed; d=mail2.sysu.edu.cn; v=1;
-	bh=F9BY1FJ93j3T//x1HuPhfRSvKZxbzhDX8fYGcyMhXkE=;
+	b=2piLxcfQbxYVfhv/fLv4FUujINnaPcZBNhSDuJHZc3N1KMg3GHxXewn/pRvbS6+EFQSpzDL/IUaUxGHNXzy8YN1IsDCtgAdk5gnAyKK8TC+YRzyWH4dNfwnnk9DNsGl7OOD0/2Dqa4GSn41jJJOlUAOTyLpocyb2FMdCD3zOjAM=; s=default; c=relaxed/relaxed; d=mail2.sysu.edu.cn; v=1;
+	bh=8/0BdzaiMiMXJpNJ1woRgw/zLDtdeSppCfaOm7T2NEo=;
 	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_075536_204498_CEBC1FEC 
-X-CRM114-Status: UNSURE (   9.83  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261208_075536_700587_7B130729 
+X-CRM114-Status: GOOD (  10.09  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: ath11k@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -79,95 +78,66 @@ X-Spam-Status: No, score=-19.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ath11k_wmi_tlv_svc_rdy_ext_parse() processes TLVs in arrival order. If
-WMI_TAG_SOC_HAL_REG_CAPABILITIES arrives before the
-WMI_TAG_MAC_PHY_CAPABILITIES array (or when that array is omitted),
-svc_rdy_ext->mac_phy_caps is still NULL when
-ath11k_pull_mac_phy_cap_svc_ready_ext() is invoked. Because
-ath11k_pull_mac_phy_cap_svc_ready_ext() does not check wmi_mac_phy_caps
-for NULL, it immediately dereferences mac_phy_caps->pdev_id and panics
-the kernel in softirq context.
+ath11k_wmi_tlv_ext_hal_reg_caps_parse() rejects arrays containing more
+than param.num_phy elements, but ath11k_wmi_tlv_ext_hal_reg_caps() never
+verifies that at least param.num_phy elements were actually present in
+the WMI_TAG_HAL_REG_CAPABILITIES_EXT array before iterating up to
+param.num_phy and indexing wmi_ext_reg_cap[i].
 
-In addition, ath11k_pull_mac_phy_cap_svc_ready_ext() iterated up to
-hw_caps->num_hw_modes without bounding by svc->n_hw_mode_caps, and
-indexed wmi_mac_phy_caps + phy_idx without checking phy_idx against
-svc->n_mac_phy_caps.
+A malformed WMI_SERVICE_READY_EXT_EVENTID event advertising a larger
+num_phy than the number of TLV elements present causes an out-of-bounds
+read past the skb buffer in ath11k_pull_reg_cap_svc_rdy_ext(). In
+addition, WMI_TAG_HAL_REG_CAPABILITIES_EXT has no minimum length check,
+and ath11k_pull_reg_cap_svc_rdy_ext() truncated the u32 loop index i to
+u8 phy_idx.
 
-Pass svc_rdy_ext directly (matching ath12k), check wmi_mac_phy_caps for
-NULL, bound hw_idx by min(hw_caps->num_hw_modes, svc->n_hw_mode_caps),
-and reject phy_idx >= svc->n_mac_phy_caps.
+Validate the element TLV length, reject mismatches between
+n_ext_hal_reg_caps and param.num_phy, and widen phy_idx to u32.
 
 Fixes: d5c65159f289 ("ath11k: driver for Qualcomm IEEE 802.11ax devices")
 Cc: stable@vger.kernel.org
 Signed-off-by: Juntao Hu <hujt25@mail2.sysu.edu.cn>
 ---
- drivers/net/wireless/ath/ath11k/wmi.c | 25 ++++++++++++-------------
- 1 file changed, 12 insertions(+), 13 deletions(-)
+ drivers/net/wireless/ath/ath11k/wmi.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/net/wireless/ath/ath11k/wmi.c b/drivers/net/wireless/ath/ath11k/wmi.c
-index 6695b3f..43f2cba 100644
+index 7259d81..6695b3f 100644
 --- a/drivers/net/wireless/ath/ath11k/wmi.c
 +++ b/drivers/net/wireless/ath/ath11k/wmi.c
-@@ -366,24 +366,26 @@ static int ath11k_pull_svc_ready_ext(struct ath11k_pdev_wmi *wmi_handle,
- 
- static int
- ath11k_pull_mac_phy_cap_svc_ready_ext(struct ath11k_pdev_wmi *wmi_handle,
--				      struct wmi_soc_mac_phy_hw_mode_caps *hw_caps,
--				      struct wmi_hw_mode_capabilities *wmi_hw_mode_caps,
--				      struct wmi_soc_hal_reg_capabilities *hal_reg_caps,
--				      struct wmi_mac_phy_capabilities *wmi_mac_phy_caps,
-+				      struct wmi_tlv_svc_rdy_ext_parse *svc,
- 				      u8 hw_mode_id, u8 phy_id,
- 				      struct ath11k_pdev *pdev)
+@@ -495,7 +495,7 @@ static int
+ ath11k_pull_reg_cap_svc_rdy_ext(struct ath11k_pdev_wmi *wmi_handle,
+ 				struct wmi_soc_hal_reg_capabilities *reg_caps,
+ 				struct wmi_hal_reg_capabilities_ext *wmi_ext_reg_cap,
+-				u8 phy_idx,
++				u32 phy_idx,
+ 				struct ath11k_hal_reg_capabilities_ext *param)
  {
-+	struct wmi_soc_mac_phy_hw_mode_caps *hw_caps = svc->hw_caps;
-+	struct wmi_hw_mode_capabilities *wmi_hw_mode_caps = svc->hw_mode_caps;
-+	struct wmi_soc_hal_reg_capabilities *hal_reg_caps = svc->soc_hal_reg_caps;
-+	struct wmi_mac_phy_capabilities *wmi_mac_phy_caps = svc->mac_phy_caps;
- 	struct wmi_mac_phy_capabilities *mac_phy_caps;
- 	struct ath11k_base *ab = wmi_handle->wmi_ab->ab;
- 	struct ath11k_band_cap *cap_band;
- 	struct ath11k_pdev_cap *pdev_cap = &pdev->cap;
--	u32 phy_map;
-+	u32 phy_map, num_hw_modes;
- 	u32 hw_idx, phy_idx = 0;
+ 	struct wmi_hal_reg_capabilities_ext *ext_reg_cap;
+@@ -4840,6 +4840,9 @@ static int ath11k_wmi_tlv_ext_hal_reg_caps_parse(struct ath11k_base *soc,
+ 	if (tag != WMI_TAG_HAL_REG_CAPABILITIES_EXT)
+ 		return -EPROTO;
  
--	if (!hw_caps || !wmi_hw_mode_caps || !hal_reg_caps)
-+	if (!hw_caps || !wmi_hw_mode_caps || !hal_reg_caps || !wmi_mac_phy_caps)
- 		return -EINVAL;
++	if (len < sizeof(struct wmi_hal_reg_capabilities_ext) - sizeof(u32))
++		return -EPROTO;
++
+ 	if (svc_rdy_ext->n_ext_hal_reg_caps >= svc_rdy_ext->param.num_phy)
+ 		return -ENOBUFS;
  
--	for (hw_idx = 0; hw_idx < hw_caps->num_hw_modes; hw_idx++) {
-+	num_hw_modes = min(hw_caps->num_hw_modes, svc->n_hw_mode_caps);
-+	for (hw_idx = 0; hw_idx < num_hw_modes; hw_idx++) {
- 		if (hw_mode_id == wmi_hw_mode_caps[hw_idx].hw_mode_id)
- 			break;
- 
-@@ -394,11 +396,11 @@ ath11k_pull_mac_phy_cap_svc_ready_ext(struct ath11k_pdev_wmi *wmi_handle,
- 		}
+@@ -4866,6 +4869,13 @@ static int ath11k_wmi_tlv_ext_hal_reg_caps(struct ath11k_base *soc,
+ 		return ret;
  	}
  
--	if (hw_idx == hw_caps->num_hw_modes)
-+	if (hw_idx == num_hw_modes)
- 		return -EINVAL;
- 
- 	phy_idx += phy_id;
--	if (phy_id >= hal_reg_caps->num_phy)
-+	if (phy_id >= hal_reg_caps->num_phy || phy_idx >= svc->n_mac_phy_caps)
- 		return -EINVAL;
- 
- 	mac_phy_caps = wmi_mac_phy_caps + phy_idx;
-@@ -4918,10 +4920,7 @@ static int ath11k_wmi_tlv_ext_soc_hal_reg_caps_parse(struct ath11k_base *soc,
- 
- 	while (phy_id_map && soc->num_radios < MAX_RADIOS) {
- 		ret = ath11k_pull_mac_phy_cap_svc_ready_ext(wmi_handle,
--							    svc_rdy_ext->hw_caps,
--							    svc_rdy_ext->hw_mode_caps,
--							    svc_rdy_ext->soc_hal_reg_caps,
--							    svc_rdy_ext->mac_phy_caps,
-+							    svc_rdy_ext,
- 							    hw_mode_id, soc->num_radios,
- 							    &soc->pdevs[pdev_index]);
- 		if (ret) {
++	if (svc_rdy_ext->n_ext_hal_reg_caps != svc_rdy_ext->param.num_phy) {
++		ath11k_warn(soc, "reg cap count mismatch: got %u, expected %u\n",
++			    svc_rdy_ext->n_ext_hal_reg_caps,
++			    svc_rdy_ext->param.num_phy);
++		return -EPROTO;
++	}
++
+ 	for (i = 0; i < svc_rdy_ext->param.num_phy; i++) {
+ 		ret = ath11k_pull_reg_cap_svc_rdy_ext(wmi_handle,
+ 						      svc_rdy_ext->soc_hal_reg_caps,
 -- 
 2.34.1
 
