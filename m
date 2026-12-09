@@ -2,108 +2,144 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C366B606A335
-	for <ath11k@archiver.kernel.org>; Wed,  9 Dec 2026 01:15:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB1DE606A336
+	for <ath11k@archiver.kernel.org>; Wed,  9 Dec 2026 01:58:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YLtYwT+V;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GV5KYqQ8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=foVU9HnD;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AW195ESP;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Nqj+Xd0Q
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=5ODhlsrpd+xOiYFo2nTOrG9TGtGcN6fVwaZMQ9BLFCQ=; b=YLtYwT+Vnt1YUftb/LkTvSEm7F
-	zcewEWKMWf1cp3SY5FcgpjNMCp4yKbJp4zooUNzfJLn06xt/A+eadPfN6+xpUycXMIrg886ukXaHj
-	ErknZ6Y6z/8dVQPMzpWly78EKK/ay1C121iOAnQJNJcupaaIwW4QmnjLAFbqT1nOnRfOLZgHJfJ6I
-	imt5xnyE3GXwKc3ACWuRSkHz6sB9dyXK52yuKQ7PITP78neKYrUI/wOqb7brBYjlwZLGw09N6Cctv
-	WrZ/iSh1Du5rgRRE1uX5Zhjmo3omzRu7v65ilDJkSsb82KEhYXQ5yobHiRzpA62GLoW6kxpJ2gyYP
-	9IUDxssw==;
+	bh=dYGNBh1kaQhbs0j6JUBYBOu7Qym009yPhiNNEKeu4O0=; b=foVU9HnDmGAbSsZWEPqiaC+ObG
+	oxYgDJz+GV2dgr6oSIII+P/FYFB98Jvap2/ObDHgKkLXJ2xemZTx1SeTh9ZGKzJG45z+DMzkuZaHh
+	vPL7OD3+Shuzqj4KjbYTxH/Ox7L4aZLSIaEgeWFYO/SsWDaBLVnHfWBm4qjYcN6/jFr/9h64/nxUh
+	EAzCMOumI2z+Gsh9nDr+Lp2XxreZGxpsWfh1Jq/OVviP4AiCPIbMFcgKtPASGsEDin3oCgr2tHVud
+	QU4N/c8pKpizH+OZxOpcoJEX7mJv8z51DzVrS+DS/Mq39FJ/3V2zlCtKlK/lfZA/1ofy2bEdy7GhY
+	qG9QtbUg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb6HJ-0000000AfHR-2JN7;
-	Wed, 09 Dec 2026 01:15:29 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xb6wZ-0000000AhWs-0Pwh;
+	Wed, 09 Dec 2026 01:58:07 +0000
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb6HH-0000000AfHI-39Je
+	id 1xb6wW-0000000AhWG-420M
 	for ath11k@lists.infradead.org;
-	Wed, 09 Dec 2026 01:15:27 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 936A1611C9;
-	Wed,  9 Dec 2026 01:15:26 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796778926;
-	b=Fb/VC1SSq1qImSNb+zNceyQhY5t9+ODfMRqKWNURs1ietnvRCG24Rl6BAacu+PMvPxuv
-	 7BVNI2ZbJRRhPVFZDvppaPdJOdx9wDUBj+gyR+L4PiPKv+F9ATIbMitBO0dfz35j3N6JN
-	 RvNvU82aeiWS/leglcXQhCaq89KQG8qeE2XUQGPTxkgcEBgwyH5xalFd0lVE2dBvXKQcw
-	 2eNoLMhkGIgntCduTvZyNOfDN98n89J5ZYMNGmHam1RElFZctYyYFmJaBbrNVTqL0fo0Y
-	 S+l3m56yEvJ7R7f4Nev/HnatGFiGGkqSWK5vA0dsoV55aFj30r8lT+xqsHwPOehdOlg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796778926;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=5ODhlsrpd+xOiYFo2nTOrG9TGtGcN6fVwaZMQ9BLFCQ=;
-	b=jTabQeH2WpLM228YSa8NrrYLHFcqmkIMz3V5ue9CHMGRV3VFdrMehVHp1gxgalKxW76G
-	 htMRqI2n4ZRZsHXz0+iBtx0lCOJUht8b/u1l/JwnTADLgAyDbr5y8+YIVbPZZvfsUpGzD
-	 rQSCtx3goMjGwyCOHCnvkSl/un8mLGfHJM78N9Aj99wdHiXoxPrcJVZD6VWSgXgAYu/A1
-	 FYMUZYNYFRq5h+scVATQgGJ65aukLc61MyIBBGkmNauZU07SdjxfGcXQJCUP6gSM5v2RK
-	 e1cIkH2lzrPK+EntLYvuBA0oDur972INU57WCv2EAdCF7tp2qlNDGl1dAW9FNjRaegQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 825651F00936;
-	Wed,  9 Dec 2026 01:15:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796778926;
-	bh=5ODhlsrpd+xOiYFo2nTOrG9TGtGcN6fVwaZMQ9BLFCQ=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=GV5KYqQ878MghHLey7iDRC6CoHap/s6VliwFAwsRnj5UsXoUSF12myXAUt4D/TMNm
-	 1ACCM1JtnQqo/7QP1TjUqP8j1XFU+87SdXWw6BycjRqdI31rhlGftmKfdy8iAYSl21
-	 cSPS4NUiMEI38ZIjDUklBOkEz1GnN4oTqUFrNhHJy+dal2FqQztBqalzo8IpTrPDvo
-	 e+LHfiuwJZ4iZ5Qborw2uJIlOEA5w6BzDuLYIyeBueuoC2phIma2I48q8BQoeMssep
-	 QkI24kPBXdnivXb1JuBljrddum7SEsSsrJJDNPVCMW6mtvq+kmAV0Kiqv/pwfiaGpv
-	 pVCwSCQpw2V0Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D869D51662;
-	Wed,  9 Dec 2026 01:15:24 +0000 (UTC)
-From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
-Date: Tue, 08 Dec 2026 19:15:24 -0600
-Subject: [PATCH ath-next] wifi: ath11k: set the country again after a
- firmware recovery
+	Wed, 09 Dec 2026 01:58:06 +0000
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8Kk7qk3325477
+	for <ath11k@lists.infradead.org>; Wed, 9 Dec 2026 01:58:03 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=dYGNBh1kaQhbs0j6JUBYBO
+	u7Qym009yPhiNNEKeu4O0=; b=AW195ESP7wnfVWUUUDQLIv9aKcRZakBJlMV+0s
+	APGQ/pm6f+jG9NgHqVd075s9OYcEr3+RSkJ94bu7Eb3hg/81FJ7JuEKsomszzZZp
+	aoEmJNr6D4ikYCdnVJ4ZsvFJRqUk9ALBi53DmGUSppm8OLFMzfBJSH3o5ITb8Jnf
+	CL9ca9K7sS3Pvtb4zMsELEseBbsSLxxaSM6ngu5Z7GmcT4MEHLv0JCk/A0mHzx+z
+	r0f64I5ldOXrOq4ZLm8ITYkZCFCIjS+xV7rP9JtcaoAZEv1nvJi13+eRd0G650Pg
+	Ii62KcYfTPw6L6TRUdv11NX1WBHd/iVzaL4gelEPwhvjT3CQ==
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jerfh15hn-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <ath11k@lists.infradead.org>; Wed, 09 Dec 2026 01:58:03 +0000 (GMT)
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f03aa5ff3bso5931845ad.1
+        for <ath11k@lists.infradead.org>; Tue, 08 Dec 2026 17:58:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796781482; x=1797386282; darn=lists.infradead.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=dYGNBh1kaQhbs0j6JUBYBOu7Qym009yPhiNNEKeu4O0=;
+        b=Nqj+Xd0QSscxWYkEIXCx5oTZRdfP/Hqn+xTaoNLIxND6awz0ViFoWfeqnRSlWtiJ8k
+         vfrZtn6iadWv54/r+eW6K0vBI0WO4PUHj5DuGmEzoFqX8fMPdZjXIWdLvMpReqyv8dKI
+         HB0+tpbUyloIGnsVM6gvXNelSNKMceEnnQg7Ybhb1/Q2HcS7cnprVnJ7QBLdWfYmafZu
+         w7PhxCYbaU7N5n77yiuM3jyQZjuzpd+lA27FPrPLsqN0y8OD7RD6OE6IuIT0OxaglQvS
+         Aie7qEHhFQaEs+q0f/2MShgFFX1Xa0WDSGT7XJOVzQm8pX7jgaqpxr+IKeRIWjB1ooy3
+         shGQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796781482; x=1797386282;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=dYGNBh1kaQhbs0j6JUBYBOu7Qym009yPhiNNEKeu4O0=;
+        b=LY1T9JEQoxsohGktmV91toyRH2k53jR3sUZuaJaIEWy3nTBulk9JwEqZWoVOQU+/q5
+         UlcrXODfinhJ0i0kAnxJE11gvnNDKWBcgD02Ti2RIfvQEUjfJEfN3Qs8pSjbVfmM8loh
+         70FZYxyxlXhFP2cTSmnl074rv3fYUTlcUESAsH8Rw3YwTp8XK1U3YxwHF7zLfSdP4gA9
+         zidrO9md2XCRfrmUtfcCX2GOl8GnQzeRhG9M8p0AaBjmGXBhetxG9Pzrt2qCVB2inwKY
+         scLoPETsjDa4nz/fz+vXsR8P5ju/1cOTxdes36I9G5FaI33Z+8f7D240/K8l+tJyA/3H
+         wdwg==
+X-Forwarded-Encrypted: i=1; AL+hErFryIc5bYrh5xUmbdH4fD7NSiaiILKhIai5+dO9O7DDN+Svo+KBpj8/qrmDZtngNJFsey7u804=@lists.infradead.org
+X-Gm-Message-State: AB4q+uHG3GW5XGUy8FapL+5MTSaTkwDPLCqnXWojUTqTPiLD9E5dPP35
+	omNbgwLAMLieW2fuHmUioVlQVYR7DqyircSmTe6pqLmHgxXr0AOyZts5i/3aZ9URGEYS2Rjp+fI
+	awmPWz+U7NEYlEcU9/3yHFaui1TgRAu8nASUHKMc1C5fcqfGMtN6yzY/Axj92v3jar5N5W28d
+X-Gm-Gg: AZFdTZdXTe0Xvj9C1F+/FUZljYMcgptTcYcvIm3L4T2AJKJgg2ct5o7P4ZmV1h/wBMr
+	9VqEiiy5yPh2H5JbIi8sD2yjrdrSodNAKritqGr3HdaGbobZWyVoasua/2toRoqFD+ws004HkzW
+	+K7B7xo/pDmTD46wTlsAvhBs2/uLePO0N0/sR6ewFAhXJrn/IoDpVSoIoo144cHykJuZhJ9IzBz
+	6D5n4IVPBYSK4Qij0MhIVRvaSNJ/+VlEi4+SPIDHzlNMrzkcDKwTdMot4I7RxIpujzL3q+ZTmkg
+	MlMoEu/ZZgNjb77HI3z4gCmE/po3AHDXF+iIFvjRvWWjaBEeUyv2s/8LqgmIn8kObBoLICWo658
+	893gUQkO2PCcyAS5GEnCR5b3Ue3IVVp2sPWWF8w5RHj3yMHuwLn+CvKaOMPgPuvNvTARmCvQ6TE
+	neNNOaClxCZz7iQ8Fu7iNNOJBuaLss
+X-Received: by 2002:a17:902:f543:b0:2f0:313b:3fa0 with SMTP id d9443c01a7336-2f42c56e6e4mr13791125ad.45.1796781482432;
+        Tue, 08 Dec 2026 17:58:02 -0800 (PST)
+X-Received: by 2002:a17:902:f543:b0:2f0:313b:3fa0 with SMTP id d9443c01a7336-2f42c56e6e4mr13790825ad.45.1796781481798;
+        Tue, 08 Dec 2026 17:58:01 -0800 (PST)
+Received: from [127.0.1.1] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3c4e59sm5044035ad.30.2026.12.08.17.58.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 17:58:01 -0800 (PST)
+From: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
+Subject: [PATCH ath-next 0/3] wifi: ath11k: simplify regdomain handling
+Date: Wed, 09 Dec 2026 09:57:03 +0800
+Message-Id: <20261209-ath11k-sync-regd-v1-0-c453e7e7bda4@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-b4-ath11k-recovery-country-v1-1-3b7971706f24@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAKurGGsC/yWMQQqDMBBFryKz7kCSWpFepXSRxLGOhaRMoljEu
- xt19Xl83lshkTAleFYrCM2cOIYC+laBH2z4EHJXGIwyjTaqRVejzYPWXxTycSb5o49TyMeapq+
- de1h1V1ACP6GelzP+giJhoCXD+3rS5Eby+WjDtu0lpbZFiAAAAA==
-X-Change-ID: 20261208-b4-ath11k-recovery-country-c26f4bb5a030
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: Baochen Qiang <baochen.qiang@oss.qualcomm.com>, 
- Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>, 
- Jeff Johnson <jeff.johnson@oss.qualcomm.com>, 
- Julius Bairaktaris <julius@bairaktaris.de>, linux-wireless@vger.kernel.org, 
- ath11k@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Christopher Griffin <christophergriffin05@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796778924; l=6698;
- i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
- bh=hRR5sw59+pOwo3PYrquKa/8SReb2Ji+CIxsEnmfrpj4=;
- b=12qyx8gDwY5IELsn7sbWG7A6hltCWL54HnAAxPKcgLQx25Z3ADKqdWGs/ouREVGNiFb1sxeol
- t4zwwehnF5DAvfnS3gYfTaBYD9/J7npftJ3aUeoJwxhb9fFxNp8YPNM
-X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
- pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
-X-Endpoint-Received: by B4 Relay for
- christophergriffin05@gmail.com/20261024 with auth_id=1309
-X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAHC1GGsC/3XNwQ6CMAwG4FchOzvSdsLQk+9hPEy2waKAbkggh
+ Hd34cQBLk3+/O3XmQXjnQnsmszMm8EF17Ux4ClhZa3aynCnY2YElCNCzlVfI754mNqSe1NpDlb
+ nNssUoZAsnn28sW5cyTuL27w1Y88esald6Ds/rb8GXPtjdkAOHPD8tPoCJVm4dSGk3596l13Tp
+ HGs5kAbB/ccio4uVEGZNpJyfeCIjUNixxHRIYRCSpIEwu44y7L8ATeREKBRAQAA
+X-Change-ID: 20261106-ath11k-sync-regd-0fd6f55a2137
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: linux-wireless@vger.kernel.org, ath11k@lists.infradead.org,
+        Baochen Qiang <baochen.qiang@oss.qualcomm.com>
+X-Mailer: b4 0.14.3
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAwNiBTYWx0ZWRfX2rHD6kzUMA/Z
+ LM0+RCFMmcmCgZgF4OdxdVVmSOBlcU133bnIxLAxNux98uqTxinKjej+RzSRpvFqL+SOy9XYRZi
+ W+pXoGCb9Rirngr6OHnurjuj2fHVftz50AX6yngCKEKWCbVAmuHitr2FLkgijVqMRIQx8cfWDzq
+ Bb+IiLuOBaFozH8Q/Pv0zjpifb8AR6Tqlfup/SKR9zMyhO+068uxe5fcOH5ubGQpwan9R+j8J9V
+ EAMkbq73HoeutaXnfdSEE0/oLG/fV5dlxOhMBk5rt+/oqVxcX+hhWMMKzFDNZ6ACtTnT33qpESk
+ qWAEB1LWUEj0tg21Id3NcSqs/g/1QQCVND4mg+9kurR8gYOck8gEmpQI6HweFjipd0NhNir0vBA
+ lkZ4onocUvrtMk7MM37kPvmLkIkGrUjSdiuc7endw54kdnL/TVJVpJOvf5U689FKSrJbvo5poNc
+ RKlo8TUCmgvTBjYnM1Q==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAwNiBTYWx0ZWRfX7rGiHSeeP2QN
+ eJYEMr342g+2eVIdpwhlO69HWjfJNKHlbI0EjM6D7cnYRF0Z4Si3eiWVvWBaw3bVQixvhIR3e6t
+ 31hH8t3T8NQUDRpsGB86APCuVLOgo6E=
+X-Proofpoint-GUID: eCCOptr1nS95x8eHlhlMAkGt-gFk4LIn
+X-Proofpoint-ORIG-GUID: eCCOptr1nS95x8eHlhlMAkGt-gFk4LIn
+X-Authority-Analysis: v=2.4 cv=Wv++otfv c=1 sm=1 tr=0 ts=6b18b5ab cx=c_pps
+ a=IZJwPbhc+fLeJZngyXXI0A==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=EUspDBNiAAAA:8 a=Ej40-m-7ightmxzfwnUA:9 a=QEXdDO2ut3YA:10
+ a=uG9DUKGECoFWVXl0Dc02:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-08_04,2026-12-08_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 bulkscore=0 spamscore=0 clxscore=1015 impostorscore=0
+ adultscore=0 malwarescore=0 lowpriorityscore=0 priorityscore=1501
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612090006
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261208_175805_126401_367A5F44 
+X-CRM114-Status: GOOD (  10.32  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: ath11k@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,166 +149,52 @@ List-Post: <mailto:ath11k@lists.infradead.org>
 List-Help: <mailto:ath11k-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/ath11k>,
  <mailto:ath11k-request@lists.infradead.org?subject=subscribe>
-Reply-To: christophergriffin05@gmail.com
 Sender: "ath11k" <ath11k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Christopher Griffin <christophergriffin05@gmail.com>
+When firmware reports new regulatory rules, ath11k hands the regd to
+cfg80211 asynchronously, and then needs a reg notifier callback and a
+dedicated worker before the matching channel list reaches firmware. This
+was needed because regulatory_set_wiphy_regd_sync() used to require
+RTNL. Since commit 8ccf97e5f67b ("wifi: cfg80211: regulatory: stop using
+RTNL") it only needs the wiphy lock, so ath11k can do the whole update
+synchronously.
 
-After a firmware crash the firmware starts in its default country. For
-devices with current_cc_support the country that was set before the
-crash is kept in ar->alpha2, and ath11k_mac_op_reconfig_complete() sets
-it again, since commit b2beae327e03 ("ath11k: store and send country
-code to firmware after recovery"). The other devices, the IPQ8074,
-IPQ6018, IPQ5018 and QCN9074 access point chips, set a country with
-WMI_INIT_COUNTRY_CMDID and keep nothing, so after a recovery their
-firmware runs with the default country.
+Patches 1 and 2 are preparation with no functional change: they move
+parts of ath11k_regd_update() and ath11k_reg_update_chan_list() into
+helpers, and rename ath11k_regd_update() to ath11k_reg_set_regd().
 
-User space does not see it. Since commit 69a0fcf8a9f2 ("ath11k: Avoid
-reg rules update during firmware recovery") the regulatory events of a
-recovery are dropped, so the wiphy keeps the regd of the country that
-was set, and a second request for that country ends at "Country is
-already set" in ath11k_reg_notifier() and sends nothing.
-
-Keep the country for both commands, and send it again in
-ath11k_mac_op_reconfig_complete() with the command that set it.
-
-Seen on an AP with an IPQ8074 whose firmware starts in US and was set
-to DE, with a debug print of the country in each regulatory event.
-After a forced firmware crash the firmware reports US and the FCC DFS
-region for both of its pdevs and nothing follows, while "iw reg get"
-shows DE for both phys. With the change the firmware reports US and
-then, when mac80211 has restarted the radio, DE and the ETSI DFS
-region for each pdev, and "iw event" shows each phy set to DE by a
-driver request.
-
-The current_cc_support path is not changed.
-
-The change and this message were written with Claude, an AI coding
-assistant.
-
-Tested-on: IPQ8074 hw2.0 AHB WLAN.HK.2.9.0.1-02146-QCAHKSWPL_SILICONZ-1
-
-Fixes: d5c65159f289 ("ath11k: driver for Qualcomm IEEE 802.11ax devices")
-Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
----
-Found by reading the code after the same gap showed up in ath12k, then
-checked on an access point with an IPQ8074 (2.4 GHz and 5 GHz) running
-OpenWrt with Linux 6.18 and ath11k from backports 7.2, where the same
-change runs. On ath-next it is compile-tested only (x86_64, W=1).
-
-Tests there, APs up on both bands, the firmware crashed with
-"echo assert > simulate_fw_crash", and one ath11k_info() line added to
-ath11k_reg_handle_chan_list() that prints the pdev, the country, the
-DFS region and the recovery flag of each regulatory event:
-
-- unchanged driver, country CA and, in a second run, DE: after the
-  crash one event per pdev with US, DFS region 1, flagged as recovery
-  and dropped. No further event. "iw reg get" still shows the country
-  that was set for both phys, and both APs are back.
-- with the patch, country DE, two crashes in a row: the same two US
-  events, then 0.4 s to 0.6 s later one event per pdev with DE, DFS
-  region 2, not flagged. "iw event" shows "set to DE by a driver
-  request" once for each phy. Both APs are back and a station joins
-  again.
-
-The Tested-on line is the IPQ8074. QCN9074, IPQ6018 and IPQ5018 take
-the same path in the driver.
-
-One thing about the test setup. On this AP a forced crash did not
-always recover while the daemons on it poll the radios (survey and
-station statistics requests are refused all through the restart). Of
-5 such runs 3 ended in a kernel oops: two after the restarted firmware
-had crashed a second time and the recovery had failed on the WMI ready
-timeout (one trace: ath11k_core_restart() -> ath11k_dp_pdev_free() ->
-ath11k_dp_rx_pdev_free()), one 90 ms after the firmware was up again.
-That last one was the unchanged driver, and in the first two the
-recovery never reached reconfig_complete, so it is not this patch. It
-looks like what Julius Bairaktaris's series "wifi: ath11k: firmware
-crash recovery fixes" [1] takes care of. The runs with the patch
-listed above were done with the polling processes stopped for the
-time of the recovery. I plan to test that series on this board.
-
-Not touched:
-
-- A crash while no interface is up. mac80211 does not call
-  reconfig_complete then, and the firmware stays in its default country
-  until the country is set again.
-- Between the restart of the interfaces and the regulatory event of the
-  country sent again, the firmware runs with its default country.
-  Sending the country before mac80211 restarts the interfaces would
-  close that window; this patch keeps the place that b2beae327e03
-  chose.
-- The current_cc_support path: no such device here.
-
-ath12k has the same gap in its init-country path; a patch for it goes
-out separately.
-
-[1] https://lore.kernel.org/r/20261121230731.1206043-1-julius@bairaktaris.de
----
- drivers/net/wireless/ath/ath11k/mac.c | 14 +++++++++++---
- drivers/net/wireless/ath/ath11k/reg.c |  4 +++-
- 2 files changed, 14 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/net/wireless/ath/ath11k/mac.c b/drivers/net/wireless/ath/ath11k/mac.c
-index 04acd526a3ab9..3275e132fa6ec 100644
---- a/drivers/net/wireless/ath/ath11k/mac.c
-+++ b/drivers/net/wireless/ath/ath11k/mac.c
-@@ -9276,9 +9276,17 @@ ath11k_mac_op_reconfig_complete(struct ieee80211_hw *hw,
- 		ar->state = ATH11K_STATE_ON;
- 		ieee80211_wake_queues(ar->hw);
- 
--		if (ar->ab->hw_params.current_cc_support &&
--		    ar->alpha2[0] != 0 && ar->alpha2[1] != 0)
--			ath11k_reg_set_cc(ar);
-+		if (ar->alpha2[0] != 0 && ar->alpha2[1] != 0) {
-+			if (ar->ab->hw_params.current_cc_support) {
-+				ath11k_reg_set_cc(ar);
-+			} else {
-+				struct wmi_init_country_params param = {};
-+
-+				param.flags = ALPHA_IS_SET;
-+				memcpy(&param.cc_info.alpha2, ar->alpha2, 2);
-+				ath11k_wmi_send_init_country_cmd(ar, param);
-+			}
-+		}
- 
- 		if (ab->is_reset) {
- 			recovery_count = atomic_inc_return(&ab->recovery_count);
-diff --git a/drivers/net/wireless/ath/ath11k/reg.c b/drivers/net/wireless/ath/ath11k/reg.c
-index 1030e119fd903..125b5cbcf74a3 100644
---- a/drivers/net/wireless/ath/ath11k/reg.c
-+++ b/drivers/net/wireless/ath/ath11k/reg.c
-@@ -92,12 +92,14 @@ ath11k_reg_notifier(struct wiphy *wiphy, struct regulatory_request *request)
- 		return;
- 	}
- 
-+	/* Kept to send it again after a firmware recovery */
-+	memcpy(&ar->alpha2, request->alpha2, 2);
-+
- 	/* Set the country code to the firmware and will receive
- 	 * the WMI_REG_CHAN_LIST_CC EVENT for updating the
- 	 * reg info
- 	 */
- 	if (ar->ab->hw_params.current_cc_support) {
--		memcpy(&ar->alpha2, request->alpha2, 2);
- 		ret = ath11k_reg_set_cc(ar);
- 		if (ret)
- 			ath11k_warn(ar->ab,
+Patch 3 applies the regd with regulatory_set_wiphy_regd_sync() and sends
+the channel list from ath11k_reg_set_regd() under the wiphy lock. This
+removes ath11k::channel_update_work, the NL80211_REGDOM_SET_BY_DRIVER
+branch of ath11k_reg_notifier() and WIPHY_FLAG_NOTIFY_REGDOM_BY_DRIVER.
 
 ---
-base-commit: 3a63af4482e09a10b0084e6b0d974f3767247e61
-change-id: 20261208-b4-ath11k-recovery-country-c26f4bb5a030
+Baochen Qiang (3):
+      wifi: ath11k: factor out choosing and copying the regd to apply
+      wifi: ath11k: factor out filling one channel of the scan channel list
+      wifi: ath11k: apply regd synchronously and send channel list directly
+
+ drivers/net/wireless/ath/ath11k/core.c |   2 -
+ drivers/net/wireless/ath/ath11k/core.h |   5 +-
+ drivers/net/wireless/ath/ath11k/mac.c  |  19 +--
+ drivers/net/wireless/ath/ath11k/reg.c  | 270 ++++++++++++++-------------------
+ drivers/net/wireless/ath/ath11k/reg.h  |   5 +-
+ drivers/net/wireless/ath/ath11k/wmi.h  |   1 -
+ drivers/net/wireless/ath/ath12k/reg.c  |   1 -
+ 7 files changed, 120 insertions(+), 183 deletions(-)
+---
+base-commit: d469021d192736fa1898371a10a24897e30ba361
+change-id: 20261106-ath11k-sync-regd-0fd6f55a2137
 
 Best regards,
---  
-Christopher Griffin <christophergriffin05@gmail.com>
-
+-- 
+Baochen Qiang <baochen.qiang@oss.qualcomm.com>
 
 
