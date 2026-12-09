@@ -2,89 +2,110 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE5F9606A31D
-	for <ath11k@archiver.kernel.org>; Wed,  9 Dec 2026 13:29:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFC37606A32D
+	for <ath11k@archiver.kernel.org>; Wed,  9 Dec 2026 17:19:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UWj0YZgK;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=af+M2eYf
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=303XS27d;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oMPVGmv1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Subject:References:In-Reply-To:Message-Id:Cc:To:From:Date:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=oAWj/gp03uM7AIOxrGMoBQL9LISRLheHniZnxUThsYk=; b=UWj0YZgKFprqHJ
-	InH3G2j1tKLsXu6eq1PNPR4dzNTJcvVq2QoDBDWPgdAYq2Q6Kr4c0/oGX8nqXf/eFqy+amCQF3FUN
-	Y/L18tmJwCnMWf6LzVmu+8860A9O/7rbY7tGPcb0WdHqmfc3cWLC8JGP+OfAWZRJVZbt//tex48Hw
-	0m5t/WoXwE/6pukhU7meohzc1KBJdb7I6X7UXObq+h5ADsGwl7Jt+Zl2n9H74DWerCE6i2KOgaQll
-	1LrrzO2nadHGZdQpm5PFaXNzqpA+YTYhjvc35x2iabPaGbga2/NCVEKkUDy3wIlWDx0io5zSb0hmM
-	f1VHV19cAUVaoX2A5Nmw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
+	Message-ID:Date:From:MIME-Version:Reply-To:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=97Q8Zl+Y32ZHu2geqNvDzoY8Ixiaq0J/dCnlsBiaaCQ=; b=303XS27dMpZRR8MtyrHzrKVCtl
+	8qbPGQCfUTolPnzhv1kuYxY9CFqmAQLqb+6XdAdXjRm23/YHKlHiOW4UhX5nCef5tPGwnGwg86ZzC
+	8LQ2AdGKb9qV6IWLKyk+BItpmm5fq7AgQrsVBl8OWYRczEgvgI6flXXCRFDVyg4USjgs7mXGYwP7b
+	qMTsGVg7T0LoWbD6U50Lv3hS5vrFL0vDxvv+uo5veMIa6A2x+CdwCukPN87CGOsO7XNYOLZe3qUUo
+	f2b44fz+lQGhhEh2AmYiKagP//Hs4Gqmcc/4KKvCkhCtCl6xWZN/2hojE2DxxRtAN6Ff5AaakeKL7
+	y9UnEl6g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbHk7-0000000C7xf-28JN;
-	Wed, 09 Dec 2026 13:29:59 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xbLJn-0000000CoxZ-3lOa;
+	Wed, 09 Dec 2026 17:19:03 +0000
+Received: from mail-ua1-x92a.google.com ([2607:f8b0:4864:20::92a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbHk6-0000000C7xB-2qB5
+	id 1xbLJk-0000000CowR-2uWE
 	for ath11k@lists.infradead.org;
-	Wed, 09 Dec 2026 13:29:58 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id C7EE561C7A
-	for <ath11k@lists.infradead.org>; Wed,  9 Dec 2026 13:29:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B6B61F00A11;
-	Wed,  9 Dec 2026 13:29:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796822997;
-	bh=oAWj/gp03uM7AIOxrGMoBQL9LISRLheHniZnxUThsYk=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=af+M2eYfue5bWrJagBASMBbB5A6eh8qp7GaeCUQJWoRGw6ZDXLi0eEDQlwTUGJ6z/
-	 9HJ7iJJOxVeo3jbOS3/y737HhZwbx1nTkQoYUG+wiWKpG3fIyCaNNCUc1DLIT9S3pm
-	 MyUMwJ4yAmzE7bADHtotuGhhJvPOaqr6xZLP+j9Xe90hgq1aQkTTGXXRMWvqcmUTjr
-	 7JiVTh8DX8WOWqMJOZJoKdf38JbP8pW13JCHCJ1NfJK5Qy06mheA4R3QQ0QT56/UPm
-	 NXQjfxXBedcxwTmRFUXeMYBMu8z7115BFAGB7Ul+ySmXaC6Qk1NbV2d28EhMaR1VN3
-	 iS1EUR5HBuK3Q==
-Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 60114198003A;
-	Wed,  9 Dec 2026 08:29:55 -0500 (EST)
-Received: from ams-imap-19 ([10.64.2.39])
-  by ams-compute-01.internal (MEProxy); Wed, 09 Dec 2026 08:29:55 -0500
-X-ME-Sender: <xms:0VcZa3oDRyYYL_00J0N8H4ujWukqrcOq7IwqDyhgfkDJqGLi-Nl2KA>
-    <xme:0VcZa8fqYvWdkS1uhVhgMVnaEqCasmpu4-5vLNBMEJYVbks-_6s5jzy0p-rETDyi9
-    bO4L2iXBx-ezeyG5NpzEF11rjIGbQTxvsYcbcujuNGyvNHSFN-i6fMp>
-X-ME-Proxy-Cause: dmFkZTEvdUzeQ5JO6qCpikIrxybzZdvQ2G7ER9aQxNBlL/3b2+0JLwTNeIlmkpw3t4cTDP
-    9uGkSxz6ZHSUFMPTqduKnU634j5o+knlSWCHcuQP/SWII5Yrmqz1DKBIaIe7j/0FkbSVeO
-    FZKalb2QO0an/YXUBti4WoP9eyMeWCjI8QbvWnu6NSAuMD8WBp/YIJ6C9J9bRb79O9k6mL
-    v/OplAy/YJjlFJC1wXQ/6+DdCgKlCXT5kG8dZ+MXrbeQhtRqa/3EjHRbocLD0aDpQzWqyk
-    SS+ClveT1kkhUhNQa5XJTFLeGhtATXY7lGRjByOBXKlQdSG+wBaYF1b1bVGNTo0JhLStde
-    KGVqrsvCHQXKE77WAgSWwbzXuJYf8vxFEA9G2wfQZCfciSr7wYzxPo0WGFwIKr7KYd+3aZ
-    LkLcMKavMuuz+Qi0P0Ey7rSh/OWQ7PK2fXvu9KKf1mnVtqfWlHMs7nzojz4wczUoc5X+w+
-    YzeXcN3Jp3WG723y1avFY+ghK8Pvg0/M7y8OeXI7Pn+Zw8gq1Fry9WJGJEK+QaKNnXn1h1
-    kEU0EFgNqM8ho2unr/vZSu/v4y4elCKAbWx7Z/8egZguYtc6aYNOTfbYNA4ZQ4Ryrugmkf
-    IBTV09j0M+kUMDMHq79UdzSnCnK7S5goOn+DiHWYZkPUCYhqPWEpf35Raq+w
-X-ME-Proxy: <xmx:01cZawQEmiGC5umFNC5GmQM-dP3VJK_GUvA5fcyaRMjjpzD2XOYgZg>
-    <xmx:01cZa5ObdSilz2FJ7w7gA9j06sD5Bbzh9TfCMSEhZZNKXyrylVIz-w>
-    <xmx:01cZaxVjSFFzGzMsu6W4fyroECECWaqcgwXKVIpnKuGoLLhdZEAxxw>
-    <xmx:01cZa4f0X01HeV8nXBm_Mf5vPFWi4D5RC-brD90iu6HuRvz6ARHpBw>
-    <xmx:01cZa1v6EkmaFVX8TMTUymVwam787xOKyeZjZTJoDEodNZJ_1P467mzC>
-Feedback-ID: ia3204a8f:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id D55BA2F8005A; Wed,  9 Dec 2026 08:29:53 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	Wed, 09 Dec 2026 17:19:02 +0000
+Received: by mail-ua1-x92a.google.com with SMTP id a1e0cc1a2514c-97ca72f2cd9so534059241.2
+        for <ath11k@lists.infradead.org>; Wed, 09 Dec 2026 09:18:59 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796836739; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Mnlrhf2u/2b2WFmDGcxRVFb+B5Htl8TGDsRrJKfE57C7I9/bK62uCVpI+FwZQj+uXR
+         qqApAFteGQczn+FFEEEwmdExznyglOtbbWKSDiL3Wzv2Ts1893+I+gTHmeW5QwdQb7bF
+         7zs7SEGeOUsrdmROH/roEs90KqEfYKPT7h7zkYgfy0SJgxGoQX225vtDWD2jbOSewnnY
+         rckL3LZVZU4EEne5fXuNraj5NvvHTDgYjRyv4WKGoyaZ+YpeIp1g7yaaU7zZhvemO53+
+         8dBEcEkOwAdoM5tIotSrGfc2y15EMFihYk0xlPRz39z5Pg1mA3aKw+zYhzq3wZ0L7ixS
+         ibxg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=97Q8Zl+Y32ZHu2geqNvDzoY8Ixiaq0J/dCnlsBiaaCQ=;
+        fh=npW7mX5rVkzyjHkpiwAmO44Zr6Pd3UHovTstVdmiUAU=;
+        b=SrwF/8G3Eo6vFGf+LCkk3FgOYqB/ua0Zl0gcwj/nLh82k7TmNJUeSh0okaXBIVKL5x
+         vFtdUs/D965HUmzB+O+uB3FfocUVicmfVAwadn6MtmnRJB+jku8ITgPG/npEuheTFxts
+         aTr5ebwhvaEmI1sMvWE/b98uX1HXYPloFD9DKbx4czguaXHK+6A7DKo9b0Eoc8V0Ar3a
+         BPm375chgYrOrSVyieCzjmI1r9KmDxAgfKtTBBi5JInsfMR1/TenNJ2KJMJlndGBs+3q
+         2nI9mGNp75sCUzd37yY9jQibWdLKVtMw88Ae7GKahuRF/hK1O6bGMe/adyetjrXNjhsS
+         BZTA==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796836739; x=1797441539; darn=lists.infradead.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=97Q8Zl+Y32ZHu2geqNvDzoY8Ixiaq0J/dCnlsBiaaCQ=;
+        b=oMPVGmv1ibVKwhK1VOyFg9u+a8f2MMYIe/enetftdY9XxDvIEiEf3P4EphjemWH4mn
+         3ANZnA3yDRRZDAlOpxa8ALs7lzrICYg/9/p3DHva4h8KL19qs49JAhtXgPYRW4+U9yHb
+         Z9TIWbguiTnOqRpqAwgwLe5L/5xjWih5iDgDQCAwT3hJ1J1xWWDQAiaS6rSbb+s59w+9
+         o12whsxrqQ31q4Q6UdCNLbb6Up3fMxqDHdk/Elisr55V4L3VK1W+VFOIbw7EnX+xhh01
+         gs6rX4uCeL0LzSFI9oAMYqMcWyQ5o1Nrh4AlSnqyaAvmSABaAAVJEf19fdGyw5RQZzM8
+         V1XA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796836739; x=1797441539;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=97Q8Zl+Y32ZHu2geqNvDzoY8Ixiaq0J/dCnlsBiaaCQ=;
+        b=erQUqLc2cE613WQ2VTmsByh8bVOO6i1blkU4hX41Vncy6IkApVrUwU0567rW804spa
+         edOqbcS7pKuby2e3c+aYV073D11Beg/JLjsKou0LTiaO7CLihxFWnbrKtOLTc+Ydns3/
+         xS3kfRNRv61z5Q8JqEmLAI/jxKOPXeZYI8UE2LiGMfHDMDd2LHCWNmjDDqiZAk9hbC53
+         Q77O6J8LP5x/VozpQXOaLUL7vHrQkBiURgtCSJMXn3+AhLGlcJONccB48IPoJGBVhEru
+         bjILuBWy+y5s1lmoxT/FO5Ph5zJlluo7WP9du1Ks58ReFpxHFnXsrGNJDnkElfPjm8oJ
+         YKEA==
+X-Forwarded-Encrypted: i=1; AL+hErE61OAQT3gkx37R15rNhFUSpPp/w/v7FQJ8wS+8CS84AQyAaVaj0BlFXLiiIGF6y7UqyPYuBQo=@lists.infradead.org
+X-Gm-Message-State: AB4q+uHBUztenD2D+XE+gsQ13bSQf8IpNa+T1drqscZhzmV3vb9fSZcV
+	ZJUADx4qeNBt7eNE8Ke41mv+dPf6fYUzkYs42zQOBJe/tl0XfWmjHq2fcnyHNa32ld0jE3qqvwV
+	TclZyqxJ1B+9omfuT58FYeQ57m9FaG+Nuuy2e
+X-Gm-Gg: AZFdTZfCD74sP5dwXeF70O2WQ7j5I5sxIhQl5n5U4y8x4JC+0cCtfkEl0ufRhGOrz3o
+	NOnXqyFqqx3wXT2RTsUZbd8TX6eZAYV3GXeozYLt7u/iyjZIkHZrdPpOtB3bxLcmEOCJU58D4Bf
+	QoU0PoUzMTMBF2XOhG7kCLdwagzENAKcL2xOZw9DycPGlNOtEp3jmaV8TuRw4Q9TvEg0xzX8k1J
+	ArXCdHUW6ZdP8Fr9AMXQ0L4CaS6CKFOB8wlmnUnGLhfz26bnQQubpnQ00BOORLyauqvbGqLaINf
+	04lK+0zOlr2iKUh2LQDIZteo3Ffe5TstlhstU3oqdHme8417DtNhwMJW9XtPhAxvWbqfSmvsAsM
+	AcjNK/wW+ZL9wiesQNhoecx9ASeku2JQHb5m5k2vKDl6w/SpWoUMQ8UfpNYqIBPFyw5OV8rntOY
+	YbV0fmIUSHE7BDeOP2cA==
+X-Received: by 2002:a05:6102:1610:b0:7db:ea6:922f with SMTP id
+ ada2fe7eead31-7db48f27aa9mr1523429137.20.1796836738643; Wed, 09 Dec 2026
+ 09:18:58 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-ThreadId: Ahpv6WovA7Zs
-Date: Wed, 09 Dec 2026 14:29:33 +0100
-From: "Imre Kaloz" <kaloz@kernel.org>
-To: "Alexander Wilhelm" <alexander.wilhelm@westermo.com>
-Cc: "Jeff Johnson" <jjohnson@kernel.org>, linux-wireless@vger.kernel.org,
- ath11k@lists.infradead.org
-Message-Id: <b5bfec1b-4526-4b10-aeaf-90d5887e36d6@app.fastmail.com>
-In-Reply-To: <axlOevcLxBPfk1Nw@fue-alewi-linux>
-References: <20261119-ath11k-support-big-endian-hosts-v1-0-c82fe63f9859@westermo.com>
- <20261209114627.8357-1-kaloz@kernel.org> <axlOevcLxBPfk1Nw@fue-alewi-linux>
-Subject: Re: [PATCH RFC 0/7] wifi: ath11k: support big endian hosts
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+From: Christopher Griffin <christophergriffin05@gmail.com>
+Date: Wed, 9 Dec 2026 11:18:46 -0600
+X-Gm-Features: Aa3M54pWQsJuc4n8fLVZCQ9sdA4kwT95YY5knAad7s_mArbH4WUivO3C0_coZx4
+Message-ID: <CAKobHXDVFkG6skadfJ-s8Ws-YpiO1c_GYQxapnQvJOoPReOQ9w@mail.gmail.com>
+Subject: Re: [PATCH ath-next v3 00/13] wifi: ath11k: firmware crash recovery fixes
+To: julius@bairaktaris.de
+Cc: Jeff Johnson <jjohnson@kernel.org>, ath11k@lists.infradead.org, 
+	linux-wireless@vger.kernel.org, fmaurer@disroot.org, 
+	Baochen Qiang <baochen.qiang@oss.qualcomm.com>, vasanthakumar.thiagarajan@oss.qualcomm.com, 
+	Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>
+Content-Type: text/plain; charset="UTF-8"
+X-Bad-Reply: 'Re:' in Subject but no References or In-Reply-To headers
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261209_091900_747326_1E3EBECE 
+X-CRM114-Status: GOOD (  12.49  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: ath11k@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -95,37 +116,71 @@ List-Help: <mailto:ath11k-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/ath11k>,
  <mailto:ath11k-request@lists.infradead.org?subject=subscribe>
 Sender: "ath11k" <ath11k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Alexander,
+Hi Julius,
 
-On Wed, Dec 9, 2026, at 13:50, Alexander Wilhelm wrote:
-> On Wed, Dec 09, 2026 at 12:46:25PM +0100, Imre Kaloz wrote:
->> Hi Alexander,
->> 
->> Tested on a big-endian MIPS64 Octeon (CN7020) with a QCA6391 on PCIe.
->> Without the series the firmware rejects the wlan config (QMI error
->> 48); with it the card scans, associates on 5 GHz and passes traffic.
->> 
->> Tested-by: Imre Kaloz <kaloz@kernel.org> # QCA6391, Octeon CN7020 (BE)
-<snip>
+this is the test I promised in my ath11k country patch [1]. I ran v3
+on an access point with an IPQ8074 hw2.0 and two QCN9074 cards,
+OpenWrt with backports 7.2 on Linux 6.18.64: the same firmware and
+kernel as in Florian's Tested-by on 01/13.
 
-> Nice to hear that! Did you use the latest ath master branch or the base commit
-> mentioned in the patch series? I'm using a QCN9074 over PCIe on my QorIQ T1023
-> platform, still running a v6.18.55 backport on OpenWrt. I hope more testers will
-> be interested in supporting the upstream driver on big endian hosts.
+What I applied: 12 of the 13 patches. 07/13 only changes Kconfig, and
+backports writes its own; the Kconfig hunk of 08/13 is out for the
+same reason (QCOM_RPROC_COMMON is built in here). Three hunks needed
+their context adjusted, because the tree carries other pending ath11k
+patches: 03/13 in ath11k_core_reconfigure_on_crash() and the ahb.h
+hunks of 08/13 and 12/13. The added and removed lines are yours,
+unchanged.
 
-Neither, actually. I applied the series on top of Thomas' mips-next plus a few
-pending Octeon PCIe and MSI fixes, which this board needs for a working link
-and MSI in the first place.
+The trigger: usteerd and a management agent poll survey and station
+data on this AP all the time. For the test a shell loop also ran
+"iw dev <if> survey dump" and "station dump" on every interface, and
+then I forced a firmware assert on the IPQ8074 through
+simulate_fw_crash.
 
+Without the series, the same day:
+- with the shell loop: 2 asserts, 2 times a NULL pointer dereference
+  about 80 ms after the restarted firmware printed its version, and
+  a reboot;
+- with only the daemons polling: 5 asserts, 3 of them fatal. Twice
+  the restarted firmware crashed again by itself within a second
+  ("Excep :0 Exception detected"), the host waited 5 s for WMI ready
+  (-110), printed "failed to reconfigure driver on crash recovery",
+  and 4 ms later the kernel faulted; one trace was
+  ath11k_dp_rx_pdev_free() <- ath11k_dp_pdev_free() <-
+  ath11k_core_restart(). That is what 02/13 to 05/13 describe.
 
-Thanks,
+With the series: 26 asserts on the IPQ8074 with the shell loop and
+the daemons running, 26 recoveries. After each one the mac80211
+queues were running, there was no warning in the log, and the
+firmware did not crash a second time: remoteproc handled exactly the
+26 crashes I forced. A scan from another radio of the AP heard every
+BSS again after 25 of them. After one, six scan rounds in a row heard
+six of the seven BSS, and my script did not record which one was
+missing. The kernel log of that run is empty and the firmware's
+beacon counters of the six IPQ8074 BSS were even afterwards, so I
+cannot say it was more than the scanning radio missing one. 16 of the
+26 had [1] on top with the country set to DE, and the radios came
+back in DE.
 
-Imre
+One thing I noticed, not a problem of the series: in these runs
+"pdev N successfully recovered" is usually missing from the log.
+ath11k_warn() is rate limited, and the commands refused while the
+firmware is down ("failed to send WMI_REQUEST_STATS cmd" and the
+like) use up the burst just before it.
+
+The port of the series to this tree, the test and this report were
+made with Claude, an AI coding assistant, on my own hardware.
+
+Tested-by: Christopher Griffin <christophergriffin05@gmail.com> #
+IPQ8074 hw2.0 AHB WLAN.HK.2.9.0.1-02146 (backport to 6.18)
+
+[1] https://lore.kernel.org/linux-wireless/20261208-b4-ath11k-recovery-country-v1-1-3b7971706f24@gmail.com/
 
