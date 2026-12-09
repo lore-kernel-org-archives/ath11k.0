@@ -2,142 +2,148 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22531606A31D
-	for <ath11k@archiver.kernel.org>; Wed,  9 Dec 2026 01:58:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78951606A31D
+	for <ath11k@archiver.kernel.org>; Wed,  9 Dec 2026 04:50:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=odaXcJlu;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pWqN/Y12;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bZE3s7p2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=W+CwxLoP;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=MFBjiLir;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=L8K9qnSi
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=dUHNcXbrCq+RE4p2+vDyZ2kDf2Oiddupm7mq1sKBiLY=; b=odaXcJluPxrdYC
-	iI2Z+Wl2DmYA22J1AzawLfrd8bzZ+7H6bw7ajaNn0EhfILgPkjD8moaijjKUgqKRHK0CenJ+a212E
-	kw4k9MxRzHCT+p5y+6jZ1s7B+IAAT5KYUct3cHO/0G7K46606XcI84ztc/sWCzdHTdTxSzFN8BtQM
-	TAIGwtksRY8gbgKP02BPDfglA1E3uGrvVXz8cTwqOj1lfvk+AZ1Oirmj2P5G3v4JOQTfrCGsUCjIA
-	IvsSmOB5oXQDSWm09ZNsXS+I71obesjy8d6Qy1PPaVORs6oVxGG09nI0WgJ3n8zctcOCPegNI3Vxk
-	xf7zrN1mpNHUsvrslH1w==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=YI0x4cMy5S4URa3ZIOQ4OanUTAIBbR18G+0iT1+7J6o=; b=W+CwxLoP3u7bBDnqFVs3bfh0Gl
+	PiqRc1fQedpNahguKPlg4xqYC9iPSR8fuxh6aLg2ARXXAXjGX/gWqpBE2AUBUpj4qYHuKjWGUVTjU
+	zPKznGC0HzVOnIdm/US90fJ9mULRqe9gS2mLYBBxiLRLNefpgJwa9qBv5NKOZC5fH1bw6xIdRB9GY
+	ACfkjUZg2Y4I6wL04ifc6pF0weCOO1GCzz00r7uR3SHAN2vO9GT1F+JXkdiNdlYWJxAVXxs4bPDyJ
+	crQFmzTv7V/gInB2svLmPnLX3CJrktL6AMDNpDfDnT/Bj6NgaLCERIfnP3h/ZOpTXJ3Nd61urvqMU
+	F/ac2CsA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb6wh-0000000AhaY-3Rkm;
-	Wed, 09 Dec 2026 01:58:15 +0000
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+	id 1xb9dF-0000000AqwF-359m;
+	Wed, 09 Dec 2026 04:50:21 +0000
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xb6wd-0000000AhY2-0wRQ
+	id 1xb9dB-0000000Aqvu-3red
 	for ath11k@lists.infradead.org;
-	Wed, 09 Dec 2026 01:58:14 +0000
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8KkEuj3868418
-	for <ath11k@lists.infradead.org>; Wed, 9 Dec 2026 01:58:10 GMT
+	Wed, 09 Dec 2026 04:50:19 +0000
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B94BsPc026523
+	for <ath11k@lists.infradead.org>; Wed, 9 Dec 2026 04:50:16 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	dUHNcXbrCq+RE4p2+vDyZ2kDf2Oiddupm7mq1sKBiLY=; b=pWqN/Y12SDkVRtA/
-	OcRaOb+QdGa1ikJUyWOKWKsj/g/Ml4DMl8S7LZu/QRkOF5PKNvWyzDOP5ScpSqCd
-	VK21srDoXjofj9MNDLjHKpk/QrYHyw8VVpr6Ki8I++NmRhJAe5wPZEB8fBLLh3jZ
-	SMY03WH5lzaY+XTVctyhZGpVuduRaj+n/Cap7UG/RSo7hYxd7kip2DxJQKqVQsTx
-	yBoG6O6ECs7ayqMzzlCUAEgB0I9Oj6HddR/a2qV8HDjtF59jeRWwPnVlxrOUgo0B
-	e9H6XV3qI2RbxjdOLJ8/GTWUDAXK0HQitpISRTLnHmrWEC13MIUhZEuyzJ8GhqPj
-	Xf11kw==
-Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jeqh19cac-1
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=YI0x4cMy5S4URa3ZIOQ4Oa
+	nUTAIBbR18G+0iT1+7J6o=; b=MFBjiLirLMP0tcQQhHwW2F3hGVfAPhbQr+OqMD
+	kivAbYUIEymFtgkm3nYQy1HB6YD43eRSOSxrE1xx+su1/GIcMBPLgz3YJH0n4F1J
+	lTZ3F0Q7fkQr5XcoEfIiY95+6fi2nmMooK2FijAlZdpFnPyecAZCtr5CAdjkPHfc
+	BxtAAyhYY6kCSytUlK6L9Xp5Cduq90XAqNKYamDKmcEy4KFwlSWOZ4zLBCtkiEnl
+	WUnX6frJiKUdfMoi/DSOIqAtI4OJbki8CM62sWoyDA737u/Tuqc2eX7MZ4cxrO2Q
+	KIsaC/QFGtNo6+ggtOjgSjlmBKIhv900Ve3TujLbNLipJTzw==
+Received: from mail-oo1-f71.google.com (mail-oo1-f71.google.com [209.85.161.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jerer9pvf-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <ath11k@lists.infradead.org>; Wed, 09 Dec 2026 01:58:10 +0000 (GMT)
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f053f95aadso4621335ad.2
-        for <ath11k@lists.infradead.org>; Tue, 08 Dec 2026 17:58:09 -0800 (PST)
+	for <ath11k@lists.infradead.org>; Wed, 09 Dec 2026 04:50:16 +0000 (GMT)
+Received: by mail-oo1-f71.google.com with SMTP id 006d021491bc7-71ade585746so302691eaf.0
+        for <ath11k@lists.infradead.org>; Tue, 08 Dec 2026 20:50:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796781489; x=1797386289; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dUHNcXbrCq+RE4p2+vDyZ2kDf2Oiddupm7mq1sKBiLY=;
-        b=bZE3s7p2vvGTExQ+IOuSCrUOfC/MKK/hWQo9Jk3hehN8bMdjJ7aOotuPR6NykGKvOx
-         FbgSwIZAlnqkDBNlFycoLhso2XLLZFek0lC3jk+A5Bm5cPP+8eEAU1phiBiWz6mHEGvI
-         2XmpdnEYDtvPzrNnIk9SdkU8ZTdXW6UgpIiEENgrRlqt+Wb9B4le31ON8i3pbNIDBxfG
-         kYr2CrZCbDy7OiM0O4xkPEQWaTEblIqUjwYlGWwSLYO43bSPMgmwR3lW5s5bIQmP4MvA
-         XKwe296gDoCv8gb7pUyd3AL7Jjjvkw0tFc5OpHEy2uRH1LZ2ZtGzfBqaOgEzM9CYciN3
-         Fs6w==
+        d=oss.qualcomm.com; s=google; t=1796791815; x=1797396615; darn=lists.infradead.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=YI0x4cMy5S4URa3ZIOQ4OanUTAIBbR18G+0iT1+7J6o=;
+        b=L8K9qnSikMzBZqlYThH7IWNOiKdq/mOrlekUPhIOVhjSAgwGH+3abv9dyXRP5G1YtE
+         klO48QkLZmt3GkTSFtrSXGkN/vdoPHdM1Qoio3kxmg9wGcrFHg2TvK45NFM3tsC+GZG9
+         mcoHzO3J/aJmBfgL+dPq/O2mJcTfT5glVHVDGLwk02AW88MD1y4EFFVpi22fErpYSB2T
+         2anwcoXg5plPBAXHF5DqPLfnVBEUfW5osSG+vy1EtAmixnCQE//BsZRu8PRQgs9XhU8W
+         GZT7XBOXrIw+EMtjAmM2UIYUdlEdwbZXb8oifAivntmQqc6cBlNXSxNUDk0CPsVsU/mo
+         5Abg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796781489; x=1797386289;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dUHNcXbrCq+RE4p2+vDyZ2kDf2Oiddupm7mq1sKBiLY=;
-        b=lCh099ZfnxLrK0wGcmask1cMyMHTTWPgWZICtS1ryomIzz540Ngw3IMA+HU7GF6JB+
-         BIlfu6T79DB2AUpRBp0mB6n30LzifkLzpW5xVFeYxiX/v66eRu7Z0OIAu3EmN2ilPQnU
-         IlknHD/KOxMT4IZNd7tG2ppPpJenOTeNp+B1u94u69W9mE6PqMsxCCcT1vC1w9qXGY6x
-         z6AAEh8VaUWiPGuDd04CO9gi0tauQ7nCprjOo4EUZXJV4O9KTFc/q6d+vu34Ey3Bfe52
-         vHH9RCim2F3N/tuCl05f4i6tOtTBb5gIma3Gs3xu54AvUm6mWGehBc0qgR9bTgC7GFaw
-         c5Bw==
-X-Forwarded-Encrypted: i=1; AL+hErH8Zj3D6UzkHoU7ng4sJTQp6E8g/P9FXvSLlU0sl1KUeqZ5ZxrdTsSgiaBbXHsRfBMzLRZh8iQ=@lists.infradead.org
-X-Gm-Message-State: AB4q+uE77XmO3Mr4NJKtMVvWQQPIJkEE7Hz1C81K58K2asIpz4v/7Uyo
-	yhN3ydX7GYdWVfGT+cnw7b+o2Gl0Dpk/KHJtPjf/M8suIJu5kJY7d7h90S94W6NWs8lYRRG1Htp
-	rWvSZuuTEQXl1BWjHQ074kCxLVJCFdnv/EvqXadlvsDyFvO1fYfIctXXA/wrifGS9NOUwpPyi
-X-Gm-Gg: AZFdTZe2XEOPZ39cySbMqV5fwZn2coAzpwkJoiiZ3yBpJf5GBxcChaZWkXn2RpEuY7V
-	gM2fbRsdqOh4zs3s/iRRkW+NQRNBQ0sg50FEc7BDRTmPrDNs3b0P4c4TToEX6dKitesyX7zcXvt
-	9PYfHaKDzQq4R+J7D0eC/vAXi+HV3eKJIUERlMvxm6aC3+8BbOdqrRLA6gnkEY/rEXLEbwGAPkH
-	IgjAhc57a3bXhNA5JzjhxKnZOWGzuCzb8aBAxR85xENoaUVrmXDTk5fnmGtQkghuGdEyg+1h4n3
-	Hm1rCWGFuRNVdSLcNLnJae5niBYsSDYbbXsPiMmXFbYLW1NS41O7jkBjmjscpqFqRKYUPadr4LI
-	MG6e7frB9M32Ior9jdAlCeKiLqhquKiqu+2MgpMftSO9jahIE/8ky66n9mqTjT3SccKzfNVOgol
-	gQpxhKFtUne9U1TeKqwYWuPVAiKGVa
-X-Received: by 2002:a17:903:190d:b0:2f0:21d5:7cc0 with SMTP id d9443c01a7336-2f42c434902mr13486195ad.41.1796781488210;
-        Tue, 08 Dec 2026 17:58:08 -0800 (PST)
-X-Received: by 2002:a17:903:190d:b0:2f0:21d5:7cc0 with SMTP id d9443c01a7336-2f42c434902mr13485995ad.41.1796781487570;
-        Tue, 08 Dec 2026 17:58:07 -0800 (PST)
-Received: from [127.0.1.1] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3c4e59sm5044035ad.30.2026.12.08.17.58.05
+        d=1e100.net; s=20260707; t=1796791815; x=1797396615;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=YI0x4cMy5S4URa3ZIOQ4OanUTAIBbR18G+0iT1+7J6o=;
+        b=cc54cZWJzRZh1De+lmSK3IwetUiEiaETeCNger7X0ZI6PxZIdYLDJjuSbxP2aL/vu0
+         Tee6cpCYNjq7YjUNdcat/QSuSZZxacHSVSWLc5C5jxyk6eM63+t17TM3V2NuNPOqzhdY
+         G9cjTE9L3BXNj2wVjecf5LaihQRJ4WqL3/Z7t4XcLp4wJbKPpqUdrWs6tdlT2tcpCsQm
+         HGlohSiQshj59//OETyIWJhuav4x6ypxj1xpOsubUrmCK3QxpEB9hjO2YMDw20Eg2Gks
+         m/v480i+rxv6k59Rn9XYwXrPF5P9RO3tl3SlbX002q6Am2cWlrl5dKYFCLp99euLDwuU
+         UjJw==
+X-Forwarded-Encrypted: i=1; AL+hErGNMI/cvpwU1+QqPipxR9L+aWZrww2mYWkp/O9BbEylpDhVo791CG/SL10OwGFI6tgXIEjGRG4=@lists.infradead.org
+X-Gm-Message-State: APuU4Z9ruYmuvtzLT9cg39ZVZDwjfJzOjqz9ZjZljb4Sz7BGXz1MX3jU
+	CBUMwuPUhcjcPadshCIQtx9jRgSasd1BlnWQICo6Ar05X+l1Wp3KfymX5BhbXSrD4KXRoDu2uI5
+	ssR6INJl52OCBkJ0VEckclR7UByNBaQ5Uk7uWMPBAeggtyLf9tt+n6hTjyP3/6m5O
+X-Gm-Gg: AZFdTZf3dCB2lLp2PpBIqeHw8L0KRRvs006mB/uxYVhxQ6I79VcB3SP1RMivqb65wXc
+	LOIenJLQuAPmpJoOTG9GdRvLaiVBMoqglUM1AgXbi1HBaSApIHyrIZOhydWy7VjBo25MBqBI3hb
+	1s0ydmkXTKKsQhwRQosq5ERam9en5P62J4OsY0TpRHXCaaty1rH4a+hEIX8PuqCR3G9DJG61ugj
+	yuxXmw94IncuSHRM1jOvNAeqw6Glr5AMTsCl/NXWy6vItVvKQBfju7ez54Il2qLYd8LMbkhtSxF
+	Ms2R61Z9DsydCgPEYqicd8+CCGF7RSRAXog8tKwMXQOxCq2w7tBM/cq6XkMjBq+Mp175C6eXyKB
+	NxePA6ENaQYSCrodH6kgX2qvgegg00ZNqA8SWSVnFjqFDsPC6W5sI5VoDZYJDfsQOyukJMcGT9m
+	l+akrW1PTSW7T+v/oAiw==
+X-Received: by 2002:a05:6820:1692:b0:71b:845a:3383 with SMTP id 006d021491bc7-71c29a3eb7cmr1263539eaf.52.1796791815365;
+        Tue, 08 Dec 2026 20:50:15 -0800 (PST)
+X-Received: by 2002:a05:6820:1692:b0:71b:845a:3383 with SMTP id 006d021491bc7-71c29a3eb7cmr1263531eaf.52.1796791814914;
+        Tue, 08 Dec 2026 20:50:14 -0800 (PST)
+Received: from hu-yuzha-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8643d969a15sm1222978a34.17.2026.12.08.20.50.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 17:58:07 -0800 (PST)
-From: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
-Date: Wed, 09 Dec 2026 09:57:06 +0800
-Subject: [PATCH ath-next 3/3] wifi: ath11k: apply regd synchronously and
- send channel list directly
+        Tue, 08 Dec 2026 20:50:14 -0800 (PST)
+From: "Yu Zhang(Yuriy)" <yu.zhang@oss.qualcomm.com>
+Date: Tue, 08 Dec 2026 20:50:12 -0800
+Subject: [PATCH ath-next] wifi: ath11k: support system suspend on WCN6750
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-ath11k-sync-regd-v1-3-c453e7e7bda4@oss.qualcomm.com>
-References: <20261209-ath11k-sync-regd-v1-0-c453e7e7bda4@oss.qualcomm.com>
-In-Reply-To: <20261209-ath11k-sync-regd-v1-0-c453e7e7bda4@oss.qualcomm.com>
+Message-Id: <20261208-wcn6750-suspend-pub-v1-1-79920c899cc8@oss.qualcomm.com>
+X-B4-Tracking: v=1; b=H4sIAAPeGGsC/x3MMQ6DMAxA0asgz1hKLJWSXqViCIlbvJgohhYJc
+ fdGHd/w/wnGVdjg0Z1Q+SMmqzb4voO0RH0zSm4GcjR4ciN+kw73m0PbrbBmLPuMOcyeAsWQ2EM
+ rS+WXHP/rE+K2oPKxwXRdP2kRLD1vAAAA
+X-Change-ID: 20261208-wcn6750-suspend-pub-d9b1292a9ce1
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: linux-wireless@vger.kernel.org, ath11k@lists.infradead.org,
-        Baochen Qiang <baochen.qiang@oss.qualcomm.com>
-X-Mailer: b4 0.14.3
-X-Proofpoint-ORIG-GUID: syzwY8EbGYrMCPSt4pTbxJqpYOVc-7rm
-X-Authority-Analysis: v=2.4 cv=Wc2Z+EhX c=1 sm=1 tr=0 ts=6b18b5b2 cx=c_pps
- a=JL+w9abYAAE89/QcEU+0QA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+        "Yu Zhang (Yuriy)" <yu.zhang@oss.qualcomm.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796791813; l=5595;
+ i=yu.zhang@oss.qualcomm.com; s=20250722; h=from:subject:message-id;
+ bh=1zXIZKE8awYEWcXoZyBYMmx+2qJijbx6ouD83gDM/B8=;
+ b=r1K3nc/vcINKRcHjAQUceDkxMOQtLjEXe74ILBAw/s4fPcM9M9v0M+YuK0roaIQtB0Fs4C0zr
+ 2BkaXEo+p7HBc6AZeiN7qrMcxD25LwahRgrtEMM4O1T1WlT70BtXPAD
+X-Developer-Key: i=yu.zhang@oss.qualcomm.com; a=ed25519;
+ pk=M9igDIvvzmK9AGkBaNB9CmMYqCS2v509W3JnmgOP4wo=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAxNSBTYWx0ZWRfX8RS6NxHM2Om+
+ 7ZrYBi4IGqDEZR53WHRA5TfcbzpKJa5g8EL5w0EYNrvy3li7lOr3xBtM1RqkbUjVuXZnElyKxEB
+ RNutrQpMTEjl+LujOKEqOowMw2/k8rjp6eAkqMdy8Xp+KBZTnj+LTEB4OhRrfD1ndhz1DLe4BFF
+ ewfkKLQexjcSG1FZZR/RG9XKD+KInLCE0S0EsTKnCFW1HOySl4tLHFmLyucseTYNEI4Sao2OPne
+ B/cCEYglw0e9LTZ7/nLO8MCoHzJmn4kpEsCuwK5qOn6ld9MmDxmMm4G2RLMNDNEc+iMNbvwlmTi
+ sQD/Tfm7ITdQHRDNkxfb+uwwvJ8IAkkpk/eN98BCImB2lTaT0UsLwMo4TMGvnUm5sLT+krmCsRb
+ rlYXl52WACcy49pIBSDkHFhn8oyQg7NhU50OR6k8vaiu3Cno19D9W7uDqQiiRLGL34gHBJtTs67
+ ILzErzPJ5s0WJaHaqWA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAxNSBTYWx0ZWRfX7ojSWHLSbVKt
+ lJZDm9tyf4m5hPY+b+OmD16c6ebJcQbNd3pWjhrlW8t34lBuufZUCYnvQgBLtq6ruffkdQD2WMp
+ 5s7WTGyVfUrNIi32OiHutHrprYoDZ8Y=
+X-Proofpoint-ORIG-GUID: yQ0s8xB0wM6kAFITANjPcDsoB3_Fm39Z
+X-Authority-Analysis: v=2.4 cv=Nt1E4MdJ c=1 sm=1 tr=0 ts=6b18de08 cx=c_pps
+ a=V4L7fE8DliODT/OoDI2WOg==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=EUspDBNiAAAA:8 a=bTdZZHrvK3r1nMDFuMQA:9 a=QEXdDO2ut3YA:10
- a=324X-CrmTo6CU4MGRt3R:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAwNiBTYWx0ZWRfXyQ9tVZe6DsYj
- oop0QpYoneVnl1D3j4W2M4a34KPsQTIWs0SbZp/oSWZRHKw1XS/JxbdHa457YbRxTVKcKOjz3Zq
- v4vnpo6sSbIL2yKCKWwkUyY7QBPGz5I8dwqi8TW0oeyZvG9QxPaYcTbnReMMLd75SUFsK8Ka191
- JrtC1uPlTv+GV0mL5JwRoTF6wp7LSxEhJIeAxBYt8D2SwJVofBp7kSlilpE3Bg3AOjB/KEBH1YB
- 24aN7b3nnNbVn/8q/Meocww7ATKI6hgUqs02Ewy48xSqG901pLPCprVgo1LxRRIi64lQpnwhGLl
- MLdLOIX7tWzSR+ZuathIERsXWijwtcA+k+tvl6EPuOjB0kmq/js26jWSnp1f06bmufekfci4Ers
- Dydjdp5J7BVVnoMO8NpBwzYWtUMabPQzElXJEm2GrcO1KjTvtdYoq14yBHR7597tyAA/y5xB8Ed
- 4Zk115rEqTXAHuBe1rw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAwNiBTYWx0ZWRfX6OD1Wk/l5D2P
- YEk6+sWA8ni0anGkpbUSN63ry6+pBTGQRAKs0+/sJUgdGCFD5N54/raUs9tUFdTR7KZ8ybIn8+A
- 0pWnDLVF/vSnmiLmnF7CA7FCPDxocYo=
-X-Proofpoint-GUID: syzwY8EbGYrMCPSt4pTbxJqpYOVc-7rm
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=EUspDBNiAAAA:8 a=bnrsWV66QYz36EnaengA:9 a=QEXdDO2ut3YA:10
+ a=WZGXeFmKUf7gPmL3hEjn:22
+X-Proofpoint-GUID: yQ0s8xB0wM6kAFITANjPcDsoB3_Fm39Z
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-08_04,2026-12-08_03,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 suspectscore=0 bulkscore=0 impostorscore=0
- lowpriorityscore=0 phishscore=0 adultscore=0 spamscore=0 clxscore=1015
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612090006
+ impostorscore=0 priorityscore=1501 malwarescore=0 phishscore=0 adultscore=0
+ spamscore=0 clxscore=1011 bulkscore=0 suspectscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090015
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_175811_680667_92C9594E 
-X-CRM114-Status: GOOD (  23.96  )
+X-CRM114-CacheID: sfid-20261208_205017_998072_82C287E6 
+X-CRM114-Status: GOOD (  21.47  )
 X-Spam-Score: -2.8 (--)
 X-BeenThere: ath11k@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -157,471 +163,171 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When firmware reports new regulatory rules, ath11k today goes through
-four asynchronous steps before firmware gets the matching channel list:
+WCN6750 does not support system suspend in ath11k, which blocks system
+suspend on platforms using it.
 
-  ath11k_reg_chan_list_event()
-  -> ath11k_regd_update_work() -> regulatory_set_wiphy_regd()
-  -> cfg80211 reg_work -> ath11k_reg_notifier(NL80211_REGDOM_SET_BY_DRIVER)
-  -> ath11k_regd_update_chan_list_work() -> WMI_SCAN_CHAN_LIST_CMDID
+Enable suspend support for WCN6750 and add AHB suspend and resume
+callbacks. Use the WoW policy, selected from smp2p_wow_exit as
+devicetree platforms provide no DMI data for the quirk table, so that
+suspend goes through the existing firmware WoW and AHB SMP2P sleep
+handshake.
 
-WIPHY_FLAG_NOTIFY_REGDOM_BY_DRIVER and the NL80211_REGDOM_SET_BY_DRIVER
-branch in ath11k_reg_notifier() were added by commit 933ab187e679
-("wifi: ath11k: update channel list in reg notifier instead reg worker")
-only to learn when cfg80211 has finished updating the wiphy channels.
-ath11k::channel_update_work was added by commit 02aae8e2f957 ("wifi:
-ath11k: update channel list in worker when wait flag is set") only so
-that the wait for a running 11d scan or hw scan is not done with RTNL
-held. And the asynchronous regulatory_set_wiphy_regd() is used since
-commit f45cb6b29cd3 ("wifi: ath11k: avoid deadlock during regulatory
-update in ath11k_regd_update()") because regulatory_set_wiphy_regd_sync()
-needed RTNL then, which deadlocked with ath11k_mac_op_stop() cancelling
-ath11k::regd_update_work.
+As this path is now also used without WoWLAN, stop returning -EPERM from
+ath11k_ahb_hif_suspend() and ath11k_ahb_hif_resume() when device wakeup
+is disabled, and only arm the wake IRQ when it is enabled.
 
-With recent commit 8ccf97e5f67b ("wifi: cfg80211: regulatory: stop using
-RTNL"), cfg80211 no longer uses RTNL for regulatory processing, and
-regulatory_set_wiphy_regd_sync() only needs the wiphy lock. That allows
-ath11k to do all of the above synchronously: in ath11k_reg_set_regd(),
-first wait for a running 11d scan or hw scan without any lock held, then
-take the wiphy lock, apply the regd synchronously and, if the radio is
-started, build and send the channel list from the updated wiphy
-channels. Holding the wiphy lock across all of this keeps cfg80211 from
-changing the channels in between and keeps the radio from being started
-or stopped. If the radio is not started, ath11k_mac_op_start() sends the
-channel list later, as it does today.
+Non-WoW suspend is not supported on this chip for now. With the default
+policy, ath11k_core_resume_default() waits for restart_completed inside
+the resume callback, but after the firmware is powered down only
+ath11k_core_restart(), queued on QMI FW_INIT_DONE, completes it. The
+firmware only comes up through rproc_boot() after the callback is
+already waiting, so the wait times out.
 
-This removes ath11k::channel_update_work, ath11k::channel_update_queue,
-ath11k_regd_update_chan_list_work(), the wait argument of
-ath11k_reg_update_chan_list(), the NL80211_REGDOM_SET_BY_DRIVER branch
-of ath11k_reg_notifier() and WIPHY_FLAG_NOTIFY_REGDOM_BY_DRIVER.
+Tested-on: WCN6750 hw1.0 AHB WLAN.MSL.2.0.c2-00204-QCAMSLSWPLZ-1
 
-ath11k_regd_update_work() now takes the wiphy lock and then
-ath11k::conf_mutex, so ath11k::regd_update_work must no longer be
-cancelled synchronously from ath11k_mac_op_stop(), which runs with the
-wiphy lock held, or from ath11k_core_halt(), which runs with
-ath11k::conf_mutex held. Either would wait for a work that is itself
-waiting for that lock. Stop cancelling it in both places.
-
-This is safe for ath11k_mac_op_stop(): ath11k_reg_set_regd() checks
-ath11k::state under the wiphy lock, and ath11k_mac_op_start() and
-ath11k_mac_op_stop() change it under the same lock, so a work running
-after stop sees ATH11K_STATE_OFF and only applies the regd to the wiphy,
-without sending a channel list to a stopped radio. The next
-ath11k_mac_op_start() sends the channel list built from the updated
-wiphy channels.
-
-It is also safe for ath11k_core_halt(): during recovery ath11k::state is
-ATH11K_STATE_RESTARTING or ATH11K_STATE_RESTARTED, so a pending work
-sends no channel list. ieee80211_restart_work() holds the wiphy lock for
-the whole reconfiguration, so the work only runs after it, once
-ath11k_mac_op_reconfig_complete() has set ath11k::state back to
-ATH11K_STATE_ON, and then sends the channel list to the recovered
-firmware.
-
-This also fixes a case where cancelling a pending
-ath11k::regd_update_work in ath11k_mac_op_stop() dropped
-ath11k_base::new_regd[] for good, leaving cfg80211 on the old regd while
-firmware had already switched.
-
-Queue ath11k::regd_update_work on system_dfl_long_wq instead of
-ath11k_base::workqueue: the work can now block on the wiphy lock, and
-ath11k_base::workqueue is ordered and also runs
-ath11k_base::restart_work, which ieee80211_restart_work() (holding the
-wiphy lock) waits for through ath11k_mac_wait_reconfigure().
-
-Tested-on: WCN6855 hw2.0 PCI WLAN.HSP.1.1-03125-QCAHSPSWPL_V1_V2_SILICONZ_LITE-3.6510.41
-
-Signed-off-by: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
+Signed-off-by: Yu Zhang (Yuriy) <yu.zhang@oss.qualcomm.com>
 ---
- drivers/net/wireless/ath/ath11k/core.c |   2 -
- drivers/net/wireless/ath/ath11k/core.h |   5 +-
- drivers/net/wireless/ath/ath11k/mac.c  |  15 +---
- drivers/net/wireless/ath/ath11k/reg.c  | 157 +++++++++++++++------------------
- drivers/net/wireless/ath/ath11k/reg.h  |   3 +-
- drivers/net/wireless/ath/ath11k/wmi.h  |   1 -
- drivers/net/wireless/ath/ath12k/reg.c  |   1 -
- 7 files changed, 73 insertions(+), 111 deletions(-)
+ drivers/net/wireless/ath/ath11k/ahb.c  | 67 +++++++++++++++++++++++++++-------
+ drivers/net/wireless/ath/ath11k/core.c |  5 ++-
+ 2 files changed, 57 insertions(+), 15 deletions(-)
 
-diff --git a/drivers/net/wireless/ath/ath11k/core.c b/drivers/net/wireless/ath/ath11k/core.c
-index 766ae27306f4..96dd29ae5b19 100644
---- a/drivers/net/wireless/ath/ath11k/core.c
-+++ b/drivers/net/wireless/ath/ath11k/core.c
-@@ -2374,8 +2374,6 @@ void ath11k_core_halt(struct ath11k *ar)
- 	ath11k_mac_scan_finish(ar);
- 	ath11k_mac_peer_cleanup_all(ar);
- 	cancel_delayed_work_sync(&ar->scan.timeout);
--	cancel_work_sync(&ar->channel_update_work);
--	cancel_work_sync(&ar->regd_update_work);
- 	cancel_work_sync(&ab->update_11d_work);
- 
- 	rcu_assign_pointer(ab->pdevs_active[ar->pdev_idx], NULL);
-diff --git a/drivers/net/wireless/ath/ath11k/core.h b/drivers/net/wireless/ath/ath11k/core.h
-index a0d725923ef2..ab8baba1e5a1 100644
---- a/drivers/net/wireless/ath/ath11k/core.h
-+++ b/drivers/net/wireless/ath/ath11k/core.h
-@@ -705,7 +705,7 @@ struct ath11k {
- 	struct mutex conf_mutex;
- 	/* protects the radio specific data like debug stats, ppdu_stats_info stats,
- 	 * vdev_stop_status info, scan data, ath11k_sta info, ath11k_vif info,
--	 * channel context data, survey info, test mode data, channel_update_queue.
-+	 * channel context data, survey info, test mode data.
- 	 */
- 	spinlock_t data_lock;
- 
-@@ -763,9 +763,6 @@ struct ath11k {
- 	struct completion bss_survey_done;
- 
- 	struct work_struct regd_update_work;
--	struct work_struct channel_update_work;
--	/* protected with data_lock */
--	struct list_head channel_update_queue;
- 
- 	struct work_struct wmi_mgmt_tx_work;
- 	struct sk_buff_head wmi_mgmt_tx_queue;
-diff --git a/drivers/net/wireless/ath/ath11k/mac.c b/drivers/net/wireless/ath/ath11k/mac.c
-index 0ffb4a3b75f6..b639bd9eebf5 100644
---- a/drivers/net/wireless/ath/ath11k/mac.c
-+++ b/drivers/net/wireless/ath/ath11k/mac.c
-@@ -6713,7 +6713,7 @@ static int ath11k_mac_op_start(struct ieee80211_hw *hw)
- 
- 	/* TODO: Do we need to enable ANI? */
- 
--	ath11k_reg_update_chan_list(ar, false);
-+	ath11k_reg_update_chan_list(ar);
- 
- 	ar->num_started_vdevs = 0;
- 	ar->num_created_vdevs = 0;
-@@ -6762,7 +6762,6 @@ static void ath11k_mac_op_stop(struct ieee80211_hw *hw, bool suspend)
+diff --git a/drivers/net/wireless/ath/ath11k/ahb.c b/drivers/net/wireless/ath/ath11k/ahb.c
+index 27d01411b6e9c5e98823e9fe51fd717698ca7257..3edd4bcf7c5ae32ecab65242e9bd8d06d356afa5 100644
+--- a/drivers/net/wireless/ath/ath11k/ahb.c
++++ b/drivers/net/wireless/ath/ath11k/ahb.c
+@@ -723,19 +723,19 @@ static int ath11k_ahb_map_service_to_pipe(struct ath11k_base *ab, u16 service_id
+ static int ath11k_ahb_hif_suspend(struct ath11k_base *ab)
  {
- 	struct ath11k *ar = hw->priv;
- 	struct htt_ppdu_stats_info *ppdu_stats, *tmp;
--	struct scan_chan_list_params *params;
+ 	struct ath11k_ahb *ab_ahb = ath11k_ahb_priv(ab);
++	bool may_wakeup = device_may_wakeup(ab->dev);
+ 	u32 wake_irq;
+ 	u32 value = 0;
  	int ret;
  
- 	ath11k_mac_drain_tx(ar);
-@@ -6778,8 +6777,6 @@ static void ath11k_mac_op_stop(struct ieee80211_hw *hw, bool suspend)
- 	mutex_unlock(&ar->conf_mutex);
+-	if (!device_may_wakeup(ab->dev))
+-		return -EPERM;
+-
+ 	wake_irq = ab->irq_num[ATH11K_PCI_IRQ_CE0_OFFSET + ATH11K_PCI_CE_WAKE_IRQ];
  
- 	cancel_delayed_work_sync(&ar->scan.timeout);
--	cancel_work_sync(&ar->channel_update_work);
--	cancel_work_sync(&ar->regd_update_work);
- 	cancel_work_sync(&ar->ab->update_11d_work);
- 
- 	if (ar->state_11d == ATH11K_11D_PREPARING) {
-@@ -6794,13 +6791,6 @@ static void ath11k_mac_op_stop(struct ieee80211_hw *hw, bool suspend)
- 		kfree(ppdu_stats);
+-	ret = enable_irq_wake(wake_irq);
+-	if (ret) {
+-		ath11k_err(ab, "failed to enable wakeup irq :%d\n", ret);
+-		return ret;
++	if (may_wakeup) {
++		ret = enable_irq_wake(wake_irq);
++		if (ret) {
++			ath11k_err(ab, "failed to enable wakeup irq: %d\n", ret);
++			return ret;
++		}
  	}
  
--	while ((params = list_first_entry_or_null(&ar->channel_update_queue,
--						  struct scan_chan_list_params,
--						  list))) {
--		list_del(&params->list);
--		kfree(params);
--	}
+ 	value = u32_encode_bits(ab_ahb->smp2p_info.seq_no++,
+@@ -747,6 +747,8 @@ static int ath11k_ahb_hif_suspend(struct ath11k_base *ab)
+ 					  ATH11K_AHB_SMP2P_SMEM_VALUE_MASK, value);
+ 	if (ret) {
+ 		ath11k_err(ab, "failed to send smp2p power save enter cmd :%d\n", ret);
++		if (may_wakeup)
++			disable_irq_wake(wake_irq);
+ 		return ret;
+ 	}
+ 
+@@ -762,15 +764,14 @@ static int ath11k_ahb_hif_resume(struct ath11k_base *ab)
+ 	u32 value = 0;
+ 	int ret;
+ 
+-	if (!device_may_wakeup(ab->dev))
+-		return -EPERM;
 -
- 	spin_unlock_bh(&ar->data_lock);
+ 	wake_irq = ab->irq_num[ATH11K_PCI_IRQ_CE0_OFFSET + ATH11K_PCI_CE_WAKE_IRQ];
  
- 	rcu_assign_pointer(ar->ab->pdevs_active[ar->pdev_idx], NULL);
-@@ -10414,7 +10404,6 @@ static const struct wiphy_iftype_ext_capab ath11k_iftypes_ext_capa[] = {
+-	ret = disable_irq_wake(wake_irq);
+-	if (ret) {
+-		ath11k_err(ab, "failed to disable wakeup irq: %d\n", ret);
+-		return ret;
++	if (device_may_wakeup(ab->dev)) {
++		ret = disable_irq_wake(wake_irq);
++		if (ret) {
++			ath11k_err(ab, "failed to disable wakeup irq: %d\n", ret);
++			return ret;
++		}
+ 	}
  
- static void __ath11k_mac_unregister(struct ath11k *ar)
- {
--	cancel_work_sync(&ar->channel_update_work);
- 	cancel_work_sync(&ar->regd_update_work);
- 
- 	ieee80211_unregister_hw(ar->hw);
-@@ -10816,8 +10805,6 @@ int ath11k_mac_allocate(struct ath11k_base *ab)
- 		init_completion(&ar->thermal.wmi_sync);
- 
- 		INIT_DELAYED_WORK(&ar->scan.timeout, ath11k_scan_timeout_work);
--		INIT_WORK(&ar->channel_update_work, ath11k_regd_update_chan_list_work);
--		INIT_LIST_HEAD(&ar->channel_update_queue);
- 		INIT_WORK(&ar->regd_update_work, ath11k_regd_update_work);
- 
- 		INIT_WORK(&ar->wmi_mgmt_tx_work, ath11k_mgmt_over_wmi_tx_work);
-diff --git a/drivers/net/wireless/ath/ath11k/reg.c b/drivers/net/wireless/ath/ath11k/reg.c
-index fc1c0b163a25..ac824c64ee4f 100644
---- a/drivers/net/wireless/ath/ath11k/reg.c
-+++ b/drivers/net/wireless/ath/ath11k/reg.c
-@@ -57,19 +57,6 @@ ath11k_reg_notifier(struct wiphy *wiphy, struct regulatory_request *request)
- 	ath11k_dbg(ar->ab, ATH11K_DBG_REG,
- 		   "Regulatory Notification received for %s\n", wiphy_name(wiphy));
- 
--	if (request->initiator == NL80211_REGDOM_SET_BY_DRIVER) {
--		ath11k_dbg(ar->ab, ATH11K_DBG_REG,
--			   "driver initiated regd update\n");
--		if (ar->state != ATH11K_STATE_ON)
--			return;
--
--		ret = ath11k_reg_update_chan_list(ar, true);
--		if (ret)
--			ath11k_warn(ar->ab, "failed to update channel list: %d\n", ret);
--
--		return;
--	}
--
- 	/* Currently supporting only General User Hints. Cell base user
- 	 * hints to be handled later.
- 	 * Hints from other sources like Core, Beacons are not expected for
-@@ -146,7 +133,7 @@ static void ath11k_reg_fill_chan_param(struct channel_param *ch,
- 		ch->psc_channel = true;
+ 	reinit_completion(&ab->wow.wakeup_completed);
+@@ -1340,10 +1341,48 @@ static void ath11k_ahb_shutdown(struct platform_device *pdev)
+ 	ath11k_ahb_free_resources(ab);
  }
  
--int ath11k_reg_update_chan_list(struct ath11k *ar, bool wait)
-+int ath11k_reg_update_chan_list(struct ath11k *ar)
- {
- 	struct ieee80211_supported_band **bands;
- 	struct scan_chan_list_params *params;
-@@ -157,8 +144,7 @@ int ath11k_reg_update_chan_list(struct ath11k *ar, bool wait)
- 	int num_channels = 0;
- 	int i, ret = 0;
- 
--	if (ar->state == ATH11K_STATE_RESTARTING)
--		return 0;
-+	lockdep_assert_wiphy(hw->wiphy);
- 
- 	bands = hw->wiphy->bands;
- 	for (band = 0; band < NUM_NL80211_BANDS; band++) {
-@@ -211,20 +197,40 @@ int ath11k_reg_update_chan_list(struct ath11k *ar, bool wait)
- 		}
- 	}
- 
--	if (wait) {
--		spin_lock_bh(&ar->data_lock);
--		list_add_tail(&params->list, &ar->channel_update_queue);
--		spin_unlock_bh(&ar->data_lock);
-+	ret = ath11k_wmi_send_scan_chan_list_cmd(ar, params);
-+	kfree(params);
- 
--		queue_work(ar->ab->workqueue, &ar->channel_update_work);
++static __maybe_unused int ath11k_ahb_pm_suspend(struct device *dev)
++{
++	struct ath11k_base *ab = dev_get_drvdata(dev);
++	int ret;
++
++	if (!ab->hw_params.supports_suspend)
++		return 0;
++
++	ret = ath11k_core_suspend(ab);
++	if (ret)
++		ath11k_warn(ab, "failed to suspend core: %d\n", ret);
++
++	return 0;
++}
++
++static __maybe_unused int ath11k_ahb_pm_resume(struct device *dev)
++{
++	struct ath11k_base *ab = dev_get_drvdata(dev);
++	int ret;
++
++	if (!ab->hw_params.supports_suspend)
++		return 0;
++
++	ret = ath11k_core_resume(ab);
++	if (ret)
++		ath11k_warn(ab, "failed to resume core: %d\n", ret);
++
 +	return ret;
 +}
- 
--		return 0;
-+static void ath11k_reg_wait_scan_done(struct ath11k *ar)
-+{
-+	int left;
 +
-+	if (ar->state_11d != ATH11K_11D_IDLE) {
-+		left = wait_for_completion_timeout(&ar->completed_11d_scan,
-+						   ATH11K_SCAN_TIMEOUT_HZ);
-+		if (!left) {
-+			ath11k_dbg(ar->ab, ATH11K_DBG_REG,
-+				   "failed to receive 11d scan complete: timed out\n");
-+			ar->state_11d = ATH11K_11D_IDLE;
-+		}
++static const struct dev_pm_ops __maybe_unused ath11k_ahb_pm_ops = {
++	.suspend = ath11k_ahb_pm_suspend,
++	.resume = ath11k_ahb_pm_resume,
++};
 +
-+		ath11k_dbg(ar->ab, ATH11K_DBG_REG,
-+			   "reg 11d scan wait left time %d\n", left);
- 	}
+ static struct platform_driver ath11k_ahb_driver = {
+ 	.driver = {
+ 		.name = "ath11k",
+ 		.of_match_table = ath11k_ahb_of_match,
++#ifdef CONFIG_PM
++		.pm = &ath11k_ahb_pm_ops,
++#endif
+ 	},
+ 	.probe = ath11k_ahb_probe,
+ 	.remove = ath11k_ahb_remove,
+diff --git a/drivers/net/wireless/ath/ath11k/core.c b/drivers/net/wireless/ath/ath11k/core.c
+index 766ae27306f43dc9cca00c3e91d47734e7d07e6f..3325d568e7f8faa9b97bdb64c9aedcc0680a0963 100644
+--- a/drivers/net/wireless/ath/ath11k/core.c
++++ b/drivers/net/wireless/ath/ath11k/core.c
+@@ -625,7 +625,7 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
+ 		.fw_mem_mode = 0,
+ 		.num_vdevs = 3,
+ 		.num_peers = 512,
+-		.supports_suspend = false,
++		.supports_suspend = true,
+ 		.hal_desc_sz = sizeof(struct hal_rx_desc_qcn9074),
+ 		.supports_regdb = true,
+ 		.fix_l1ss = false,
+@@ -2688,6 +2688,9 @@ int ath11k_core_init(struct ath11k_base *ab)
+ 	dmi_id = dmi_first_match(ath11k_pm_quirk_table);
+ 	if (dmi_id)
+ 		ab->pm_policy = (kernel_ulong_t)dmi_id->driver_data;
++	/* Non-WoW suspend is not supported on these devices for now. */
++	else if (ab->hw_params.smp2p_wow_exit)
++		ab->pm_policy = ATH11K_PM_WOW;
+ 	else
+ 		ab->pm_policy = ATH11K_PM_DEFAULT;
  
--	ret = ath11k_wmi_send_scan_chan_list_cmd(ar, params);
--	kfree(params);
-+	if ((ar->scan.state == ATH11K_SCAN_STARTING ||
-+	     ar->scan.state == ATH11K_SCAN_RUNNING)) {
-+		left = wait_for_completion_timeout(&ar->scan.completed,
-+						   ATH11K_SCAN_TIMEOUT_HZ);
-+		if (!left)
-+			ath11k_dbg(ar->ab, ATH11K_DBG_REG,
-+				   "failed to receive hw scan complete: timed out\n");
- 
--	return ret;
-+		ath11k_dbg(ar->ab, ATH11K_DBG_REG,
-+			   "reg hw scan wait left time %d\n", left);
-+	}
- }
- 
- static struct ieee80211_regdomain *ath11k_reg_dup_regd(struct ath11k *ar)
-@@ -251,26 +257,50 @@ static struct ieee80211_regdomain *ath11k_reg_dup_regd(struct ath11k *ar)
- int ath11k_reg_set_regd(struct ath11k *ar)
- {
- 	struct ieee80211_regdomain *regd;
-+	struct wiphy *wiphy = ar->hw->wiphy;
- 	struct ath11k_base *ab = ar->ab;
- 	int ret;
- 
- 	regd = ath11k_reg_dup_regd(ar);
--	if (!regd) {
--		ret = -ENOMEM;
--		goto err;
--	}
--
--	ret = regulatory_set_wiphy_regd(ar->hw->wiphy, regd);
-+	if (!regd)
-+		return -ENOMEM;
- 
--	kfree(regd);
-+	/*
-+	 * Firmware cancels a running scan when it gets a new channel list,
-+	 * so wait for it to finish before sending the command (see commit
-+	 * 1f682dc9fb37).
-+	 *
-+	 * Besides, the scan state is driven by mac80211 ops, which run with
-+	 * the wiphy lock held, so wait outside to reduce risk.
-+	 */
-+	ath11k_reg_wait_scan_done(ar);
- 
--	if (ret)
--		goto err;
-+	/*
-+	 * Hold the wiphy lock from applying the regd to sending the channel
-+	 * list, so cfg80211 can not change the channels in between and the
-+	 * radio can not be started or stopped. If the radio is not started,
-+	 * ath11k_mac_op_start() can still do the update once the radio is up.
-+	 */
-+	scoped_guard(wiphy, wiphy) {
-+		ret = regulatory_set_wiphy_regd_sync(wiphy, regd);
-+		kfree(regd);
-+		if (ret)
-+			return ret;
-+
-+		mutex_lock(&ar->conf_mutex);
-+		if (ar->state == ATH11K_STATE_ON) {
-+			ret = ath11k_reg_update_chan_list(ar);
-+			if (ret) {
-+				ath11k_warn(ab, "failed to update channel list: %d\n",
-+					    ret);
-+				mutex_unlock(&ar->conf_mutex);
-+				return ret;
-+			}
-+		}
-+		mutex_unlock(&ar->conf_mutex);
-+	}
- 
- 	return 0;
--err:
--	ath11k_warn(ab, "failed to perform regd update : %d\n", ret);
--	return ret;
- }
- 
- static enum nl80211_dfs_regions
-@@ -772,54 +802,6 @@ ath11k_reg_build_regd(struct ath11k_base *ab,
- 	return new_regd;
- }
- 
--void ath11k_regd_update_chan_list_work(struct work_struct *work)
--{
--	struct ath11k *ar = container_of(work, struct ath11k,
--					 channel_update_work);
--	struct scan_chan_list_params *params;
--	struct list_head local_update_list;
--	int left;
--
--	INIT_LIST_HEAD(&local_update_list);
--
--	spin_lock_bh(&ar->data_lock);
--	list_splice_tail_init(&ar->channel_update_queue, &local_update_list);
--	spin_unlock_bh(&ar->data_lock);
--
--	while ((params = list_first_entry_or_null(&local_update_list,
--						  struct scan_chan_list_params,
--						  list))) {
--		if (ar->state_11d != ATH11K_11D_IDLE) {
--			left = wait_for_completion_timeout(&ar->completed_11d_scan,
--							   ATH11K_SCAN_TIMEOUT_HZ);
--			if (!left) {
--				ath11k_dbg(ar->ab, ATH11K_DBG_REG,
--					   "failed to receive 11d scan complete: timed out\n");
--				ar->state_11d = ATH11K_11D_IDLE;
--			}
--
--			ath11k_dbg(ar->ab, ATH11K_DBG_REG,
--				   "reg 11d scan wait left time %d\n", left);
--		}
--
--		if ((ar->scan.state == ATH11K_SCAN_STARTING ||
--		     ar->scan.state == ATH11K_SCAN_RUNNING)) {
--			left = wait_for_completion_timeout(&ar->scan.completed,
--							   ATH11K_SCAN_TIMEOUT_HZ);
--			if (!left)
--				ath11k_dbg(ar->ab, ATH11K_DBG_REG,
--					   "failed to receive hw scan complete: timed out\n");
--
--			ath11k_dbg(ar->ab, ATH11K_DBG_REG,
--				   "reg hw scan wait left time %d\n", left);
--		}
--
--		ath11k_wmi_send_scan_chan_list_cmd(ar, params);
--		list_del(&params->list);
--		kfree(params);
--	}
--}
--
- static bool ath11k_reg_is_world_alpha(char *alpha)
- {
- 	if (alpha[0] == '0' && alpha[1] == '0')
-@@ -948,7 +930,7 @@ int ath11k_reg_handle_chan_list(struct ath11k_base *ab,
- 		ar = ab->pdevs[pdev_idx].ar;
- 		kfree(ab->new_regd[pdev_idx]);
- 		ab->new_regd[pdev_idx] = regd;
--		queue_work(ab->workqueue, &ar->regd_update_work);
-+		queue_work(system_dfl_long_wq, &ar->regd_update_work);
- 	} else {
- 		/* This regd would be applied during mac registration and is
- 		 * held constant throughout for regd intersection purpose
-@@ -984,6 +966,8 @@ void ath11k_regd_update_work(struct work_struct *work)
- 
- 	ret = ath11k_reg_set_regd(ar);
- 	if (ret) {
-+		ath11k_warn(ar->ab, "failed to set regd: %d\n", ret);
-+
- 		/* Firmware has already moved to the new regd. We need
- 		 * to maintain channel consistency across FW, Host driver
- 		 * and userspace. Hence as a fallback mechanism we can set
-@@ -996,7 +980,6 @@ void ath11k_regd_update_work(struct work_struct *work)
- void ath11k_reg_init(struct ath11k *ar)
- {
- 	ar->hw->wiphy->regulatory_flags = REGULATORY_WIPHY_SELF_MANAGED;
--	ar->hw->wiphy->flags |= WIPHY_FLAG_NOTIFY_REGDOM_BY_DRIVER;
- 	ar->hw->wiphy->reg_notifier = ath11k_reg_notifier;
- }
- 
-diff --git a/drivers/net/wireless/ath/ath11k/reg.h b/drivers/net/wireless/ath/ath11k/reg.h
-index e3c8d3824130..a057bd7442e0 100644
---- a/drivers/net/wireless/ath/ath11k/reg.h
-+++ b/drivers/net/wireless/ath/ath11k/reg.h
-@@ -33,14 +33,13 @@ void ath11k_reg_init(struct ath11k *ar);
- void ath11k_reg_reset_info(struct cur_regulatory_info *reg_info);
- void ath11k_reg_free(struct ath11k_base *ab);
- void ath11k_regd_update_work(struct work_struct *work);
--void ath11k_regd_update_chan_list_work(struct work_struct *work);
- struct ieee80211_regdomain *
- ath11k_reg_build_regd(struct ath11k_base *ab,
- 		      struct cur_regulatory_info *reg_info, bool intersect,
- 		      enum wmi_vdev_type vdev_type,
- 		      enum ieee80211_ap_reg_power power_type);
- int ath11k_reg_set_regd(struct ath11k *ar);
--int ath11k_reg_update_chan_list(struct ath11k *ar, bool wait);
-+int ath11k_reg_update_chan_list(struct ath11k *ar);
- enum wmi_reg_6ghz_ap_type
- ath11k_reg_ap_pwr_convert(enum ieee80211_ap_reg_power power_type);
- int ath11k_reg_handle_chan_list(struct ath11k_base *ab,
-diff --git a/drivers/net/wireless/ath/ath11k/wmi.h b/drivers/net/wireless/ath/ath11k/wmi.h
-index b2dade0516ac..af89bc83efde 100644
---- a/drivers/net/wireless/ath/ath11k/wmi.h
-+++ b/drivers/net/wireless/ath/ath11k/wmi.h
-@@ -3810,7 +3810,6 @@ struct wmi_stop_scan_cmd {
- };
- 
- struct scan_chan_list_params {
--	struct list_head list;
- 	u32 pdev_id;
- 	u16 nallchans;
- 	struct channel_param ch_param[];
-diff --git a/drivers/net/wireless/ath/ath12k/reg.c b/drivers/net/wireless/ath/ath12k/reg.c
-index ac6051549268..0667fad4bb54 100644
---- a/drivers/net/wireless/ath/ath12k/reg.c
-+++ b/drivers/net/wireless/ath/ath12k/reg.c
-@@ -3,7 +3,6 @@
-  * Copyright (c) 2018-2021 The Linux Foundation. All rights reserved.
-  * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-  */
--#include <linux/rtnetlink.h>
- #include "core.h"
- #include "debug.h"
- #include "mac.h"
 
--- 
-2.25.1
+---
+base-commit: 3a63af4482e09a10b0084e6b0d974f3767247e61
+change-id: 20261208-wcn6750-suspend-pub-d9b1292a9ce1
 
 
