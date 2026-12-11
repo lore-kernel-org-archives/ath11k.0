@@ -2,102 +2,144 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9965606A32E
-	for <ath11k@archiver.kernel.org>; Thu, 10 Dec 2026 18:04:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2E81606A689
+	for <ath11k@archiver.kernel.org>; Fri, 11 Dec 2026 02:38:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4PFdDm/l;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D0oan+F6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FfyW2tIZ;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pM+LB82r;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kmj5Mh/H
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=9IoghA6EgSXrzD0QzsyJm8Yf3RkIDb5fzBHHrOG5Hfk=; b=4PFdDm/lf/tfSgmve+mOySEsA1
-	xKq+wLZkIU2aeRT370cM3Jbt9qlJ8LRtY9J1WWuNsH0Df6dFgkN6JnAOwL3Gw9Wc1h3fxgh2IVxhU
-	sC2J1+pFCpyJutn+e8Jp687r53mcYt0iXmH46fZ0AuClx4WjcHjp7HCtG290sG/u/j4XizXcz7OAV
-	EauUiflAMYyeWXNZQK3HsKxdAqoyez1LJw8mw2JOWQaQsaQor58/YWaSjfKBKrhTV3sTX9GrQ7hWx
-	ZcwE9e5ZJjQgc/AcRMMlKrg6rI9GQ9RsDsAdZ9UJZ6gpfO7gsVzoagejHVE1m058TBsQ4nCr+ECQ2
-	BqARLhXw==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=nl4LkxIX39CvhQuVLcPzNlZAWE5Sbc94PcN+ul/6xKM=; b=FfyW2tIZSpQ5jt
+	m9yybJ1BsqDl8kgeOIlqR5S6eRyPMSN4Z1dSMoYUDUnKRFQn6x6+9YEtU8RhVScHYfbTRA50mnH7N
+	iI2RIe6LL2M2pK29HeIj/KhJMRhArA/LqOO2k1ab/s74tL74cszsdTcFWm8RL4CpuDufY5dFJjun9
+	UzL08WUIUxKLMuLDRMqZ7A5TIvWAUW29CR0eZiauP2Opk1cenopeG3/kRDEoYlW+uAJCIAVwIIUFD
+	N1chF4DIUtxR0FIfq7aOHvIwjy/izsmreJJCwtvWcQ1LaIq+wafBxeXUoSmNZ2kxW3TsibWfHl0oy
+	cekIhdEyBNiAqYfj3Ulg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbiUt-0000000GEgg-2SHx;
-	Thu, 10 Dec 2026 18:04:03 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xbqWZ-0000000H79m-0SlH;
+	Fri, 11 Dec 2026 02:38:19 +0000
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbiUs-0000000GEfr-2P7v
+	id 1xbqWX-0000000H79S-1wLM
 	for ath11k@lists.infradead.org;
-	Thu, 10 Dec 2026 18:04:02 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id BBE45600F4;
-	Thu, 10 Dec 2026 18:04:01 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796925841;
-	b=WDrEKNDMHlzk3BzVkVmq2AFzgCDLrD3gCRGz/9u6+dUbRbXXXIttRAvCXr9mbZh55RkI
-	 ix4oCRyUg1ue5C3tyRs/M1IgEP79OlN3d6BHB6jbu9FnjAsrt5chzJpufalK5ib1CzvLG
-	 peEcMbM23fNvfyo6cvcnhRPS2WWFL70rVLghbaxyiNPetldP479qQeFx35qy2IemREFZd
-	 moMQko8C7xzcsFQLptE8/z4d/a5ikeAVNcty9tVqHlJaG4TXvwE4uZ56caQuqgr/wpW+J
-	 wDNher3jwjAjevIlDYpZpgjcODjZSqRIiklkKkXJB6XWYcdrLTzcu1SBzE2vLurOo4A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796925841;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=9IoghA6EgSXrzD0QzsyJm8Yf3RkIDb5fzBHHrOG5Hfk=;
-	b=Fm4j8o/PojhfMNumymzHp5AFk9T1Tz902Bp53/IMi1Mot8dAL5g5TCQsggRpR4ukhcV2
-	 eLRHhba1rCy10LYbhVeIxW/ujtieZfPJFS+nMYjZW+AuS0AKx58meEQMR3MBiDbuXxZP0
-	 v8kcLtNadH49g6vFGS17PiMHpotomghll6JtmahXvF58irdWcLkh303d2Cma09ogWihBq
-	 KXkJqogG4i3d1ACcISNELHcWqIGYxWQgQqZer2p7/2advwjVoj9Xpqh8Akafty7FL/WK3
-	 lFZmS6C5gLAHyasYGyhonx0Yf8bQODWmgYt4tOcR1oktAkRRO6AjZyH0BGGCWVHlvww==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D2B3F1F0092B;
-	Thu, 10 Dec 2026 18:04:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796925841;
-	bh=9IoghA6EgSXrzD0QzsyJm8Yf3RkIDb5fzBHHrOG5Hfk=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=D0oan+F64NJ9rAqEyo15KDI5mNQ7jscfq1Yj9zE5+wrPa7eUSjGnxZL1ZFLF09ta5
-	 DOEWsFyrgXTCqLaQKiIURVcjwAnUTidOqBSfwF+E1Ktgmxvf8kdzHzHdLLuTLePG1V
-	 n15NWuM8UXvT/5doBy+K4nT4hrDy4KbbljT62TLSpPBX8eZgGJoaWlSVfnAJVh3FKj
-	 zqhp+b+CTdl4FDftIES93VqP6d8vBEsFNTVMkZBInHrFNTgOmu0/lyiyFVdPC8oLYA
-	 mAYzwNXIgNyFNVayk8xOCkBiw66wWy/Mngc1ZWu2l8FHBiAYyPvERsczzYj/xWnMKD
-	 Zj+4mB1u3cqOQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6207D52221;
-	Thu, 10 Dec 2026 18:04:00 +0000 (UTC)
-From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
-Date: Thu, 10 Dec 2026 12:04:00 -0600
-Subject: [PATCH RESEND] wifi: ath11k: serialize updates of the AHB CE
- interrupt enable registers
+	Fri, 11 Dec 2026 02:38:18 +0000
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAJk01B1778122
+	for <ath11k@lists.infradead.org>; Fri, 11 Dec 2026 02:38:16 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	nl4LkxIX39CvhQuVLcPzNlZAWE5Sbc94PcN+ul/6xKM=; b=pM+LB82rHtONLv41
+	Ob3S6OwIgK+G1wkBRtcpFIcu+4/6FVGsr64dBkBUvgYFs2lGR2jZ+67q/RZnodW1
+	XOLh/My/zRasV+4EvgogHkwu7yAuwV8XrNWJBl5tDjbnvWahbz52cXA1mdwBrJY2
+	IoITEPW4m8Ll9v9v+xrM8fdXJfPTsvDlKTAP3/tYeYjxaRrIMD1b24TtV0EjkgXD
+	OBN5ELWsbeZXsrZgZ9E1xJ/z6av7p3cL7XMwLwqtXh4Jq1BKeN+qXKKwlP6fw+Zm
+	97hTywKDXP4O48wxJR+VCgeEINJaqkrt1XmEL2rzQ9w+yS/nQZgqixqYj9k40fGy
+	hI0OPA==
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg2hd99kq-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <ath11k@lists.infradead.org>; Fri, 11 Dec 2026 02:38:16 +0000 (GMT)
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-386c3309469so578471eec.0
+        for <ath11k@lists.infradead.org>; Thu, 10 Dec 2026 18:38:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796956695; x=1797561495; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=nl4LkxIX39CvhQuVLcPzNlZAWE5Sbc94PcN+ul/6xKM=;
+        b=kmj5Mh/HbmLKNG/mQboPvY1D23h4TNQq4peNa0rQkTXGV01Wvag/WNUqjKBHITYVT5
+         zw8PNOuGCHDWI/Zzg2+ocMW69Q0IE4A1BFGTyrpJ6K4ND+Vti7USCOAdlEnbiwxfzjbF
+         o9EcwlVMvpnXouTZdJi8Q3MA1odkwTa7e+eSLhDZJZ2TeVT/xGXx3rRTEhbDi0qX0IyH
+         2yPL8sH1o9ivXhhK770uRPcxPTOJus5bnI9GlSvBpsY1kNydQoJBeGWxbot3bbiO5Qnh
+         rdqf0sF9lWqPtOPARJYZALzeNNzM3FsARvFPwCjuM6hBs4tvi5AIp+1BV+EKe/0XBet3
+         5HxA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796956695; x=1797561495;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nl4LkxIX39CvhQuVLcPzNlZAWE5Sbc94PcN+ul/6xKM=;
+        b=1H+QitEc5gdbtp+5oewMLlc1vzXarBlyeSVbh+Jej6PBCe0lM3xh+3Qd4ZoGf1FcL+
+         8Htts1eFLO3fbTjo9DDO19QE1UmDT3EMFh9fVgYtnrlYdtjZCdMASJrlS0xRqWffwBF6
+         UTk7Jss2gWKbOATYolTi5jvg68kiALwVznudqmrn9d5L/VQyoqmw3XkjY3EM+5k5PMls
+         JOafWZC5xGbYkIjHdwUnJawCZSOQDvguKxp64CsRCLAjWWApZKzVx8d2L3kRjQpGKf1L
+         /ZZsceiHHwvzwXsrloULhxPYKJvLB3e59x3dwhbOaalAvLJPq7OkpH5d7+gsYi2C/1rg
+         MxIw==
+X-Forwarded-Encrypted: i=1; AL+hErF4f1ax8NCTcUGgVhDLBKgIDQkMaCsBSCzGGirteVLaeD5b874rSGxXBYjEMVXal5imFM2fVuI=@lists.infradead.org
+X-Gm-Message-State: AB4q+uFsWZd5/rWkMMuFowutjFgCBAiJuhZeNZr7d6IjNVZvzlLyFqDT
+	NIl9AlW5k38/WFjUxk/gUMbCP70ZRn8H+QRjIfjnphktOJ5qFv+U9A49WaziL2AkjWC2o9V1DCg
+	wK0GJwWw/OgdZykUYumy2r6wbeyzepP/c3yM0Hv3/Yd+G886EUQNeN9ukRVbj7zO9wWGaBnVg
+X-Gm-Gg: AZFdTZf+MNv7wE/B7HhtYX+LAJVmj8Ts8pfcC35oAnYcailbCjNiQ1GZJnhsJso1IfG
+	qJZkaCmkDZzL+To3epVmednOrtvvyzeGUJgZC+9DrzQOVazudgNHGUlroj5vkPxI17lsMMl0QH9
+	U7hdW+MdxIMy8GBS2EMI3xfIw7IAGMQD1NQ9G3fsjZ2T0qGETzVv2Ql/CAjkVlzrE42jt2yNjJx
+	mIbvEKlYus3AuIfBF3mJCv33Sey0I0PPqvxNMObNBeXBSUupzq1ZEHpGFVTEbuBGPSM9oFZjBCM
+	FvYxfd0LiUf4y/hXFQOyrjWalvizGVSL4jnlmmKJmuLpkHP/zzcIdWbJIs8MOxzyMuYwfIOzswj
+	aFRjBHlacJrFrodXJLPylYRa65Z2CR893Dk0tRz0dAZ8eP9YgM+BC78d3sRyUYBAn8Tvj7aG+Nq
+	bSh+4giTNY+sngJ34EnmTPFT+2NKqN58IKt7bWoA==
+X-Received: by 2002:a05:7300:4355:b0:386:c6f9:b56d with SMTP id 5a478bee46e88-389e35d918cmr1405061eec.16.1796956695147;
+        Thu, 10 Dec 2026 18:38:15 -0800 (PST)
+X-Received: by 2002:a05:7300:4355:b0:386:c6f9:b56d with SMTP id 5a478bee46e88-389e35d918cmr1405020eec.16.1796956694469;
+        Thu, 10 Dec 2026 18:38:14 -0800 (PST)
+Received: from hu-jjohnson-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e7460b94sm1096807eec.3.2026.12.10.18.38.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 18:38:13 -0800 (PST)
+From: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
+To: Jeff Johnson <jjohnson@kernel.org>,
+        Christopher Griffin <christophergriffin05@gmail.com>
+Cc: Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
+        linux-wireless@vger.kernel.org, ath11k@lists.infradead.org,
+        linux-kernel@vger.kernel.org
+In-Reply-To: <20261114-ath11k-sta-txrate-lock-v1-1-8331a03b1000@gmail.com>
+References: <20261114-ath11k-sta-txrate-lock-v1-1-8331a03b1000@gmail.com>
+Subject: Re: [PATCH] wifi: ath11k: read a station's TX rate under base_lock
+Message-Id: <179695669368.1144685.9728704554306578866.b4-ty@b4>
+Date: Thu, 10 Dec 2026 18:38:13 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-ath11k-ahb-ce-ie-lock-v1-1-d396306c4fdb@gmail.com>
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: Baochen Qiang <baochen.qiang@oss.qualcomm.com>, 
- linux-wireless@vger.kernel.org, ath11k@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Jeff Johnson <jeff.johnson@oss.qualcomm.com>, 
- Christopher Griffin <christophergriffin05@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796925840; l=5002;
- i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
- bh=uKK6uMr30HMHTIJt7JZ0aSEzejquo/Vgy1KxPk7u9lQ=;
- b=yUH8tVsNyhVlE5eifYyFTFiDuY1xvQegQnMhlxmzAFUYSI+T61wR4WW9gKUSTdBY2DCVkvbD3
- ihqjwXEOuy/CrznCleonm6cY++naMyVRih2qsMz/p0YpDGkfA94jirP
-X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
- pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
-X-Endpoint-Received: by B4 Relay for
- christophergriffin05@gmail.com/20261024 with auth_id=1309
-X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.16.0
+X-Proofpoint-GUID: yItKZ2rNkkTcU9-Bb7n-sU9lPLiu1-Lf
+X-Authority-Analysis: v=2.4 cv=RYUFmFtv c=1 sm=1 tr=0 ts=6b1b6218 cx=c_pps
+ a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=EUspDBNiAAAA:8 a=-ruJuAgCEGpTjbGnoVEA:9 a=QEXdDO2ut3YA:10
+ a=bBxd6f-gb0O0v-kibOvt:22
+X-Proofpoint-ORIG-GUID: yItKZ2rNkkTcU9-Bb7n-sU9lPLiu1-Lf
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAxMCBTYWx0ZWRfX3ld1XgOp+Gxu
+ B6nwxrp1c4RkHcJjLRgBHnXT/WOZPFnANP1Oqjv6AGXGPDMQDXkT8lvDvtResL/G4d/GB1MC9YZ
+ y6h/i22gXuGaWBKn8R0O7w8OHhxU2SKbnsdsZn5xi9XcoUWXwo9QN5iFuW07okZMkQaVWE1WtH+
+ rsHoxpTKxT0Q+zonDn4m+26Ti6fKITy+0ayuAozYep/4hJTlgUlY+z7vJyQHbBbutiSBCgUj9io
+ ytZRSne3OzW513nmBs1ort/IKVin7T28dnJB20ImrvvxnlGpTbiZ7esePUfyyvlUHst9njw5+oW
+ eulyyGPCOzYlgliZiZyeXusj7dIRB5iV5NANM9oRgJ+XzSmRy8SjlI+wYiUXuXH1vJZFM1CmlKc
+ CPiwiuX2ke1GOikfDOvSRGdFLOWtDYtpC6hrLGAPoxehnQGwMLvAYGRMj/AqgXBY+YljPE0M5QS
+ pLDIi+7l7XuEszewmMQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAxMCBTYWx0ZWRfX0HAtTyP2D07N
+ jrDJmUWlJYsmabotBx2Kiq8A0RF5qoTK/fSi0jRGOKvMpA7dqYdVOYSxuJmMkwCZMDhb0D5RMgb
+ dxWXsp6Yt6R5Xzcg2Li9cJE4GmComG4=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 lowpriorityscore=0 malwarescore=0 bulkscore=0 clxscore=1015
+ impostorscore=0 adultscore=0 suspectscore=0 priorityscore=1501 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110010
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261210_183817_643525_55EC95F1 
+X-CRM114-Status: UNSURE (   8.00  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.8 (--)
 X-BeenThere: ath11k@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -107,141 +149,32 @@ List-Post: <mailto:ath11k@lists.infradead.org>
 List-Help: <mailto:ath11k-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/ath11k>,
  <mailto:ath11k-request@lists.infradead.org?subject=subscribe>
-Reply-To: christophergriffin05@gmail.com
 Sender: "ath11k" <ath11k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Christopher Griffin <christophergriffin05@gmail.com>
 
-ath11k_ahb_ce_irq_enable() and ath11k_ahb_ce_irq_disable() set or clear
-a CE's bits in the CE interrupt enable registers with a read-modify-
-write. All CEs share these registers, and the updates run without a
-lock from each CE's interrupt handler (disable) and tasklet (enable).
+On Sat, 14 Nov 2026 08:34:18 -0600, Christopher Griffin wrote:
+> ath11k_update_per_peer_tx_stats() and ath11k_dp_tx_update_txcompl()
+> rewrite arsta->txrate under ab->base_lock: they clear it, then fill in
+> its fields one by one. ath11k_mac_op_sta_statistics() copies it into the
+> station info without that lock, so a station dump that runs while a TX
+> status updates the rate can copy the HE flag with an nss of 0, and
+> cfg80211 warns:
+> 
+> [...]
 
-While all CE interrupts are handled on one CPU, this does no harm: a
-handler that runs in the middle of a tasklet's update only clears a
-bit, and the tasklet's write can at worst enable that CE again early.
-Once the CE interrupts are spread over CPUs, by irqbalance or by hand,
-two CPUs can update a register at the same time and one CE's enable
-bit is lost. That CE never interrupts again.
+Applied, thanks!
 
-On an IPQ8074 AP, moving the CE1 interrupt to another CPU under load
-made WMI commands time out 14 seconds later ("failed to request fw
-stats: -110"). The firmware then asserted in hif_ce.c, and after each
-recovery the same happened again; the third recovery ended in a kernel
-oops.
-
-Take a spinlock around the updates.
-
-Tested-on: IPQ8074 hw2.0 AHB WLAN.HK.2.9.0.1-02146-QCAHKSWPL_SILICONZ-1
-
-The change, this message and the test were written with Claude, an AI
-coding assistant.
-
-Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
----
-Found on an Arista C-360 (IPQ8074) while spreading interrupts over the
-CPUs for a throughput test. With the change, the same CE1 interrupt
-move ran under two-radio load for several minutes (78k CE1 interrupts
-on CPU3) without a WMI timeout; without it the firmware asserted within
-a minute. irqbalance would hit the same race.
----
- drivers/net/wireless/ath/ath11k/ahb.c | 9 +++++++++
- drivers/net/wireless/ath/ath11k/ahb.h | 2 ++
- 2 files changed, 11 insertions(+)
-
-diff --git a/drivers/net/wireless/ath/ath11k/ahb.c b/drivers/net/wireless/ath/ath11k/ahb.c
-index 27d01411b6e9c..6d600c787596a 100644
---- a/drivers/net/wireless/ath/ath11k/ahb.c
-+++ b/drivers/net/wireless/ath/ath11k/ahb.c
-@@ -271,15 +271,18 @@ static void ath11k_ahb_clearbit32(struct ath11k_base *ab, u8 bit, u32 offset)
- 
- static void ath11k_ahb_ce_irq_enable(struct ath11k_base *ab, u16 ce_id)
- {
-+	struct ath11k_ahb *ab_ahb = ath11k_ahb_priv(ab);
- 	const struct ce_attr *ce_attr;
- 	const struct ce_ie_addr *ce_ie_addr = ab->hw_params.ce_ie_addr;
- 	u32 ie1_reg_addr, ie2_reg_addr, ie3_reg_addr;
-+	unsigned long flags;
- 
- 	ie1_reg_addr = ce_ie_addr->ie1_reg_addr + ATH11K_CE_OFFSET(ab);
- 	ie2_reg_addr = ce_ie_addr->ie2_reg_addr + ATH11K_CE_OFFSET(ab);
- 	ie3_reg_addr = ce_ie_addr->ie3_reg_addr + ATH11K_CE_OFFSET(ab);
- 
- 	ce_attr = &ab->hw_params.host_ce_config[ce_id];
-+	spin_lock_irqsave(&ab_ahb->ce_ie_lock, flags);
- 	if (ce_attr->src_nentries)
- 		ath11k_ahb_setbit32(ab, ce_id, ie1_reg_addr);
- 
-@@ -288,19 +291,23 @@ static void ath11k_ahb_ce_irq_enable(struct ath11k_base *ab, u16 ce_id)
- 		ath11k_ahb_setbit32(ab, ce_id + CE_HOST_IE_3_SHIFT,
- 				    ie3_reg_addr);
- 	}
-+	spin_unlock_irqrestore(&ab_ahb->ce_ie_lock, flags);
- }
- 
- static void ath11k_ahb_ce_irq_disable(struct ath11k_base *ab, u16 ce_id)
- {
-+	struct ath11k_ahb *ab_ahb = ath11k_ahb_priv(ab);
- 	const struct ce_attr *ce_attr;
- 	const struct ce_ie_addr *ce_ie_addr = ab->hw_params.ce_ie_addr;
- 	u32 ie1_reg_addr, ie2_reg_addr, ie3_reg_addr;
-+	unsigned long flags;
- 
- 	ie1_reg_addr = ce_ie_addr->ie1_reg_addr + ATH11K_CE_OFFSET(ab);
- 	ie2_reg_addr = ce_ie_addr->ie2_reg_addr + ATH11K_CE_OFFSET(ab);
- 	ie3_reg_addr = ce_ie_addr->ie3_reg_addr + ATH11K_CE_OFFSET(ab);
- 
- 	ce_attr = &ab->hw_params.host_ce_config[ce_id];
-+	spin_lock_irqsave(&ab_ahb->ce_ie_lock, flags);
- 	if (ce_attr->src_nentries)
- 		ath11k_ahb_clearbit32(ab, ce_id, ie1_reg_addr);
- 
-@@ -309,6 +316,7 @@ static void ath11k_ahb_ce_irq_disable(struct ath11k_base *ab, u16 ce_id)
- 		ath11k_ahb_clearbit32(ab, ce_id + CE_HOST_IE_3_SHIFT,
- 				      ie3_reg_addr);
- 	}
-+	spin_unlock_irqrestore(&ab_ahb->ce_ie_lock, flags);
- }
- 
- static void ath11k_ahb_sync_ce_irqs(struct ath11k_base *ab)
-@@ -1183,6 +1191,7 @@ static int ath11k_ahb_probe(struct platform_device *pdev)
- 	}
- 
- 	ab->hif.ops = hif_ops;
-+	spin_lock_init(&ath11k_ahb_priv(ab)->ce_ie_lock);
- 	ab->pdev = pdev;
- 	ab->hw_rev = hw_rev;
- 	ab->fw_mode = ATH11K_FIRMWARE_MODE_NORMAL;
-diff --git a/drivers/net/wireless/ath/ath11k/ahb.h b/drivers/net/wireless/ath/ath11k/ahb.h
-index 8c1eb1e8e6b13..91bd097ccb900 100644
---- a/drivers/net/wireless/ath/ath11k/ahb.h
-+++ b/drivers/net/wireless/ath/ath11k/ahb.h
-@@ -23,6 +23,8 @@ struct ath11k_base;
- 
- struct ath11k_ahb {
- 	struct rproc *tgt_rproc;
-+	/* protects the CE interrupt enable registers, shared by all CEs */
-+	spinlock_t ce_ie_lock;
- 	struct {
- 		struct device *dev;
- 		struct iommu_domain *iommu_domain;
-
----
-base-commit: ad6bdd5f9030dbcf29a67f40ccdb3fa57afecff5
-change-id: 20261107-ath11k-ahb-ce-ie-lock-a3fba6270a34
+[1/1] wifi: ath11k: read a station's TX rate under base_lock
+      commit: 3b39391ba07d70fe9ad7143d6fd42ccc40e95325
 
 Best regards,
---
-Christopher Griffin <christophergriffin05@gmail.com>
 -- 
-Christopher Griffin <christophergriffin05@gmail.com>
-
+Jeff Johnson <jeff.johnson@oss.qualcomm.com>
 
 
