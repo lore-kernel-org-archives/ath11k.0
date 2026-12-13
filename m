@@ -2,93 +2,94 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4147F606A31D
-	for <ath11k@archiver.kernel.org>; Sun, 13 Dec 2026 14:14:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59CBE606A31D
+	for <ath11k@archiver.kernel.org>; Sun, 13 Dec 2026 16:12:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WuxFhMqQ;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WY+E0nw9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=usxq54AY;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UBswV0qO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=bDgRKkrAArHTdskgLK1wPF8rvo7W9DW4BN2rf81C+04=; b=WuxFhMqQ0gP2Y60+FN6TT5sXoN
-	CyaZ0hQMrwdGzqTYB/LK5C4Gq5wGqy8NGuGW71KiRBz9LnEbICqvz09ttxl98Bq729RzQecvav3fF
-	dPqlJp+wt4RP36kpJ1WhD8UMR5gLy1uV6tufthqYEb+Wrcs7Jlirkph50S6ihAIoPnETrfB3+MRdL
-	xAfDHxP5ROEy7e/gPce4SncXzsRKMLEL9fifr9J7YSN55iiTy+xIW12wBNAwHlijctDAICMT4dAqf
-	npuTyd/IPYfmlPzyAUjt0TxU1RIYn2doVxdcEQ+VzA7nppE7XqNaVZ5+zz7KQON6ef/tvFD1jQnhB
-	+C9+FyJA==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=kxUppdsRdtO8PAeNK+O0+2lS9MeKqTQCKcJUL+LAsxQ=; b=usxq54AYawN27D
+	w7UrjxFhwICja0huPx2X/LyKdoJyImgeUVcJJ1t4gZpH8f91oc5QGPFGeAD9+TUiXEcCg4qwoiJ++
+	ZvKOOteaJ6j70Rk8ik2K6vCSH0P6QHpw5YIoDARv1oZLNzycyyCHNKDTb9RXAP5jxnFKzNIfT2KO0
+	KpUWSBCFYCnbH1defSYE0rk4PHZj56hQMC+YxprLYsn2GXA+DSAhY1t3XUqjEAGdLUBfcr4MG5pTn
+	ehF0HnSSsCvJu2XWzZr/4zdojXfNChBv9YDLzp09AVPwqlW922eAff8fX2FF6W4+G2gYBatKAdSnO
+	jOSC82vM1LrpHWn++Rjg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xckLO-0000000555I-3jia;
-	Sun, 13 Dec 2026 14:14:30 +0000
-Received: from mail-pg1-x52e.google.com ([2607:f8b0:4864:20::52e])
+	id 1xcmBJ-00000005Hz5-06Ol;
+	Sun, 13 Dec 2026 16:12:13 +0000
+Received: from mail-pj1-x1030.google.com ([2607:f8b0:4864:20::1030])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xckLM-0000000554V-0Qq6
+	id 1xcmBG-00000005Hyl-0mSH
 	for ath11k@lists.infradead.org;
-	Sun, 13 Dec 2026 14:14:29 +0000
-Received: by mail-pg1-x52e.google.com with SMTP id 41be03b00d2f7-ce1b9b956ecso121360a12.2
-        for <ath11k@lists.infradead.org>; Sun, 13 Dec 2026 06:14:27 -0800 (PST)
+	Sun, 13 Dec 2026 16:12:11 +0000
+Received: by mail-pj1-x1030.google.com with SMTP id 98e67ed59e1d1-3b41188c8b9so1674218a91.0
+        for <ath11k@lists.infradead.org>; Sun, 13 Dec 2026 08:12:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797171267; x=1797776067; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bDgRKkrAArHTdskgLK1wPF8rvo7W9DW4BN2rf81C+04=;
-        b=WY+E0nw90NRY3gNJhFVUt/zrkX8BsyRGqleLmfpr1XQdicDmkIrZE7BD2wDaIvPVh7
-         q3z/Udv3oMgexfURcubRiG6PfeJe9Xsi+OF/67aCEcWmbDZVDCpASrSFfmWKT+le8Fo2
-         Y1DV+Ymbk0KZ7fx5QVGA6TiL4e27Y8t22ok1uCvVIaPy8691X24ycdb1YwJgaOPkLWo3
-         EpUdkJZ3ZvYKdBQYkXxz7La5IKMp3zQpeSDwxmnf61iOxxbLGdrswUCmEPkjgXryQcO9
-         XLF/0FCmo8voWnsAez8+M4BcANIqoG0iYyOO8E6EdvOvcq6xUTGhQPIrtTz5odY0uRuq
-         J4Og==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797171267; x=1797776067;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797178329; x=1797783129; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=bDgRKkrAArHTdskgLK1wPF8rvo7W9DW4BN2rf81C+04=;
-        b=EFFJBhAxhK36u0EGTZdldl5QbQLqkfmfS5sHv7JqWAcO34eEpROyM/5UTgJQUEBT3V
-         ClUbQ4tSLJ8iULXln5zNfTuS7FbAjma1MpWe3sFxDoaAFvogAMGIx3LZqfk6NYpavY66
-         /LMdl3sX3GSN9m0gTrnLFZOT9oNbliLInce2Sf5kTu+QUYeTaOsAysW5hXKM9CrDLDVG
-         qmEm+uchA/fFXtdD/RB/kL/RM+HA5oBCassmtfryZDFwfBg+4D/SqKVk8Qn2MqO1epNX
-         18+JRjCxb9JRorWy13BKIPe1bjRFTBQXIQrZiRJT810KcZC3K0GE3/7YplKrgsDPLdQL
-         Q14g==
-X-Forwarded-Encrypted: i=1; AL+hErHpFwDvvQPa4qqUyoEJ0WWC9atqAhVueyVYET5Q1AJQuPYuzpoI6ta1qEqgmGJTUQrSGY3OiS0=@lists.infradead.org
-X-Gm-Message-State: APuU4Z+k8c7P9oqUGbyhYFcTVqJr72z0WxOEwD0Ch+i6l5wKS+TFYUE5
-	uxV4psto1Ldd84tC2FbfMNaIdH2kBhK0nyjr36RGii/p44O+45Vl0blV
-X-Gm-Gg: AZFdTZdL5KHW7j9GWG8e8dg7FQwjRybG9eoa96AHefpfn+gcmSnIh+JJAiJqwKgjiF9
-	KPviPjYhH6lqv4EyN5qtbLqPTMyU5Marit+IxBezH2+O92Q5QjTXI7Fn6zpRrTm/LgrsQKUseUW
-	c8o6mFCicYPzyPOB7UplNsbQV5lCvbvn1EsgoKCNbFHylKIapdmFmoZtEKmwRzF5MStUDGQ1ajh
-	EHCp5ijOXUz02UjJtV4AQtxovyVMEUmKSoQ044PM4mm4tGuVRKK3T3tIfi4RxiaDvyQ6XtfBoHS
-	u2RiSpp5eR+paE4eOH8LfWXE0Sp4vmlxjl0f5mTTIy0JaPMRrqyisrFBw1vdGzVKlzxaAQrd4Ri
-	9qToCs+uqHmk+LC3Urd1ifljjN94GnrzJf84PmiRONK9wh9krPz+SPQjRsG6qYY+Uifjx2sEvuI
-	ZslvB2DZZtEEys4dX4zvtmwlyXKVYVhs43s4TadQR8FlNsUabA1Iy1OgH5HqrpzSVXA3TMlKgCj
-	fOMKLnIOa86wPqJzADyTFKAMQjdIi/VxbFnezof/rWGyGHoufka0RoeeYl9nCyYlYhiuC6pUPdK
-	cIn0k9DFNci9tGfhVgguHZf6g2u53mV6HnlpaA0Pumm4qszAl/0fm3wuwUlYxK6h9oLPe7XBMDr
-	xOFXkUvavZ3sTHNKidAWleo0E3/M=
-X-Received: by 2002:a05:6a20:c904:b0:3f9:b55e:10bb with SMTP id adf61e73a8af0-422f4d8e322mr3067005637.87.1797171267336;
-        Sun, 13 Dec 2026 06:14:27 -0800 (PST)
+        bh=kxUppdsRdtO8PAeNK+O0+2lS9MeKqTQCKcJUL+LAsxQ=;
+        b=UBswV0qOYhSGXjSKXZRf1bKHQaiVG0HeG6GvU2RlAsNp65q/KGOH2odYmCCNTDNitC
+         AW9KhiXGkAzIkixYkze33f9QL69iTeczSZsJfy1qrYRVzmKUQhSyKVk+4MYHOJTV1euW
+         hqwkeTczaCayAfjYsMpdIPiTrJ8TpowgCYOfdl/pFr8fTfMd1UBRNtsEJ5rcQb+UuNCW
+         w95gHI3hGS6nJfiP+z4icNNenIywCJIsf4BRvp14gaGQa4Kp0kKdlzdRoJ7m2xsh0rTH
+         Pbr+4GmBy9c7zunntgVXEEuv8YSaE0kgXLQdA8RumcCj5Di91CLqg6BVXuWbgoOEF2KA
+         w/8Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797178329; x=1797783129;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kxUppdsRdtO8PAeNK+O0+2lS9MeKqTQCKcJUL+LAsxQ=;
+        b=OhjDay/LqKOOrMSZh8bjEH1TUbsZEz0C5EY+qZ/r7bhoknhI9nIpcBvFRR98nwydYV
+         MDUEN91PoGFI7H4wuX+50xKK26CmwY/Y3ZuBAGQBS68yB0OBUq27QgaJejUQZscLSjc0
+         tOwc2rAd+6SiAsAbHTWSxOTltUKlgCYcOeoaexz6yJlk1SrGmU00S6gKfFlanKuGuLJf
+         pa9tLSWj/6eY/0Zp5ZQcw/6QGZVu/pv5b+2qK0kymUJDOEuPc0y3CgPM+4gxIgSc6UkH
+         p2O3szQiDoEgMd4kaoW9K4/LhOzcnP10Qq6aZMTTa79K1qWIxyinrSWTclzQj0mH5RiA
+         +7UA==
+X-Forwarded-Encrypted: i=1; AL+hErEX8CriMjCvEMM2UEZowFN4CbykXvJS3UhvUSc4U54wLdNoL/WQf5RXukFhZkT8zhgEEdYNaU0=@lists.infradead.org
+X-Gm-Message-State: AB4q+uHppuaIxeXz0vGYIY9NnLntnig2IMUEOFVRk0jopjfuLIaYUPN6
+	WDfPM7O9OgArkuBJeQm7cym0wR4C92JZ8Dk0wYbFEYC92d9E4p6Q5OlK
+X-Gm-Gg: AZFdTZf2fUnAJXOeYeP7ikRuVuNQnje/QrDO/Yqqjvg0+JBjtGediz63Ok5jBhpT+4K
+	iKiGZTlXvT7iQQxehvngWO71iJMprplLNPkVGF+WdUudKHhYcPeHEt7mkhC7nlq4H7ZpGyQBnAW
+	NCCXZiEhWGyCy5ZCP0RhJVsYqn0p3KOia49TIXg/0DX2hgx2NJQ7iTDiCluS3gLGBC6nfZ6w3J5
+	wLKP6Ons61ByacV78+EmF60kVM8077YJ3WYil4/zB4TbiS5fedKfQlME0n6Z6xre+wF2LVQdpcu
+	oPv9/ythdYstHxessAToPdYYlGBHCyWcVaczh+lvnoXrm2npPRXZlfTUlHuJbh+kYCXJFZGprLK
+	JZ7vjMIQUZM61yDScJ6msrHsf684VnDCZPezHsAHTar3D1vqbti6EagRRleGcY07W5nfA5isOHZ
+	eT9VHUnBcV1gIxxGpsu5frUdTb/XkdHnD3MlEHdnqHiW4V2vM1eC8LCI0NUWFRAj4fBCKbtyAuw
+	AQYks9eQLUevLU3+8buy0OgBZA4V5TdwxO9f92oEGa94Yy5sESsdWUvWYdMiYhw8vMYEfY1hLxw
+	tD7tB65HhS6vGZmlvMcGJKDJk77S27CrbV3hqKNC9fzhb42E5wTUk7qPnoqlhOm8Ejj/gelUJf9
+	hJGZ7gHojKKZ9Sf/bqcsZvLThQlw=
+X-Received: by 2002:a17:90b:390b:b0:3b7:e56e:49b3 with SMTP id 98e67ed59e1d1-3b8e06288femr3217286a91.25.1797178328915;
+        Sun, 13 Dec 2026 08:12:08 -0800 (PST)
 Received: from CHARIZARD.lan ([152.59.79.53])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1ca733ed8sm158314a12.15.2026.12.13.06.14.25
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf4d7b7dsm12774808a91.11.2026.12.13.08.12.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 06:14:27 -0800 (PST)
+        Sun, 13 Dec 2026 08:12:08 -0800 (PST)
 From: Sahil Bakshi <sahilbakshi2001@gmail.com>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: linux-wireless@vger.kernel.org,
 	ath11k@lists.infradead.org,
-	Mark Ruvald Pedersen <wabsie@gmail.com>,
 	Sahil Bakshi <sahilbakshi2001@gmail.com>
-Subject: [PATCH] wifi: ath11k: use private page frag caches for RXDMA rings
-Date: Sun, 13 Dec 2026 14:14:10 +0000
-Message-ID: <20261213141410.5376-1-sahilbakshi2001@gmail.com>
+Subject: [PATCH v2] wifi: ath11k: allocate RXDMA monitor buffers lazily
+Date: Sun, 13 Dec 2026 16:10:45 +0000
+Message-ID: <20261213161045.5595-1-sahilbakshi2001@gmail.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261213141136.5316-1-sahilbakshi2001@gmail.com>
+References: <20261213141136.5316-1-sahilbakshi2001@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_061428_272348_1AD13E6A 
-X-CRM114-Status: GOOD (  15.97  )
+X-CRM114-CacheID: sfid-20261213_081210_232132_343FB509 
+X-CRM114-Status: GOOD (  15.03  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: ath11k@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -108,177 +109,128 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Mark Ruvald Pedersen <wabsie@gmail.com>
+When rxdma1_enable is set, ath11k_dp_rxdma_pdev_buf_setup() eagerly
+populates rxdma_mon_buf_ring with DP_RXDMA_MONITOR_BUF_RING_SIZE (4096)
+RX skbs at pdev initialization, pinning host memory even when no monitor
+interface is active.
 
-ath11k allocates RXDMA skb heads with dev_alloc_skb(), which draws from a
-shared per-CPU page_frag cache.  Two ownership captures found bounded ring
-and IDR occupancy while page-frag backing grew, and found current or
-historical cross-origin fragments on 86-87% of the final tracker-visible
-physical pages.  This lifetime mixing can retain sparsely occupied
-high-order pages even though logical buffer ownership remains bounded.
+Defer populating rxdma_mon_buf_ring until monitor mode is started via
+ath11k_dp_tx_htt_monitor_mode_ring_config(), before enabling full monitor
+mode or configuring the HTT monitor RX filter. If the ring already holds
+buffers (e.g. monitor stop followed by restart), reuse the existing
+buffers. Once populated, buffers remain in the ring until pdev teardown
+in ath11k_dp_rx_pdev_free() so stopping monitor mode does not race with
+NAPI/DMA or desynchronize the LMAC SRNG pointers.
 
-Give each RXDMA ring its own page_frag cache and allocate both regular RX
-and monitor-status skb heads from it.  New fragments allocated through
-distinct dp_rxdma_ring instances can no longer share backing pages
-with one another or with CE allocations.  A monitor-destination path
-that intentionally reuses the data ring also reuses that ring's cache.
-This does not address lifetime stranding within one ring, so the live
-memory benefit must be measured separately.
-
-The existing alignment code calls skb_pull() on an empty skb, so a
-positive alignment delta is rejected and the data pointer does not move.
-Use skb_reserve() while the skb is still empty; the existing extra 128
-allocation bytes retain at least DP_RX_BUFFER_SIZE bytes of DMA tailroom.
-
-The refill paths already serialize each cache with the corresponding
-SRNG lock.  HIF IRQ and NAPI processing are already quiesced in
-ath11k_core_reconfigure_on_crash() before teardown (see commit
-e56c9d429ba0 ("wifi: ath11k: fix unbalanced IRQ enable/disable during
-suspend/resume")).  Drain the cache only after all ring-owned skbs have
-been unmapped and freed and the IDR is destroyed.
-
-Tested-on: IPQ8074 hw2.0 WLAN.HK.2.9.0.1-02146-QCAHKSWPL_SILICONZ-1
-Signed-off-by: Mark Ruvald Pedersen <wabsie@gmail.com>
 Signed-off-by: Sahil Bakshi <sahilbakshi2001@gmail.com>
 ---
-Forwarding Mark Ruvald Pedersen's patch from OpenWrt PR #24254, rebased
-onto ath/for-next (the core.c ath11k_hif_irq_disable() hunk was dropped
-since commit e56c9d429ba0 is already in tree, and <linux/gfp.h> is
-ordered alphabetically after <linux/fips.h>).
+Changes in v2:
+- Drop the unreachable ATH11K_FLAG_MONITOR_STARTED check and
+  rxdma_mon_buf_ring setup block in ath11k_dp_rxdma_pdev_buf_setup(), as
+  ATH11K_FLAG_MONITOR_STARTED starts cleared and is explicitly cleared by
+  ath11k_core_pre_reconfigure_recovery() before pdev reallocation.
 
 Tested on OpenWrt (backports-7.2, Linux 6.18.67) on a 512 MiB dual-radio
-JioRouter AX6000 JIDU6411 (IPQ9574 AHB 2.4 GHz + QCN9074 hw1.0 PCIe
-5 GHz, FW memory mode 2): MemAvailable improved from 86,548 kB to
-154,348 kB (+67,800 kB) with 30 free order-10 buddyinfo blocks and 0
-RXDMA overflows / TX failures in soc_dp_stats.
- drivers/net/wireless/ath/ath11k/dp.h    |  2 +
- drivers/net/wireless/ath/ath11k/dp_rx.c | 51 ++++++++++++++++++++-----
- 2 files changed, 44 insertions(+), 9 deletions(-)
+JioRouter AX6000 JIDU6411 (IPQ9574 AHB 2.4 GHz WLAN.HK.2.9.0.1-01890 +
+QCN9074 hw1.0 PCIe 5 GHz fw 0x290b8862, FW memory mode 2):
+- Saves ~36.8 MB idle MemAvailable (161,696 kB -> 198,492 kB) when no
+  monitor interface is active.
+- Verified monitor start -> stop -> restart capture cycles on both
+  radios (including QCN9074 full_monitor_mode) with 0 RXDMA overflows in
+  soc_dp_stats and clean dmesg.
+ drivers/net/wireless/ath/ath11k/dp_rx.c | 33 +++++++++++++++++++++----
+ drivers/net/wireless/ath/ath11k/dp_rx.h |  1 +
+ drivers/net/wireless/ath/ath11k/dp_tx.c |  7 ++++++
+ 3 files changed, 36 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/net/wireless/ath/ath11k/dp.h b/drivers/net/wireless/ath/ath11k/dp.h
-index 84f66839f..4e27c49f4 100644
---- a/drivers/net/wireless/ath/ath11k/dp.h
-+++ b/drivers/net/wireless/ath/ath11k/dp.h
-@@ -7,6 +7,7 @@
- #ifndef ATH11K_DP_H
- #define ATH11K_DP_H
- 
-+#include <linux/mm_types.h>
- #include "hal_rx.h"
- 
- #define MAX_RXDMA_PER_PDEV     2
-@@ -72,6 +73,7 @@ struct dp_srng {
- 
- struct dp_rxdma_ring {
- 	struct dp_srng refill_buf_ring;
-+	struct page_frag_cache frag_cache;
- 	struct idr bufs_idr;
- 	/* Protects bufs_idr */
- 	spinlock_t idr_lock;
 diff --git a/drivers/net/wireless/ath/ath11k/dp_rx.c b/drivers/net/wireless/ath/ath11k/dp_rx.c
-index 6d95f7b34..e0c1e511b 100644
+index 6d95f7b34..de81455a5 100644
 --- a/drivers/net/wireless/ath/ath11k/dp_rx.c
 +++ b/drivers/net/wireless/ath/ath11k/dp_rx.c
-@@ -5,9 +5,11 @@
-  */
- 
- #include <linux/fips.h>
-+#include <linux/gfp.h>
- #include <linux/ieee80211.h>
- #include <linux/kernel.h>
- #include <linux/skbuff.h>
-+#include <net/sock.h>
- #include "core.h"
- #include "debug.h"
- #include "debugfs_htt_stats.h"
-@@ -340,6 +342,35 @@ static int ath11k_dp_purge_mon_ring(struct ath11k_base *ab)
- 	return -ETIMEDOUT;
- }
- 
-+static struct sk_buff *
-+ath11k_dp_rx_alloc_skb(struct dp_rxdma_ring *rx_ring, unsigned int len)
-+{
-+	struct page_frag_cache *cache = &rx_ring->frag_cache;
-+	gfp_t gfp_mask = GFP_ATOMIC | __GFP_NOWARN;
-+	struct sk_buff *skb;
-+	void *data;
-+
-+	len += NET_SKB_PAD;
-+	len = SKB_HEAD_ALIGN(len);
-+
-+	if (sk_memalloc_socks())
-+		gfp_mask |= __GFP_MEMALLOC;
-+
-+	/* Refill paths serialize the per-ring cache with the SRNG lock. */
-+	data = page_frag_alloc(cache, len, gfp_mask);
-+	if (!data)
-+		return NULL;
-+	skb = build_skb(data, len);
-+	if (!skb) {
-+		page_frag_free(data);
-+		return NULL;
-+	}
-+
-+	skb_reserve(skb, NET_SKB_PAD);
-+
-+	return skb;
-+}
-+
- /* Returns number of Rx buffers replenished */
- int ath11k_dp_rxbufs_replenish(struct ath11k_base *ab, int mac_id,
- 			       struct dp_rxdma_ring *rx_ring,
-@@ -371,16 +402,16 @@ int ath11k_dp_rxbufs_replenish(struct ath11k_base *ab, int mac_id,
- 	num_remain = req_entries;
- 
- 	while (num_remain > 0) {
--		skb = dev_alloc_skb(DP_RX_BUFFER_SIZE +
--				    DP_RX_BUFFER_ALIGN_SIZE);
-+		skb = ath11k_dp_rx_alloc_skb(rx_ring, DP_RX_BUFFER_SIZE +
-+					     DP_RX_BUFFER_ALIGN_SIZE);
- 		if (!skb)
- 			break;
- 
- 		if (!IS_ALIGNED((unsigned long)skb->data,
- 				DP_RX_BUFFER_ALIGN_SIZE)) {
--			skb_pull(skb,
--				 PTR_ALIGN(skb->data, DP_RX_BUFFER_ALIGN_SIZE) -
--				 skb->data);
-+			skb_reserve(skb,
-+				    PTR_ALIGN(skb->data, DP_RX_BUFFER_ALIGN_SIZE) -
-+				    skb->data);
- 		}
- 
- 		paddr = dma_map_single(ab->dev, skb->data,
-@@ -453,6 +484,8 @@ static int ath11k_dp_rxdma_buf_ring_free(struct ath11k *ar,
- 	idr_destroy(&rx_ring->bufs_idr);
- 	spin_unlock_bh(&rx_ring->idr_lock);
- 
-+	page_frag_cache_drain(&rx_ring->frag_cache);
-+
+@@ -492,6 +492,34 @@ static int ath11k_dp_rxdma_ring_buf_setup(struct ath11k *ar,
  	return 0;
  }
  
-@@ -2872,16 +2905,16 @@ static struct sk_buff *ath11k_dp_rx_alloc_mon_status_buf(struct ath11k_base *ab,
- 	struct sk_buff *skb;
- 	dma_addr_t paddr;
++int ath11k_dp_rxdma_mon_buf_ring_setup(struct ath11k *ar)
++{
++	struct dp_rxdma_ring *rx_ring = &ar->dp.rxdma_mon_buf_ring;
++	bool empty;
++	int ret;
++
++	if (!ar->ab->hw_params.rxdma1_enable)
++		return 0;
++
++	spin_lock_bh(&rx_ring->idr_lock);
++	empty = idr_is_empty(&rx_ring->bufs_idr);
++	spin_unlock_bh(&rx_ring->idr_lock);
++
++	if (!empty)
++		return 0;
++
++	ret = ath11k_dp_rxdma_ring_buf_setup(ar, rx_ring,
++					     HAL_RXDMA_MONITOR_BUF);
++	if (ret)
++		return ret;
++
++	spin_lock_bh(&rx_ring->idr_lock);
++	empty = idr_is_empty(&rx_ring->bufs_idr);
++	spin_unlock_bh(&rx_ring->idr_lock);
++
++	return empty ? -ENOMEM : 0;
++}
++
+ static int ath11k_dp_rxdma_pdev_buf_setup(struct ath11k *ar)
+ {
+ 	struct ath11k_pdev_dp *dp = &ar->dp;
+@@ -501,11 +529,6 @@ static int ath11k_dp_rxdma_pdev_buf_setup(struct ath11k *ar)
  
--	skb = dev_alloc_skb(DP_RX_BUFFER_SIZE +
--			    DP_RX_BUFFER_ALIGN_SIZE);
-+	skb = ath11k_dp_rx_alloc_skb(rx_ring, DP_RX_BUFFER_SIZE +
-+				     DP_RX_BUFFER_ALIGN_SIZE);
+ 	ath11k_dp_rxdma_ring_buf_setup(ar, rx_ring, HAL_RXDMA_BUF);
  
- 	if (!skb)
- 		goto fail_alloc_skb;
+-	if (ar->ab->hw_params.rxdma1_enable) {
+-		rx_ring = &dp->rxdma_mon_buf_ring;
+-		ath11k_dp_rxdma_ring_buf_setup(ar, rx_ring, HAL_RXDMA_MONITOR_BUF);
+-	}
+-
+ 	for (i = 0; i < ab->hw_params.num_rxdma_per_pdev; i++) {
+ 		rx_ring = &dp->rx_mon_status_refill_ring[i];
+ 		ath11k_dp_rxdma_ring_buf_setup(ar, rx_ring, HAL_RXDMA_MONITOR_STATUS);
+diff --git a/drivers/net/wireless/ath/ath11k/dp_rx.h b/drivers/net/wireless/ath/ath11k/dp_rx.h
+index f69d9301e..1f84e40ef 100644
+--- a/drivers/net/wireless/ath/ath11k/dp_rx.h
++++ b/drivers/net/wireless/ath/ath11k/dp_rx.h
+@@ -91,6 +91,7 @@ int ath11k_dp_rx_mon_status_bufs_replenish(struct ath11k_base *ab, int mac_id,
+ 					   enum hal_rx_buf_return_buf_manager mgr);
+ int ath11k_dp_rx_pdev_mon_detach(struct ath11k *ar);
+ int ath11k_dp_rx_pdev_mon_attach(struct ath11k *ar);
++int ath11k_dp_rxdma_mon_buf_ring_setup(struct ath11k *ar);
+ int ath11k_peer_rx_frag_setup(struct ath11k *ar, const u8 *peer_mac, int vdev_id);
  
- 	if (!IS_ALIGNED((unsigned long)skb->data,
- 			DP_RX_BUFFER_ALIGN_SIZE)) {
--		skb_pull(skb, PTR_ALIGN(skb->data, DP_RX_BUFFER_ALIGN_SIZE) -
--			 skb->data);
-+		skb_reserve(skb, PTR_ALIGN(skb->data, DP_RX_BUFFER_ALIGN_SIZE) -
-+			    skb->data);
- 	}
+ int ath11k_dp_rx_pktlog_start(struct ath11k_base *ab);
+diff --git a/drivers/net/wireless/ath/ath11k/dp_tx.c b/drivers/net/wireless/ath/ath11k/dp_tx.c
+index cac970c92..757916159 100644
+--- a/drivers/net/wireless/ath/ath11k/dp_tx.c
++++ b/drivers/net/wireless/ath/ath11k/dp_tx.c
+@@ -6,6 +6,7 @@
  
- 	paddr = dma_map_single(ab->dev, skb->data,
+ #include "core.h"
+ #include "dp_tx.h"
++#include "dp_rx.h"
+ #include "debug.h"
+ #include "debugfs_sta.h"
+ #include "hw.h"
+@@ -1191,6 +1192,12 @@ int ath11k_dp_tx_htt_monitor_mode_ring_config(struct ath11k *ar, bool reset)
+ 	struct htt_rx_ring_tlv_filter tlv_filter = {};
+ 	int ret = 0, ring_id = 0, i;
+ 
++	if (!reset && ab->hw_params.rxdma1_enable) {
++		ret = ath11k_dp_rxdma_mon_buf_ring_setup(ar);
++		if (ret)
++			return ret;
++	}
++
+ 	if (ab->hw_params.full_monitor_mode) {
+ 		ret = ath11k_dp_tx_htt_rx_full_mon_setup(ab,
+ 							 dp->mac_id, !reset);
 
 base-commit: 3b39391ba07d70fe9ad7143d6fd42ccc40e95325
 -- 
