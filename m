@@ -2,136 +2,145 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 890EC606A31F
-	for <ath11k@archiver.kernel.org>; Wed, 16 Dec 2026 09:39:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F145F606A31F
+	for <ath11k@archiver.kernel.org>; Wed, 16 Dec 2026 09:47:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CdaFD0L/;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=d1rjMoJ7;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LC0Pggt5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Xwhoa4q4;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GWlTy7gc;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fO1S631F
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=Bypp9Xre5yVhL4UrDmOBT1SerYOAgZYyThBMwLen8pk=; b=CdaFD0L/ezwrSeKbJ8UQJgmlNp
-	HPb4r3Fa64xrNop5Vn36WKfIMUMj0DTH3jqREJtbqEJNfZIf9h3Pe+nmd07eOLvRjBwoYoy7H+GC4
-	cdoHQhArvPg23VBhfbS+fVsj4zWhT5g7gWPkBMrhWxrFy3UwNr137D4Eg2NpRAuOeSWfEPZmkvuc2
-	K0DckpaM51+1udAdBVhw6TK1DegTtpQ8Z6uAvMrtcmjJ1d8xKE6HtPkylDxJMi+wza+2PfegpfERJ
-	VTrUOBNIA1gfqPtk1PsdKJ+3l7qvSMVAURcZYGEYKFhrVveVj0SXK8JcV4aRvMzD0YBt/NxDWHwCJ
-	MfCsTK4A==;
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=lgcOZ+gg3DXLvyBccMmdQ8muoC7Mj13BFT2WT6bJ40I=; b=Xwhoa4q4QHQ1tB
+	LS7qqvZkGc1iXYkUUrpNWsZfn+8q82LCYfLNQvyFfDME5xXYmBaB1wHb5wQZpq0C7eDUOZsv7ubxX
+	DC5gA/5fLHo7rWfDkLQKB9/ihzvKNOKSvuIRYG915wN82a7BrMcAbo99bBDXn8LOn1l675riZj6tn
+	sDlMIgP4z4g33//3fjMOkuPG02tK6MgWtsONOwXfnv9IKVE4i6L5AJ55rGq22oB23OiXslfnh9JR+
+	XxxekKOLw5GvPPoimM+vRte0/Cnt1bUUomUh+v9bVI+fMlGRbpLM6SaLC/N0+tX1g2umI5JOlRt0l
+	FuDZg/6XK7jClzHC82RQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdlTS-0000000DAw2-3n7s;
-	Wed, 16 Dec 2026 09:39:02 +0000
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+	id 1xdlbU-0000000DBpl-16iQ;
+	Wed, 16 Dec 2026 09:47:20 +0000
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdlTQ-0000000DAvQ-0YEd
+	id 1xdlbR-0000000DBp1-43MD
 	for ath11k@lists.infradead.org;
-	Wed, 16 Dec 2026 09:39:01 +0000
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG8B92c3805332
-	for <ath11k@lists.infradead.org>; Wed, 16 Dec 2026 09:38:58 GMT
+	Wed, 16 Dec 2026 09:47:19 +0000
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG8BHlN3827996
+	for <ath11k@lists.infradead.org>; Wed, 16 Dec 2026 09:47:17 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=Bypp9Xre5yVhL4UrDmOBT1SerYOAgZYyThB
-	MwLen8pk=; b=d1rjMoJ7v+CZqxO9s5kH7wDpiAzO34VvKrKse8sZ5NZ1CIgXOKk
-	zBSjFrWlPvp1FYpdzwV7QGK7Z6UAz33kYFSLbXf9dBAx7aaLzzSR1Qs51KSC82Zy
-	oEk4+Waz549v+5E16PF9clOSsuonU2OjBeLtuR/4JmjP0TSFo5Dseq/gxaERyMWM
-	n3rmTHD1r5ef+UwIll1zRBaE9fu4vqsd7Ren2owHYARqG0Sf/lSjrkKUcY+bOzcd
-	dklqiz8Yiv6OBzAEBdF93jD1ZBliPEICP60w4T8nXp6IupjEW1srou3DMCkE+xi5
-	0osHE6F7bW6WpHH7BpTSg2qWYXkGtdLKJ2w==
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkhcs1uv2-1
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	lgcOZ+gg3DXLvyBccMmdQ8muoC7Mj13BFT2WT6bJ40I=; b=GWlTy7gcdgbE7wen
+	1d98AZoGESqTrn1Y5TGTmHlS/pekcGB8O/OjQ+Xzn3joTXVtze8709wOrOztTQHQ
+	yoWiXcD7MOg/xEw5bysWmsI0W3ER56GSCPlcknG1KGbZ0Mbos/hKTjslKNgU3TNT
+	pMpTYgHYC2RnPEMVlpYaiJniy/eiANAiLJQ9jJUBtoLKrf3TZomMBNl4BZatUbF7
+	W8wBPQ8xeYG7aJM2L2DvFrE7XbLleAkaCEt5tnbCdQ26F+9RTnFC3BguE7wjCuBV
+	k5lJc160an/Tck7ozMtADvXqFYYe1yUb4mG4spdOgwQ/bNThkXqsMK9MIAhZ6kfi
+	2l//QA==
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkb1f3829-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <ath11k@lists.infradead.org>; Wed, 16 Dec 2026 09:38:58 +0000 (GMT)
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-33713e5e6daso2470072eec.0
-        for <ath11k@lists.infradead.org>; Wed, 16 Dec 2026 01:38:58 -0800 (PST)
+	for <ath11k@lists.infradead.org>; Wed, 16 Dec 2026 09:47:17 +0000 (GMT)
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b3fd219d07so1764888a91.3
+        for <ath11k@lists.infradead.org>; Wed, 16 Dec 2026 01:47:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797413937; x=1798018737; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Bypp9Xre5yVhL4UrDmOBT1SerYOAgZYyThBMwLen8pk=;
-        b=LC0Pggt5GI4DRI5xyC6RfBR+tfznQY1a8BsoCdR6V+1zeTkh/Wyk09sjqjPUsAGf1G
-         I0OdCgWdaWS98qugne239psZ5r57tS3uZTgChi3ylGGZXGr+EJZ6/NUO+FeQfeEQyzWo
-         8SeqVy9YrCGwOIuXM2XwfCnWZHm5QOXQ2PiAv8TeZBD/mWXzAa1loAx8xXor9Bae0XbB
-         e2vh0Y1XIA0vCVxmrka2Wjk7Y3tPtXbUMgeR2TfwfeeMtYu74SXNy/M10psfyV5flVkX
-         sf1sewKKIRuEsUUY1RiXlkaGd+8t4MIhW4XRYS5odjOEzBqD8vi8ajv5vhyOZsAVQmpi
-         h13w==
+        d=oss.qualcomm.com; s=google; t=1797414437; x=1798019237; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=lgcOZ+gg3DXLvyBccMmdQ8muoC7Mj13BFT2WT6bJ40I=;
+        b=fO1S631FGRGho6ZrWRcxu0SXpzfY917075w1pXRGjw07cYPovIDNTHy6yNk2rrUz9F
+         rPgLuocIVmc+mJWTVOCTYszipJDCuVxDntPmuRSLttr8AdiTaCeTtYZ+8Wm1t0EwEUOQ
+         QPkijtuCqu61N6ZCu94ltQNEsW6C8MtamTqPirOELb5u9TA+pdPW6Lmmctl3VD2SVjJe
+         mgsQPBIW2zHJ2w+EK1QAY3xhg+bQh/zbsIIwDBiFTUcTIv8Rg9uL9tWcDcfzVlUj792G
+         N6/bKvA7klekyQiuYSCE0E+I2xHGkpFJk4ODkfsrBfVGajt1fvxr+FvulkcIFUsrpAh7
+         nWCQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797413937; x=1798018737;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797414437; x=1798019237;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Bypp9Xre5yVhL4UrDmOBT1SerYOAgZYyThBMwLen8pk=;
-        b=1KXlqmBDi5ubyJ0ubEubbW3iwmN9ii734sqkQZmJgcEhFQzm1NGQTtNK4ivIvwpROr
-         xLFQOnOczqcDX4OWZie09ZoNu7s/Wb7RwAa9YsYDXA7mVsEopMU3U/1dAduxzrJos4Cd
-         3z0+JwcqImxPMJnKRpTZV/wKcQJNVdf7xTDD77HaaN07IRHTOnhpAU1vwgofWQyKhdcF
-         UIkEVArYrVgiaB7pIJ4vnBNk6ftdN/HWzLuzy9bLo4OOpZy3hXwr4TF79f9sFadD6yO5
-         47of1PIs1I6MQodKmQFBJ2XfkkigSYmyV1f4F4MoEnj+tyHUJjobME59b5ec3IR5QxFP
-         vIRQ==
-X-Gm-Message-State: AB4q+uExfwBzeryYhttpjMBiEQ0GqMxNY7TQna+Boquk7emETA+Eq8UE
-	zIlKPA+P10iv0Ae22nq5UUm8aatlBDg7oh8DpkpgTC1JEoeWzmDEFhfhS8mcGIoQH0TB4xZBtqC
-	ZsoTlhkiOCJCNpSZ+OLyPIaXMMuRC+HoV4qq5OTxR+A4ZN9WcGAzy18PGz/F9lo0xFKKqAUN6
-X-Gm-Gg: AZFdTZeRXwwDSYFemxvCcEO92femkEW6Ehb82tYe3GHXgNkHETIuwPLJAQfbZ1EZ/JN
-	Zi9EgRZlPGDA40as42rc66DcRk8iau5a03namAjle9lKrrhN/0JRNNOujMck26AkkmP/3SYD1MD
-	TXbAF4Os9D9MJ653Uj8nve1QsV95tCjHQbnNnWziyASAF8tHfNbKhbFNSCwHFUWtaRIQvGvkxKG
-	oDjE0lwiMOLOYEfYSUtUi/XpbTpoKL3knVS72fDNtToqg1s/f6zL7SgGQRAKsDidc2rZ8+hk3tw
-	Y3xWTmJ4q+DVqFsv74FQC3DWtXG2KknTUd7IhwxB+YQuAztNiXvfr0vISzXardayOQ+avwoKSSx
-	CbVWXoxLzrRuBdPfkd4K3lah8UBPMgGtu41we8sO7T8gn/LqyaRTErht/lzGTOAqmloM1lfKJSs
-	dgEBSdJTPMqg3ee8Ldc49hb2GgFhqWqeCvD1IYyXy0
-X-Received: by 2002:a05:7300:640a:b0:387:43db:4d9 with SMTP id 5a478bee46e88-38a540d6062mr2725325eec.16.1797413937233;
-        Wed, 16 Dec 2026 01:38:57 -0800 (PST)
-X-Received: by 2002:a05:7300:640a:b0:387:43db:4d9 with SMTP id 5a478bee46e88-38a540d6062mr2725281eec.16.1797413936636;
-        Wed, 16 Dec 2026 01:38:56 -0800 (PST)
-Received: from sdciot-sh03-lnx.qualcomm.com (i-global052.qualcomm.com. [199.106.103.52])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a3cf81sm10563440eec.20.2026.12.16.01.38.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 01:38:56 -0800 (PST)
-From: Gaole Zhang <gaole.zhang@oss.qualcomm.com>
-To: ath11k@lists.infradead.org, linux-wireless@vger.kernel.org,
-        jeff.johnson@oss.qualcomm.com, baochen.qiang@oss.qualcomm.com,
-        vasanthakumar.thiagarajan@oss.qualcomm.com,
-        rameshkumar.sundaram@oss.qualcomm.com
-Cc: gaole.zhang@oss.qualcomm.com, gaolez@qti.qualcomm.com,
-        miaoqing.pan@oss.qualcomm.com, hangtian.zhu@oss.qualcomm.com
-Subject: [PATCH ath-current] wifi: ath11k: fix mon_reap_timer setup/teardown mismatch
-Date: Wed, 16 Dec 2026 17:38:03 +0800
-Message-Id: <20261216093803.696747-1-gaole.zhang@oss.qualcomm.com>
-X-Mailer: git-send-email 2.34.1
+        bh=lgcOZ+gg3DXLvyBccMmdQ8muoC7Mj13BFT2WT6bJ40I=;
+        b=FXGAoWPa3su/TkcfzzdqSmWNWhJrfDiRfdQI7XvtNx/yyY0kVwYH+ZL1bSMZSHoZLk
+         seQQCpzhvyJ7OZqDaom6MWzI/jWKUdWPyIYEKBWvjiuvwiDQhpueSmG08ZIKeQHvcz23
+         4g5Lws5m0kJ5Ywx/A2kVQlE5uZqyd44HRNLpbMoPKjhHtygqbK+rTErxw5jribEoxkB4
+         uFBd8puoH87O8+zMXgT+QmhYaVH1hNvJpVtUy8P9Xv0zFcRR91Hgay1Vo6mP/zAtYqhc
+         xMn21iD1KfLX+Cxjkvpxlzgf0lICd7iJLyEaVrECIHdrZGfWlrbg0afUw3U8o05O+yqt
+         Wdbw==
+X-Forwarded-Encrypted: i=1; AL+hErECSUPy+nYxyB2MY7ODH++q4SMfvIbUI+26H7hFe3RIILm32IhlQyDk6/E8DkVimD496hNx2dA=@lists.infradead.org
+X-Gm-Message-State: AB4q+uFnsvBvIGKCr46F/BJ4VgpkY2xZEfF4w0gf2agZ91+gSKMJT4LP
+	5rJEvy+9SYk+5PKddnj0I3n5IrGj83JZPDkaM8bUNaLKKxKM4CtQokKLyRX45uNfQ6xS6Qr7k6k
+	Hery7JNR0GntDhp796ConG9JHrkQ918nWSm5hgz3acmasEvqgQEOT/4V+pzBkvUxz
+X-Gm-Gg: AZFdTZe6GXHSa6ZnByzUAkLJ186HRvoHfZsf5UKVUb8dsoyCRh9vDuIhmxfpVglxPwr
+	GmwThrFOuZdL/jD/oSwqLtNSv5QmCBCr3Q3aKB9y52LNcODSxlTBU4hYQcHwq1rWth61Zqfa72T
+	S0qzfM8KhpIDlwauwpQJ/wHIuO6RDmUwITs5up/kXqxoRUtrJv2hDd+egNslZVqLTd7qVIex+SM
+	l1JS4ebDroCJENZTOt7Kj6UXXaDKGe1neIpc6ENNqWIneF2VrJe+buS4tuOm1hhm2Lt1g6Eze2a
+	hGEhZzkTECRlvS+JCnA4A5raZ9Tb35JSyjQngd8zafULaO96fjGteTJaXAq3umnSJ4knfAMSbgq
+	ikCpzKCnNcBJ/hM6jppnus/SioxY/M5KRTBIUD2e0QBvlyWwu6zXhZtt3+G1hw8/mp/W4jKg3fZ
+	7etwJNzQkDW2w7CtXqFyG3ujp0sSWg2gaW
+X-Received: by 2002:a17:90b:2749:b0:3b5:a3:4433 with SMTP id 98e67ed59e1d1-3b946181500mr1820683a91.34.1797414436348;
+        Wed, 16 Dec 2026 01:47:16 -0800 (PST)
+X-Received: by 2002:a17:90b:2749:b0:3b5:a3:4433 with SMTP id 98e67ed59e1d1-3b946181500mr1820667a91.34.1797414435889;
+        Wed, 16 Dec 2026 01:47:15 -0800 (PST)
+Received: from [10.152.202.164] ([202.46.23.19])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f0ad447d3asm1560090b3a.52.2026.12.16.01.47.11
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 01:47:15 -0800 (PST)
+Message-ID: <64c43141-15e7-4865-9b7c-dadff0e80c7e@oss.qualcomm.com>
+Date: Wed, 16 Dec 2026 15:17:10 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=Y55tIReN c=1 sm=1 tr=0 ts=6b225c32 cx=c_pps
- a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=EUspDBNiAAAA:8
- a=my5vYXnmnFMK_WMpLRkA:9 a=6Ab_bkdmUrQuMsNx7PHu:22
-X-Proofpoint-ORIG-GUID: aI08P6CEu0x8FCW5I8eRJ7c8592qTnfb
-X-Proofpoint-GUID: aI08P6CEu0x8FCW5I8eRJ7c8592qTnfb
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAzOCBTYWx0ZWRfX9oxrM6pML3YN
- ydP/j2km53mlDQsl8esqge4H0nlYIVFMbSGffhthli+8Ou/FdC8nr9j1hHgBRhxlcb8uw8mTYKW
- jueOvRd4/S8vp7fWDeB2zR8E/L1HzLo=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAzOCBTYWx0ZWRfX21tVaxVLlels
- M5y1xHH0692e5JVNE4gQtK7c+Bs9jgjU78ogVcK+mHRHsacoCPH+KOqhTMbg3ujk/Y7UCvZqGwf
- OO68e7S0TIxm2IcRf3VCXey3DKua+cnSqjnIkoYEbPFxL97L7Vi9o1psDuOZzjGBhqj34gQXDfp
- yjW97ta11mcqbfVCgcF17edtcuYFI/p0yh3cafHFWUpyfHyUKxLVUuyeo/nrIB4C/7+w1jWnl4+
- rcxOMcbsUwxOKCOxGwxlw1amP462/0jb/Xu0p6hjtsycnxgzIHWwRV0A1sr1crw5Ckn90fkN2ZN
- UFAZcJM/HQOBqvUawXdG1Vg9yMNmASlGj2CmcufKAYKbHVTNMskEOMeWvpCLILoH1Ssjbw/vswu
- PZ20akYSW1e3vSl8HTZyjPCEd0gdHZffhsTbMktw+objRS7PB8Ja9zFAV+Jux7L2xDrP9Qvmjyq
- EPj/g3DDLeBZsf6iqUw==
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH ath-current] wifi: ath11k: fix mon_reap_timer
+ setup/teardown mismatch
+To: Gaole Zhang <gaole.zhang@oss.qualcomm.com>, ath11k@lists.infradead.org,
+        linux-wireless@vger.kernel.org, jeff.johnson@oss.qualcomm.com,
+        baochen.qiang@oss.qualcomm.com, rameshkumar.sundaram@oss.qualcomm.com
+Cc: gaolez@qti.qualcomm.com, miaoqing.pan@oss.qualcomm.com,
+        hangtian.zhu@oss.qualcomm.com
+References: <20261216093803.696747-1-gaole.zhang@oss.qualcomm.com>
+Content-Language: en-US
+From: Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>
+In-Reply-To: <20261216093803.696747-1-gaole.zhang@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: mWAuR9K9vk1QKpjsRBHoUGp9xSebk2nh
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAzOCBTYWx0ZWRfX2rXb3g2KMovV
+ y/ZGRkFcuLHI9buS7pi/cQlMvwFjEACqRfkrfBzyd+HOTuw82CBhoD/T1G6X+rIDinbns6UgYo4
+ 7g9yCflDsYN12VOcEowzTLRXOcSSfvcItW1XZyQ31tDKuRsTyLAPadUjswUr+SUver8YDnLnnR8
+ eoG6anfL7PZUnmWYMILhYfffoVB9OphsvNJh+i9hgbCuFiy2hb0hfzhE059Z3fc890LkhGzcjQe
+ fyI721x4zImu/zHrlHhIbQG888jsSaTjq2QhS5rMBxVl3GArrKJZKcBxXkfrQfJZ+GemaYcFxm4
+ ShMfzaUpsBHao3fVOxk4KLrA1YFB1EVUGUbDoYurNX5IxHPyqHxGvcgd8MdrV0i/ShRnEIJOMRh
+ L7S9Fa5eEPtAVcWDYsDhzb1+q6T/FrBbC4hrDUrzU1RLzz4HgCtdsiV4fWEu+eM11TMrwl5JLIo
+ I0e/2qJq1rBxSsIU+9w==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAzOCBTYWx0ZWRfX5DHQDfqbh1Qj
+ ul7aeK1F2Sfiy2p4yRwucVltPIjTYF4FGlgoAzp2l51oE/3IMupp2ZVZnc0FA7vbUspz+IkV/Uc
+ pyGgZBXYYJrA2I+FVgQVJBOWxZxAhSU=
+X-Authority-Analysis: v=2.4 cv=HvbjiETS c=1 sm=1 tr=0 ts=6b225e25 cx=c_pps
+ a=0uOsjrqzRL749jD1oC5vDA==:117 a=j4ogTh8yFefVWWEFDRgCtg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=EUspDBNiAAAA:8 a=b3mHnLxli88V-SqsUroA:9 a=QEXdDO2ut3YA:10
+ a=mQ_c8vxmzFEMiUWkPHU9:22
+X-Proofpoint-GUID: mWAuR9K9vk1QKpjsRBHoUGp9xSebk2nh
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-16_02,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 bulkscore=0 malwarescore=0 suspectscore=0 spamscore=0
- impostorscore=0 lowpriorityscore=0 adultscore=0 clxscore=1011 phishscore=0
+ bulkscore=0 adultscore=0 impostorscore=0 suspectscore=0 lowpriorityscore=0
+ clxscore=1015 malwarescore=0 phishscore=0 priorityscore=1501 spamscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160038
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_013900_289341_280092B8 
-X-CRM114-Status: GOOD (  18.43  )
+X-CRM114-CacheID: sfid-20261216_014718_012739_1D211E56 
+X-CRM114-Status: GOOD (  12.96  )
 X-Spam-Score: -2.8 (--)
 X-BeenThere: ath11k@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -143,132 +152,40 @@ List-Help: <mailto:ath11k-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/ath11k>,
  <mailto:ath11k-request@lists.infradead.org?subject=subscribe>
 Sender: "ath11k" <ath11k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Miaoqing Pan <miaoqing.pan@oss.qualcomm.com>
 
-ath11k_dp_pdev_free() unconditionally deletes ab->mon_reap_timer, but
-the timer is initialized from ath11k_dp_rx_pdev_srng_alloc() only for the
-!rxdma1_enable path. On hardware where rxdma1_enable is true, pdev
-allocation can complete without initializing the timer. Driver removal
-then calls timer_delete_sync() on the uninitialized timer.
 
-The same lifetime mismatch can also be hit during ath11k_dp_pdev_alloc()
-error unwinding if RX pdev allocation fails before the timer setup.
+On 16-12-2026 15:08, Gaole Zhang wrote:
+> From: Miaoqing Pan <miaoqing.pan@oss.qualcomm.com>
+> 
+> ath11k_dp_pdev_free() unconditionally deletes ab->mon_reap_timer, but
+> the timer is initialized from ath11k_dp_rx_pdev_srng_alloc() only for the
+> !rxdma1_enable path. On hardware where rxdma1_enable is true, pdev
+> allocation can complete without initializing the timer. Driver removal
+> then calls timer_delete_sync() on the uninitialized timer.
+> 
+> The same lifetime mismatch can also be hit during ath11k_dp_pdev_alloc()
+> error unwinding if RX pdev allocation fails before the timer setup.
+> 
+> mon_reap_timer is only needed by chips with rxdma1_enable=false. Move its
+> initialization to ath11k_dp_pdev_alloc(), before any RX pdev allocation
+> can fail, and guard it with the rxdma1_enable check. Apply the same check
+> in ath11k_dp_pdev_free() and in ath11k_dp_rx_pktlog_start()/stop(), which
+> also access the timer, so the timer is only set up, armed and deleted on
+> chips that actually use it.
+> 
+> Tested-on: WCN6750 hw1.0 AHB WLAN.MSL.2.0.c2-00204-QCAMSLSWPLZ-1
+> 
+> Fixes: 701e48a43e15 ("ath11k: add packet log support for QCA6390")
+> Signed-off-by: Miaoqing Pan <miaoqing.pan@oss.qualcomm.com>
+> Signed-off-by: Gaole Zhang <gaole.zhang@oss.qualcomm.com>
 
-mon_reap_timer is only needed by chips with rxdma1_enable=false. Move its
-initialization to ath11k_dp_pdev_alloc(), before any RX pdev allocation
-can fail, and guard it with the rxdma1_enable check. Apply the same check
-in ath11k_dp_pdev_free() and in ath11k_dp_rx_pktlog_start()/stop(), which
-also access the timer, so the timer is only set up, armed and deleted on
-chips that actually use it.
-
-Tested-on: WCN6750 hw1.0 AHB WLAN.MSL.2.0.c2-00204-QCAMSLSWPLZ-1
-
-Fixes: 701e48a43e15 ("ath11k: add packet log support for QCA6390")
-Signed-off-by: Miaoqing Pan <miaoqing.pan@oss.qualcomm.com>
-Signed-off-by: Gaole Zhang <gaole.zhang@oss.qualcomm.com>
----
- drivers/net/wireless/ath/ath11k/dp.c    |  6 +++++-
- drivers/net/wireless/ath/ath11k/dp_rx.c | 16 ++++++----------
- drivers/net/wireless/ath/ath11k/dp_rx.h |  1 +
- 3 files changed, 12 insertions(+), 11 deletions(-)
-
-diff --git a/drivers/net/wireless/ath/ath11k/dp.c b/drivers/net/wireless/ath/ath11k/dp.c
-index be65d73b904b..ba1c01b19f70 100644
---- a/drivers/net/wireless/ath/ath11k/dp.c
-+++ b/drivers/net/wireless/ath/ath11k/dp.c
-@@ -876,7 +876,8 @@ void ath11k_dp_pdev_free(struct ath11k_base *ab)
- 	struct ath11k *ar;
- 	int i;
- 
--	timer_delete_sync(&ab->mon_reap_timer);
-+	if (!ab->hw_params.rxdma1_enable)
-+		timer_delete_sync(&ab->mon_reap_timer);
- 
- 	for (i = 0; i < ab->num_radios; i++) {
- 		ar = ab->pdevs[i].ar;
-@@ -916,6 +917,9 @@ int ath11k_dp_pdev_alloc(struct ath11k_base *ab)
- 	int ret;
- 	int i;
- 
-+	if (!ab->hw_params.rxdma1_enable)
-+		timer_setup(&ab->mon_reap_timer, ath11k_dp_service_mon_ring, 0);
-+
- 	/* TODO:Per-pdev rx ring unlike tx ring which is mapped to different AC's */
- 	for (i = 0; i < ab->num_radios; i++) {
- 		ar = ab->pdevs[i].ar;
-diff --git a/drivers/net/wireless/ath/ath11k/dp_rx.c b/drivers/net/wireless/ath/ath11k/dp_rx.c
-index 6d95f7b343a5..47b6b5f8172d 100644
---- a/drivers/net/wireless/ath/ath11k/dp_rx.c
-+++ b/drivers/net/wireless/ath/ath11k/dp_rx.c
-@@ -306,7 +306,7 @@ static u8 *ath11k_dp_rxdesc_mpdu_start_addr2(struct ath11k_base *ab,
- 	return ab->hw_params.hw_ops->rx_desc_mpdu_start_addr2(desc);
- }
- 
--static void ath11k_dp_service_mon_ring(struct timer_list *t)
-+void ath11k_dp_service_mon_ring(struct timer_list *t)
- {
- 	struct ath11k_base *ab = timer_container_of(ab, t, mon_reap_timer);
- 	int i;
-@@ -624,14 +624,9 @@ static int ath11k_dp_rx_pdev_srng_alloc(struct ath11k *ar)
- 	/* if rxdma1_enable is false, then it doesn't need
- 	 * to setup rxdam_mon_buf_ring, rxdma_mon_dst_ring
- 	 * and rxdma_mon_desc_ring.
--	 * init reap timer for QCA6390.
- 	 */
--	if (!ar->ab->hw_params.rxdma1_enable) {
--		//init mon status buffer reap timer
--		timer_setup(&ar->ab->mon_reap_timer,
--			    ath11k_dp_service_mon_ring, 0);
-+	if (!ar->ab->hw_params.rxdma1_enable)
- 		return 0;
--	}
- 
- 	ret = ath11k_dp_srng_setup(ar->ab,
- 				   &dp->rxdma_mon_buf_ring.refill_buf_ring,
-@@ -5785,8 +5780,9 @@ int ath11k_dp_rx_pdev_mon_detach(struct ath11k *ar)
- int ath11k_dp_rx_pktlog_start(struct ath11k_base *ab)
- {
- 	/* start reap timer */
--	mod_timer(&ab->mon_reap_timer,
--		  jiffies + msecs_to_jiffies(ATH11K_MON_TIMER_INTERVAL));
-+	if (!ab->hw_params.rxdma1_enable)
-+		mod_timer(&ab->mon_reap_timer,
-+			  jiffies + msecs_to_jiffies(ATH11K_MON_TIMER_INTERVAL));
- 
- 	return 0;
- }
-@@ -5795,7 +5791,7 @@ int ath11k_dp_rx_pktlog_stop(struct ath11k_base *ab, bool stop_timer)
- {
- 	int ret;
- 
--	if (stop_timer)
-+	if (stop_timer && !ab->hw_params.rxdma1_enable)
- 		timer_delete_sync(&ab->mon_reap_timer);
- 
- 	/* reap all the monitor related rings */
-diff --git a/drivers/net/wireless/ath/ath11k/dp_rx.h b/drivers/net/wireless/ath/ath11k/dp_rx.h
-index f69d9301e0a1..b1fd8b3569df 100644
---- a/drivers/net/wireless/ath/ath11k/dp_rx.h
-+++ b/drivers/net/wireless/ath/ath11k/dp_rx.h
-@@ -65,6 +65,7 @@ int ath11k_dp_rx_pdev_alloc(struct ath11k_base *ab, int pdev_idx);
- void ath11k_dp_rx_pdev_free(struct ath11k_base *ab, int pdev_idx);
- void ath11k_dp_reo_cmd_list_cleanup(struct ath11k_base *ab);
- void ath11k_dp_process_reo_status(struct ath11k_base *ab);
-+void ath11k_dp_service_mon_ring(struct timer_list *t);
- int ath11k_dp_process_rxdma_err(struct ath11k_base *ab, int mac_id, int budget);
- int ath11k_dp_rx_process_wbm_err(struct ath11k_base *ab,
- 				 struct napi_struct *napi, int budget);
-
-base-commit: 08d0d57c8b4e3bb880f959d2ef94c67d4cce8a40
--- 
-2.34.1
-
+Reviewed-by: Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>
 
