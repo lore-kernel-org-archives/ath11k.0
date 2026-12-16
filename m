@@ -2,142 +2,136 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15F6D606A322
-	for <ath11k@archiver.kernel.org>; Tue, 15 Dec 2026 20:09:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64D9B606A682
+	for <ath11k@archiver.kernel.org>; Wed, 16 Dec 2026 05:27:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DlVC4pFT;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=PKW82eDd;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bpsCuONy
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zpYmiDJn;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HYBy8bTE;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XBroyQn6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=hjr/swvHoF5aQPqjndnmSlQOk181ytU1c7QtujRd1UM=; b=DlVC4pFTRP1P69
-	/qiL2XYJN7W3g5VeLP58FTZtwjcDVUQvyQmfDcBL8c1Q5LPPMRFvhUbmx+8IKJHpdW3hEVjWMWkJQ
-	t7fhT8FQu9zDLVb1lKUBgO5SoRPo8ds7JiT3qkXyW0x0JzlziVCtgzTQ7Q3XZaTymkixbu6F+Qdd8
-	TdTAyP3kO2A7WKwL93owxpssk17KAWsqAz0Xioh96RAh8RFG3+QHBT4ATs2Cy2l1Kwv0QpOoqQtMe
-	+FJkFME1Ik/ExOZjbZVVHMSLPTYVrDUhmRHOS4G7LNnwMVMAq7/vWSTwdJB9riu1Z/6TC9ZGWnmWG
-	NTvIB1na+a16wiSEvFFw==;
+	List-Owner; bh=7VVQKWRvkJKHdneNiuqg6ufKEu7TkyL6SvI7FW+1E58=; b=zpYmiDJnepusIn
+	b1JFfRbg2K3o7Excu287kk2myLH0eE5lUSSmZskb8NrEVJzmFvFI6Ioz3YwydesA8Ts5rKURBQBrr
+	d1LDFuRoUQKi9p6/iNbl7vMRGzMJfs0BaVXzDzzdgbRXkZwQnHxsCK9IDIQfDR4+nxYal9MF9d15y
+	IUrdDmj5Dyy8x62qgqxSj3zFc9T0Z8MNjtYQuEjjNq24yTox8wTh3Zp8MT0CVCafA27KGjPao6dGo
+	IEGcBV3pSPwOHPorKmSNbI9RzEd2R9P4X8szSCKKnvGOgMDawYPEdF4uuTTnvAAVbDZz/cAi9fDI4
+	g77/5wUC/jCAUMVXOXow==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdYpi-0000000BXI9-2skj;
-	Tue, 15 Dec 2026 20:09:10 +0000
+	id 1xdhY1-0000000CTtl-2XMD;
+	Wed, 16 Dec 2026 05:27:29 +0000
 Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdYpg-0000000BXH2-1E2s
+	id 1xdhXz-0000000CTsY-1MTj
 	for ath11k@lists.infradead.org;
-	Tue, 15 Dec 2026 20:09:09 +0000
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFGwKWr1406962
-	for <ath11k@lists.infradead.org>; Tue, 15 Dec 2026 20:09:08 GMT
+	Wed, 16 Dec 2026 05:27:28 +0000
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG1bCii056336
+	for <ath11k@lists.infradead.org>; Wed, 16 Dec 2026 05:27:26 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	hjr/swvHoF5aQPqjndnmSlQOk181ytU1c7QtujRd1UM=; b=PKW82eDd8oC+rgkC
-	l3YV8GcK67b728z5KOKUjDRu9A3eS9//3LV5cZPabXDsoYSYqlXMD297KCHlMP/V
-	FG/vfZ924tn/3n0XipN60420vtBH63EpZVDbRV5FlxzMv9nVS4gGmDRaI+MoWUoH
-	oCyn+DUtsIexQizLRxl6l9usa3nsVBnJk/pZKv5dvzBAKLvqak5vA7rPLTUEsAkW
-	tq30B924eXFHnm2y8gRi6m1c/6fJltWChNux2qKa5grtdoE/wHEFy7emWUDS/dc3
-	mFkgihAko0nu0lPaAP1V4alMrxxG92E9R+rKNykI3WTtd2ux5vzeUlgdV/hq8zke
-	uPqbcQ==
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjyh0bqh9-1
+	cc:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=qcppdkim1; bh=7VVQKWRvkJK
+	HdneNiuqg6ufKEu7TkyL6SvI7FW+1E58=; b=HYBy8bTEPgtPlIs577/J0e8FqPN
+	Qh0sB6KqzVQklh8jkRGLSOoXckVtKU4AcoZcSfqEdePyKmx2a3hdSMtpdgZ20kM0
+	iIiRNRFmXGTpv25MeJxqEQ4Wt9F4qVPncMFM7/kTu/OBw+VYI10RyJ0bFSSAstlV
+	CiuT/LgO1MTbtl/Bs83aPg/Ohelc5GQCM7eqt62+nrdmBYKD4xRafoxbseseqWKU
+	oJ/inUDZXJdvohTBx7sMedfnvo04XFHYTZcWSJy7mPVowZrZCcdIc889Vrx+Y7S2
+	IaY3v0kvawQfB6VG6QHSYqrfnhKSF5P/m5wXc3k7VLxqVo+6v3AWOWBFZMQ==
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkbp59vny-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <ath11k@lists.infradead.org>; Tue, 15 Dec 2026 20:09:07 +0000 (GMT)
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-3425098ae4bso1696457eec.0
-        for <ath11k@lists.infradead.org>; Tue, 15 Dec 2026 12:09:07 -0800 (PST)
+	for <ath11k@lists.infradead.org>; Wed, 16 Dec 2026 05:27:26 +0000 (GMT)
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f0578f1d51so21978975ad.3
+        for <ath11k@lists.infradead.org>; Tue, 15 Dec 2026 21:27:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797365347; x=1797970147; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hjr/swvHoF5aQPqjndnmSlQOk181ytU1c7QtujRd1UM=;
-        b=bpsCuONy5RBN9xFKZqukNIvDPlBbwlzGw6otDxxCicQKUlKAd0k9Kt/1QCCtJE03g8
-         PJK+7Io8T0Z8gU9YB3FniMBEqoRU0OuLBC9re6VVM0/3qjEbnw/8r+3LtvC+qz1O4pTE
-         ajnAsRk9sRX+DrktTVH0BLRy0Ia2cPAWkZ7jjaXsArn3k+GCvYETImTTH9fNEPM50ANK
-         /WlM6owykQKRs6sLWPoYvIlJu7xOgWpvn7gtzYd4dFih+fImjrZ9tgHZ9K9GKwbOi0Nr
-         zUUS3U+zkVFTPVM0LaoeshOmKHfdvxw+OoIN2ziylTorM7bPaam5F1H2R+wxiBqPte9h
-         ufXQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797365347; x=1797970147;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=oss.qualcomm.com; s=google; t=1797398846; x=1798003646; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=hjr/swvHoF5aQPqjndnmSlQOk181ytU1c7QtujRd1UM=;
-        b=p0/vi1SStO/Jz/OmhlYqKa3JTnLwQCE0F+9UbVG8jvxsriDBJcJPQcjFxWzPU4N4+t
-         jsoDLvxRUHmT5GihJpBeqc3+1sqrU+eZKxXvobpdg7nnTt3HxH8aZyQQB2eP74KuLPHu
-         /vik9ZnyhIB5xR7VGxoxkq2ve9cQtk681aZgE8TANNEUQ5vFHflSZi5mmwbHEL8BtrzN
-         mzn9nZteKqjdL7/K8E2pBag+NPP9pzIousWviw2TqP6yzIz5keUu+b56zOFBXN+g0hiI
-         ROhNB/CO8plfdU0lkxd+Z1yqN+1rQctcSeMbqBtarWBGDyBOK4UvluYSH9QOqwob/KDY
-         0zUw==
-X-Gm-Message-State: AB4q+uGUT1BTJICL1zEIKtFLV2ZHP9BTDnn/FIq1UQFxXvJNhEXIuceL
-	GZAQeEcHLdNI3VOd5REo9LokwS9pqY228Yht7V653VXXFzv7AKy3RrHDOl971gvx8xQNlgmS6Cf
-	6HgkZjhdoHtUchP9Xf5p4tWksUwJzaJ+WgslvpZS++8c8p3nPlB6qIn5Q9+zIPwv1uWN/fDjK
-X-Gm-Gg: AZFdTZcfirxtO/CpiYdY9mM47hbxr4ksTPidjz1IMD4RizuwTOlIEkthkIQKwVUaHRp
-	7pW0L1beSy+hsLaF2Gr4mAU1JMGwCInRa4YhjbZtbPVg9WWr3JqYP0shJ3huKYPgRbXCZUblKFf
-	zPYgjO+XB6b++1XewV5dmOCNLaPF7aQXMWGScfSHjfo7j14nV6UufhkjFgpgLwqyc0rrnE8fw2E
-	EvPKenPaPbL8kRBmZc5UuMl1WtZHre1V/zuJ826CkMu2XpQglGHtXOvcWZsXggie22jKgQDnlvu
-	Vk63Yqnq1ouUSwPVdvtkzkZihbVjneq9PInBdmR5NNPrwio6PwuGSf3ZV0qIYoPoRH4WEFhb3kl
-	ATIVxqgZzgzvYdLoQz8Lgdkgxni1Ow6rEP1I15NpTjCWXQyy5zfYldlkuaj0HrWzZuh70NwhZO8
-	sRoRfjI8JgawpNz4kBGBRkVVm6sVXhntupNXCLbF8=
-X-Received: by 2002:a05:7023:a47:10b0:1b2:42db:8a5d with SMTP id a92af1059eb24-1b85baca1damr585820c88.3.1797365346938;
-        Tue, 15 Dec 2026 12:09:06 -0800 (PST)
-X-Received: by 2002:a05:7023:a47:10b0:1b2:42db:8a5d with SMTP id a92af1059eb24-1b85baca1damr585764c88.3.1797365346010;
-        Tue, 15 Dec 2026 12:09:06 -0800 (PST)
-Received: from [192.168.1.20] (39.sub-97-215-59.myvzw.com. [97.215.59.39])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841bdb5csm5800124c88.9.2026.12.15.12.09.04
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 12:09:05 -0800 (PST)
-Message-ID: <8f0bf97d-0f16-417d-8cca-0241c4fb608d@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 12:09:04 -0800
+        bh=7VVQKWRvkJKHdneNiuqg6ufKEu7TkyL6SvI7FW+1E58=;
+        b=XBroyQn6cAGm+Nw/AlEzyUm/zPc8Nd3ExSM5hvsajv2Omfq3C/78SD7zN4jhwuonMm
+         G4WqAi6TxjdULyJb3PoNMSVH1CcH98VRKMidbImhLYSLv3e2zYsi/4bnU5iqITbDYLqN
+         CswoziaMpIO/T50W9UwxT+JIFfiaF8NUOnQrIzU7JDT27aphFkuIryzJNtDZY1/toOQL
+         herFW7ND+P+04N2ahgK5rpqrHyMjDWBi+qGTlVKhxICqbLMWGdOH7fCMt3KJ0ayx6gT8
+         iyeOTCMGzjjpAiZTdn9fmmK3aYo8ULA6HDLmu5HcM7RJq9bG7U0kQm6W6AXawO8DAAf3
+         VjjA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797398846; x=1798003646;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7VVQKWRvkJKHdneNiuqg6ufKEu7TkyL6SvI7FW+1E58=;
+        b=c18O2Te5lBSzWBbGMFLdOnNQH9ciGv/IjY+KbVWJblBI1L77DdYjkwX3OVYMLGauXi
+         HGpJWd4bHPvjlfc7uxcNKVwCL7SV+hSRBGfieA64j9GeVKbahRrNGg0ucfz9W+hcuDz+
+         1PjwBXJP5iuuaxQI81qU41p4UY1LeV7C9R4C2S7qOB6WripQygfWnxyPfDT92kSbhs0g
+         ApU44jJl+yt1mBLTowP6lU+gu8BBqE6fsqLG0SE2zs8FAtuxdNU4DP+iAHH6eHulk5cN
+         om3A91Lj96xk8mMEfE8NEXrecdMv+E0r59MDHlRpGb0AmTLmXZEwpZ4Bn/8se39Ue1H2
+         jzxQ==
+X-Forwarded-Encrypted: i=1; AL+hErHSY+Bt+3GW9URGMkRw6HkHY3qx7YjzSDhySamVcfJdpq6X1L7vu9wU9dqX+K9mRJpVURygXEI=@lists.infradead.org
+X-Gm-Message-State: AB4q+uGb2uaMtuOUWwZe25owZUGkmSPyqjYbRRRlQVsxHDduJPEZ2z/4
+	E9sPahExkwRhuJt/8MAjwOFm39gELEEjbeS2KO3BuB42U1Vft8e2b2R2PZoRp1zz0BhrMYAP2Ho
+	ZhXevBACtGbNB+nZKXu3V45gRTtUT6tmmKWfzNP6AjwcUhMaTLBzZYvM9mOUuXURX
+X-Gm-Gg: AZFdTZdPLIM2TT/lZzn784tgV7dDVlegqBu2iMZq3n3uzWPTcPYFFJStxz50ywfTVSX
+	ciVRceJN8o4jh7tuslPLyF9yuJjgv3t46cqt0/GIQF9PA89wp50rUlMTan+qjQioQdzbhiZ1HGo
+	qONzWerUT0/S0qW6kLBxp4nSXvNcIAXDgBaqze2HTEQHxbwkC5DCbpljGHwmC+M1KCTwYKVw7o0
+	pAV2s/uCsj/Qad9KXZ/Qyx9SDI9IkdaaKTPuwxe2M3WCaLONf2dahx5HpgMJpZqSrJF6GmCyYBE
+	WRFEf90KEEXVfO5wJscR60YxnwisFVYBHzF+uqtiK3c+W7lRaw/bCGydyb+u1hKSfm8kQ6le0/5
+	xuZe0RHmhc3vQfsXLOoPpocIFV/jEE6hurtzqIuFJuydwtt8pD7t26NMo51UOBOJugWz0gXvVdc
+	qphi5QnlA5atQTYXF1avXqwm7GrSxh2WTM5ocV9/RAxdEgFXU=
+X-Received: by 2002:a05:6a20:7487:b0:426:33a3:b63c with SMTP id adf61e73a8af0-4285eae2963mr1340134637.17.1797398845786;
+        Tue, 15 Dec 2026 21:27:25 -0800 (PST)
+X-Received: by 2002:a05:6a20:7487:b0:426:33a3:b63c with SMTP id adf61e73a8af0-4285eae2963mr1340112637.17.1797398845199;
+        Tue, 15 Dec 2026 21:27:25 -0800 (PST)
+Received: from hangtian-z2-2004.ap.qualcomm.com (i-global052.qualcomm.com. [199.106.103.52])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3dae658d6sm1212708a12.9.2026.12.15.21.27.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 21:27:24 -0800 (PST)
+From: Hangtian Zhu <hangtian.zhu@oss.qualcomm.com>
+To: johannes@sipsolutions.net, jjohnson@kernel.org
+Cc: linux-wireless@vger.kernel.org, ath11k@lists.infradead.org,
+        linux-kernel@vger.kernel.org
+Subject: [PATCH 1/7] wifi: cfg80211: gate DFS multi-channel combinations by opt-in
+Date: Wed, 16 Dec 2026 13:27:12 +0800
+Message-Id: <20261216052718.796129-2-hangtian.zhu@oss.qualcomm.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261216052718.796129-1-hangtian.zhu@oss.qualcomm.com>
+References: <20261216052718.796129-1-hangtian.zhu@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] wifi: ath11k: validate regulatory rule counts and
- buffer length in v1 event
-Content-Language: en-US
-To: Juntao Hu <hujt25@mail2.sysu.edu.cn>, Jeff Johnson <jjohnson@kernel.org>
-Cc: ath11k@lists.infradead.org, linux-wireless@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-References: <20261209192758.65749-1-hujt25@mail2.sysu.edu.cn>
- <20261209192758.65749-2-hujt25@mail2.sysu.edu.cn>
-From: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
-In-Reply-To: <20261209192758.65749-2-hujt25@mail2.sysu.edu.cn>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA4MCBTYWx0ZWRfX74+/OvhlhATX
- 57hGrX6lHp/nyl4mdrfDSouQZlZ6Z2SdqPfwvr2S3gat4MbTk6eqqzLsKBuMqtLE4H8uFsyCy/g
- UsaJ6HIvn54ZbpNcWdSAQmEE4QX98e4FvEabUeC04DwQ20mNZgDG8c6DdGEXFmF6Y/DkQ01fC9B
- uiCmIAojxrIRSdpHkDHhU/lsK7nDkiAVjhvdTDqNUq6JwQw2uL63eX+0li9BkPNLWom4q/sACpj
- H5JKLqKdLTwNXHPjhDyQAFSy+ERQfeXEuA5DwMrSL042/gG0kJroBv48mWWLCA+/dDF7M8jID5o
- xi4eH98T0hhXxOZxCDRw8Jv0WzsJWlxz4wPBCDuaiVHLIrGYMHHcheI9AxSoJWq88pbTj7gjuwN
- 88F9CWprsN+1nKCxw3BhaqU6z/AsQ15KyIZQ4Lz74TwHmELrLPCSjqwDGksO2dICi+TR+mypL2D
- Ud4cqQVvQAtsPQFmDPQ==
-X-Authority-Analysis: v=2.4 cv=TdwDJhQh c=1 sm=1 tr=0 ts=6b219e63 cx=c_pps
- a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=7UwXyAtrHAWG9Tdc5CO1EQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=VwQbUJbxAAAA:8 a=4TAGs_jsc5eInsCEe14A:9 a=QEXdDO2ut3YA:10
- a=bBxd6f-gb0O0v-kibOvt:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA4MCBTYWx0ZWRfX/3SkI7Jj6q1g
- duWe06mHsZVDDHsrpOh2Qzs/RmPr7kCQug2hnPGoMOjGfp2aZFJA5duSzsa6rYZbnd/7ofzoF1J
- TLLYksFNF7OCB3b7VVoY3QJ3VODY6IU=
-X-Proofpoint-ORIG-GUID: da02vhng4Raoz1VCzKzE_TniopKxRRhs
-X-Proofpoint-GUID: da02vhng4Raoz1VCzKzE_TniopKxRRhs
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAyMSBTYWx0ZWRfX5GIlH2gxywcw
+ eUqhs2i+skAf+XEPTeyvfMn7tqui1Tm4WF3ywBd5Gfe9OenRWNpj1kutcjAlYJnWmo1vrE7+8/c
+ siq2uZgCdto5vLG74kKl0hyIsQUtj18=
+X-Proofpoint-GUID: AOpI5_7DQKbyqg03dV_NZMquuRMAh9p1
+X-Proofpoint-ORIG-GUID: AOpI5_7DQKbyqg03dV_NZMquuRMAh9p1
+X-Authority-Analysis: v=2.4 cv=PddqFShd c=1 sm=1 tr=0 ts=6b22213e cx=c_pps
+ a=JL+w9abYAAE89/QcEU+0QA==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=EUspDBNiAAAA:8
+ a=8o6kGE-dFhJBEltvZYcA:9 a=324X-CrmTo6CU4MGRt3R:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAyMSBTYWx0ZWRfX5Udl1UvlKxyj
+ oG8M7idpZddNEndtM9NR/556hSIEV76UMECZBKeLZvT8QBsaAIoAuFBxAgUz3HBWyMMTg+8uR/M
+ bLEzZZa8rVwadmEtntxEBKdbEQfT76qxefvW5xzGScA7cXHn+wt1BfkrX4UetSEa6eCKNWYIFdY
+ 1uFQhytVqPKkTM0YKhiTEdqOBYXQKsePjTxfKmcSDjpzKOLSKZux+EzeM4iH6Hyze6hJfKbhvbN
+ 2X3OsOG8fJpZE2RdnyNdDN7ulD44M9+BbGHSyfyyGBW2lvs7NlvIu5+pwO/wRcgY9exHFstH8me
+ L3HDeGC78E7I12ozNVOIUSd/AcfhB0pU6Rh1QHNUgecZmGO/JYdHVLR5LfpNIFtQkpGPe9aZLv3
+ EEy8OIPuVnvNqSVDLcF+Y93iSRCyECJ+zDHQ6hN5KgzNE2VGy/dhYekBdyErAwcozpY9Hhmi1FE
+ JKmFMloo04LckMB2lQg==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_03,2026-12-14_01,2025-10-01_01
+ definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 priorityscore=1501 adultscore=0 spamscore=0 bulkscore=0
- impostorscore=0 clxscore=1015 phishscore=0 suspectscore=0 lowpriorityscore=0
+ malwarescore=0 clxscore=1015 lowpriorityscore=0 bulkscore=0 suspectscore=0
+ adultscore=0 spamscore=0 priorityscore=1501 impostorscore=0 phishscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150080
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160021
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_120908_354080_2183CA42 
-X-CRM114-Status: GOOD (  12.57  )
+X-CRM114-CacheID: sfid-20261215_212727_767237_53D2FED8 
+X-CRM114-Status: GOOD (  15.44  )
 X-Spam-Score: -2.8 (--)
 X-BeenThere: ath11k@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -149,43 +143,76 @@ List-Help: <mailto:ath11k-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/ath11k>,
  <mailto:ath11k-request@lists.infradead.org?subject=subscribe>
 Sender: "ath11k" <ath11k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/9/2026 11:27 AM, Juntao Hu wrote:
-> ath11k_pull_reg_chan_list_update_ev() reads num_2ghz_reg_rules and
-> num_5ghz_reg_rules from the firmware WMI_REG_CHAN_LIST_CC_EVENTID header
-> and passes them directly to create_reg_rules_from_wmi() without validating
-> against MAX_REG_RULES (unlike ath11k_pull_reg_chan_list_ext_update_ev())
-> or verifying that the trailing regulatory rule array fits inside the
-> received skb.
-> 
-> If firmware supplies rule counts larger than MAX_REG_RULES or larger than
-> the remaining skb payload, create_reg_rules_from_wmi() reads past the end
-> of the WMI event buffer in softirq context, triggering a KASAN
-> slab-use-after-free / out-of-bounds read. Additionally, adding two
-> unchecked u32 counts before validation can overflow 32-bit arithmetic.
-> 
-> Validate num_2ghz_reg_rules and num_5ghz_reg_rules against MAX_REG_RULES
-> before summing them, and verify that the skb contains enough trailing
-> bytes for the header, array TLV header, and all declared regulatory rules.
-> 
-> Fixes: d5c65159f289 ("ath11k: driver for Qualcomm IEEE 802.11ax devices")
-> Cc: stable@vger.kernel.org
+wiphy_verify_iface_combinations() unconditionally rejects combinations
+that advertise radar_detect_widths with num_different_channels > 1,
+even when a driver intentionally supports multi-channel operation
+involving DFS (for example, DFS + non-DFS AP). This blocks
+registration of such valid combinations.
 
-neither of these tags are appropriate.
-we trust signed firmware.
-any host change to harden the interface with trusted firmware is just a
-cleanup, not a stability issue.
+Add radar_detect_chan_limit_override to struct
+ieee80211_iface_combination. Require it as an explicit opt-in before
+allowing combinations with radar_detect_widths and
+num_different_channels > 1 through registration validation, keeping
+strict-by-default behavior for drivers that do not opt in.
 
-dropping all your changes in this series
-Resubmit as a standard cleanup if you wish
+Signed-off-by: Hangtian Zhu <hangtian.zhu@oss.qualcomm.com>
+---
+ include/net/cfg80211.h |  8 ++++++++
+ net/wireless/core.c    | 10 ++++++----
+ 2 files changed, 14 insertions(+), 4 deletions(-)
 
-/jeff
+diff --git a/include/net/cfg80211.h b/include/net/cfg80211.h
+index 46ba0fb27b14..1a699df71381 100644
+--- a/include/net/cfg80211.h
++++ b/include/net/cfg80211.h
+@@ -5940,6 +5940,14 @@ struct ieee80211_iface_combination {
+ 	 */
+ 	u8 radar_detect_regions;
+ 
++	/**
++	 * @radar_detect_chan_limit_override:
++	 * skip the default validation that DFS-capable combinations are
++	 * limited to one channel. This does not imply concurrent radar
++	 * detection on multiple channels.
++	 */
++	bool radar_detect_chan_limit_override;
++
+ 	/**
+ 	 * @beacon_int_min_gcd:
+ 	 * This interface combination supports different beacon intervals.
+diff --git a/net/wireless/core.c b/net/wireless/core.c
+index f4153c249599..21213c3d2c6e 100644
+--- a/net/wireless/core.c
++++ b/net/wireless/core.c
+@@ -779,13 +779,15 @@ int wiphy_verify_iface_combinations(struct wiphy *wiphy,
+ 		if (WARN_ON(!c->num_different_channels))
+ 			return -EINVAL;
+ 
+-		/* DFS only works on one channel. Avoid this check
+-		 * for multi-radio global combination, since it hold
+-		 * the capabilities of all radio combinations.
++		/*
++		 * DFS only works on one channel unless explicitly supported.
++		 * Avoid this check for multi-radio global combination, since it
++		 * holds the capabilities of all radio combinations.
+ 		 */
+ 		if (!combined_radio &&
+ 		    WARN_ON(c->radar_detect_widths &&
+-			    c->num_different_channels > 1))
++			    c->num_different_channels > 1 &&
++			    !c->radar_detect_chan_limit_override))
+ 			return -EINVAL;
+ 
+ 		if (WARN_ON(!c->n_limits))
+-- 
+2.25.1
 
 
