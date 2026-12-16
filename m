@@ -2,119 +2,137 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9A70606A686
-	for <ath11k@archiver.kernel.org>; Wed, 16 Dec 2026 09:03:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 890EC606A31F
+	for <ath11k@archiver.kernel.org>; Wed, 16 Dec 2026 09:39:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xY2owsv/;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hrGJoN6w
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CdaFD0L/;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=d1rjMoJ7;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LC0Pggt5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=JfRW0SPoALVVWDl2xAXTfh37dfRQmby6sb8WYvVZUog=; b=xY2owsv/kok3k2b85cDQjAb90u
-	igjeJVsHUxj5CcgbBxhGS7gYCMhZHUEyFyb9r4I0+pK/POD1+CSQ3QBo2Euza2swlKxXDP2hGKmcy
-	N17uB7366YUaZdLP1EMDpx2VUuXl//nSRf8oAQJXE/ZOK4cdK/Xjgq7DJjv+4KEkoJDXoBssviGV8
-	rDjVsef4jgBhD/IuMJ0tmly5yAQBFZ43n45p0/mf0h3riwYz0ZoCP3ijOtYc2kk3R9HO7HRVbWylx
-	WmcaYXrUX0RR6wI6wQDfeLK8ZCbB2Nz+CPlAGgARozxALWoCezAjed1TcxMm4uJ0fCguUCDBzPKuP
-	q7Qvz2PQ==;
+	bh=Bypp9Xre5yVhL4UrDmOBT1SerYOAgZYyThBMwLen8pk=; b=CdaFD0L/ezwrSeKbJ8UQJgmlNp
+	HPb4r3Fa64xrNop5Vn36WKfIMUMj0DTH3jqREJtbqEJNfZIf9h3Pe+nmd07eOLvRjBwoYoy7H+GC4
+	cdoHQhArvPg23VBhfbS+fVsj4zWhT5g7gWPkBMrhWxrFy3UwNr137D4Eg2NpRAuOeSWfEPZmkvuc2
+	K0DckpaM51+1udAdBVhw6TK1DegTtpQ8Z6uAvMrtcmjJ1d8xKE6HtPkylDxJMi+wza+2PfegpfERJ
+	VTrUOBNIA1gfqPtk1PsdKJ+3l7qvSMVAURcZYGEYKFhrVveVj0SXK8JcV4aRvMzD0YBt/NxDWHwCJ
+	MfCsTK4A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdkus-0000000D37I-1pz7;
-	Wed, 16 Dec 2026 09:03:18 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xdlTS-0000000DAw2-3n7s;
+	Wed, 16 Dec 2026 09:39:02 +0000
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdkuq-0000000D32T-1BJo;
-	Wed, 16 Dec 2026 09:03:16 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 56AF3626A3;
-	Wed, 16 Dec 2026 09:03:15 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797411795;
-	b=ifcSYrUQwplXJoGaHo3eOF6FkHTcuYfqtmHgiqWJXrgM8rfFuv1PJtBWT71vTSLy6Jyc
-	 28F+m6lwM3tHWbExf5KulnXY+jEyO2RchW3bVnomkWBVH7wx/RJ63CSME5W8Vibcy5ZVB
-	 J+Tuf9GOSoT2nRKWBtaYz0YTiIS40nfYo/9KzSfnndoPjyyJqL/+cFS+CwW0Wn8ePjN3O
-	 he2jlxB14A3Gcd6bWYwHXXDUsKTldNhp8thETwHbrgHSXsAfCxjox/yyyqamUw2toLEY8
-	 o5YFNs9pF1tPLIEfuyZx51lPZCjRHx3iRSw9pFOGY80UO2RXN3GmNtDWDQZ4kJVXyvQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797411795;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=JfRW0SPoALVVWDl2xAXTfh37dfRQmby6sb8WYvVZUog=;
-	b=Kp2wTWQBSBvHzBtnumCQ/SJbOWFnBWMDa07pu4aBYVPJVC43+UWQn1igcx5tL02Q3s+V
-	 jRSedtk0TVtGp2kBVxjdpNDD14Xxcr3C9Yu+iR6loHjJTAINQWUchk7PIWDKH8eAUK3YE
-	 K+foE17W3wKIyGdnhZGyAJYQUay+T0S7kwhql4QVYFzkLeHVj5h9qsqR1qArjwPSoWvmb
-	 +JCjEV/Tg/f5jV3+D3j10yjdPDLSTR6kI45sn8XZDOWvO+vERvm+UDSz1JqjbFGkwN3vP
-	 KUy5wOKyaP8SPcmnWstzAevfjpYaS80ayUVW55vwUwxrfQzYSjXy6ML6X5NRg7Qz+Mg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9E5F61F01566;
-	Wed, 16 Dec 2026 09:03:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797411795;
-	bh=JfRW0SPoALVVWDl2xAXTfh37dfRQmby6sb8WYvVZUog=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=hrGJoN6w/UVmswCYkbJeCzFBEM0Z9WCHAxNN3VtLFOccqnl+nXN0l6JbZPY+iwULQ
-	 ZIJkd32qUNdgh8R8JTVRI0YHyoMYVhH+3rriJ980RsB0IxblsLUEOp1zkN2pqFlv/d
-	 dUTCfLwVAgyTTQJb0Q5uHBfChOREJjo1TZjtYrr3DOnP2BtZ7w7v1GAuhRbTvMtn6Y
-	 UJQTk/hObbYaxXHwNFcK+sbDQbo39usqqKPC3mHz4GZB5MrklirdENNfl64zhXluf+
-	 y8DY0MMmPHjXgoTFDLa3hDcR9teoaQLAKvexrfNPvh4NUADeATFdFV11FtX/xRUuD9
-	 KYAvKRpwrVV4A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 30264545D3;
-	Wed, 16 Dec 2026 09:03:13 +0000 (UTC)
-From: Manivannan Sadhasivam via B4 Relay <devnull+manivannan.sadhasivam.oss.qualcomm.com@kernel.org>
-Date: Wed, 16 Dec 2026 10:03:08 +0100
-Subject: [PATCH net-next v7 3/4] wifi: ath11k: Connect to the QMI server
- belonging to the device owned by this driver
+	id 1xdlTQ-0000000DAvQ-0YEd
+	for ath11k@lists.infradead.org;
+	Wed, 16 Dec 2026 09:39:01 +0000
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG8B92c3805332
+	for <ath11k@lists.infradead.org>; Wed, 16 Dec 2026 09:38:58 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=Bypp9Xre5yVhL4UrDmOBT1SerYOAgZYyThB
+	MwLen8pk=; b=d1rjMoJ7v+CZqxO9s5kH7wDpiAzO34VvKrKse8sZ5NZ1CIgXOKk
+	zBSjFrWlPvp1FYpdzwV7QGK7Z6UAz33kYFSLbXf9dBAx7aaLzzSR1Qs51KSC82Zy
+	oEk4+Waz549v+5E16PF9clOSsuonU2OjBeLtuR/4JmjP0TSFo5Dseq/gxaERyMWM
+	n3rmTHD1r5ef+UwIll1zRBaE9fu4vqsd7Ren2owHYARqG0Sf/lSjrkKUcY+bOzcd
+	dklqiz8Yiv6OBzAEBdF93jD1ZBliPEICP60w4T8nXp6IupjEW1srou3DMCkE+xi5
+	0osHE6F7bW6WpHH7BpTSg2qWYXkGtdLKJ2w==
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkhcs1uv2-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <ath11k@lists.infradead.org>; Wed, 16 Dec 2026 09:38:58 +0000 (GMT)
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-33713e5e6daso2470072eec.0
+        for <ath11k@lists.infradead.org>; Wed, 16 Dec 2026 01:38:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797413937; x=1798018737; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Bypp9Xre5yVhL4UrDmOBT1SerYOAgZYyThBMwLen8pk=;
+        b=LC0Pggt5GI4DRI5xyC6RfBR+tfznQY1a8BsoCdR6V+1zeTkh/Wyk09sjqjPUsAGf1G
+         I0OdCgWdaWS98qugne239psZ5r57tS3uZTgChi3ylGGZXGr+EJZ6/NUO+FeQfeEQyzWo
+         8SeqVy9YrCGwOIuXM2XwfCnWZHm5QOXQ2PiAv8TeZBD/mWXzAa1loAx8xXor9Bae0XbB
+         e2vh0Y1XIA0vCVxmrka2Wjk7Y3tPtXbUMgeR2TfwfeeMtYu74SXNy/M10psfyV5flVkX
+         sf1sewKKIRuEsUUY1RiXlkaGd+8t4MIhW4XRYS5odjOEzBqD8vi8ajv5vhyOZsAVQmpi
+         h13w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797413937; x=1798018737;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Bypp9Xre5yVhL4UrDmOBT1SerYOAgZYyThBMwLen8pk=;
+        b=1KXlqmBDi5ubyJ0ubEubbW3iwmN9ii734sqkQZmJgcEhFQzm1NGQTtNK4ivIvwpROr
+         xLFQOnOczqcDX4OWZie09ZoNu7s/Wb7RwAa9YsYDXA7mVsEopMU3U/1dAduxzrJos4Cd
+         3z0+JwcqImxPMJnKRpTZV/wKcQJNVdf7xTDD77HaaN07IRHTOnhpAU1vwgofWQyKhdcF
+         UIkEVArYrVgiaB7pIJ4vnBNk6ftdN/HWzLuzy9bLo4OOpZy3hXwr4TF79f9sFadD6yO5
+         47of1PIs1I6MQodKmQFBJ2XfkkigSYmyV1f4F4MoEnj+tyHUJjobME59b5ec3IR5QxFP
+         vIRQ==
+X-Gm-Message-State: AB4q+uExfwBzeryYhttpjMBiEQ0GqMxNY7TQna+Boquk7emETA+Eq8UE
+	zIlKPA+P10iv0Ae22nq5UUm8aatlBDg7oh8DpkpgTC1JEoeWzmDEFhfhS8mcGIoQH0TB4xZBtqC
+	ZsoTlhkiOCJCNpSZ+OLyPIaXMMuRC+HoV4qq5OTxR+A4ZN9WcGAzy18PGz/F9lo0xFKKqAUN6
+X-Gm-Gg: AZFdTZeRXwwDSYFemxvCcEO92femkEW6Ehb82tYe3GHXgNkHETIuwPLJAQfbZ1EZ/JN
+	Zi9EgRZlPGDA40as42rc66DcRk8iau5a03namAjle9lKrrhN/0JRNNOujMck26AkkmP/3SYD1MD
+	TXbAF4Os9D9MJ653Uj8nve1QsV95tCjHQbnNnWziyASAF8tHfNbKhbFNSCwHFUWtaRIQvGvkxKG
+	oDjE0lwiMOLOYEfYSUtUi/XpbTpoKL3knVS72fDNtToqg1s/f6zL7SgGQRAKsDidc2rZ8+hk3tw
+	Y3xWTmJ4q+DVqFsv74FQC3DWtXG2KknTUd7IhwxB+YQuAztNiXvfr0vISzXardayOQ+avwoKSSx
+	CbVWXoxLzrRuBdPfkd4K3lah8UBPMgGtu41we8sO7T8gn/LqyaRTErht/lzGTOAqmloM1lfKJSs
+	dgEBSdJTPMqg3ee8Ldc49hb2GgFhqWqeCvD1IYyXy0
+X-Received: by 2002:a05:7300:640a:b0:387:43db:4d9 with SMTP id 5a478bee46e88-38a540d6062mr2725325eec.16.1797413937233;
+        Wed, 16 Dec 2026 01:38:57 -0800 (PST)
+X-Received: by 2002:a05:7300:640a:b0:387:43db:4d9 with SMTP id 5a478bee46e88-38a540d6062mr2725281eec.16.1797413936636;
+        Wed, 16 Dec 2026 01:38:56 -0800 (PST)
+Received: from sdciot-sh03-lnx.qualcomm.com (i-global052.qualcomm.com. [199.106.103.52])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a3cf81sm10563440eec.20.2026.12.16.01.38.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 01:38:56 -0800 (PST)
+From: Gaole Zhang <gaole.zhang@oss.qualcomm.com>
+To: ath11k@lists.infradead.org, linux-wireless@vger.kernel.org,
+        jeff.johnson@oss.qualcomm.com, baochen.qiang@oss.qualcomm.com,
+        vasanthakumar.thiagarajan@oss.qualcomm.com,
+        rameshkumar.sundaram@oss.qualcomm.com
+Cc: gaole.zhang@oss.qualcomm.com, gaolez@qti.qualcomm.com,
+        miaoqing.pan@oss.qualcomm.com, hangtian.zhu@oss.qualcomm.com
+Subject: [PATCH ath-current] wifi: ath11k: fix mon_reap_timer setup/teardown mismatch
+Date: Wed, 16 Dec 2026 17:38:03 +0800
+Message-Id: <20261216093803.696747-1-gaole.zhang@oss.qualcomm.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-qrtr-multi-ep-v7-3-b7634376bfe6@oss.qualcomm.com>
-References: <20261216-qrtr-multi-ep-v7-0-b7634376bfe6@oss.qualcomm.com>
-In-Reply-To: <20261216-qrtr-multi-ep-v7-0-b7634376bfe6@oss.qualcomm.com>
-To: Manivannan Sadhasivam <mani@kernel.org>, 
- "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
- Jeff Johnson <jjohnson@kernel.org>, Eric Dumazet <edumazet@kernel.org>, 
- Eric Dumazet <edumazet@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-wireless@vger.kernel.org, 
- ath11k@lists.infradead.org, ath12k@lists.infradead.org, 
- Bjorn Andersson <andersson@kernel.org>, 
- Chris Lew <christopher.lew@oss.qualcomm.com>, 
- Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>, 
- Raj Kumar Bhagat <raj.bhagat@oss.qualcomm.com>, 
- Juha-Matti Tilli <juha-matti.tilli@iki.fi>, 
- Jeff Hugo <jeff.hugo@oss.qualcomm.com>, 
- Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, 
- Jeff Johnson <jeff.johnson@oss.qualcomm.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4200;
- i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
- bh=8jdd/IxbkpdXzxb0pbbCtVyl0Xl30Xp8Q0D9LtdyvhY=;
- b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrIlPOzUYMfmQTHUpL6SFhhq1E7vpWj8nq+q65d
- dW/OseHC9eJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCayJTzgAKCRBVnxHm/pHO
- 9f98CACgQNoAqe/p62kDGmxzRIC1Tg+ChJY1IjgW/WVlme1LeEWmoZoy1enuhfuXU766jpAeJH6
- Dr2KEF63Hp0FxFLrFrMvr4jGSO2C5aDpb22YSJyTWwwzkWQ8hF0TiDMavMt3+/CBpnav5kudgs2
- Bdnp7iT1NDAva4h7V0n1n5axMFth4Xr/cVP8RVGgIEPyMSCFijDLxOMn+k9nRcJNeY/qYm6oBLr
- 5EMVhrHzfxWm28/+587Bg4NspoFD3MSZqUxuSQBRaWhosDS8bgI/hByIXXEmsavw2FKbtkM9kD5
- C9caOn3HsSDQ+OI9NxSiASKxApK/3iA6GGxtaqJYjLr211Yh
-X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
- fpr=C668AEC3C3188E4C611465E7488550E901166008
-X-Endpoint-Received: by B4 Relay for
- manivannan.sadhasivam@oss.qualcomm.com/default with auth_id=461
-X-Original-From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Authority-Analysis: v=2.4 cv=Y55tIReN c=1 sm=1 tr=0 ts=6b225c32 cx=c_pps
+ a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=EUspDBNiAAAA:8
+ a=my5vYXnmnFMK_WMpLRkA:9 a=6Ab_bkdmUrQuMsNx7PHu:22
+X-Proofpoint-ORIG-GUID: aI08P6CEu0x8FCW5I8eRJ7c8592qTnfb
+X-Proofpoint-GUID: aI08P6CEu0x8FCW5I8eRJ7c8592qTnfb
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAzOCBTYWx0ZWRfX9oxrM6pML3YN
+ ydP/j2km53mlDQsl8esqge4H0nlYIVFMbSGffhthli+8Ou/FdC8nr9j1hHgBRhxlcb8uw8mTYKW
+ jueOvRd4/S8vp7fWDeB2zR8E/L1HzLo=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAzOCBTYWx0ZWRfX21tVaxVLlels
+ M5y1xHH0692e5JVNE4gQtK7c+Bs9jgjU78ogVcK+mHRHsacoCPH+KOqhTMbg3ujk/Y7UCvZqGwf
+ OO68e7S0TIxm2IcRf3VCXey3DKua+cnSqjnIkoYEbPFxL97L7Vi9o1psDuOZzjGBhqj34gQXDfp
+ yjW97ta11mcqbfVCgcF17edtcuYFI/p0yh3cafHFWUpyfHyUKxLVUuyeo/nrIB4C/7+w1jWnl4+
+ rcxOMcbsUwxOKCOxGwxlw1amP462/0jb/Xu0p6hjtsycnxgzIHWwRV0A1sr1crw5Ckn90fkN2ZN
+ UFAZcJM/HQOBqvUawXdG1Vg9yMNmASlGj2CmcufKAYKbHVTNMskEOMeWvpCLILoH1Ssjbw/vswu
+ PZ20akYSW1e3vSl8HTZyjPCEd0gdHZffhsTbMktw+objRS7PB8Ja9zFAV+Jux7L2xDrP9Qvmjyq
+ EPj/g3DDLeBZsf6iqUw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 bulkscore=0 malwarescore=0 suspectscore=0 spamscore=0
+ impostorscore=0 lowpriorityscore=0 adultscore=0 clxscore=1011 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160038
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261216_013900_289341_280092B8 
+X-CRM114-Status: GOOD (  18.43  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: ath11k@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -124,7 +142,6 @@ List-Post: <mailto:ath11k@lists.infradead.org>
 List-Help: <mailto:ath11k-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/ath11k>,
  <mailto:ath11k-request@lists.infradead.org?subject=subscribe>
-Reply-To: manivannan.sadhasivam@oss.qualcomm.com
 Sender: "ath11k" <ath11k-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
@@ -134,116 +151,124 @@ X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+From: Miaoqing Pan <miaoqing.pan@oss.qualcomm.com>
 
-When two identical ath11k PCIe devices are connected to the same host, both
-advertise the WLFW service with the same service and instance id. The QMI
-lookup reports both servers to each device, so a device may connect to the
-firmware running on the other device.
+ath11k_dp_pdev_free() unconditionally deletes ab->mon_reap_timer, but
+the timer is initialized from ath11k_dp_rx_pdev_srng_alloc() only for the
+!rxdma1_enable path. On hardware where rxdma1_enable is true, pdev
+allocation can complete without initializing the timer. Driver removal
+then calls timer_delete_sync() on the uninitialized timer.
 
-But now, QRTR provides each MHI endpoint a unique node id which is
-different from the node id announced by the device. So use the same id to
-pick the correct server. Add a get_qrtr_node_id() HIF callback that returns
-the node id derived from the MHI controller index and zero for transports
-that do not assign one. In the new_server callback, reject any service
-whose node id does not match. A node id of zero disables the check, so
-transports that do not assign one keep their current behavior.
+The same lifetime mismatch can also be hit during ath11k_dp_pdev_alloc()
+error unwinding if RX pdev allocation fails before the timer setup.
 
-Reviewed-by: Simon Horman <horms@kernel.org>
-Acked-by: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
-Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+mon_reap_timer is only needed by chips with rxdma1_enable=false. Move its
+initialization to ath11k_dp_pdev_alloc(), before any RX pdev allocation
+can fail, and guard it with the rxdma1_enable check. Apply the same check
+in ath11k_dp_pdev_free() and in ath11k_dp_rx_pktlog_start()/stop(), which
+also access the timer, so the timer is only set up, armed and deleted on
+chips that actually use it.
+
+Tested-on: WCN6750 hw1.0 AHB WLAN.MSL.2.0.c2-00204-QCAMSLSWPLZ-1
+
+Fixes: 701e48a43e15 ("ath11k: add packet log support for QCA6390")
+Signed-off-by: Miaoqing Pan <miaoqing.pan@oss.qualcomm.com>
+Signed-off-by: Gaole Zhang <gaole.zhang@oss.qualcomm.com>
 ---
- drivers/net/wireless/ath/ath11k/hif.h |  9 +++++++++
- drivers/net/wireless/ath/ath11k/pci.c |  9 +++++++++
- drivers/net/wireless/ath/ath11k/qmi.c | 11 +++++++++++
- 3 files changed, 29 insertions(+)
+ drivers/net/wireless/ath/ath11k/dp.c    |  6 +++++-
+ drivers/net/wireless/ath/ath11k/dp_rx.c | 16 ++++++----------
+ drivers/net/wireless/ath/ath11k/dp_rx.h |  1 +
+ 3 files changed, 12 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/net/wireless/ath/ath11k/hif.h b/drivers/net/wireless/ath/ath11k/hif.h
-index 017fed1b4bd1..f432fa4890be 100644
---- a/drivers/net/wireless/ath/ath11k/hif.h
-+++ b/drivers/net/wireless/ath/ath11k/hif.h
-@@ -32,6 +32,7 @@ struct ath11k_hif_ops {
- 	void (*ce_irq_disable)(struct ath11k_base *ab);
- 	void (*get_ce_msi_idx)(struct ath11k_base *ab, u32 ce_id, u32 *msi_idx);
- 	void (*coredump_download)(struct ath11k_base *ab);
-+	unsigned int (*get_qrtr_node_id)(struct ath11k_base *ab);
- };
+diff --git a/drivers/net/wireless/ath/ath11k/dp.c b/drivers/net/wireless/ath/ath11k/dp.c
+index be65d73b904b..ba1c01b19f70 100644
+--- a/drivers/net/wireless/ath/ath11k/dp.c
++++ b/drivers/net/wireless/ath/ath11k/dp.c
+@@ -876,7 +876,8 @@ void ath11k_dp_pdev_free(struct ath11k_base *ab)
+ 	struct ath11k *ar;
+ 	int i;
  
- static inline void ath11k_hif_ce_irq_enable(struct ath11k_base *ab)
-@@ -159,4 +160,12 @@ static inline void ath11k_hif_coredump_download(struct ath11k_base *ab)
- 		ab->hif.ops->coredump_download(ab);
+-	timer_delete_sync(&ab->mon_reap_timer);
++	if (!ab->hw_params.rxdma1_enable)
++		timer_delete_sync(&ab->mon_reap_timer);
+ 
+ 	for (i = 0; i < ab->num_radios; i++) {
+ 		ar = ab->pdevs[i].ar;
+@@ -916,6 +917,9 @@ int ath11k_dp_pdev_alloc(struct ath11k_base *ab)
+ 	int ret;
+ 	int i;
+ 
++	if (!ab->hw_params.rxdma1_enable)
++		timer_setup(&ab->mon_reap_timer, ath11k_dp_service_mon_ring, 0);
++
+ 	/* TODO:Per-pdev rx ring unlike tx ring which is mapped to different AC's */
+ 	for (i = 0; i < ab->num_radios; i++) {
+ 		ar = ab->pdevs[i].ar;
+diff --git a/drivers/net/wireless/ath/ath11k/dp_rx.c b/drivers/net/wireless/ath/ath11k/dp_rx.c
+index 6d95f7b343a5..47b6b5f8172d 100644
+--- a/drivers/net/wireless/ath/ath11k/dp_rx.c
++++ b/drivers/net/wireless/ath/ath11k/dp_rx.c
+@@ -306,7 +306,7 @@ static u8 *ath11k_dp_rxdesc_mpdu_start_addr2(struct ath11k_base *ab,
+ 	return ab->hw_params.hw_ops->rx_desc_mpdu_start_addr2(desc);
  }
  
-+static inline unsigned int ath11k_hif_get_qrtr_node_id(struct ath11k_base *ab)
-+{
-+	if (!ab->hif.ops->get_qrtr_node_id)
-+		return 0;
-+
-+	return ab->hif.ops->get_qrtr_node_id(ab);
-+}
-+
- #endif /* _HIF_H_ */
-diff --git a/drivers/net/wireless/ath/ath11k/pci.c b/drivers/net/wireless/ath/ath11k/pci.c
-index a163168f3617..d40c057e130c 100644
---- a/drivers/net/wireless/ath/ath11k/pci.c
-+++ b/drivers/net/wireless/ath/ath11k/pci.c
-@@ -10,6 +10,7 @@
- #include <linux/of.h>
- #include <linux/time.h>
- #include <linux/vmalloc.h>
-+#include <net/qrtr.h>
+-static void ath11k_dp_service_mon_ring(struct timer_list *t)
++void ath11k_dp_service_mon_ring(struct timer_list *t)
+ {
+ 	struct ath11k_base *ab = timer_container_of(ab, t, mon_reap_timer);
+ 	int i;
+@@ -624,14 +624,9 @@ static int ath11k_dp_rx_pdev_srng_alloc(struct ath11k *ar)
+ 	/* if rxdma1_enable is false, then it doesn't need
+ 	 * to setup rxdam_mon_buf_ring, rxdma_mon_dst_ring
+ 	 * and rxdma_mon_desc_ring.
+-	 * init reap timer for QCA6390.
+ 	 */
+-	if (!ar->ab->hw_params.rxdma1_enable) {
+-		//init mon status buffer reap timer
+-		timer_setup(&ar->ab->mon_reap_timer,
+-			    ath11k_dp_service_mon_ring, 0);
++	if (!ar->ab->hw_params.rxdma1_enable)
+ 		return 0;
+-	}
  
- #include "pci.h"
- #include "core.h"
-@@ -900,6 +901,13 @@ static int ath11k_pci_start(struct ath11k_base *ab)
+ 	ret = ath11k_dp_srng_setup(ar->ab,
+ 				   &dp->rxdma_mon_buf_ring.refill_buf_ring,
+@@ -5785,8 +5780,9 @@ int ath11k_dp_rx_pdev_mon_detach(struct ath11k *ar)
+ int ath11k_dp_rx_pktlog_start(struct ath11k_base *ab)
+ {
+ 	/* start reap timer */
+-	mod_timer(&ab->mon_reap_timer,
+-		  jiffies + msecs_to_jiffies(ATH11K_MON_TIMER_INTERVAL));
++	if (!ab->hw_params.rxdma1_enable)
++		mod_timer(&ab->mon_reap_timer,
++			  jiffies + msecs_to_jiffies(ATH11K_MON_TIMER_INTERVAL));
+ 
  	return 0;
  }
- 
-+static unsigned int ath11k_pci_get_qrtr_node_id(struct ath11k_base *ab)
-+{
-+	struct ath11k_pci *ab_pci = ath11k_pci_priv(ab);
-+
-+	return qrtr_host_node_id(ab_pci->mhi_ctrl->index);
-+}
-+
- static const struct ath11k_hif_ops ath11k_pci_hif_ops = {
- 	.start = ath11k_pci_start,
- 	.stop = ath11k_pcic_stop,
-@@ -921,6 +929,7 @@ static const struct ath11k_hif_ops ath11k_pci_hif_ops = {
- #ifdef CONFIG_DEV_COREDUMP
- 	.coredump_download = ath11k_pci_coredump_download,
- #endif
-+	.get_qrtr_node_id = ath11k_pci_get_qrtr_node_id,
- };
- 
- static void ath11k_pci_read_hw_version(struct ath11k_base *ab, u32 *major, u32 *minor)
-diff --git a/drivers/net/wireless/ath/ath11k/qmi.c b/drivers/net/wireless/ath/ath11k/qmi.c
-index 7dc07339b957..09c23ddffb38 100644
---- a/drivers/net/wireless/ath/ath11k/qmi.c
-+++ b/drivers/net/wireless/ath/ath11k/qmi.c
-@@ -3170,8 +3170,19 @@ static int ath11k_qmi_ops_new_server(struct qmi_handle *qmi_hdl,
- 	struct ath11k_qmi *qmi = container_of(qmi_hdl, struct ath11k_qmi, handle);
- 	struct ath11k_base *ab = qmi->ab;
- 	struct sockaddr_qrtr *sq = &qmi->sq;
-+	unsigned int node_id;
+@@ -5795,7 +5791,7 @@ int ath11k_dp_rx_pktlog_stop(struct ath11k_base *ab, bool stop_timer)
+ {
  	int ret;
  
-+	/*
-+	 * Identical devices advertise the same QMI services, so connect only
-+	 * to the QMI server on this device's node. A node id of 0 means the
-+	 * transport has not assigned a unique node id, so accept the server
-+	 * unfiltered.
-+	 */
-+	node_id = ath11k_hif_get_qrtr_node_id(ab);
-+	if (node_id && service->node != node_id)
-+		return -EINVAL;
-+
- 	sq->sq_family = AF_QIPCRTR;
- 	sq->sq_node = service->node;
- 	sq->sq_port = service->port;
+-	if (stop_timer)
++	if (stop_timer && !ab->hw_params.rxdma1_enable)
+ 		timer_delete_sync(&ab->mon_reap_timer);
+ 
+ 	/* reap all the monitor related rings */
+diff --git a/drivers/net/wireless/ath/ath11k/dp_rx.h b/drivers/net/wireless/ath/ath11k/dp_rx.h
+index f69d9301e0a1..b1fd8b3569df 100644
+--- a/drivers/net/wireless/ath/ath11k/dp_rx.h
++++ b/drivers/net/wireless/ath/ath11k/dp_rx.h
+@@ -65,6 +65,7 @@ int ath11k_dp_rx_pdev_alloc(struct ath11k_base *ab, int pdev_idx);
+ void ath11k_dp_rx_pdev_free(struct ath11k_base *ab, int pdev_idx);
+ void ath11k_dp_reo_cmd_list_cleanup(struct ath11k_base *ab);
+ void ath11k_dp_process_reo_status(struct ath11k_base *ab);
++void ath11k_dp_service_mon_ring(struct timer_list *t);
+ int ath11k_dp_process_rxdma_err(struct ath11k_base *ab, int mac_id, int budget);
+ int ath11k_dp_rx_process_wbm_err(struct ath11k_base *ab,
+ 				 struct napi_struct *napi, int budget);
 
+base-commit: 08d0d57c8b4e3bb880f959d2ef94c67d4cce8a40
 -- 
-2.43.0
-
+2.34.1
 
 
