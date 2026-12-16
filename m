@@ -2,135 +2,136 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67071606A683
-	for <ath11k@archiver.kernel.org>; Wed, 16 Dec 2026 05:27:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2171606A689
+	for <ath11k@archiver.kernel.org>; Wed, 16 Dec 2026 05:27:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sAHjWRY6;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GnYIoKgN;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=evEUcYwC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hIdjQ2U9;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=PdDo/1Me;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gOVBgJlO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=DEpsZHT7c+NIZ1hBxXXBK/7x2PPXvMbaygrxbsJsogs=; b=sAHjWRY6SPniLv15+bf6H8o9ye
-	Ii0IGGICm5s19RjLpMIZo1r3GRYHe2SNFEdqnSW+SCLWxBBKEAsDXK1IcZCSw2+Jm19+BprcOYL6a
-	nraSrcVS28Ah1O5BUFkBMWK25W1x0sazTi4kcOAfFeTMnl3xDdE9H98gF0f2hZu1k5BpZFModwNJb
-	Ab17DO5Reo0cfe/Ir7CMitwy8wKxAxPk0HYYhJKGL8M8wCmgZsRG4ufVaZWfR4+WNdJ1ZZZKxTazc
-	Jo7keNSRi9629VMQjFYEhCOsW5YZttqOsF7Q+7IDI8j0HbutBtT6NcgpCaQHxChHQdEOiT2LYt90w
-	nZu2+Lrw==;
+	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=r/xjY+RSOGr8oW2PwpuQ5SI8xfgQ9GViIgWBddIpsuE=; b=hIdjQ2U9AxdMhf
+	ENr0t7fp+p2SkngPEJB8ISWk1peY9V13fJw2a4jw/WOtVLMq/aI1FWJDke72ofO8w5rB8hYzeekDG
+	Ca+3/OmSTCbtQzrTmRE0y56DmO5WgBG4gbICI6Fv4wSQ9OTvAU5oBDkuOzKb+XLBd84Srn4ngNAo2
+	v9WlV9+XbIBWNhygaMgYFRkEY6aly7J2uAGpD7ohyf/XCAH3+SCbMwmxcrgKmrCW05ymmNRsDthaM
+	UzVQUTMfzyQXYRmwPvVqWQP/pOzM9C3AnSKhaq+qo9b1q8Soqc0TLSVh4ditjEqOpst+0hqjxE8rL
+	sjrPpvzgdRfYxql/L4Hg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdhY0-0000000CTtK-2HRv;
-	Wed, 16 Dec 2026 05:27:28 +0000
+	id 1xdhY4-0000000CTw7-2oFz;
+	Wed, 16 Dec 2026 05:27:32 +0000
 Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdhXz-0000000CTsQ-07Zo
+	id 1xdhY2-0000000CTtp-1C2j
 	for ath11k@lists.infradead.org;
-	Wed, 16 Dec 2026 05:27:28 +0000
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG1bKsV1573674
-	for <ath11k@lists.infradead.org>; Wed, 16 Dec 2026 05:27:25 GMT
+	Wed, 16 Dec 2026 05:27:31 +0000
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG2U0x51861654
+	for <ath11k@lists.infradead.org>; Wed, 16 Dec 2026 05:27:29 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=DEpsZHT7c+NIZ1hBxXXBK/7x2PPXvMbaygr
-	xbsJsogs=; b=GnYIoKgN+IKnwybV308dJtDC4izhyOs5rEAo5l0cPLRootS9MDh
-	MKI0JiqsaLiv5H/ZW9mJZqlggBsxRaqJDkcAZ1wOZgH4KSXZKHaDQXK3RubraUjC
-	ek+GrSOpciBfu76uL2Vb8Df1rQia/csJAG2fZ2EIu6ur8CQKMIj7LOlcT9Qo+o0O
-	aLcGA9sd7fO1+9gI4mwdVU9O1MkFLxzW5/TlWajRAdCOGPhptIFvHoEKEoZQOuL2
-	gHHOyy9LCMJLVqg87iu8AjFhLjGBhOOeFSkhjSJ9pmVHU3D8kOhrmXXX8+Ow0PQZ
-	P3TmpyjDoAUYd47wR198fIqEY0N5U7zKrXg==
-Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jk7w8u29b-1
+	cc:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=qcppdkim1; bh=r/xjY+RSOGr
+	8oW2PwpuQ5SI8xfgQ9GViIgWBddIpsuE=; b=PdDo/1MeYbxNDq9Z//HQE06fd4r
+	5qDb5snzqJsnBm2z1LcFf1mjYG77PiC4WPoGBqog3kEu+muSgj91QnPSZlHZJtnq
+	gAD57jjcHXMIdE+Tw9pM4cMcw59NmLLOU0DShmFsMSWgZBgi0oeQt9jcUci6Smhc
+	NO3VVjd80E3NIh8ZbMpctFSzMOFLLiWCZdI1TaLQYvuhiljKGVScEfdLrGBSECxv
+	/WpNCYs7zJD/tAAz9/kwrbCw5WyZ59eWLDcsCandiBuKshitxnrprTtj3nYT3qsA
+	aaoEDWEs1STfKBZ4oo3/aqp0N/+IVOvoxVOVTL5PqKEGbVcKgljEtPe0qbw==
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkbcft0x7-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <ath11k@lists.infradead.org>; Wed, 16 Dec 2026 05:27:25 +0000 (GMT)
-Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-cddf142187aso1116252a12.2
-        for <ath11k@lists.infradead.org>; Tue, 15 Dec 2026 21:27:24 -0800 (PST)
+	for <ath11k@lists.infradead.org>; Wed, 16 Dec 2026 05:27:29 +0000 (GMT)
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b41333cb47so1620544a91.0
+        for <ath11k@lists.infradead.org>; Tue, 15 Dec 2026 21:27:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797398844; x=1798003644; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DEpsZHT7c+NIZ1hBxXXBK/7x2PPXvMbaygrxbsJsogs=;
-        b=evEUcYwCVRBDpdyr1Ex4gl927cr+e82c88MrGTXxgqwOg+z6GKwuYmssezgZNAhT/Y
-         Rf+o1Y/qbayQ0nSAfj6V/ou/+sGuJUUuRDqUtrRaJUOQrcajyA+k2zzczM/eBL8FnavA
-         GfZN1LSxa2MMC8TSAfZvM2VZKNGI9sqSCLmJ5eLtEuBz+yppEmOV7c4OyOM+qHM2+RT/
-         P9lHp1GiJi6xtm0VK3g+uv7NNUHPxCljxz4Up8+V3gPOzywuQY3hMKIT124w6SlrPJXE
-         O+AmA2gq0wb9B1cH6WCkmEr3uQ8kErba+xySGnbGjYA1MEyvVMM9SVb6vK83Y79SJGc3
-         63kg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797398844; x=1798003644;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=oss.qualcomm.com; s=google; t=1797398848; x=1798003648; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=DEpsZHT7c+NIZ1hBxXXBK/7x2PPXvMbaygrxbsJsogs=;
-        b=b3LJ7zr9Q1SvhFmAaKmCfJzgneEp8ZLYg2s1MlMWeFZJ78ZHhQs4DUUo245DfNwiDy
-         bpdXVZXLA08IDfzigw+UGrTD5O0FAQmd+Ffp5UHqOroy5y3cZHqgeMMPoGkolIwRppWd
-         +qhrHAfnYaxX9Xbjle+2fFGua5b6q7umEI9DVGnD9Uh6dNw28BAqg8WvuUlAh9SbGcmG
-         NAwHMiSTJ/UwwTUt+iVDFgpHbbcjO7IrCJ+UvxDF7yy1i+xTW2yJeLv6KUdSwMNzPGEU
-         zhxR0WmdClWdWHhnc6MBbyw9JohWJBH++9aa7nYYbYvNUPs1pl7332DWSIiYVPDsI+0/
-         bbpQ==
-X-Forwarded-Encrypted: i=1; AL+hErEIVdNLVYJpJuYzloznF61WXLQOVOEIaguoYRthI/L+z3AstEy3HUmSld2WIHq5TOJLOZbKNGQ=@lists.infradead.org
-X-Gm-Message-State: AB4q+uHqtx2WUCZQBFNxbLwfNZTbj8kW7qtUWyDGMY8Q5Ww6BvEP1e45
-	btRZYDWPVkjJsWO4Rv5v8jcsV0DNZNyLwG9/p5ePX0n/pJAKzCdXdvkSmgNGG2rH54S8w23x7Fw
-	uGqo5coJKfmI6aNZfyR0/tel/OBrCIAacsyGXRKQjBkPmS2jmkmn3npXlm0E6Nsfo3DF6pl9F
-X-Gm-Gg: AZFdTZeREcgYbwp2Ibv/rm6AUPf6tctFi+xCPevC0YcfQFhnDODmf2m+G2ZvTaOqCd3
-	WzdWe8Lz5aFt3Yrtn9FmDkb7CaD6l/vMVO8mmwoXzaa5kIAVhkaVGIqvVw6y47PNgS/LbYLf7GK
-	gz6kjvdgx/IWuHFW4cF7KwTcTHx2ROzfAp53NoQbchLugsvxDwGkn/YJMevE8gMFxRJzqLJ198Y
-	WuF1mfcQ3hdhRhR+acU0x3wyAQmkYJLUibJoG+Z3UTmLXzZmwGivUBbmKOn63hU9fkbx5CvQHWZ
-	7Xj2apWdWiGb3mRy11uRNRKuCVMPz50YoyS/JHJXJRvpt4Cuekybb98TvArWyKnylGWdWWQeHkr
-	aOvf0ea248oPP50d/Hot0mZiYCSMotkf1Mf1OJkPvQoYE7+XSIJ7J1trHeDan8rI1PjdH4QRDLG
-	+uGyDsSv6Xm9eiVG7PKXeJb6d3Ig8GtyAZ7CbHGINF1x2CZ5Q=
-X-Received: by 2002:a05:6a20:e212:b0:423:e406:8b0d with SMTP id adf61e73a8af0-4282fb07689mr1412241637.16.1797398843565;
-        Tue, 15 Dec 2026 21:27:23 -0800 (PST)
-X-Received: by 2002:a05:6a20:e212:b0:423:e406:8b0d with SMTP id adf61e73a8af0-4282fb07689mr1412219637.16.1797398842903;
-        Tue, 15 Dec 2026 21:27:22 -0800 (PST)
+        bh=r/xjY+RSOGr8oW2PwpuQ5SI8xfgQ9GViIgWBddIpsuE=;
+        b=gOVBgJlOKRNcQbll4+2H+U+Ff9qc+XGqxU0MchA5AmNYEPrnMK3nkL49KZ5+StUehS
+         K6gksu6A+plsTGbPRFs0uedQ/Oj8Md4SSEvJyWZl7KZj3quVHH4QD/nUdp41B1CRuMIi
+         k2Rm/1+2UZdniUTW0Ce4DMLCd9HDA7u6c2Yf3leFSN1ligDy7wcb9HVSG2OlwDf0RmNm
+         VDrv+4nOBYnfEAZOXjyxf7CuKK/kZTVFn49G+zM3cmIsGE9xfs7IFLS5b+96Jw3hG34Z
+         1+2CVDZ6X4QtFl2G3CZSgKWV6TQQkWeC2YIH803Y0/1R4UBNsmmOBEUDwFg386EE0CMc
+         Tzfg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797398848; x=1798003648;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=r/xjY+RSOGr8oW2PwpuQ5SI8xfgQ9GViIgWBddIpsuE=;
+        b=X2rLW0r4MU3MXVYe/aV52ykWwwQIdMksJXCl+hyCyWlBWOeNZoJMcvinZMC5KA/+l/
+         PY4GZi9POQqmXQndHTURQTyxXXi74IgxNbAv5qco0tBNBJSXBSxCwqQaoI+yNKH4x46o
+         YyOsOCMJGL8eyWag2SVCA7bhK8j9uOl8gIQBKBGek6ALLptHMo0JeZvSeubfOMQYJ7Dj
+         c66UVgA+beK/w2SF5EF7YDtgMKmmsJQZmRAZBGNXysdziXkl4sOXJBBSwHXLGwBQh15f
+         T4z3EEStHRADv/u6l+u5dIQclGd+qnOePdmH+zeHgKjNvetORKs+zkydFkloCy+aPCa5
+         omtw==
+X-Forwarded-Encrypted: i=1; AL+hErHVCWbJEYVBfJ7LO6GgBxP6mxndid2jsOD3YHs3aTejrbx4LFxBS7iMfeK4HKzD0FHlOpMdxSQ=@lists.infradead.org
+X-Gm-Message-State: AB4q+uFmv1N1UeJwvYSVzn1ZVTXYzUI40a2WEC61171Ab6VaPHgx4Ubu
+	d/Y+9mOZZb88zHtcYNJOiwSXUCl6ijdoG5rxkmb/jBQkkrCNS0kMdt19Xk9LpJdjJ1NrCzerBDU
+	yfUHaI5lOhW6Oq8otHxLyVnmwdl5w4GSMk00ldjDND73KB+/AZi0nuEt2PM8CdP8c7jtAqdGi
+X-Gm-Gg: AZFdTZcEO/ZOJeM4BoEqDeSKtC9UfGy3amt0os5UbYBUwp9dHm4bDhUmid+IfjjtWgV
+	J8RATMva/gkCuYJEeN5LdWEZEjnxNtbWL+Z+cm4KTbRFP8knbTBpWlIc+awc8KTYfWjUlIBfTWg
+	M+L1XTJeV2IBJR42pP1r0bxWV+oYMS2Yc/n+FnusevHvZj3VlxZ40Xsv2ZK+3LSsb81HTWbWMhB
+	/Mk8xPQu8YXImMVfwkeM2laQC86D4poneCG976BfhM3OBrope17zGTCukGq26NV5CVDhK0hUyT5
+	Wu/w1D53OBZkDd+DwR7ubhoO5PDsmhgXA8W03nqd4qUZl0CUjd/WaA+i0Y7VrYGbl68csPn2us5
+	svi2loSBGI1rYMruyEysKYIGzbAyKsPVmzLUuY4OM9rOyx40pgeyQ5m7excx8eWivAwmrbul0cE
+	6O8cS3UzWasx9QQ39vY9LDN/omDX7w+HzLSue+IF1T0Rf5RMc=
+X-Received: by 2002:a17:90b:2252:b0:3b3:cae0:2b68 with SMTP id 98e67ed59e1d1-3b94ca0b629mr852389a91.48.1797398848109;
+        Tue, 15 Dec 2026 21:27:28 -0800 (PST)
+X-Received: by 2002:a17:90b:2252:b0:3b3:cae0:2b68 with SMTP id 98e67ed59e1d1-3b94ca0b629mr852367a91.48.1797398847440;
+        Tue, 15 Dec 2026 21:27:27 -0800 (PST)
 Received: from hangtian-z2-2004.ap.qualcomm.com (i-global052.qualcomm.com. [199.106.103.52])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3dae658d6sm1212708a12.9.2026.12.15.21.27.20
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3dae658d6sm1212708a12.9.2026.12.15.21.27.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 21:27:22 -0800 (PST)
+        Tue, 15 Dec 2026 21:27:27 -0800 (PST)
 From: Hangtian Zhu <hangtian.zhu@oss.qualcomm.com>
 To: johannes@sipsolutions.net, jjohnson@kernel.org
 Cc: linux-wireless@vger.kernel.org, ath11k@lists.infradead.org,
         linux-kernel@vger.kernel.org
-Subject: [PATCH 0/7] wifi: cfg80211/mac80211/ath11k: enable DFS + non-DFS dual-channel AP concurrency
-Date: Wed, 16 Dec 2026 13:27:11 +0800
-Message-Id: <20261216052718.796129-1-hangtian.zhu@oss.qualcomm.com>
+Subject: [PATCH 2/7] wifi: mac80211: gate DFS multi-channel combinations by opt-in
+Date: Wed, 16 Dec 2026 13:27:13 +0800
+Message-Id: <20261216052718.796129-3-hangtian.zhu@oss.qualcomm.com>
 X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261216052718.796129-1-hangtian.zhu@oss.qualcomm.com>
+References: <20261216052718.796129-1-hangtian.zhu@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=DvfDa2/+ c=1 sm=1 tr=0 ts=6b22213d cx=c_pps
- a=oF/VQ+ItUULfLr/lQ2/icg==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
+X-Authority-Analysis: v=2.4 cv=C9Z8WgP+ c=1 sm=1 tr=0 ts=6b222141 cx=c_pps
+ a=vVfyC5vLCtgYJKYeQD43oA==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=1e3UPj_5lS8DZDHHNV8A:9
- a=3WC7DwWrALyhR5TkjVHa:22
-X-Proofpoint-GUID: Z1h1hwVA1mhW2r_N5Dx6Q-1IiPSXoaw3
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAyMSBTYWx0ZWRfX96F/5rkvvgAl
- hO3IKilURUtddGEaWWc7Vx6P2+nCKVNsR8j7zPoiF2Ra2ZXcV2eT9GXrV+4A81bdLWuaXeizjPy
- btZYa/zHsEfCJPgoiDJe/B+CRgDTM1k=
-X-Proofpoint-ORIG-GUID: Z1h1hwVA1mhW2r_N5Dx6Q-1IiPSXoaw3
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAyMSBTYWx0ZWRfXwKjVwk5OKZNa
- KuYL7i/gRzyMjyFBi26VOrpKnuyT50Q4jdtHmDlnCs5nJOrWAE8bi94TGvWM4FRwl9XsIb5MVCj
- usiIv6akHJC7yCnL7bBVo52JV6Wtl/S6ol7flioXxwHcM/7sd6xcX4iR98jliO0KBH18z+I98YT
- dfJ1bKmQ2X6VB1+TIWQjST7GSIaKqR/BayzcftPrOQ6eqqkcKJpADGzpy8YVkIIDRF/6IQYm5O0
- s5KUVbWHNrP6Lizm92dI6BkbvXAdU447AOo91INytocnF09FrYn/UNPkt4Nyn5KiGnEVU8KWV4v
- GHRrXUij6r1QeGfaqIsKEKpNDf1loBAvklXYRBw8sJCNrv/bM+q7CWlm+90FKwB79K069PIP7NJ
- bct4AVd2K/L/JHTtVftkPxDKHDeguchDMM5+EoGUm4ogvIFAOPvqaID6DrB4Sr8Z2O4xf5HiSq3
- uAL3ARe2RQ5gNtk2puw==
+ a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=EUspDBNiAAAA:8
+ a=wOVc4LG05g-LnUb9HfUA:9 a=rl5im9kqc5Lf4LNbBjHf:22
+X-Proofpoint-GUID: tfUYxcNsiTtHSHAzF9HfWY_kDnGxBaCo
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAyMSBTYWx0ZWRfX9gaxnNap5u7J
+ nlSH9ydMde/qwork8urZ5tD6wmaiXyred7boeHry0dIZDjdrlmzQDIFvPDQLiHUG17n6VdEI4D0
+ 4cWW6WYWeIu4tdYNNg82ShTY6CIxlCvvqPb7zgiYkwaHbHiNlve3Sz8jtjqDa1BEpvevf/vZu73
+ VTCz6IBBPFyGTpgF2FaWApa29Nk3XhHVx920LnB6FvbVTZdfGuiiGAi71kkxvfewDzcPSoggBMB
+ y3RLdIZL91YUqG3NzKAUwwm+3Ra0CE/3Xp8lAXwmdiIWrDkOlfH+U3UjyFKhncHHGsHDle+VJPn
+ 2RqfmD8aZIM1kjA2JeFKEb6iyIzDE1qfORm680hsp7IuQl4/y171RINQ4Fh07U4PLY+dia4N3X+
+ Ws4ydJ3HgvT+XwawAvdiNtqhH8yE01r0wtqbcVGWR+l+6wdzzKHk5Lf/giNQ1HbWYo2Hx0THtVf
+ mI6YeC3mbfWagrUCZ5w==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAyMSBTYWx0ZWRfXy4uMbLHUL8Gr
+ Obvgn3sC1aYIzHQRWL/BOmJrX4aSX53UfdBJfi/DjKC/gdWuzbHDv5Cumy0OheuXPMtUF/fUjhi
+ bx1qUN5eT5Goqq5hzhn8ZJoEZywIt5c=
+X-Proofpoint-ORIG-GUID: tfUYxcNsiTtHSHAzF9HfWY_kDnGxBaCo
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 impostorscore=0 bulkscore=0 suspectscore=0 spamscore=0
- malwarescore=0 priorityscore=1501 adultscore=0 lowpriorityscore=0
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612160021
+ phishscore=0 priorityscore=1501 malwarescore=0 spamscore=0 adultscore=0
+ impostorscore=0 lowpriorityscore=0 clxscore=1015 suspectscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160021
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_212727_184017_54D726C5 
-X-CRM114-Status: GOOD (  13.17  )
+X-CRM114-CacheID: sfid-20261215_212730_437050_EBFDD6CF 
+X-CRM114-Status: GOOD (  13.88  )
 X-Spam-Score: -2.8 (--)
 X-BeenThere: ath11k@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -142,126 +143,49 @@ List-Help: <mailto:ath11k-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/ath11k>,
  <mailto:ath11k-request@lists.infradead.org?subject=subscribe>
 Sender: "ath11k" <ath11k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi all,
+ieee80211_ifcomb_check() unconditionally rejects combinations with both
+radar_detect_widths and num_different_channels > 1, even when the driver
+sets radar_detect_chan_limit_override. This prevents mac80211 drivers
+from using the explicit DFS multi-channel opt-in.
 
-This series enables concurrent AP operation with one AP on a DFS
-channel and another AP on a different non-DFS channel. The changes span
-cfg80211, mac80211, and ath11k, targeting WCN6855 dual-channel operation.
-Existing AP operation sharing a single DFS channel context is preserved.
+Treat radar_detect_chan_limit_override as an opt-in gate in
+ieee80211_ifcomb_check() so that drivers providing channel-scoped DFS
+handling can register DFS-capable multi-channel combinations. Keep
+rejecting such combinations when the driver has not opted in.
 
-Current problem
+Signed-off-by: Hangtian Zhu <hangtian.zhu@oss.qualcomm.com>
+---
+ net/mac80211/main.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-Two restrictions prevent DFS + non-DFS dual-channel AP operation:
-
-1. cfg80211/mac80211 registration checks reject interface combinations
-   with radar_detect_widths and num_different_channels > 1.
-2. ath11k drops all RX traffic during CAC, blocking data and management
-   traffic for the concurrent non-DFS AP.
-
-The radio-wide CAC guard also prevents TX-power queries for the non-DFS
-AP while the DFS AP performs CAC. Radar notifications affect all channel
-contexts rather than only the interfaces using the affected channel.
-
-What this series does in cfg80211/mac80211
-
-1. Add radar_detect_chan_limit_override as an explicit per-combination
-   opt-in. Drivers without the opt-in retain the existing registration
-   restrictions.
-
-What this series does in ath11k
-
-1. Factor RX descriptor frequency parsing out of the PPDU status path
-   so CAC filtering and RX status use the same frequency interpretation.
-   Also fix the 6 GHz rx_channel fallback frequency.
-
-2. Track CAC ownership by AP and retain its operating channel, so an
-   unrelated interface cannot clear another AP's CAC state. On devices
-   with support_dual_stations enabled, suppress traffic on the CAC
-   channel while allowing traffic for the concurrent non-DFS AP.
-   Drop packets conservatively when their frequency cannot be resolved,
-   and preserve all-RX suppression on devices without this capability.
-
-   Apply the same rule to data and management traffic, including error
-   receive paths and multi-buffer packets. Deliver radar notifications
-   to the interfaces sharing the radar-enabled channel context, with
-   the global notification retained as a fallback.
-
-   Allow TX-power queries for non-CAC vifs on devices with
-   support_dual_stations enabled. Keep queries blocked for the CAC vif
-   and preserve the radio-wide guard on other devices. The firmware
-   power measurement remains pdev-wide.
-
-3. Permit DFS APs to share one operating channel context, but reject
-   configurations requiring radar detection on distinct DFS chandefs.
-   Check the complete proposed configuration before channel changes,
-   including APs that are not switching.
-
-   Avoid temporarily activating conflicting DFS channels during
-   handovers and shared-channel bandwidth updates. Report failures
-   instead of a successful channel switch when an update cannot be
-   completed. Advertise DFS support on the two-channel AP combination
-   with the same widths as the single-channel combination.
-
-Scope
-
-Enabled by this series:
-  DFS + non-DFS AP operation on different channels.
-
-Preserved:
-  Multiple DFS APs sharing one effective channel context. Validation
-  uses the driver-visible operating chandef, not individual BSS width
-  requests; compatible requests can share a mac80211 channel context.
-
-Not supported:
-  Concurrent AP operation on distinct DFS chandefs.
-
-Patch order
-
-Patches 1/2 introduce the cfg80211/mac80211 opt-in. Patch 3 prepares RX
-frequency parsing. Patch 4 adds per-vif CAC ownership and channel-context
-radar handling. Patch 5 scopes RX suppression and TX-power queries.
-Patch 6 handles AP concurrency and DFS channel changes. Patch 7
-advertises the two-channel DFS combination last.
-
-Merge strategy
-
-It is expected the first two patches will merge via the wireless-next
-tree, and subsequent to that, the last five patches will merge via the
-ath-next tree.
-
-Thanks for reviewing.
-
-Hangtian Zhu
-
-Hangtian Zhu (7):
-  wifi: cfg80211: gate DFS multi-channel combinations by opt-in
-  wifi: mac80211: gate DFS multi-channel combinations by opt-in
-  wifi: ath11k: factor RX frequency parsing and fix 6 GHz fallback
-  wifi: ath11k: track CAC per-vif and scope radar event by chanctx
-  wifi: ath11k: drop CAC RX traffic only on the CAC channel
-  wifi: ath11k: reject a second DFS AP on a different chandef
-  wifi: ath11k: advertise DFS widths and opt in 2-channel AP combo
-
- drivers/net/wireless/ath/ath11k/core.c  |  17 ++
- drivers/net/wireless/ath/ath11k/core.h  |   8 +
- drivers/net/wireless/ath/ath11k/dp_rx.c | 190 ++++++++++++-----
- drivers/net/wireless/ath/ath11k/mac.c   | 272 +++++++++++++++++++++---
- drivers/net/wireless/ath/ath11k/wmi.c   |  46 +++-
- include/net/cfg80211.h                  |   8 +
- net/mac80211/main.c                     |   8 +-
- net/wireless/core.c                     |  10 +-
- 8 files changed, 469 insertions(+), 90 deletions(-)
-
-
-base-commit: 1983b40acfcb3c3464b291c85977290a785bcfdc
+diff --git a/net/mac80211/main.c b/net/mac80211/main.c
+index dd00f126f037..10e1b210b3a2 100644
+--- a/net/mac80211/main.c
++++ b/net/mac80211/main.c
+@@ -1113,9 +1113,13 @@ ieee80211_ifcomb_check(const struct ieee80211_iface_combination *c, int n_comb)
+ 	int i, j;
+ 
+ 	for (i = 0; i < n_comb; i++, c++) {
+-		/* DFS is not supported with multi-channel combinations yet */
++		/*
++		 * Allow DFS-capable multi-channel combinations only with
++		 * explicit opt-in.
++		 */
+ 		if (c->radar_detect_widths &&
+-		    c->num_different_channels > 1)
++		    c->num_different_channels > 1 &&
++		    !c->radar_detect_chan_limit_override)
+ 			return false;
+ 
+ 		/* mac80211 doesn't support more than one IBSS interface */
 -- 
 2.25.1
 
