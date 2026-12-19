@@ -2,105 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AA34606A332
-	for <ath11k@archiver.kernel.org>; Sat, 19 Dec 2026 02:16:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1507B606A32E
+	for <ath11k@archiver.kernel.org>; Sat, 19 Dec 2026 02:16:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wnG7G+21;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oiJmfIQc;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ct/NGgtO
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EML8Lde3;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=iTf1fDIJ;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RNqgAQOE
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=L+sjwdgGH0CpkGmQC2p2SXRAujDz4gEKcSfiEHxF5yw=; b=wnG7G+21hY0A4l
-	Knx5Cl2LsrG9VTpdAB9J0h+Kw1Xr1gPEf7EP3k5vT6/BPTiBZhtsbXEi2jV/rrrIEphF4orVUlThK
-	BZbLyqT/jxtTNqVkdGHyg/jF+TUSiIOMJJ0/4tM1G414u9D9cDgqfUg5Cg5P70SI/A+lb0enu/sco
-	fIR2aQ0iapEKrUkxFBTQsYhGVauMZtA0vlBX4uR/6Rt5m2s1NZRgGhu2bmbuhQDaixAZLnu6E3+q4
-	gIzngUw5Sxr0SKKp4jBo4vTyhrbMJyGhAjK4+Hx35erhmsEeTCBairVVjyD88jfhrevVin/PKA0eM
-	WIcBqzB2jS6Dp++DqOyg==;
+	List-Owner; bh=hJc4jIEqbN1Orkdo3vpZjeyJwUDU+LJXuz4zm/q5avQ=; b=EML8Lde3w9kBKn
+	y9b4WPBks+7hI99ktvkUemwP1mRH+riSst+Am1e2Nft5A9CX2n8OkWdhKipWruafkjva2nSIYgaSv
+	vtGfGc2TLB0RE1NmbeZIzumamEM4OrUIEfCaKXVMp6MKweV+pvrRszzWw52QxZssg9A6eHiiY0SaY
+	vg1206u1Ob4lFOR2NpBj3SJ1IByZIJxE2PPNs1zfXguE+N+aDbbo2CpOMYkS8EfHex/9oj6tcz5go
+	3XAuOvP2EZBQ501zTSEKOxL922w8u6Z27Ylgkdqec0PnDzp3C999/3H9RtSSNU7kaFBk8ZClWhox8
+	3uVpGYMPEX4wzj9CxsmQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xek05-00000003vT5-2CGS;
-	Sat, 19 Dec 2026 02:16:45 +0000
+	id 1xek06-00000003vTz-2nVQ;
+	Sat, 19 Dec 2026 02:16:46 +0000
 Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xejzo-00000003vNb-337U
+	id 1xejzv-00000003vNl-2kvm
 	for ath11k@lists.infradead.org;
-	Sat, 19 Dec 2026 02:16:42 +0000
+	Sat, 19 Dec 2026 02:16:43 +0000
 Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BJ2CA8g217699
-	for <ath11k@lists.infradead.org>; Sat, 19 Dec 2026 02:16:28 GMT
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BJ2Cpui218939
+	for <ath11k@lists.infradead.org>; Sat, 19 Dec 2026 02:16:34 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	L+sjwdgGH0CpkGmQC2p2SXRAujDz4gEKcSfiEHxF5yw=; b=oiJmfIQcirN/7/Qv
-	PRcf38wQp0EfTEZA2r+Z5AT27aU9Ez46rauBTGJI9eMZ2MkRkfoFRqrtqvIaECD2
-	+r5GcFbs1LgKBhaU+Pw1/FPSK4RNwRxwmpKoAuISdwbvkguTm5ANQx0bvfPliPVo
-	L7jGdxYq3Qk0lCemOSdUKFEwcZQQB1AWbbQNqrEGx157j2uVK6tHf+YHwzG1hxlE
-	hc4wX59v/IyznoeBcvTnntiAxZVUXUkmYxN7FBm+RsIZB5BO9IEyKqGeA5K5XWt3
-	nKm1WVanby3PhEcqDMOskPZIFRyHr1kwOBXWnWOUK4TP87p+xaebwsi03LnU7mNK
-	+Rkxag==
-Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jngx6g08f-1
+	hJc4jIEqbN1Orkdo3vpZjeyJwUDU+LJXuz4zm/q5avQ=; b=iTf1fDIJOaCf0Ly/
+	1B16jXyNMUynTyFHKDMGqa8ZD3J1c2lczVFLfFNjJAXzOxkigIn3pWD/8v/gUJI9
+	cJCkFY4HndhNb/sWsy76kyIBxQBr5H2ClWkIuImQ6wb/nEorbN7h35+BBKsk3sPk
+	a8h2cbR0HEnVvhPnGx21nQzsRiR4X8407ySy74ag7V7DR6A085szYrk7+wrvz9PV
+	mRV3a23bK4G6itxbMcbVUImXVq2HZWoJ0BOqqFGdDSdN4OWpUDL4EJWMvD2+4pzp
+	iOZkd/AZGMJWY3FTuE98FvAxfUKDSaBHfjbQN7xHqyiTSY2bqLrEcW4ryi8NLaaq
+	3JtdAQ==
+Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jngx6g08s-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <ath11k@lists.infradead.org>; Sat, 19 Dec 2026 02:16:27 +0000 (GMT)
-Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-ce1b324c797so1467142a12.2
-        for <ath11k@lists.infradead.org>; Fri, 18 Dec 2026 18:16:27 -0800 (PST)
+	for <ath11k@lists.infradead.org>; Sat, 19 Dec 2026 02:16:34 +0000 (GMT)
+Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f4d184de76so23689615ad.3
+        for <ath11k@lists.infradead.org>; Fri, 18 Dec 2026 18:16:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797646587; x=1798251387; darn=lists.infradead.org;
+        d=oss.qualcomm.com; s=google; t=1797646594; x=1798251394; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=L+sjwdgGH0CpkGmQC2p2SXRAujDz4gEKcSfiEHxF5yw=;
-        b=Ct/NGgtOnnvdX4t5GTEb6QZdQpARMZvd/pS7iclfjj22l44aTqR2tjPUSaOhA4DgWK
-         Fkg2/DINH80KuB7LQUpxNJdR1XPNAMbMhaV+OhKl/URDz1ryz4hk1g6gQbwMsvSL0zbB
-         qr3rl6EGUNL0eti8k6Quf7P7JBJfBArMKewYkl3f4hZrR3ZyTA41JXaKa+qt5NM6CIXf
-         llHYpLXlU8U2XGbHUOngw9m4DpiLovPQL3kdGkeV0CwMrExpdpXu6h0VNrnbtk5oGa77
-         aKoZ3j79PMNLxrE3NGVrlRTfLNp7S/8fQO9voKwW7EQVdORCbHnPXrVc433kQ5lY3BcV
-         AI/A==
+        bh=hJc4jIEqbN1Orkdo3vpZjeyJwUDU+LJXuz4zm/q5avQ=;
+        b=RNqgAQOEps87dGGh66HzPtt/hGvKmxHHMd0pvH3fmDAb58RRLaQoJb1h5bDBgFIq8t
+         GA1CbGD703xMt4rHHPNNuO5IeGnEDegtA4zHOrd15e7P7vdP8io5lakodJaorvq44DY5
+         1i2Wb+110fjY9WgmZOgh0Rfq3z/CwX7ArGU6XjCTRNkBj876nQ5AOJnmLscjmP4tAiiV
+         E2Gz/l1w0rQBQ9Vpd0QhqUqioOd1CXNiw1W3rmQN2wfPZgpa1KU20xk6GSPkKwMaxShG
+         MOItBTogSft2LjSP4JLQpaMp+0gHcElVWBLyyDr3gZ59YQgBHdic3cJdyIw8+y7omqnP
+         k7PA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797646587; x=1798251387;
+        d=1e100.net; s=20260707; t=1797646594; x=1798251394;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=L+sjwdgGH0CpkGmQC2p2SXRAujDz4gEKcSfiEHxF5yw=;
-        b=QDd63oY8f+StxDkqLroC3vhPv4I4WfUtKFwSNsLYEPIALk82T56hekAmXdHFftGxDi
-         qm+MEjt0OY4NKKesJOCvZhfffL7z61zUYZrY/4cLxWP4zefwCvbo1jsrTa7E+KHRA0js
-         XltH92WRhtxnTDhA9KyL99joiMTUf4/rA0uJAsv1NkyJ/TgJURPqGPw/4F6m3TYSE/8v
-         yrasrmvLdaGU00LQ2PdiwIzlRRc40EBGBxdy8r++IpEOP2soNwFHbWN+nAzQdLQuRKBv
-         7rvu5Tw/bwNIGXpp/8/Wk1KB3ypHqLubIR6V0uPach8R7okhbppZHXHQseCFBVJ42LcX
-         joBA==
-X-Forwarded-Encrypted: i=1; AL+hErE0WlMqaCnGARB8VNDKIaMzx8rCmnO35rD11BmGuOg2M1dkIz9MKqQ6mqYuIgKQrc4pyw6wLhw=@lists.infradead.org
-X-Gm-Message-State: AB4q+uFXKJb++UxFNV5Id3kRHt5Q2iIcJbWGSzp4dhZMIaK53Uy+Z9un
-	PngFarZ5AM5W9d6B44Qv/IIoSuZJc5YkV5SiTO4y9Dd9b+7ugN971IWVmBBv3Ij3/GzgbaG5jB6
-	uEe3Tioj/TJC4fjAwCoOAEMO5Ivm9hY/zDCR9sB4kRvQHtjJiLS4EJTW7ADBNeofG
-X-Gm-Gg: AZFdTZc2Mo1qIhzkXIw1vN6Ilwv5WXf9ZC7It4w2rv1M4SfkEXqF03Nu13QtH+4RKEO
-	39gjQBY9PH0cf7i2RVW6YdASupAxj3dOo/JdyFcN+MmiMt1AMI6e9kne95IkIDSZtGHDyIhIssw
-	RC8BQAZmGayK9rM/1glxvycOwaWxI4ZI12JKH5wgHJUmIJZ0o3RUP166frfRQ8AjeHJgUkVZHRs
-	T6otbLmNWC1D7hhaJzxhH9heAi+QFV4o2h0c0FU1Lg60aTq1yy4kXr1Po2OyaTDkdC/Fj/7aqVp
-	wo1/65oKNDvhSETapg43Hvng91IAI0Te7lwE0QHunY9e0rgOQPJYpcICe1fGY6CpihUvbVqfwuy
-	Khmv6b60i2qQM9OtgtXrHOIXbGm1CGOky8okmEj7aCuhQo8bjUb/RO3MP0dLErbYWoetIRJER4b
-	bokiQVgEHZw6zWGe4GdrU=
-X-Received: by 2002:a17:903:1a08:b0:2f5:47c4:7f84 with SMTP id d9443c01a7336-2f58ccbd1cdmr2746715ad.34.1797646586711;
-        Fri, 18 Dec 2026 18:16:26 -0800 (PST)
-X-Received: by 2002:a17:903:1a08:b0:2f5:47c4:7f84 with SMTP id d9443c01a7336-2f58ccbd1cdmr2746445ad.34.1797646586177;
-        Fri, 18 Dec 2026 18:16:26 -0800 (PST)
+        bh=hJc4jIEqbN1Orkdo3vpZjeyJwUDU+LJXuz4zm/q5avQ=;
+        b=ye22wWlB79hfQSJ19xF90p+gEiH088VEHsRHHZxNgVBxSQYh9uR0VUmbdx4ym2P8pU
+         WD+nP0NMXiPH8bDw4CV5FwEuWWF6WIjUftp7buA3eRPbHJA7RrjJdQVArEzD015Gfbht
+         /TC3ilXmf1tRbisXN5Hm/GtOXv3om7U2y4B15k2Bn/MxMgkT3+VK8/XWkTPZrPm5D8Wj
+         N5pDbk6oeWfj/JwlMFX451Skblbhku0OMiTUtlfoMoHbHtC51x30NJFOy4CPtpv14BP3
+         v6Bu3to1JCGH4QkJFqSrJwDfQw6ey6fFqsTdKkrmG32cHEFGLfnorn7jqJu0hgsEKsXB
+         k8wg==
+X-Forwarded-Encrypted: i=1; AL+hErEhnPguSmJTW+42Afc9J/Uip5zB8HJWE+klHbwZr7iLwavxk31XcIdiuKhxoXxzXCo+IoMsOxg=@lists.infradead.org
+X-Gm-Message-State: AB4q+uFMzHt4IQqIV8kxxZgh5zQQrZ4MYhotOGtCj+Ut8DDWKApq/s0M
+	XfatOQSk9xNDfqAaMH6gFy/VnwavjkSbNJ2P6JMbzULcAS3p3qK00DppZsEWiliTTY1lZcRqmXx
+	Eh1IqmBPCWcpWfp3JAYQ0YQDl0sWqhZZXcgvV3zwqiiPYLDCUZBXmAWn5xuvguuNb
+X-Gm-Gg: AZFdTZe6WyzkjEQAuboY3jL7pcRBGDD5QNXdQMCYiFutzqvhg25aMWNjGhpcji40J+7
+	SVd7nu6tiX7BeR2UJqq7wkRDSQKrfXpKZJ8EjciVgC+7xjg2g9TWvBkomUxuZoDt6i3roglXp3n
+	WEwsUB3nLL3JJurwh1knUJRwx2q6EPsQ8z3ioDjU1Uy71iqbNOqarN115p+sntEU6XC0+qUJFZy
+	zcOLvCWDYJuLTUyBy/su1ejDb+Q3tcA+cq4Bg8Ejk2+rcSpDc9asNpj3Pc38KaaoLTOPUda4hWS
+	1RrvbHXQ7tHPWWCiiuajkYTW32amBNhZGFciDiCqC4A/3yt+Mpfp59FuKS7cT5Jwuwyl5csqnz2
+	lPvXu6isDfdx3BSH4c+SJ4ueF6Zl6aFMNF5RYRrfxEom1XuD6votc3Vx/An7ZVaIwSUL4tjYvc8
+	Sj8FIh8EbHuJh5aDHyAZY=
+X-Received: by 2002:a17:902:fc4f:b0:2f5:323d:14f7 with SMTP id d9443c01a7336-2f58cfdaddbmr2685205ad.19.1797646593626;
+        Fri, 18 Dec 2026 18:16:33 -0800 (PST)
+X-Received: by 2002:a17:902:fc4f:b0:2f5:323d:14f7 with SMTP id d9443c01a7336-2f58cfdaddbmr2684905ad.19.1797646593145;
+        Fri, 18 Dec 2026 18:16:33 -0800 (PST)
 Received: from hu-krichai-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a21241csm2168285ad.20.2026.12.18.18.16.19
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a21241csm2168285ad.20.2026.12.18.18.16.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 18:16:25 -0800 (PST)
+        Fri, 18 Dec 2026 18:16:32 -0800 (PST)
 From: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
-Date: Sat, 19 Dec 2026 07:45:57 +0530
-Subject: [PATCH v7 1/8] PCI/bwctrl: Set host bridge OPP around link
- retraining
+Date: Sat, 19 Dec 2026 07:45:58 +0530
+Subject: [PATCH v7 2/8] PCI/bwctrl: Disable ASPM around link retraining on
+ affected host bridges
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-bwscale-v7-1-060f9fa00d66@oss.qualcomm.com>
+Message-Id: <20261219-bwscale-v7-2-060f9fa00d66@oss.qualcomm.com>
 References: <20261219-bwscale-v7-0-060f9fa00d66@oss.qualcomm.com>
 In-Reply-To: <20261219-bwscale-v7-0-060f9fa00d66@oss.qualcomm.com>
 To: Bjorn Helgaas <bhelgaas@google.com>,
@@ -119,32 +119,32 @@ Cc: linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org,
         Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
         Val Packett <val@packett.cool>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797646572; l=4115;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797646572; l=3513;
  i=krishna.chundru@oss.qualcomm.com; s=20230907; h=from:subject:message-id;
- bh=n/co0BdSPMyk04HJHcrcEygQbaWj9Bss+uLstRUZ7h0=;
- b=Y4GueaumNvDmKZeEZWUM9d91HHnzH8mvuLUuLxsAJsCta7rDWtpKgm89wVCbVjnEFMxsD0oNP
- GSufIAleOfWCLZpEDe9D8NSll9HHDWIKDZ0majrb6Bblh9MP48sX9k0
+ bh=LhfRApq+R6kHIHBM3q344LA5TuXMB1irqxpvxCLUEfU=;
+ b=c/JookaMxgGUTs7ib2yfxDajZR1e0BZMIfxGXu1J+hYxUy3cq9ZuLaGntdS9ftfSvYtLKfXbe
+ 59IvLGk2whtDUCzOI8xdybqFhhMJfJEA3P6Hk871wg2P3ma190z1oUQ
 X-Developer-Key: i=krishna.chundru@oss.qualcomm.com; a=ed25519;
  pk=10CL2pdAKFyzyOHbfSWHCD0X0my7CXxj8gJScmn1FAg=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE5MDAwOCBTYWx0ZWRfX8kfR7gM1PCJF
- yWm5KaeMI04nPAojiil4Ag19xtcgN0ywcJJHS6aj9u3c0JeEKg0gaMGfM/W1CwGvKk9Cm5RVNco
- qr7IDJUJEomF500BcGDYulvfGwxj+7dVeL0v8BnQNu6ZcY7J4nkmiM6WJq2nbPsTGTPDstmR0Xv
- 5vRarYlQtPjG6s+Ws3nZGOgfpZwsmVDATknxiPI8Gf9Z1AYiJx6V+Oyk09x9EUGP+/HAa67PfCL
- 1kNvRTkxnHxNrpy9462R/21ot5Lc9Qqyn1MrilTEHrQuDPPo3oiGSOR4UG2FqB12s242LWPSMcF
- cUFTu3ZG8rXK8JdgqKCbn1+aNxQcAJH6wtQzDTH1GzAfGnibherkD65XJ2K7Ma7g21BKTJTv5tg
- 16ePkz4h3zJUc8FXsW9A9XVUKTjqqA3eMqbRlbHt6UDb7mGzI+Wpvjko2YogTSLgutjOFUpEZj4
- GepsYReCr03EomtezYg==
-X-Authority-Analysis: v=2.4 cv=Crcq4X4D c=1 sm=1 tr=0 ts=6b25e8fb cx=c_pps
- a=oF/VQ+ItUULfLr/lQ2/icg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE5MDAwOCBTYWx0ZWRfX2/LELYOrICC8
+ 7GrjGht/Zk7gzakR/I+B5c+QTC1nlC9rR6Y/sIIgtyLx3nplKs7eEvYa0fi6dnQdfU3JA9ScRMD
+ F4QAhBtF6bjh00t05JJBSGitgQtfo9Srd9mXjJih6t9JXT0aUg0mA0VQm5XJmcsqTenK6dOV2Pr
+ 8YNGxkhg9CS4NAIVZ7+FZ8G543cNt4YsfKjJfndHAGMoYdwshl/AqZ35R8YTz2VUtwmJdY8AvhI
+ 56o0Gnyy7UOwb6SkAZwyf3Zr69pW/+FvrxdqvFDVL4Qzm4VSKKRrfrnG4EgIPIrhgTrIbAGUmFM
+ mD0AHvAze2GgEQWHnmL/nLvapW4m8kA9lNiM6FfsXatBOplSlaZTDDMZXHq3tMbZCVSg8iyNwdS
+ ocncOo+9SRaY7q5vupnZLttOR1bdRTdE4HcFI4ZgHqceuz2qO40m9CxcY6syeJhrkfzIs2fgEwP
+ +ORqFEli3NrziZJ4WzA==
+X-Authority-Analysis: v=2.4 cv=Crcq4X4D c=1 sm=1 tr=0 ts=6b25e902 cx=c_pps
+ a=cmESyDAEBpBGqyK7t0alAg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
  a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=EUspDBNiAAAA:8 a=hUa5GYndBBsDDOPyP6wA:9 a=QEXdDO2ut3YA:10
- a=3WC7DwWrALyhR5TkjVHa:22
-X-Proofpoint-GUID: mc-9Y9NKjM_pGG1i1ZkIKOwsXUHmrYRM
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE5MDAwOCBTYWx0ZWRfX9K17ElBSV6cz
- VtcTeJrb6F95zN1eJ/+Om2e8UTXs3n0m+pmivfASsZT13V6wJl8rH8Tv3kQlZRYX23KQYdZq967
- OgojcitVfE1RoMlIT898awcXM4GragU=
-X-Proofpoint-ORIG-GUID: mc-9Y9NKjM_pGG1i1ZkIKOwsXUHmrYRM
+ a=EUspDBNiAAAA:8 a=WD2TCuZuvQOsyOAGIqQA:9 a=QEXdDO2ut3YA:10
+ a=1OuFwYUASf3TG4hYMiVC:22
+X-Proofpoint-GUID: pNCuqbsApeOANybni4lPiIWgiNyBP4tI
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE5MDAwOCBTYWx0ZWRfX6hYmACRYlooW
+ lr3a6mAG2TGrtNYI2WcbKR4OB55Ln/gZs2dNPzERf9fxWsd+47Et0aVgXDbgGd5Iek6xZybf75f
+ Wns0/tB1beDM3JPgX1ZGXpAPyGZAM6w=
+X-Proofpoint-ORIG-GUID: pNCuqbsApeOANybni4lPiIWgiNyBP4tI
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-18_06,2026-12-18_01,2025-10-01_01
@@ -154,8 +154,8 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612190008
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_181638_651882_D2E6050F 
-X-CRM114-Status: GOOD (  18.88  )
+X-CRM114-CacheID: sfid-20261218_181638_665660_3823FAB5 
+X-CRM114-Status: GOOD (  19.01  )
 X-Spam-Score: -2.8 (--)
 X-BeenThere: ath11k@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -170,123 +170,98 @@ Sender: "ath11k" <ath11k-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-PCIe host bridge devices may need their operating point raised before
-retraining to a higher link speed so that hardware resources (e.g., RPMh
-votes on Qualcomm platforms) are available at the requested data rate.
-After retraining, the operating point must be updated to reflect the
-actual negotiated speed.
+Some PCIe controllers have an erratum that requires ASPM to be disabled
+while the link is being retrained. This is not PCIe spec behavior.
 
-Add pcie_set_opp() to look up an OPP on the host bridge parent device
-using a key of (total link rate in kHz, LNKCTL2 Target Link Speed
-level). The total link rate is the per-lane rate multiplied by the
-link width, so that OPP tables can carry separate entries per generation
-and width, e.g. Gen 3 x1 and Gen 3 x2.
+Add a disable_aspm_for_retrain flag to pci_host_bridge, to be set by
+controller drivers affected by the erratum. When set,
+pcie_set_target_speed() saves the ASPM states of the downstream device,
+disables all ASPM link states before retraining, and restores them
+afterward.
 
-In pcie_set_target_speed(), call pcie_set_opp() before retraining only
-when upscaling (speed_req > cur_bus_speed), since only raising the
-operating point requires pre-staging hardware.  After retraining, call
-pcie_set_opp() unconditionally with the actual cur_bus_speed to settle
-the votes.  Both calls are skipped for downstream ports of PCIe switches,
-as those are outside the host controller's scope.
+The downstream device is used because the ASPM core ignores requests
+made on the Root Port itself and configures the link through its
+downstream device. The states are restored with
+pci_force_enable_link_state(), as a plain enable does not undo
+pci_disable_link_state().
 
 Signed-off-by: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
 Tested-by: Val Packett <val@packett.cool> # x1e80100-dell-latitude-7455
 ---
- drivers/pci/pcie/bwctrl.c | 45 +++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 45 insertions(+)
+ drivers/pci/pcie/bwctrl.c | 26 ++++++++++++++++++++++----
+ include/linux/pci.h       |  1 +
+ 2 files changed, 23 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/pci/pcie/bwctrl.c b/drivers/pci/pcie/bwctrl.c
-index 3b1122461ffd..1c52559244dd 100644
+index 1c52559244dd..c1e749df5bbe 100644
 --- a/drivers/pci/pcie/bwctrl.c
 +++ b/drivers/pci/pcie/bwctrl.c
-@@ -28,9 +28,11 @@
- #include <linux/mutex.h>
- #include <linux/pci.h>
- #include <linux/pci-bwctrl.h>
-+#include <linux/pm_opp.h>
- #include <linux/rwsem.h>
- #include <linux/slab.h>
- #include <linux/types.h>
-+#include <linux/units.h>
- 
- #include "../pci.h"
- #include "portdrv.h"
-@@ -98,6 +100,37 @@ static int pcie_bwctrl_change_speed(struct pci_dev *port, u16 target_speed, bool
- 	return pcie_retrain_link(port, use_lt);
- }
- 
-+static int pcie_set_opp(struct pci_dev *pdev, struct pci_host_bridge *host,
-+			enum pci_bus_speed speed)
-+{
-+	struct device *dev = host->dev.parent;
-+	struct dev_pm_opp_key key = {};
-+	int ret, freq_mbps, width;
-+	unsigned long freq_kbps;
-+	struct dev_pm_opp *opp;
-+	u16 lnksta;
-+
-+	pcie_capability_read_word(pdev, PCI_EXP_LNKSTA, &lnksta);
-+	width = FIELD_GET(PCI_EXP_LNKSTA_NLW, lnksta);
-+
-+	freq_mbps = pcie_dev_speed_mbps(speed);
-+	if (freq_mbps < 0)
-+		return -EINVAL;
-+
-+	freq_kbps = freq_mbps * KILO * width;
-+	key.freq = freq_kbps;
-+	key.level = pci_bus_speed2lnkctl2(speed);
-+	opp = dev_pm_opp_find_key_exact(dev, &key, true);
-+	if (!IS_ERR(opp)) {
-+		ret = dev_pm_opp_set_opp(dev, opp);
-+		if (ret)
-+			dev_err(dev, "Failed to set OPP for freq (%lu): %d\n",
-+				freq_kbps, ret);
-+		dev_pm_opp_put(opp);
-+	}
-+	return 0;
-+}
-+
- /**
-  * pcie_set_target_speed - Set downstream Link Speed for PCIe Port
-  * @port:	PCIe Port
-@@ -118,6 +151,8 @@ static int pcie_bwctrl_change_speed(struct pci_dev *port, u16 target_speed, bool
- int pcie_set_target_speed(struct pci_dev *port, enum pci_bus_speed speed_req,
- 			  bool use_lt)
- {
-+	struct pci_host_bridge *host = pci_find_host_bridge(port->bus);
-+	bool is_rootbus = pci_is_root_bus(port->bus);
+@@ -154,8 +154,9 @@ int pcie_set_target_speed(struct pci_dev *port, enum pci_bus_speed speed_req,
+ 	struct pci_host_bridge *host = pci_find_host_bridge(port->bus);
+ 	bool is_rootbus = pci_is_root_bus(port->bus);
  	struct pci_bus *bus = port->subordinate;
++	struct pci_dev *child = NULL, *dev;
++	int aspm_state = 0, ret;
  	u16 target_speed;
- 	int ret;
-@@ -130,6 +165,13 @@ int pcie_set_target_speed(struct pci_dev *port, enum pci_bus_speed speed_req,
+-	int ret;
  
- 	target_speed = pcie_bwctrl_select_speed(port, speed_req);
- 
-+	/*
-+	 * Host Bridge resources may need to be scaled for targeted speed
-+	 * otherwise link might not come up at requested speed.
-+	 */
-+	if (bus && is_rootbus && host && speed_req > bus->cur_bus_speed)
-+		pcie_set_opp(port, host, speed_req);
+ 	if (WARN_ON_ONCE(!pcie_valid_speed(speed_req)))
+ 		return -EINVAL;
+@@ -169,8 +170,22 @@ int pcie_set_target_speed(struct pci_dev *port, enum pci_bus_speed speed_req,
+ 	 * Host Bridge resources may need to be scaled for targeted speed
+ 	 * otherwise link might not come up at requested speed.
+ 	 */
+-	if (bus && is_rootbus && host && speed_req > bus->cur_bus_speed)
+-		pcie_set_opp(port, host, speed_req);
++	if (bus && is_rootbus && host) {
++		/* Get function 0 of downstream device */
++		list_for_each_entry(dev, &bus->devices, bus_list) {
++			if (PCI_FUNC(dev->devfn) == 0) {
++				child = dev;
++				break;
++			}
++		}
 +
++		if (child && host->disable_aspm_for_retrain) {
++			aspm_state = pcie_aspm_enabled(child);
++			pci_disable_link_state(child, PCIE_LINK_STATE_ALL);
++		}
++		if (speed_req > bus->cur_bus_speed)
++			pcie_set_opp(port, host, speed_req);
++	}
+ 
  	scoped_guard(rwsem_read, &pcie_bwctrl_setspeed_rwsem) {
  		struct pcie_bwctrl_data *data = port->link_bwctrl;
- 
-@@ -154,6 +196,9 @@ int pcie_set_target_speed(struct pci_dev *port, enum pci_bus_speed speed_req,
+@@ -196,8 +211,11 @@ int pcie_set_target_speed(struct pci_dev *port, enum pci_bus_speed speed_req,
  	    !list_empty(&bus->devices))
  		ret = -EAGAIN;
  
-+	if (bus && is_rootbus && host)
-+		pcie_set_opp(port, host, bus->cur_bus_speed);
-+
+-	if (bus && is_rootbus && host)
++	if (bus && is_rootbus && host) {
++		if (child && host->disable_aspm_for_retrain)
++			pci_force_enable_link_state(child, aspm_state);
+ 		pcie_set_opp(port, host, bus->cur_bus_speed);
++	}
+ 
  	return ret;
  }
+diff --git a/include/linux/pci.h b/include/linux/pci.h
+index 7978f159ce46..491f869ae581 100644
+--- a/include/linux/pci.h
++++ b/include/linux/pci.h
+@@ -675,6 +675,7 @@ struct pci_host_bridge {
+ 	unsigned int	msi_domain:1;		/* Bridge wants MSI domain */
+ 	unsigned int	broken_l1ss_resume:1;	/* Resuming from L1SS during
+ 						   system suspend is broken */
++	unsigned int	disable_aspm_for_retrain:1; /* Disable ASPM before link retrain */
  
+ 	/* Resource alignment requirements */
+ 	resource_size_t (*align_resource)(struct pci_dev *dev,
 
 -- 
 2.34.1
