@@ -2,160 +2,130 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B013606A32D
-	for <ath11k@archiver.kernel.org>; Sat, 19 Dec 2026 02:17:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4C19606A680
+	for <ath11k@archiver.kernel.org>; Sat, 19 Dec 2026 06:00:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oCVvIHvA;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Bqu1+D5K;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LZLi62JB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dMw4KxFe;
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=z+AG6+At
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=mSckoYsQC+5BAB/GNK+u+Ehg8cfG/Xg6z6hrv76LuvA=; b=oCVvIHvAPvtLAy
-	QV/9BFPhT3m3NM5vfYOeoEHys/D9JXxfEF1Qg6PEVSeG1t3xFh5pC0NzmevxD+pI1s3oigBDHiZAl
-	kVufyLajq4x6forXVdgSuhWjPLIzljmhNjPpweQtmUP1qlGTSKcmS+18SUTrLQsp9UIBJnuxwurFF
-	a3DvnsdsxyIt8UP58hakDTmdyYAjKJhDwPsoXWI+a6JDXo781c7vrZQ5SLh+hz2hTM65Y7DVzielB
-	2TKsuuatHfy/IbLqn9t9rTAG1TMgQJ2jLEE6XC3Xly307OYukgR2oMXYL/JLoAmsLCaBckEwpXZPe
-	hb9MWOl4Vx6Q6iUOfXeg==;
+	List-Owner; bh=/Myxu/QCNlCEwDJ1fSndX45kC9ciT+ICtzBmPgKV8yQ=; b=dMw4KxFe4hHVak
+	80eqpgdJRebD9AfBnlPeajAp54OQfw4+NQndhW5/VxhXjGnAc7Kf2Vm/fC3Jid91DBVmoFPpHYFhl
+	GRKysYkAE+97TGpW/rP6Xw6zDgdLZK8wI71uHDq1PJWsPQP0d0mGdFkBue7Htz4m+RP/xmU18mZPA
+	ALM/LNLKSZUJ/Eu2N5CYpbWfpvJPS5tXNkeQQV+Bc8qbU5ZiCDHf7/034nQg7SgyES5EdDTPpkQAh
+	G+3OfDaZnDvsCC8ZDjbg3beLZW3kcBNP2zB3/YAqqJuKfUaUN5EeFG5+YaXH8ol58+96V9kWyy5zl
+	1XW+8Ku0Ksom+oO79+JA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xek19-00000003wBj-35pL;
-	Sat, 19 Dec 2026 02:17:54 +0000
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+	id 1xenUE-000000048Ff-1aIC;
+	Sat, 19 Dec 2026 06:00:06 +0000
+Received: from mail-ej1-x636.google.com ([2a00:1450:4864:20::636])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xek0Y-00000003vlV-3vTt
+	id 1xenU9-000000048CT-2QEz
 	for ath11k@lists.infradead.org;
-	Sat, 19 Dec 2026 02:17:30 +0000
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BINQsjY012833
-	for <ath11k@lists.infradead.org>; Sat, 19 Dec 2026 02:17:13 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	mSckoYsQC+5BAB/GNK+u+Ehg8cfG/Xg6z6hrv76LuvA=; b=Bqu1+D5KJTAw5cnd
-	HI6wp8JAL1CXjNROX0l8IHSTSApwTyKooCzh3PJGXpaaqYkpLxFWNo35Nwmj27uT
-	oIhp/AAwY8hm80f4k6qDPl962KPz4MMKs4n32zGVTGaP3yk5Ga7yE/HL/aDMwR8C
-	dhbOVFckbe4njyX+q7AmEBKBnBM1qOO/m63w+eELwKkE4zYXq7EzBV/yP1JyGDs/
-	Ydi6DB+jgAgWenQFk9GEQEme/40LsW0MWkgtlbAX6R/qgtANocSoIzqipMii3Xb/
-	cM9a3IrcpB/IwDu89bGozrqZG62IaJdpqwo4ZX+J39++KX45QksJzPdtF0Q7n4pV
-	ivJaZg==
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jn8hf1pbm-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <ath11k@lists.infradead.org>; Sat, 19 Dec 2026 02:17:13 +0000 (GMT)
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f08491d837so17268635ad.0
-        for <ath11k@lists.infradead.org>; Fri, 18 Dec 2026 18:17:13 -0800 (PST)
+	Sat, 19 Dec 2026 06:00:04 +0000
+Received: by mail-ej1-x636.google.com with SMTP id a640c23a62f3a-c50aaad19fbso308714766b.0
+        for <ath11k@lists.infradead.org>; Fri, 18 Dec 2026 22:00:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797646633; x=1798251433; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+        d=bairaktaris.de; s=google; t=1797660000; x=1798264800; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=mSckoYsQC+5BAB/GNK+u+Ehg8cfG/Xg6z6hrv76LuvA=;
-        b=LZLi62JB1zqGwp6xKAXl/OzsWtijDd5wXsU2uTbHcuZAJn32zGIAAsNSEpjcekZbXg
-         3UwEDvjkr6qwtZGivfRjzLt2TncvJ3JzNcVJLBmVqSHbZPddEEm+I3Q9LWPJsJhOGxEj
-         hZqL9tNXXjpNstjYJKCCTzNFlNroP0iiXNwE05PhdhIrWOlV9GZNSMbFuwc6rH8nGbOQ
-         R6+PKfOYTm5DmTQ4ISSQX/XLaEecCz+CeFJ2tg7H9Guosyv4gPM14eIVSw/TiNuQQIhs
-         BlIuw6OxZ2ibvEd9cjISTIbmlRiFHyqzZzuIu8oV+HIb+rCmaxmjsZD+IPcI1sb478QS
-         H8BQ==
+        bh=/Myxu/QCNlCEwDJ1fSndX45kC9ciT+ICtzBmPgKV8yQ=;
+        b=z+AG6+AtKs+6lyxEjjfUHmnHowFGVd1Z6SxOoF9Dy9HDjR7Z9g+kmbfJ1BcH3uxTly
+         sCr0FESSf5nui3BBjDshtIhEVVsQI3I3QYeSh93LKJo47R5q96sykZVaFYSB1DSOQJU6
+         3mhvk2MvviIlu8xkFytQcwLpqCEIJgB0KH3iahfZWyjT/10TSmGT3897oUD+4uxutbxU
+         vSxncr4zcwv+rQUf6MeihDpXbBJW27ljlGpuMcnitbLrh4TIj1vrx0MMKnPmVIk8Vcp+
+         P9oq0873R02F+LsmlZc935OhWfi0epkzOds9BMpAbYZ8il1pC+MrRxxiE1olls+k90iJ
+         dBkw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797646633; x=1798251433;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mSckoYsQC+5BAB/GNK+u+Ehg8cfG/Xg6z6hrv76LuvA=;
-        b=xQqOzKQVa/mUuU1UM7CipdcWYXIXnRPMZDANIFdPHCoXhokDduBOPvzpNbpS4rhQfi
-         T2OkYR8QsH7ccbXJN8Hg77B83/B0xzjvYrcQOXmzjPBkKR3dxJRqUmiwTUZ5UsoAV3oV
-         OPsDE12mthkI0meo25ecZDVY4afgjcWX4uSZp+TZgkb1jXau6PRZBc50eDV6DeiYad+a
-         SmakiCvaMcuEs+3ppf6a3RFHlUHMBW2AHZpnLEyK1EfAtY2ZWosDwj8hDno3Jje7edD+
-         aMQhVEqXk4S4OZqU8qs2gK0uBrLxWN7lSbkjbFDe0dtQiMjwCYQLgfdvUmttkBJQzrd1
-         gqGQ==
-X-Forwarded-Encrypted: i=1; AL+hErFVuj7dvw6oOrZcdE89cZWmscGujudZTuUl7jjiByJxylXVFWvISWAVUy+wmWImdQUKwu9tsQI=@lists.infradead.org
-X-Gm-Message-State: AB4q+uHVh/ec9B5YyUKFd/RkGH5iX9IBBiCW1fRyXc4JJh/npRmIJTkC
-	deEOijQAr4R7ztZgRVsQce5pYU14rFrFRwdMjnt95GdHHH9RlyC+tEqc87EKr1lCRhnSZOcVJRi
-	hcU7IvbEC2fSEbS+k3XSqSCWiH+9GzQwx67+ighUH4GO92ka+dopGg3xzCXPamY8Z
-X-Gm-Gg: AZFdTZfZDD451x+7mdQVWTodiIp2mgtqTn0v56DtIsIM9yl6LF8nS0tQEGQZ6NLfebx
-	32bZkhDACrtpGGvdrsjRw2DWKS6T06mk9x9VYyGrGMuwqjkfN/XR99VyKPUnDnOh+yH/BoDXvFz
-	rxFnF+gh7HCAHp6EDHPAMPkrPGOFmDkY5UH5aC++W/tZjW5Dp9VG3aM2+Xgex3MJ0mQMQ0XgUXI
-	LmtAEixSD7ava3MFI/uUZWj/CXqEe5uNLVVELSdXDKXHCys7+ewGycNDXuz+GjYoVMvP7jTBV9j
-	eZ9o3NOKs0PZYbYF9t7z51T0tv75MQQQop1f3kspWZAcHZC1Z5yDLpq0P7i7EZI3GS2WF5Exksm
-	JPyrMhBaqsfZP72alMvTGWtclOD/BDjXf4qrZKn1t05aaZvyecX8KC5/jLLUb2l3EM0ODVfhqSV
-	7WoemDrYr+UUsc5O/VHhE=
-X-Received: by 2002:a17:902:f787:b0:2f5:4c9e:8f29 with SMTP id d9443c01a7336-2f58ccd6031mr2677275ad.41.1797646632615;
-        Fri, 18 Dec 2026 18:17:12 -0800 (PST)
-X-Received: by 2002:a17:902:f787:b0:2f5:4c9e:8f29 with SMTP id d9443c01a7336-2f58ccd6031mr2676975ad.41.1797646632151;
-        Fri, 18 Dec 2026 18:17:12 -0800 (PST)
-Received: from hu-krichai-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a21241csm2168285ad.20.2026.12.18.18.17.06
+        d=1e100.net; s=20260707; t=1797660000; x=1798264800;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/Myxu/QCNlCEwDJ1fSndX45kC9ciT+ICtzBmPgKV8yQ=;
+        b=SvIc2ygtSjhvBs65QtzT3lA7T3WpMeYx5yZSnxPxUuESw2B75qOCH3ARMhfJRI+i0S
+         nP8gJzbFWJLQgMIktoGznukFGPxwImWzzlGjGm8UpLMnH5Sg9NfDz4I1pOz8eh6T7hkL
+         jBZXckx1rhcCP82XbQFh+oQymb4H8piRW+S6FURH2sMYI8hR7NSG552trikzH5GObCu1
+         n4FoeIYOQ42fZBkTWK5LPG2CP/wf6R5gBxGGLBQTMC8YQJBHAgtixHdlau/YGh7rzcqd
+         BWpL6baRJ3zJ0EnG0B27s5ROVAGL00XdVZOtTNLVD4pjxnt4pwFC8XMv2D+N3HyjHNhy
+         6VGA==
+X-Gm-Message-State: AB4q+uG0bC6saKJvU2X7qXTD4Th4PiYm2DwzcIXsbL9QDvopjVB8rIwg
+	jOdNR/v/PEVVZMyMLrTOQNTPLDdBivnNlH5xTpNLyrD+pwmJRzZzYlMjQAdGdRhaew==
+X-Gm-Gg: AZFdTZckQdX8kFWfxqyE2FLw1+pMft4wmuGu0FOTp+4YVO9XohdgnAIotNrUz3k0VYp
+	LwznIbMugqTNuAXAK1U9dDgrn5LWiDpiekjYaLfhkXZ4rfO9f7PRW6EBIaIQ6BnYpWTdzZ3OWS3
+	3Zbym98bIhwy5BXxmYPiKQxW5Bgv2QN2vLkCOPEEh9pyeHuYibb+IMX6XM65vgrqLFIC54ojygh
+	goBNBYKsucHIRAauRQdkVYLbqjZoSdXgZUepWcMEbMr3h1BuaLOl5TVz7yDOlI+fOsTO7EBimpZ
+	DRsDWwWQv/GX6azjN3kW+3GC8JMmjuSYSTspvdWVnVpn0i/Qv59ITtfOuIklb63dLJPBxaevYAE
+	GWSJTFO8vB3V1/ll5nFAnVQPj1LqsfpCWWCEMFKHLq00B3cYycno8quROYshd9lubPw2iFAVinw
+	Iq7/xDpEVkF6pk9LEWtcm6jTJRbbUriqiIhOgvxew7Y+0T/z5Opiak4psrQ95fAXa7KcwlCeFAp
+	dPKH1yS5IuVwJMEW0uStDXrhwFZa0I803dmTTPNR/0Bg4PO+cgkjlWAqjcpLsq0aiQ00qglRpcq
+	bFSy7ywmNLnJiewovTEcR0Z+oVPeHnhgIkZwj16kmL9nQPYvFkVlw6naWxL3hYqhpzVgJKRIjT4
+	D7ltvGrECusDdxUeUswzm+wc/ZK/94ZwP1jJKFC0FU3Xii1GI1mchhr91wEbApyCVhugPaXuYGq
+	GzN9aWjSQtpQoEaYf32UTqhkc98UrzXnZvmSc5aV9cJ63GG0g7juRbwY5A1Fy6ALtekAtHvCIt8
+	2pnVy0sf/uf+9iphk72BQbfDYbmunduHvkgUIJxzRe9d4HWiJheKkrItAQG0rE8/Bxwy00Hr4K/
+	O0qwvSUv1wAEq3xJSK61S6SaZkhakWJuLQ==
+X-Received: by 2002:a17:907:9624:b0:c54:e209:58bd with SMTP id a640c23a62f3a-c599c7a5b3emr24863466b.48.1797659999506;
+        Fri, 18 Dec 2026 21:59:59 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net ([185.152.146.51])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a43f72dsm19033866b.6.2026.12.18.21.59.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 18:17:11 -0800 (PST)
-From: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
-Date: Sat, 19 Dec 2026 07:46:04 +0530
-Subject: [PATCH v7 8/8] PCI: qcom: Enable ASPM disabling during link
- retraining
+        Fri, 18 Dec 2026 21:59:59 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: ath11k@lists.infradead.org,
+	ath12k@lists.infradead.org,
+	linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Florian Maurer <fmaurer@disroot.org>,
+	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
+	Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>,
+	Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>,
+	P Praneesh <praneesh.p@oss.qualcomm.com>,
+	Kalle Valo <kvalo@kernel.org>,
+	Muhammad Usama Anjum <usama.anjum@arm.com>,
+	John Crispin <john@phrozen.org>,
+	Sriram R <sriram.ramachandran@oss.qualcomm.com>,
+	Miaoqing Pan <miaoqing.pan@oss.qualcomm.com>,
+	Karthikeyan Periyasamy <karthikeyan.periyasamy@oss.qualcomm.com>,
+	Rosen Penev <rosenp@gmail.com>,
+	Jiale Yao <yaojiale02@163.com>,
+	Manikanta Pubbisetty <quic_mpubbise@quicinc.com>,
+	Pradeep Kumar Chitrapu <quic_pradeepc@quicinc.com>,
+	Sathishkumar Muruganandam <quic_murugana@quicinc.com>,
+	Muna Sinada <quic_msinada@quicinc.com>,
+	Aaradhana Sahu <aaradhana.sahu@oss.qualcomm.com>,
+	Aishwarya R <aishwarya.r@oss.qualcomm.com>,
+	Shashidhar Lakkavalli <slakkavalli@datto.com>,
+	Carl Huang <quic_cjhuang@quicinc.com>,
+	Balamurugan Selvarajan <quic_bselvara@quicinc.com>,
+	Ramya Gnanasekar <quic_rgnanase@quicinc.com>,
+	Sven Eckelmann <sven@narfation.org>,
+	lkp@intel.com,
+	Harshitha Prem <harshitha.prem@oss.qualcomm.com>,
+	Harsh Kumar Bijlani <harsh.bijlani@oss.qualcomm.com>,
+	Ripan Deuri <quic_rdeuri@quicinc.com>,
+	Maharaja Kennadyrajan <quic_mkenna@quicinc.com>,
+	Jouni Malinen <quic_jouni@quicinc.com>,
+	Gaole Zhang <gaole.zhang@oss.qualcomm.com>,
+	Govindaraj Saminathan <quic_gsamin@quicinc.com>
+Subject: [PATCH ath-next v2 01/15] wifi: ath11k: free the IRQs requested before a failure in PCI IRQ setup
+Date: Sat, 19 Dec 2026 06:59:42 +0100
+Message-ID: <20261219055956.3803827-2-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261219055956.3803827-1-julius@bairaktaris.de>
+References: <20261219055956.3803827-1-julius@bairaktaris.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-bwscale-v7-8-060f9fa00d66@oss.qualcomm.com>
-References: <20261219-bwscale-v7-0-060f9fa00d66@oss.qualcomm.com>
-In-Reply-To: <20261219-bwscale-v7-0-060f9fa00d66@oss.qualcomm.com>
-To: Bjorn Helgaas <bhelgaas@google.com>,
-        =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-        Jingoo Han <jingoohan1@gmail.com>,
-        Lorenzo Pieralisi <lpieralisi@kernel.org>,
-        Rob Herring <robh@kernel.org>, Jeff Johnson <jjohnson@kernel.org>,
-        Bartosz Golaszewski <brgl@bgdev.pl>,
-        Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
-        Manivannan Sadhasivam <mani@kernel.org>,
-        =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>
-Cc: linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, mhi@lists.linux.dev,
-        linux-wireless@vger.kernel.org, ath11k@lists.infradead.org,
-        ath12k@lists.infradead.org, qiang.yu@oss.qualcomm.com,
-        Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797646572; l=1054;
- i=krishna.chundru@oss.qualcomm.com; s=20230907; h=from:subject:message-id;
- bh=i67JJonpgwfnxwDe7I+MDq9tUPpBUXXs5wrlDi9wsFQ=;
- b=YKAim5Zxr8AbRjqm5P54zO9n4+KcugyhTVS7FyNkinMqNzBDoaiGGAGLCwVNZfW4XMZ6yMLJ0
- 475RZ+LzOwdCiq6qBc1eyglcZqZbIzGUDZLByFeg+5mUputFzoogS6c
-X-Developer-Key: i=krishna.chundru@oss.qualcomm.com; a=ed25519;
- pk=10CL2pdAKFyzyOHbfSWHCD0X0my7CXxj8gJScmn1FAg=
-X-Authority-Analysis: v=2.4 cv=J7Q/fwnS c=1 sm=1 tr=0 ts=6b25e929 cx=c_pps
- a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=EUspDBNiAAAA:8 a=HRYS-n0XVFqaSR6kwB0A:9 a=QEXdDO2ut3YA:10
- a=GvdueXVYPmCkWapjIL-Q:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE5MDAwOCBTYWx0ZWRfX4KvLRBdQY3lg
- TKi7o0a/PrYuJCG/fnMcqayvhG6g6yCm5PpoO6AtsXN+2ddW6oTU3WYtVQIru9bVN10n0VYYMx9
- r029891wgQCXp7Dk+FTeTby9dyosLTs=
-X-Proofpoint-ORIG-GUID: -vFI4zTmtSSz2K0I_XvetFgzWiIudcoG
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE5MDAwOCBTYWx0ZWRfX4olM2lR9syTW
- xJyD3skVvwLfba+MVSBTeuyOo9r8TvO+Tl9RLia9nivfVF72owIiGY2YoCVjFCiGlNWgJHfi6Ch
- 5G/6arElMm+g4vc+FKAQA7K37PcjJK28Mrxwqzge/lAjx2S9J5dyV7ndEPh6Bfvo2S0wYuPQK22
- +gIha0X3l9lYtOiOYQ25QA7GFLcjGX/NeQR4dYYjM9k5s9iD4SLp5ZELCAnLmFM8sw9a374Y/UT
- 31+WlGnmfFTA83FBB51NKDdeSukgexToSHSrPsHx5l7ENgpfz7dw/Uv0J7UaSZJ3WbbGVFbZaBd
- XAd8a+rkIaO3ofJqAI5+VEth3QHkjhjJiKHtHj9XIj7d1C4Aww+OQyUOV2hLfXIZ7lk2UCOtnqC
- Vy80W5lcXm/Ta7+MTzzPymzrHTTtiW1RjDVPij+WMh+4c3y+OFfeCyWXa26yIFlHdp+ieWBhO6+
- wB6tPCeVh8QcoKddmHA==
-X-Proofpoint-GUID: -vFI4zTmtSSz2K0I_XvetFgzWiIudcoG
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_06,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 spamscore=0 suspectscore=0 adultscore=0 clxscore=1015
- malwarescore=0 bulkscore=0 lowpriorityscore=0 impostorscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612190008
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_181721_086634_3E8C2B6E 
-X-CRM114-Status: GOOD (  12.36  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261218_220002_589540_D4D553B4 
+X-CRM114-Status: GOOD (  23.70  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: ath11k@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -174,34 +144,222 @@ X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Some Qualcomm PCIe controllers have an erratum that requires ASPM to be
-disabled while the link is being retrained, otherwise the link state
-transitions during bandwidth scaling can fail. Future targets fix this in
-hardware and will not set the flag.
+When ath11k_pcic_ext_irq_config() cannot get or request the IRQ of a DP
+group, it frees the dummy netdevs of the groups set up so far but not
+the IRQs it requested for them, and the NAPI it added stays registered
+until free_netdev(). ath11k_pcic_config_irq() returns the error without
+freeing the CE IRQs, and it returns a failure of the CE loop the same
+way. Both callers, ath11k_pci_probe() and ath11k_ahb_probe() for a
+hybrid bus device, then skip ath11k_pcic_free_irq() on their error path,
+so the handlers stay attached to the interrupt lines after the probe has
+failed.
 
-Set the disable_aspm_for_retrain flag in qcom_pcie_host_init() so that
-the PCI core disables ASPM around link retraining.
+Unwind what was set up, as commit 8ab38bbac022 ("wifi: ath11k: fix
+resource leak on error in ext IRQ setup") did for the AHB IRQ setup:
+free the IRQs and the NAPI of the failing group and of the groups before
+it, with the IRQ count of the failing group cut to the IRQs it
+requested, and the CE IRQs requested before a CE or DP failure.
 
-Signed-off-by: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+With a single MSI vector, ath11k_pci_probe() sets the affinity hint of
+that vector before the IRQs are requested, and __free_irq() warns when
+it frees an IRQ whose hint is still set. Apply the CPU0 affinity before
+the IRQs are requested and set the hint once they are. As
+irq_set_affinity_and_hint() did, go on when the MSI controller cannot
+set the affinity: the vector then cannot move to another CPU either.
+
+Fixes: 7f4beda2ba03 ("ath11k: pci: add HAL, CE and core initialisation")
+Fixes: d4ecb90b3857 ("ath11k: enable DP interrupt setup for QCA6390")
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- drivers/pci/controller/dwc/pcie-qcom.c | 2 ++
- 1 file changed, 2 insertions(+)
+v2: set the affinity hint only after the IRQs are requested, as
+    __free_irq() warns on an IRQ whose hint is set; reuse one helper to
+    free a DP group (Sashiko). An affinity failure no longer fails probe.
 
-diff --git a/drivers/pci/controller/dwc/pcie-qcom.c b/drivers/pci/controller/dwc/pcie-qcom.c
-index 3b30e483874d..43b91c9e0adb 100644
---- a/drivers/pci/controller/dwc/pcie-qcom.c
-+++ b/drivers/pci/controller/dwc/pcie-qcom.c
-@@ -1522,6 +1522,8 @@ static int qcom_pcie_host_init(struct dw_pcie_rp *pp)
+ drivers/net/wireless/ath/ath11k/pci.c  | 27 ++++++++------
+ drivers/net/wireless/ath/ath11k/pcic.c | 50 ++++++++++++++++----------
+ 2 files changed, 48 insertions(+), 29 deletions(-)
+
+diff --git a/drivers/net/wireless/ath/ath11k/pci.c b/drivers/net/wireless/ath/ath11k/pci.c
+index a163168f36176..2668472fda192 100644
+--- a/drivers/net/wireless/ath/ath11k/pci.c
++++ b/drivers/net/wireless/ath/ath11k/pci.c
+@@ -943,7 +943,7 @@ static int ath11k_pci_set_irq_affinity_hint(struct ath11k_pci *ab_pci,
+ 	if (test_bit(ATH11K_FLAG_MULTI_MSI_VECTORS, &ab_pci->ab->dev_flags))
+ 		return 0;
  
- 	qcom_pcie_perst_deassert(pcie);
+-	return irq_set_affinity_and_hint(ab_pci->pdev->irq, m);
++	return irq_update_affinity_hint(ab_pci->pdev->irq, m);
+ }
  
-+	pp->bridge->disable_aspm_for_retrain = true;
+ static int ath11k_pci_probe(struct pci_dev *pdev,
+@@ -1096,16 +1096,20 @@ static int ath11k_pci_probe(struct pci_dev *pdev,
+ 	if (ret)
+ 		goto err_pci_disable_msi;
+ 
+-	ret = ath11k_pci_set_irq_affinity_hint(ab_pci, cpumask_of(0));
+-	if (ret) {
+-		ath11k_err(ab, "failed to set irq affinity %d\n", ret);
+-		goto err_pci_disable_msi;
+-	}
++	/* The single MSI vector goes to CPU0 before request_irq(), see
++	 * ath11k_pci_config_msi_data() below. Its affinity hint is set once
++	 * the IRQs are requested, as __free_irq() in their unwind wants none.
++	 * As with irq_set_affinity_and_hint() before, an MSI controller that
++	 * cannot set the affinity fails this, and the vector stays where it
++	 * is: it cannot move to another CPU either.
++	 */
++	if (!test_bit(ATH11K_FLAG_MULTI_MSI_VECTORS, &ab->dev_flags))
++		irq_set_affinity(pdev->irq, cpumask_of(0));
+ 
+ 	ret = ath11k_mhi_register(ab_pci);
+ 	if (ret) {
+ 		ath11k_err(ab, "failed to register mhi: %d\n", ret);
+-		goto err_irq_affinity_cleanup;
++		goto err_pci_disable_msi;
+ 	}
+ 
+ 	ret = ath11k_hal_srng_init(ab);
+@@ -1126,6 +1130,12 @@ static int ath11k_pci_probe(struct pci_dev *pdev,
+ 		goto err_ce_free;
+ 	}
+ 
++	ret = ath11k_pci_set_irq_affinity_hint(ab_pci, cpumask_of(0));
++	if (ret) {
++		ath11k_err(ab, "failed to set irq affinity hint %d\n", ret);
++		goto err_free_irq;
++	}
 +
- 	if (pcie->cfg->ops->config_sid) {
- 		ret = pcie->cfg->ops->config_sid(pcie);
- 		if (ret)
-
+ 	/* kernel may allocate a dummy vector before request_irq and
+ 	 * then allocate a real vector when request_irq is called.
+ 	 * So get msi_data here again to avoid spurious interrupt
+@@ -1159,9 +1169,6 @@ static int ath11k_pci_probe(struct pci_dev *pdev,
+ err_mhi_unregister:
+ 	ath11k_mhi_unregister(ab_pci);
+ 
+-err_irq_affinity_cleanup:
+-	ath11k_pci_set_irq_affinity_hint(ab_pci, NULL);
+-
+ err_pci_disable_msi:
+ 	ath11k_pci_free_msi(ab_pci);
+ 
+diff --git a/drivers/net/wireless/ath/ath11k/pcic.c b/drivers/net/wireless/ath/ath11k/pcic.c
+index 2259adc3bbdc6..b3f6bb5d24e67 100644
+--- a/drivers/net/wireless/ath/ath11k/pcic.c
++++ b/drivers/net/wireless/ath/ath11k/pcic.c
+@@ -317,32 +317,41 @@ void ath11k_pcic_get_ce_msi_idx(struct ath11k_base *ab, u32 ce_id, u32 *msi_idx)
+ }
+ EXPORT_SYMBOL(ath11k_pcic_get_ce_msi_idx);
+ 
+-static void ath11k_pcic_free_ext_irq(struct ath11k_base *ab)
++static void ath11k_pcic_free_ext_irq_grp(struct ath11k_base *ab,
++					 struct ath11k_ext_irq_grp *irq_grp)
+ {
+-	int i, j;
++	int j;
+ 
+-	for (i = 0; i < ATH11K_EXT_IRQ_GRP_NUM_MAX; i++) {
+-		struct ath11k_ext_irq_grp *irq_grp = &ab->ext_irq_grp[i];
++	for (j = 0; j < irq_grp->num_irq; j++)
++		free_irq(ab->irq_num[irq_grp->irqs[j]], irq_grp);
+ 
+-		for (j = 0; j < irq_grp->num_irq; j++)
+-			free_irq(ab->irq_num[irq_grp->irqs[j]], irq_grp);
++	netif_napi_del(&irq_grp->napi);
++	free_netdev(irq_grp->napi_ndev);
++}
+ 
+-		netif_napi_del(&irq_grp->napi);
+-		free_netdev(irq_grp->napi_ndev);
+-	}
++static void ath11k_pcic_free_ext_irq(struct ath11k_base *ab)
++{
++	int i;
++
++	for (i = 0; i < ATH11K_EXT_IRQ_GRP_NUM_MAX; i++)
++		ath11k_pcic_free_ext_irq_grp(ab, &ab->ext_irq_grp[i]);
+ }
+ 
+-void ath11k_pcic_free_irq(struct ath11k_base *ab)
++static void ath11k_pcic_free_ce_irqs(struct ath11k_base *ab, int max_idx)
+ {
+ 	int i, irq_idx;
+ 
+-	for (i = 0; i < ab->hw_params.ce_count; i++) {
++	for (i = 0; i < max_idx; i++) {
+ 		if (ath11k_ce_get_attr_flags(ab, i) & CE_ATTR_DIS_INTR)
+ 			continue;
+ 		irq_idx = ATH11K_PCI_IRQ_CE0_OFFSET + i;
+ 		free_irq(ab->irq_num[irq_idx], &ab->ce.ce_pipe[i]);
+ 	}
++}
+ 
++void ath11k_pcic_free_irq(struct ath11k_base *ab)
++{
++	ath11k_pcic_free_ce_irqs(ab, ab->hw_params.ce_count);
+ 	ath11k_pcic_free_ext_irq(ab);
+ }
+ EXPORT_SYMBOL(ath11k_pcic_free_irq);
+@@ -636,11 +645,7 @@ static int ath11k_pcic_ext_irq_config(struct ath11k_base *ab)
+ 			if (ret) {
+ 				ath11k_err(ab, "failed request irq %d: %d\n",
+ 					   vector, ret);
+-				for (n = 0; n <= i; n++) {
+-					irq_grp = &ab->ext_irq_grp[n];
+-					free_netdev(irq_grp->napi_ndev);
+-				}
+-				return ret;
++				goto fail_irq;
+ 			}
+ 		}
+ 		ath11k_pcic_ext_grp_disable(irq_grp);
+@@ -649,11 +654,13 @@ static int ath11k_pcic_ext_irq_config(struct ath11k_base *ab)
+ 	return 0;
+ fail_irq:
+ 	/* i ->napi_ndev was properly allocated. Free it also */
++	/* the IRQs from j on are not requested */
++	irq_grp->num_irq = j;
+ 	i += 1;
+ fail_allocate:
+ 	for (n = 0; n < i; n++) {
+ 		irq_grp = &ab->ext_irq_grp[n];
+-		free_netdev(irq_grp->napi_ndev);
++		ath11k_pcic_free_ext_irq_grp(ab, irq_grp);
+ 	}
+ 	return ret;
+ }
+@@ -684,8 +691,10 @@ int ath11k_pcic_config_irq(struct ath11k_base *ab)
+ 
+ 		msi_data = (msi_data_idx % msi_data_count) + msi_irq_start;
+ 		irq = ath11k_pcic_get_msi_irq(ab, msi_data);
+-		if (irq < 0)
++		if (irq < 0) {
++			ath11k_pcic_free_ce_irqs(ab, i);
+ 			return irq;
++		}
+ 
+ 		ce_pipe = &ab->ce.ce_pipe[i];
+ 
+@@ -698,6 +707,7 @@ int ath11k_pcic_config_irq(struct ath11k_base *ab)
+ 		if (ret) {
+ 			ath11k_err(ab, "failed to request irq %d: %d\n",
+ 				   irq_idx, ret);
++			ath11k_pcic_free_ce_irqs(ab, i);
+ 			return ret;
+ 		}
+ 
+@@ -708,8 +718,10 @@ int ath11k_pcic_config_irq(struct ath11k_base *ab)
+ 	}
+ 
+ 	ret = ath11k_pcic_ext_irq_config(ab);
+-	if (ret)
++	if (ret) {
++		ath11k_pcic_free_ce_irqs(ab, ab->hw_params.ce_count);
+ 		return ret;
++	}
+ 
+ 	return 0;
+ }
 -- 
-2.34.1
+2.53.0
 
 
