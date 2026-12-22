@@ -2,98 +2,97 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5536B606A31A
-	for <ath11k@archiver.kernel.org>; Tue, 22 Dec 2026 19:23:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FAB1606A334
+	for <ath11k@archiver.kernel.org>; Tue, 22 Dec 2026 19:23:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pZPXdDPL;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=g9ux8try
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3cN2ky2S;
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=lXsI3liQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=N5QW+bvmvIpy/odVZaoRouLCXvkds8CRyvObMvF5BG0=; b=pZPXdDPLEZs3gR
-	ecaAEcnPOb1G1dmdea6kdSNQoxJZvvlIdK8R3kpzxErzEzmdU9OLmNXB5uo0POvysSSH125c6WbSH
-	A+84sSr+i5xwkMf7KAY8mOzk45JKsM1Z/p6UdaZiHUkrCAQLf+u25gnuIysALv2FIuAdP3fFPcaYL
-	0Oyv6oMpsv63lSNYakqpu5qFEJeqGlUVrQ1iUL8PGAMDoh0D8Lz4BAXxhlWVFcE5E49GCwFJTfi8j
-	4YMUEGQfybSCtIcUlkv6v/evypTvx6bSkXh6a2BX1EbAOU8g62tzAXOCdI3dfyyfGFW6Af2z/928k
-	IZDhzc84lyb+y1BB9/jA==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=JRd9MPBvMqpzGqzATQIvRo73CCh+aHx0k7hxtJTqVTY=; b=3cN2ky2SOcnA6Wxl9VvC0vsOf0
+	+8i/5z5UxMBXwAiV8NZZ86/qasQnbbU68mW4Sc3EBN7Zm8z6yooqrTf11iZ+RB0ry7SPdJ+K/CbY1
+	BhwPRrgHWHlQYyqblx77lZFzNdNTNV1LIOPwqlo/reAJqqCfhYs2zPtMC4BJ/KVKwlaEj7BB5j323
+	e/wkE0wLF2stj4aM663aC91/xeE3auMbTKsnvP4Gw7zo64Pq4vYS/ZUTalwVAsC7ssp3oM4rMWFH8
+	OuEIQxPryenDbmPKD5RdYxA3s8glQQwJidAf6dgBesyz+qjk8nMNaPiIHcdya0liu345VPbynRmXy
+	Sr2sA9eg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg5Rz-0000000BMPs-46OT;
-	Tue, 22 Dec 2026 19:23:07 +0000
-Received: from mail-ej1-x62a.google.com ([2a00:1450:4864:20::62a])
+	id 1xg5S1-0000000BMRD-0XGv;
+	Tue, 22 Dec 2026 19:23:09 +0000
+Received: from mail-ej1-x62b.google.com ([2a00:1450:4864:20::62b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg5Rl-0000000BM7x-3QHV
+	id 1xg5Rn-0000000BMAa-0emU
 	for ath11k@lists.infradead.org;
-	Tue, 22 Dec 2026 19:23:06 +0000
-Received: by mail-ej1-x62a.google.com with SMTP id a640c23a62f3a-c530a7692bcso143996366b.2
-        for <ath11k@lists.infradead.org>; Tue, 22 Dec 2026 11:22:53 -0800 (PST)
+	Tue, 22 Dec 2026 19:23:07 +0000
+Received: by mail-ej1-x62b.google.com with SMTP id a640c23a62f3a-c5678b92ac1so172515266b.0
+        for <ath11k@lists.infradead.org>; Tue, 22 Dec 2026 11:22:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797967372; x=1798572172; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=N5QW+bvmvIpy/odVZaoRouLCXvkds8CRyvObMvF5BG0=;
-        b=g9ux8tryjgeiDKdBt/Ji3xTkOqynXwrWoVblU+BjLO2L6UvM0aMfPq+eToqYouSeOO
-         lc+eSBgrE/AnPiM2vYwoJAzx/aj9g3Ggj7XBMEz1PyzO4Nc4saqrjzQFGmQmN1nfX6LA
-         Ag/VGpAs9uuoaB/+rygMO4xUI0qJtbdPC/r/Ru7EesPNoX4RaSBYCoVlPWpFlthbFlow
-         +2+P7DW+GHR63d1gecqt30NXyJPLe3efu+krh9zL9tjBIjPYZXLNKKwdZ5d4UKiLB1OI
-         TpKKfk+gux1w9pM22iWLZOPU2/Uke6qd4O/+ldII7pxS/NL8YPhmO5ae02j831UE1d+B
-         +JOg==
+        d=bairaktaris.de; s=google; t=1797967373; x=1798572173; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JRd9MPBvMqpzGqzATQIvRo73CCh+aHx0k7hxtJTqVTY=;
+        b=lXsI3liQ8OcuNrxJ9s+ETkuCq57Yg5bUsQILUggT5vul//xseB+Ij01hmpRJI/VllZ
+         NhdO3QokCZ7lWXZyH4qbjx3aAfK+mRZfYH4GW6nO045EuMRGb4ME46HY0Re0ORUW0JSr
+         aXcyh/wvll9dlLl4VwmlvKGz2F7ngyeRBL4s6gYkLMgy9WDh8HHojdTH/j7pGaW+aoP6
+         Xs9LzlSxhvffu3f4wQT3LIEnQh0APO5l4tU1uGxuqokigkn4UOxizZiWvhSE0ra5Guiv
+         ljIbfw7Ym3+wc7YkAy3NEUgwATL6toHdcK0SgU65f7niql5yhLgrcfO4FZHJ8ukRzqOF
+         /faw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797967372; x=1798572172;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=N5QW+bvmvIpy/odVZaoRouLCXvkds8CRyvObMvF5BG0=;
-        b=leir8PXeXi8LvFx0ZBdpXnW9zrnwCNWs1pbQrhYc5bS2/A4k61tewJjLyuqg5ki9Il
-         L8fTQOuKxLI88ZwzqB7W+pJsVpu6W8UWMRTybR3uAdesG5XXjn8hXuhEi0u4fBJPs/m0
-         eW+gZxI0DArkz1rB1YatyuXvecCCzJrSwmxREty3jDOqbLObHQesOnfWqwbSmIEWGn9p
-         1ZNwP6gi4SiKSQTFaZn0dDIydZb232Re6gBnsDC7Wmp7wYN+0nf1BG8lB6eKTTqXFJgn
-         vPLEwV0pURKd6XorUeW6+02DtpcwAHjCLa3Um1JHw04Rn8kpYJNkS3UuLIyqA6gsDNMJ
-         4inw==
-X-Forwarded-Encrypted: i=1; AL+hErEAiMVm2TpoGucSXScCz2zoI+bP6YMSaABM97ufiY5DQzIYAKeWcG5/56Ayk09x4ArEqo5ymOY=@lists.infradead.org
-X-Gm-Message-State: AB4q+uFLy3WVznsT4wntt0xcvK3+7cTkJzuJiFgjtux/zDsj0UibWwNO
-	bg7Y9W+ppNk5a3Z/aV/0ABfAwBh3ZNFFhAOSZtNYTvochdemiq3cZrqA71E84kwixQ==
-X-Gm-Gg: AZFdTZeVxc84z5Tjfvp1AwHljdmwA3Vl/y7iXA+kkjyVUwxZ24Hx7PivBAGfeRrZkn3
-	Bz44f7/vo6HbAYsOIxUML+LqADJASYRkhSwHQUFcvZ+3tTdBnSNmPEquJJcFj8QZfae0UFnZzYu
-	c0t2UMK23jqwJECl+5QzWgIrXaMrdBtqEeqO0D2daYGe4bwJLx7I0nqPeUTZCKafwrkWCK4Y0Kd
-	oynCbQmqkrnV5RLE9RKC4DD2Ig3CnmkYoRxc3ChWtvIVeIvGpag9pjNWNaWn0p2PGl+x7rWh8Fi
-	FsksxG790jslioIk829aMtSD/noEDahC5mAN4IFZiTw0UjMvMjJdsT9aFRLNmV+cbVyT41z5N3Y
-	wxPbZDDRmW9MJPoyBPXIiI3db0Uk3pmi5SBbMR2FcTV/Wo2vPWI1SQtZ5XhStG1B7Ooyx0xTKC7
-	vcn3oiiFq7ksW8cKC8IH9xBiWxIDaeO7+ZF6MzysjY+yJ2+adPjBKjDQ+xUMlkyhlmsUCjZp8sr
-	tm9Aj55CrkO+xy+C45l558FxaGTM19Bz1JZDzqbQQ1D6nOK1akL9hWfVSXlU0V50eYvOLDfNAm/
-	N9yj6JCqxM7R4+ptQ5P/o3y+oy2z7iZGZ3HvhRjMvhIyCJ3VO3ikKYw6338ezIsnQ0UgYm9Ujxo
-	2NL6P+LH13TVCslr+dFar+8gzlLCI/D7tQM0Cdr8YyHJFUbQicYFPm/2MaDc7+POOPZ579sNRxL
-	Fb6eDS0Y4V7PooxmW99RCfViIbQx/rdDvE8ngYjCQsLsZhxWY4AIy8qm9+XhAUh2YjgMHv6WYLh
-	9s9yc1NSS8MCRxs2pvJCSzctcXSNs6j0XzdfT5hH5lEAjK15mo/AeKDwcjdxZeyAIz2lCqFcwEe
-	y8rwmnJPW9AAqf3clLbYr2hPTuTsTCU=
-X-Received: by 2002:a17:907:7b83:b0:c55:5775:2705 with SMTP id a640c23a62f3a-c59ea9641fcmr221145466b.49.1797967371919;
-        Tue, 22 Dec 2026 11:22:51 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797967373; x=1798572173;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JRd9MPBvMqpzGqzATQIvRo73CCh+aHx0k7hxtJTqVTY=;
+        b=R7/FmHAVpynSzTOez3ZZj6oBQWoEeC/E9azxGsPr+P7Vma9v/YJXGD5Z2KXKd8i78s
+         R5eEYu0YGfZRg9JhL9T7cy28V+Zf1I/HbRxCM1+l76PW3d2z85NxyIpNaoEwwXwRqZ+d
+         4dnwPiMH2dJygurwnqAW9DEkXSL47DCYryEY6QvN8tNA0eMU9SJRGi0yxCoHdM8SSnMD
+         hYQcOuTcNGVdblV6lWYEaEFLY/1sH12Yb0+wQurTHcWIQdzbmo4srA711HQefDvNWDGE
+         qg+voonXJjws1RNMOW3n7qnblz2eS6V8ioEQx43VeDrZhHDRJgR1RBVciHw/CApSee5V
+         IE2g==
+X-Forwarded-Encrypted: i=1; AL+hErGL8xtep01Hfht0Y5ojb+De02sq8nt96zXjFOMkQec5VDWpoxQdI9xz6b6Qq5DH9kv6HSges/U=@lists.infradead.org
+X-Gm-Message-State: AB4q+uGEuZhYMPuKFV18oLklp9orfPOqul7sd5OESENsUCXxrV/I8k6+
+	9V/xOHHL0sZERcwYkkYQ0MDATcTmDdoGFXmCuFkUNY8vOunRvArLFBlnIWjN3uy0kA==
+X-Gm-Gg: AZFdTZctox7Kg6kjii4fJIB53LJ0IXDhH0IpdKIHTCzSsecgfZYE2d9ZnQAyKHzwvkC
+	LQXFEOpl1X8M8oBUU8UjzzjxhSLDdAF8yeNlJFyT8/f/VnR6UUGkei7qIhrKXlp48qoFOIJUsDG
+	Xry+B8Z7L5KaMJpJ/wDmqLCCHC28USSWRP57JdaxlkDgPBIdagnhs1wYwWMImUa8gLGd0iIiedK
+	FeY4yeza8+6oAvnLymQvQ/k9qD5ekWs8+NaIJvLZP+nBl3tPqQZXHqH3MP0cfUBnoImM0GkGv5n
+	CuC9691QJhYb22QVZbxOAypl+fbZu5z7nwPst6Qrz21tqcxU34BODp4kIzziKJwsoC3k4jDXZWG
+	p+LgQeMbF8VHEF5Q8xur7+NziFz6hDg3JlW5q2/3LO+J0c+lJYHkH98QXvh+Xcg8sUxHtW/Mc9+
+	81Gjtep+69qXSTMP9VnCfwCw+zYO2mN0c1ZO3w92CFTMg8rQkZqVOPu4793vjJDYP3fR2U1ORv1
+	VnKF79+W9MHQQTMy3T6O2I4GoriZTnoYgF1V1y4GdujP1aOHkioIxlZC3aBVAlC1GSvvZVQL0fe
+	i9ZlLjuGNGmptj6uPg9NzMR2Aebj7xD6C8L0bfn4BGrss6bivqN2+rL2+ewwjQHtgM4EC+jz3Fw
+	aiAAyBIR7V85GzudVwweqUA6UZw9ilSoWNp+eMy/M/fLdNq9ZEywHCVEYiArqgaBr14eLgG/Ml6
+	hRk6+Xcmf2A2wQNJYUmb0qrlkmtlZjZ5SDLx4KvwyfpmBQ9yH6jdgoIiyB9lZ8qM8FbXerEm8Qu
+	jVA4lmrylo48iRUkorsTa1zKBryDLxh92FNvxIb2eAh/y56OYXtL44JpnFQUlFXHW3U+W+LiZqE
+	vhN7zWnXoPnAC/DsF+GyM0Me61Sb1gc=
+X-Received: by 2002:a17:907:86a5:b0:c56:c70a:7fcc with SMTP id a640c23a62f3a-c59ea801397mr206655666b.15.1797967373225;
+        Tue, 22 Dec 2026 11:22:53 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([207.22.62.70])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6326besm272828966b.50.2026.12.22.11.22.49
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a43f797sm279043866b.7.2026.12.22.11.22.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 11:22:50 -0800 (PST)
+        Tue, 22 Dec 2026 11:22:52 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Johannes Berg <johannes@sipsolutions.net>
 Cc: linux-wireless@vger.kernel.org,
 	ath11k@lists.infradead.org,
 	Jeff Johnson <jjohnson@kernel.org>,
+	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
 	Felix Fietkau <nbd@nbd.name>
-Subject: [PATCH wireless-next v3 3/3] wifi: mac80211: let drivers look up the RX netdev of a station
-Date: Tue, 22 Dec 2026 20:22:45 +0100
-Message-ID: <20261222192245.297995-4-julius@bairaktaris.de>
+Subject: [PATCH wireless-next v2] wifi: mac80211: let drivers set the AQL limits of a station
+Date: Tue, 22 Dec 2026 20:22:51 +0100
+Message-ID: <20261222192251.300302-1-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261222192245.297995-1-julius@bairaktaris.de>
-References: <20261222192245.297995-1-julius@bairaktaris.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_112253_862015_77498D30 
-X-CRM114-Status: GOOD (  11.60  )
+X-CRM114-CacheID: sfid-20261222_112255_246214_D8A48776 
+X-CRM114-Status: GOOD (  20.53  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: ath11k@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -113,62 +112,211 @@ X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A driver that merges received TCP segments has to follow the GRO settings
-of the netdev the frames end up on. For a station on an AP_VLAN that is
-not the netdev of the vif, and only mac80211 knows it.
+Every station gets the same AQL limits, 5 ms and 12 ms by default. How
+much airtime the hardware needs queued to stay busy depends on the
+station, though, and whatever is queued beyond that only adds latency.
+ath11k can tell from the PPDUs it sends to a station.
 
-Add ieee80211_sta_rx_netdev().
+Add ieee80211_sta_set_aql_limits(). The limits of the radio stay the upper
+bound, and limits set through debugfs win over the ones of the driver.
 
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- include/net/mac80211.h | 13 +++++++++++++
- net/mac80211/rx.c      |  9 +++++++++
- 2 files changed, 22 insertions(+)
+The ath11k patches that use it are 2/3 and 3/3 of [1] and go to ath-next.
+With them, an IPQ8074 access point under downlink TCP load delivers a UDP
+probe to the station with a median / p99 delay of 10.7 / 21.1 ms instead
+of 11.4 / 25.2 ms, at the same 84 Mbit/s (3 runs each, on OpenWrt).
+
+v2: sent on its own for wireless-next, shorter message and comment, no
+functional change.
+v1: https://lore.kernel.org/linux-wireless/20261129144219.1443259-2-julius@bairaktaris.de/
+
+[1] https://lore.kernel.org/linux-wireless/20261129144219.1443259-1-julius@bairaktaris.de/
+
+I used Claude (Anthropic) to help write these patches.
+
+ include/net/mac80211.h     | 17 +++++++++++++++++
+ net/mac80211/debugfs.c     | 19 +++++++++++++++----
+ net/mac80211/debugfs_sta.c |  8 ++++++--
+ net/mac80211/sta_info.c    | 37 +++++++++++++++++++++++++++++++++++++
+ net/mac80211/sta_info.h    |  7 +++++++
+ net/mac80211/tx.c          |  4 ++--
+ 6 files changed, 84 insertions(+), 8 deletions(-)
 
 diff --git a/include/net/mac80211.h b/include/net/mac80211.h
-index a825801fda50e..5fd59a9105aa4 100644
+index a825801fda50e..cf7186fb54760 100644
 --- a/include/net/mac80211.h
 +++ b/include/net/mac80211.h
-@@ -5484,6 +5484,19 @@ void ieee80211_rx_napi(struct ieee80211_hw *hw,
- 		       struct ieee80211_link_sta *link_sta,
- 		       struct sk_buff *skb, struct napi_struct *napi);
+@@ -6955,6 +6955,23 @@ ieee80211_txq_airtime_check(struct ieee80211_hw *hw, struct ieee80211_txq *txq);
+ u32 ieee80211_txq_aql_pending(struct ieee80211_hw *hw,
+ 			      struct ieee80211_txq *txq);
  
 +/**
-+ * ieee80211_sta_rx_netdev - the netdev the 802.3 frames of a station reach
-+ * @sta: the station
++ * ieee80211_sta_set_aql_limits - set the AQL limits of a station
 + *
-+ * This is the AP_VLAN interface of the station if it is on one. Drivers that
-+ * merge received frames look up the GRO settings there.
++ * For drivers that know how much airtime their hardware needs queued for a
++ * station. The limits of the radio for @ac still apply on top, and limits set
++ * through the debugfs file of the station win over these.
 + *
-+ * Must be called under RCU.
++ * Context: May be called in atomic context.
 + *
-+ * Return: the netdev, or %NULL if frames of @sta cannot take the 802.3 path
++ * @pubsta: the station
++ * @ac: the access category, IEEE80211_AC_*
++ * @low_us: the low limit, in usec
++ * @high_us: the high limit, in usec, not 0
 + */
-+struct net_device *ieee80211_sta_rx_netdev(struct ieee80211_sta *sta);
++void ieee80211_sta_set_aql_limits(struct ieee80211_sta *pubsta, u8 ac,
++				  u32 low_us, u32 high_us);
 +
  /**
-  * ieee80211_rx - receive frame
-  *
-diff --git a/net/mac80211/rx.c b/net/mac80211/rx.c
-index 4ce44127e6f8a..c32f5c814757b 100644
---- a/net/mac80211/rx.c
-+++ b/net/mac80211/rx.c
-@@ -5335,6 +5335,15 @@ static bool ieee80211_prepare_and_rx_handle(struct ieee80211_rx_data *rx,
- 	return true;
- }
+  * ieee80211_iter_keys - iterate keys programmed into the device
+  * @hw: pointer obtained from ieee80211_alloc_hw()
+diff --git a/net/mac80211/debugfs.c b/net/mac80211/debugfs.c
+index 1a472e9d8cc90..7b28e2a893da9 100644
+--- a/net/mac80211/debugfs.c
++++ b/net/mac80211/debugfs.c
+@@ -285,17 +285,28 @@ static ssize_t aql_txq_limit_write(struct file *file,
  
-+struct net_device *ieee80211_sta_rx_netdev(struct ieee80211_sta *pubsta)
+ 	guard(wiphy)(local->hw.wiphy);
+ 
++	spin_lock_bh(&local->active_txq_lock[ac]);
+ 	local->aql_txq_limit_low[ac] = q_limit_low;
+ 	local->aql_txq_limit_high[ac] = q_limit_high;
+ 
+ 	list_for_each_entry(sta, &local->sta_list, list) {
++		struct airtime_info *air_info = &sta->airtime[ac];
++
++		/* the driver's limits stay within the radio's */
++		if (air_info->aql_limit_drv) {
++			ieee80211_sta_apply_drv_aql_limits(local, air_info, ac);
++			continue;
++		}
++
+ 		/* If a sta has customized queue limits, keep it */
+-		if (sta->airtime[ac].aql_limit_low == q_limit_low_old &&
+-		    sta->airtime[ac].aql_limit_high == q_limit_high_old) {
+-			sta->airtime[ac].aql_limit_low = q_limit_low;
+-			sta->airtime[ac].aql_limit_high = q_limit_high;
++		if (!air_info->aql_limit_user &&
++		    air_info->aql_limit_low == q_limit_low_old &&
++		    air_info->aql_limit_high == q_limit_high_old) {
++			WRITE_ONCE(air_info->aql_limit_low, q_limit_low);
++			WRITE_ONCE(air_info->aql_limit_high, q_limit_high);
+ 		}
+ 	}
++	spin_unlock_bh(&local->active_txq_lock[ac]);
+ 
+ 	return count;
+ }
+diff --git a/net/mac80211/debugfs_sta.c b/net/mac80211/debugfs_sta.c
+index 8d6b4a1bb8d66..5c4b39fe178c2 100644
+--- a/net/mac80211/debugfs_sta.c
++++ b/net/mac80211/debugfs_sta.c
+@@ -294,8 +294,12 @@ static ssize_t sta_aql_write(struct file *file, const char __user *userbuf,
+ 	if (ac >= IEEE80211_NUM_ACS)
+ 		return -EINVAL;
+ 
+-	sta->airtime[ac].aql_limit_low = q_limit_l;
+-	sta->airtime[ac].aql_limit_high = q_limit_h;
++	spin_lock_bh(&sta->local->active_txq_lock[ac]);
++	WRITE_ONCE(sta->airtime[ac].aql_limit_low, q_limit_l);
++	WRITE_ONCE(sta->airtime[ac].aql_limit_high, q_limit_h);
++	sta->airtime[ac].aql_limit_user = true;
++	sta->airtime[ac].aql_limit_drv = false;
++	spin_unlock_bh(&sta->local->active_txq_lock[ac]);
+ 
+ 	return count;
+ }
+diff --git a/net/mac80211/sta_info.c b/net/mac80211/sta_info.c
+index 99d777b4930ae..d109c4292e386 100644
+--- a/net/mac80211/sta_info.c
++++ b/net/mac80211/sta_info.c
+@@ -2625,6 +2625,43 @@ void ieee80211_sta_register_airtime(struct ieee80211_sta *pubsta, u8 tid,
+ }
+ EXPORT_SYMBOL(ieee80211_sta_register_airtime);
+ 
++/* the limits the driver asked for, within the radio's; under active_txq_lock */
++void ieee80211_sta_apply_drv_aql_limits(struct ieee80211_local *local,
++					struct airtime_info *air_info, u8 ac)
 +{
-+	struct sta_info *sta = container_of(pubsta, struct sta_info, sta);
-+	struct ieee80211_fast_rx *fast_rx = rcu_dereference(sta->fast_rx);
++	u32 high = min(air_info->aql_drv_high, local->aql_txq_limit_high[ac]);
++	u32 low = min3(air_info->aql_drv_low, high,
++		       local->aql_txq_limit_low[ac]);
 +
-+	return fast_rx ? fast_rx->dev : NULL;
++	lockdep_assert_held(&local->active_txq_lock[ac]);
++
++	WRITE_ONCE(air_info->aql_limit_low, low);
++	WRITE_ONCE(air_info->aql_limit_high, high);
 +}
-+EXPORT_SYMBOL(ieee80211_sta_rx_netdev);
 +
- static void __ieee80211_rx_handle_8023(struct ieee80211_hw *hw,
- 				       struct ieee80211_link_sta *link_pubsta,
- 				       struct sk_buff *skb,
++void ieee80211_sta_set_aql_limits(struct ieee80211_sta *pubsta, u8 ac,
++				  u32 low_us, u32 high_us)
++{
++	struct sta_info *sta = sta_from_pub(pubsta);
++	struct ieee80211_local *local = sta->local;
++	struct airtime_info *air_info;
++
++	if (WARN_ON_ONCE(ac >= IEEE80211_NUM_ACS || !high_us))
++		return;
++
++	air_info = &sta->airtime[ac];
++
++	spin_lock_bh(&local->active_txq_lock[ac]);
++	if (!air_info->aql_limit_user) {
++		air_info->aql_drv_low = low_us;
++		air_info->aql_drv_high = high_us;
++		air_info->aql_limit_drv = true;
++		ieee80211_sta_apply_drv_aql_limits(local, air_info, ac);
++	}
++	spin_unlock_bh(&local->active_txq_lock[ac]);
++}
++EXPORT_SYMBOL(ieee80211_sta_set_aql_limits);
++
+ void __ieee80211_sta_recalc_aggregates(struct sta_info *sta, u16 active_links)
+ {
+ 	bool first = true;
+diff --git a/net/mac80211/sta_info.h b/net/mac80211/sta_info.h
+index b4913b9a6244c..d345683ffad91 100644
+--- a/net/mac80211/sta_info.h
++++ b/net/mac80211/sta_info.h
+@@ -147,8 +147,15 @@ struct airtime_info {
+ 	atomic_t aql_tx_pending; /* Estimated airtime for frames pending */
+ 	u32 aql_limit_low;
+ 	u32 aql_limit_high;
++	u32 aql_drv_low;
++	u32 aql_drv_high;
++	bool aql_limit_drv;
++	bool aql_limit_user;
+ };
+ 
++void ieee80211_sta_apply_drv_aql_limits(struct ieee80211_local *local,
++					struct airtime_info *air_info, u8 ac);
++
+ void ieee80211_sta_update_pending_airtime(struct ieee80211_local *local,
+ 					  struct sta_info *sta, u8 ac,
+ 					  u16 tx_airtime, bool tx_completed,
+diff --git a/net/mac80211/tx.c b/net/mac80211/tx.c
+index ed12ceb05b216..f597c9a1871b4 100644
+--- a/net/mac80211/tx.c
++++ b/net/mac80211/tx.c
+@@ -4336,13 +4336,13 @@ bool ieee80211_txq_airtime_check(struct ieee80211_hw *hw,
+ 
+ 	sta = sta_from_pub(txq->sta);
+ 	if (atomic_read(&sta->airtime[txq->ac].aql_tx_pending) <
+-	    sta->airtime[txq->ac].aql_limit_low)
++	    READ_ONCE(sta->airtime[txq->ac].aql_limit_low))
+ 		return true;
+ 
+ 	if (atomic_read(&local->aql_total_pending_airtime) <
+ 	    local->aql_threshold &&
+ 	    atomic_read(&sta->airtime[txq->ac].aql_tx_pending) <
+-	    sta->airtime[txq->ac].aql_limit_high)
++	    READ_ONCE(sta->airtime[txq->ac].aql_limit_high))
+ 		return true;
+ 
+ 	return false;
+
+base-commit: 73726e7bf8e67ff0c71e4034a23d16afb6412304
 -- 
 2.53.0
 
