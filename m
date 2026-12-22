@@ -2,79 +2,79 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D56F6606A689
-	for <ath11k@archiver.kernel.org>; Tue, 22 Dec 2026 21:55:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0976606A338
+	for <ath11k@archiver.kernel.org>; Tue, 22 Dec 2026 21:55:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NdD/japS;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Yho8fvx6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cqU8ugPQ;
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=xBU4pB3n
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=JZRWEuD1R0HfHI5vQ6aG/+2w1RlV/Zh6enxLg3twXsc=; b=NdD/japSmTaZXC
-	+j1Vg1V7iZP8QSYDET+Vyo9jrxwFfR4OHDofpw6pUQHEYnGyOqKWzU+goM52j0LzBB0pdSsP0PrOG
-	2gO8nLb4TbNFAsmUFuHtZ4hxWyjDj+yus+ZEAoxtPBCPllHyvsArCRUeyLj6RLB9F90wMbFfhiR52
-	n1ucPoDz07tYK3lTm1SfmjQoGH2AXDriUyEcTfxxsPLagdfXzU8iXyGaR8vFXcxcOWwACDPdk4iSR
-	7wtlKLY4lXnsL9f/5Pv1HQL6ZU0UXfKZtOXbTdMKFOdgWGyEO498JaAY1XhYJs3EEdky/ShhqEQ0Y
-	I+zg70E/Jr9rYPlYEbAA==;
+	List-Owner; bh=0Fx26NMsr1mwEJVOfzn4jO+QftYMWncvoozn4UezbfQ=; b=cqU8ugPQ/FDN97
+	DCrVsWplv1wFgGVNMs+S77+EjmAzzjYmOyyULN3Bo5i7/j/O1d8EtG0Ll6G4YcJ8PPd+XKcMFLMZw
+	KrWluLTwMusv+/LmlSQLA7nloapUfQQzlCfrGIZlmdoU6IhOrQWdsvRmfGiPuJawpzlqGvcRpKfMt
+	wKDGOuelzpy0qlf+gKxAMsitt1CBP7VkvUCA+hfLqErOU7jwSxi9HijBxuewrF/ONw+7pWpx1rE8Y
+	tFQXwDxedM85eKzwWvKgXx9JQqCceOVnQQVy0+5XBG1h9NN++cGTquGIr0yToKlTgwiHRE49FrSki
+	doT3H+DAicq8qfb2QVnw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg7pA-0000000Bel0-2ID3;
-	Tue, 22 Dec 2026 21:55:12 +0000
-Received: from mail-ed1-x535.google.com ([2a00:1450:4864:20::535])
+	id 1xg7pC-0000000BenW-2aqB;
+	Tue, 22 Dec 2026 21:55:14 +0000
+Received: from mail-ed1-x52d.google.com ([2a00:1450:4864:20::52d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg7p7-0000000BehQ-3qvx
+	id 1xg7p9-0000000Bej8-3bsM
 	for ath11k@lists.infradead.org;
-	Tue, 22 Dec 2026 21:55:11 +0000
-Received: by mail-ed1-x535.google.com with SMTP id 4fb4d7f45d1cf-6bab377105dso1452815a12.1
-        for <ath11k@lists.infradead.org>; Tue, 22 Dec 2026 13:55:09 -0800 (PST)
+	Tue, 22 Dec 2026 21:55:13 +0000
+Received: by mail-ed1-x52d.google.com with SMTP id 4fb4d7f45d1cf-6bab377105dso1452850a12.1
+        for <ath11k@lists.infradead.org>; Tue, 22 Dec 2026 13:55:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797976508; x=1798581308; darn=lists.infradead.org;
+        d=bairaktaris.de; s=google; t=1797976510; x=1798581310; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=JZRWEuD1R0HfHI5vQ6aG/+2w1RlV/Zh6enxLg3twXsc=;
-        b=Yho8fvx6IMmgiLrQIr76xPfMUZ8TuvejmO9zlaEWN65oULshDKt4VKepPUWsdL04z0
-         6he36IArSLhRaehQOhCJIvGKxhDIXmeDDnVH3dwIy+fkRtrvzxHmIK+eYzxOH+e05bPc
-         T0ZFDL0i+Je+opTHFmxB+bJkjLE0sr5C/nsqzyt4LwYS5BqrNUCRGzZ5SXW5CEaUgZyY
-         0XrklU7w71FltsJ3saL+RNjlwyoPxXtjb9Q7YnpfOdQrCg3PByuS9hG9y7XIwcuD24Lr
-         WDAT8UUjcD99ZI3hLrmKl8UHx73jX9rAm4HwduaOcV7u2lbe9n9G4lsx6q1GJA0t0uPc
-         HyFg==
+        bh=0Fx26NMsr1mwEJVOfzn4jO+QftYMWncvoozn4UezbfQ=;
+        b=xBU4pB3n8u60oM5TMygWvcXlLA7VtBZw3Jl2S4+uCTzaK4jByL7TBQNBFZolXD5OLo
+         PTK8LB9puQ6iv3NjuY9yxpfboz+CYqSxVD2NT/RP4saffQMigAJW6+98xxOsDX2T1E/T
+         t2LbZgi3c8PydqfFBpMtNL/IjWxYIzyDMbbtU7E8OzBSYCfyuEr/O69LM4+FHZrhKh9o
+         av0mcrDVRO4dK2NmlPRSUxGHgo5So+MG0lKrNV6qHN25yA4XV30FgjGDbBvNQnSV/BET
+         3oRhnQ9nUGD1ho4Ku71C9bb4vwLDq9VSqs07aaRuQBP0/u9Kj36VS10fy4h6U9I4KeGb
+         btww==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797976508; x=1798581308;
+        d=1e100.net; s=20260707; t=1797976510; x=1798581310;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JZRWEuD1R0HfHI5vQ6aG/+2w1RlV/Zh6enxLg3twXsc=;
-        b=kxw64kOCXPKxFMQpaRYfuZ7uqduoIbO2o8im10lWYQ0nvEKZzT6aG5NnsPpuh78o9H
-         avqpgk4Vz7cRggbUgEJJrAWL/KVpRrmgSs5pqIqZ8VcXsdwlK09kdn3uYuZ4vYQPj7hv
-         paDy5cRWfA2CRn1eSsJ6LuOd8oI1V/27dVX26Lro2SAOrNnZpCg3zO/3WDHfIRTH4HPx
-         Z+bLfh7TOy8zDwpRWcP51kzxCq7r313FCBQbBDSMIN4wtLBMHHNvK//lgLwflJkhCtXP
-         IBWFrb9GH8L6QT5CdnfT+E+iozf2LRJcU5nXUMfa+rDan7VEHfr8BMnCWRKlOQdOyrLU
-         rsnw==
-X-Gm-Message-State: AB4q+uGo6geEFL+xKwaLlKPZLUkosiai3oPrYs1Ptgbjdwd4gcnEUSBg
-	nrxXtsiSlfhi1zClVfIiqHyBsvVMus1DazY+YVPPggAPF9bVafHCEPC+D9oCbwpu9g==
-X-Gm-Gg: AZFdTZd7oCtw2nLOdgsMM3wf7BB34XRGl5q5QR0XffJOP+yuc8LS7CBs7KxwfAgOg0z
-	bYfqbp8IaaKZpL6E+vDNlHxCmqwPjKwI2jir5uJBsiQwxmeOglb02QHG5LAmvxEzCfFMIhHQaZG
-	HERwncddLk4zJr0MyK20RKfuqrYlq3HVYqsz/ggspwIlfWiK21a1s50pU/MIdPwgwdfCK8tE+46
-	hydTdGYujxeMjmEWSLr4jCwym2Cn4x9WLZvJ6qQRaMRk/FCBPOnfbCX15Tm5JADH3OJx1CU7vm2
-	Ym3gfxGKDUyhc3tz8+FfdEMN3qrSgeUPKvDX3tNXh9DMDJHVr+pxdWU0L2bc5NzD37QTnB3F5LH
-	gr87d7crFNadCHQYRh9y3Z7vWNXut53+yf/epfpI7b7A2rIZ6YK+F2DV88fQ3cuxph/WCRC+GjO
-	VPo3yFYsh7cG9OlH9blM526MdsOgYx+9vN+cAXtbRQw35v4kNSNhSl5mRpyqJx2MvM0bish9SnF
-	6EpuWHYvosPTgSer01cnKWXAMfZ3Gz/vmyqm25VRg37T3nRDgtoJ7EET/hAoy+0kjCNFzUNPq5j
-	b3gudCj2PE8Qpiv2km3fl/1Y7vw7yR+Y2Id2tUKZ/sP91u+C7d9BwQQVIzhZ2NNXczlO1u2Vm8k
-	zfWC2UNbMGI253sP6tYXHXQus7/Fn0wK8v1ZRIFIVARkvZ83gzgbMVIaNlWFhs4UlOBENFJxr/p
-	QgpgSxw3t0y/AQB2GrV5hji5YUuXg8u77hfxMcCvU/Ltdh4WO/nU3RhXcZxRS0PoYQ8zLLUzX05
-	ienwS0HZc4TUX4x8oFAkrBKUL0XMjBi0GbncSNxriK8J8pxA8X4fmsUooy0FaHWr1oib34Psi3o
-	5uDbFiexuEkglCtm1f+91q75gz7H/Lk=
-X-Received: by 2002:a05:6402:4145:b0:6ba:4ca9:86b7 with SMTP id 4fb4d7f45d1cf-6d2ffabd41cmr2124609a12.21.1797976508021;
-        Tue, 22 Dec 2026 13:55:08 -0800 (PST)
+        bh=0Fx26NMsr1mwEJVOfzn4jO+QftYMWncvoozn4UezbfQ=;
+        b=0hp/2XA5PXSiDdPj3yhMw7UNJr9/ttbxMbiLvlG72I0iNsxt7QHQNkUawmEpCoaAQx
+         DrIoGJ5O81lnSKjtMYJXpfrBAOxeEdu1ImDQLYABv3O6ur/SV2L49d/zIri/Cg6CUMhO
+         8uOV1DnDBReeSrtYlek8DIhmBLG2V83DntFRloxbBemQbt+S+e0/8eumJ3+rTwIlWoug
+         SV4m8EM9O0qolfT7JC9GxgTMFmnuhbUJV1GoCA0EvYJrOxip0uTGDPlUqWzOpyd5AMsn
+         hyjJzav9yJzVNmrykg6SBbGrQVOMCTK2MPnc/Dk/UxxBbpAfMReD15R2vQTYmdDIflOl
+         S+xA==
+X-Gm-Message-State: AB4q+uEZaPaR2bfr6+TaAykpD8smq9H2Vsb4ZzetsN7wxR9CNLvwv08C
+	IgdI7z+HriMb1j82kPzyctPo+UU1OHu2+AmDCDCJ/bjJBiUc2ehzq42kjBFMbIsE2Q==
+X-Gm-Gg: AZFdTZfOWwI9Dfbbz273UY9TqKGVRoYHhnI6U6vt580Es0UtNua60NiJ9tYdXJlwgmu
+	vHpZUOThHdaLXTQYycR5VyV0YDsZmEpVylrDKsTmsen6f2eqVCSadkTBS9GDzX1Kq9MjOiQDunO
+	AQQHSPsmgmIP6z5+wyz3FWrEXynvTIyV1s1yQIHdGblO+N2BN4yiRcWGQ4JQ5CI4ObBC8Hiip+Q
+	BHHM+Mnb4oueyew8dGP1Hp3rcJo5mdB9mJkCyq+Z3tNe92KZ6tp+cOCOj6mAg/w06iRBXGFd46t
+	ZbhEibIWT1hVcliP7x4W/pF/FHRI9gnG9JrMkAdrmPaW0iWbxDL0VzZzMwnF0JSzvgwLDaLTaxv
+	hBo6wkxggHDdzbdrGqkbIk1OXph0LeMrBsKptoGDrX++OY+RexcoEHLA2u8p6b6RKxMg8tdKbNF
+	NoA5r7BiDSpC96oE6qf/oszUBWTG1YRpSGmJX2gFAhSBCCMWOre6AoVjCMzfwG/AP3xCiKYxihA
+	eWw03bIEPtfzkfsFKmgA96R8T6t2/PseJej/e8nlKc5SnvlEqnHaoJuBegxoqt/Fitbh7W8Giuk
+	3fvmCzfqrsn6XWIWzsz4n0Lu7Z3sYWRbAnff0UzvQSFFvTjNgLYigpb1M+XeW0/laKAWYW0QnBG
+	O1Yov5sWY0FlxGzlhSV5FD/j5zSz0Lr3P2qw7ygFR/wGFVugPk6Iumh0t1qh93rHRQwQ6AkgTKj
+	acOy2xNaPqb+OJSqLjsXZIiGIsLO7NuNgzluDBvtB2/FFJnwRFXgKc3ieV4RAzS7YDIoeL4WTlV
+	oRZJrLLIebqiWseISzqWUSzGQJYxPnIApCkJ0C67iW0cevfTkFmqSng/D6/pM9bryg/OS72SGlI
+	GgDAXFjYr/rLZM17DcBfwMRwkiJNPjo=
+X-Received: by 2002:a05:6402:2353:b0:6c3:4ef2:dade with SMTP id 4fb4d7f45d1cf-6d2ff5e4c51mr2045269a12.13.1797976509873;
+        Tue, 22 Dec 2026 13:55:09 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([207.22.62.70])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d05609ad59sm2051375a12.16.2026.12.22.13.55.07
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d05609ad59sm2051375a12.16.2026.12.22.13.55.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 13:55:07 -0800 (PST)
+        Tue, 22 Dec 2026 13:55:09 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: ath11k@lists.infradead.org,
@@ -99,9 +99,9 @@ Cc: ath11k@lists.infradead.org,
 	Muna Sinada <quic_msinada@quicinc.com>,
 	Shashidhar Lakkavalli <slakkavalli@datto.com>,
 	Julius Bairaktaris <julius@bairaktaris.de>
-Subject: [PATCH ath-next v5 04/15] wifi: ath11k: clear CRASH_FLUSH only after recovery rebuilds the rings
-Date: Tue, 22 Dec 2026 22:54:46 +0100
-Message-ID: <20261222215457.2646267-5-julius@bairaktaris.de>
+Subject: [PATCH ath-next v5 05/15] wifi: ath11k: hold back WMI commands while the firmware restarts
+Date: Tue, 22 Dec 2026 22:54:47 +0100
+Message-ID: <20261222215457.2646267-6-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261222215457.2646267-1-julius@bairaktaris.de>
 References: <20261222215457.2646267-1-julius@bairaktaris.de>
@@ -109,8 +109,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_135509_984202_5ECAD819 
-X-CRM114-Status: GOOD (  11.56  )
+X-CRM114-CacheID: sfid-20261222_135511_934458_F131DDA4 
+X-CRM114-Status: GOOD (  17.27  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: ath11k@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -130,38 +130,33 @@ X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ath11k_core_reconfigure_on_crash() clears ATH11K_FLAG_CRASH_FLUSH right
-after ath11k_hal_srng_clear() zeroes the rings, but
-ath11k_ce_init_pipes() and ath11k_dp_alloc() rebuild them only later. A
-WMI command sent in between passes the CRASH_FLUSH check in
-ath11k_ce_send() and dereferences the NULL tail pointer of the cleared
-ring:
+ath11k_core_restart() brings the firmware up outside mac80211's restart,
+so cfg80211 operations keep sending WMI commands while the HTC services
+reconnect and before the firmware reports ready. These commands crash
+the restarting firmware again, and recovery then fails on the unified
+ready timeout:
 
-  Unable to handle kernel read from unreadable memory at virtual address 0
-  pc : ath11k_hal_srng_access_begin+0xc/0x60 [ath11k]
-  lr : ath11k_ce_send+0x114/0x350 [ath11k]
-  Call trace:
-   ath11k_hal_srng_access_begin+0xc/0x60 [ath11k] (P)
-   ath11k_htc_send+0x188/0x3c8 [ath11k]
-   ath11k_wmi_cmd_send+0xc8/0x2f4 [ath11k]
-   ath11k_wmi_send_peer_create_cmd+0x78/0xe0 [ath11k]
-   ath11k_peer_create+0x138/0x500 [ath11k]
+  ath11k c000000.wifi: failed to receive wmi unified ready event: -110
+  ath11k c000000.wifi: failed to reconfigure driver on crash recovery
 
-Clear the flag once the rings are rebuilt, before ath11k_core_start()
-sends the first HTC message.
+With iw setting the RTS threshold in a loop from the moment the firmware
+stops, the firmware crashed 15, 15 and 11 times on three triggers
+before recovery succeeded. With this patch it crashed once per trigger
+(5 of 5).
 
-If ath11k_core_start() or ath11k_core_pdev_create() then fails, the error
-path frees the data path rings with the flag clear. The stations stay in
-ab->peers, so removing one later, or removing the driver, makes
-ath11k_dp_tx_send_reo_cmd() write a REO command into the freed REO
-command ring. Set the flag again before ath11k_dp_free().
+Return -ESHUTDOWN for commands from outside the restart worker while
+ATH11K_FLAG_RECOVERY is set. mac80211 replays the configuration when the
+driver restarts the hardware. Test the flag on every try of the send
+loop, not only on entry: a command that already waits for a WMI credit
+or a CE descriptor when the firmware crashes would otherwise be sent once
+the restart worker's own commands free one. Wake the waiters for CE
+descriptors in ath11k_core_pre_reconfigure_recovery(), as it already
+does for credits, so they return when the recovery starts.
 
 On targets that do not restart the firmware after the cold boot
-calibration, the QMI FW_READY handler clears the flag as well, also
-during a recovery. FW_READY follows the firmware start, so it arrives
-while the restart work is still rebuilding the rings. Clear the flag
-there only on the first boot, before that handler starts the firmware
-itself.
+calibration, the QMI FW_READY handler clears the flag also during a
+recovery, while the restart worker is still bringing the firmware up.
+Clear it there only on the first boot.
 
 Tested-on: IPQ8074 hw2.0 AHB WLAN.HK.2.12-01460-QCAHKSWPL_SILICONZ-1
 
@@ -169,57 +164,86 @@ Fixes: d5c65159f289 ("ath11k: driver for Qualcomm IEEE 802.11ax devices")
 Tested-by: Christopher Griffin <christophergriffin05@gmail.com> # IPQ8074 hw2.0 AHB WLAN.HK.2.9.0.1-02146 (backport to 6.18)
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- drivers/net/wireless/ath/ath11k/core.c | 5 +++--
- drivers/net/wireless/ath/ath11k/qmi.c  | 4 ++--
- 2 files changed, 5 insertions(+), 4 deletions(-)
+ drivers/net/wireless/ath/ath11k/core.c |  2 ++
+ drivers/net/wireless/ath/ath11k/qmi.c  |  2 +-
+ drivers/net/wireless/ath/ath11k/wmi.c  | 21 +++++++++++++++++++--
+ 3 files changed, 22 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/net/wireless/ath/ath11k/core.c b/drivers/net/wireless/ath/ath11k/core.c
-index e29857a503b1d..844199edda2d2 100644
+index 844199edda2d2..d5212895ab924 100644
 --- a/drivers/net/wireless/ath/ath11k/core.c
 +++ b/drivers/net/wireless/ath/ath11k/core.c
-@@ -2299,6 +2299,8 @@ int ath11k_core_qmi_firmware_ready(struct ath11k_base *ab)
- 		goto err_firmware_stop;
+@@ -2464,6 +2464,8 @@ void ath11k_core_pre_reconfigure_recovery(struct ath11k_base *ab)
  	}
  
-+	clear_bit(ATH11K_FLAG_CRASH_FLUSH, &ab->dev_flags);
-+
- 	if (ath11k_frame_mode == ATH11K_HW_TXRX_RAW)
- 		set_bit(ATH11K_FLAG_RAW_MODE, &ab->dev_flags);
+ 	wake_up(&ab->wmi_ab.tx_credits_wq);
++	for (i = 0; i < ARRAY_SIZE(ab->wmi_ab.wmi); i++)
++		wake_up(&ab->wmi_ab.wmi[i].tx_ce_desc_wq);
+ 	wake_up(&ab->peer_mapping_wq);
  
-@@ -2324,6 +2326,7 @@ int ath11k_core_qmi_firmware_ready(struct ath11k_base *ab)
- 	if (!test_bit(ATH11K_FLAG_REGISTERED, &ab->dev_flags))
- 		ath11k_mac_destroy(ab);
- err_dp_free:
-+	set_bit(ATH11K_FLAG_CRASH_FLUSH, &ab->dev_flags);
- 	ath11k_dp_free(ab);
- 	mutex_unlock(&ab->core_lock);
- err_firmware_stop:
-@@ -2355,8 +2358,6 @@ static int ath11k_core_reconfigure_on_crash(struct ath11k_base *ab)
- 
- 	ab->free_vdev_map = (1LL << (ab->num_radios * TARGET_NUM_VDEVS(ab))) - 1;
- 
--	clear_bit(ATH11K_FLAG_CRASH_FLUSH, &ab->dev_flags);
--
- 	ret = ath11k_core_qmi_firmware_ready(ab);
- 	if (ret)
- 		return ret;
+ 	reinit_completion(&ab->driver_recovery);
 diff --git a/drivers/net/wireless/ath/ath11k/qmi.c b/drivers/net/wireless/ath/ath11k/qmi.c
-index 7dc07339b9579..a176e6498ec92 100644
+index a176e6498ec92..aee32aec8732b 100644
 --- a/drivers/net/wireless/ath/ath11k/qmi.c
 +++ b/drivers/net/wireless/ath/ath11k/qmi.c
 @@ -3291,10 +3291,10 @@ static void ath11k_qmi_driver_event_work(struct work_struct *work)
  			if (ab->hw_params.cbcal_restart_fw)
  				break;
  
--			clear_bit(ATH11K_FLAG_CRASH_FLUSH,
--				  &ab->dev_flags);
- 			clear_bit(ATH11K_FLAG_RECOVERY, &ab->dev_flags);
+-			clear_bit(ATH11K_FLAG_RECOVERY, &ab->dev_flags);
  			if (!test_bit(ATH11K_FLAG_REGISTERED, &ab->dev_flags)) {
-+				clear_bit(ATH11K_FLAG_CRASH_FLUSH,
-+					  &ab->dev_flags);
+ 				clear_bit(ATH11K_FLAG_CRASH_FLUSH,
+ 					  &ab->dev_flags);
++				clear_bit(ATH11K_FLAG_RECOVERY, &ab->dev_flags);
  				ret = ath11k_core_qmi_firmware_ready(ab);
  				if (ret) {
  					set_bit(ATH11K_FLAG_QMI_FAIL, &ab->dev_flags);
+diff --git a/drivers/net/wireless/ath/ath11k/wmi.c b/drivers/net/wireless/ath/ath11k/wmi.c
+index 5f2412982229d..82b8481ba8186 100644
+--- a/drivers/net/wireless/ath/ath11k/wmi.c
++++ b/drivers/net/wireless/ath/ath11k/wmi.c
+@@ -303,6 +303,17 @@ static int ath11k_wmi_cmd_send_nowait(struct ath11k_pdev_wmi *wmi, struct sk_buf
+ 	return ret;
+ }
+ 
++/*
++ * While the firmware restarts, only the restart work talks to it.
++ * Tested on every try, so that a sender which already waits for a
++ * credit or a CE descriptor when the firmware crashes is held back too.
++ */
++static bool ath11k_wmi_cmd_held_back(struct ath11k_base *ab)
++{
++	return test_bit(ATH11K_FLAG_RECOVERY, &ab->dev_flags) &&
++	       current_work() != &ab->restart_work;
++}
++
+ int ath11k_wmi_cmd_send(struct ath11k_pdev_wmi *wmi, struct sk_buff *skb,
+ 			u32 cmd_id)
+ {
+@@ -314,7 +325,10 @@ int ath11k_wmi_cmd_send(struct ath11k_pdev_wmi *wmi, struct sk_buff *skb,
+ 
+ 	if (ab->hw_params.credit_flow) {
+ 		wait_event_timeout(wmi_ab->tx_credits_wq, ({
+-			ret = ath11k_wmi_cmd_send_nowait(wmi, skb, cmd_id);
++			if (ath11k_wmi_cmd_held_back(ab))
++				ret = -ESHUTDOWN;
++			else
++				ret = ath11k_wmi_cmd_send_nowait(wmi, skb, cmd_id);
+ 
+ 			if (ret && test_bit(ATH11K_FLAG_CRASH_FLUSH,
+ 					    &wmi_ab->ab->dev_flags))
+@@ -324,7 +338,10 @@ int ath11k_wmi_cmd_send(struct ath11k_pdev_wmi *wmi, struct sk_buff *skb,
+ 			}), WMI_SEND_TIMEOUT_HZ);
+ 	} else {
+ 		wait_event_timeout(wmi->tx_ce_desc_wq, ({
+-			ret = ath11k_wmi_cmd_send_nowait(wmi, skb, cmd_id);
++			if (ath11k_wmi_cmd_held_back(ab))
++				ret = -ESHUTDOWN;
++			else
++				ret = ath11k_wmi_cmd_send_nowait(wmi, skb, cmd_id);
+ 
+ 			if (ret && test_bit(ATH11K_FLAG_CRASH_FLUSH,
+ 					    &wmi_ab->ab->dev_flags))
 -- 
 2.53.0
 
