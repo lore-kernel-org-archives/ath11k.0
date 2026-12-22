@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66FC2606A696
-	for <ath11k@archiver.kernel.org>; Tue, 22 Dec 2026 21:52:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56448606A686
+	for <ath11k@archiver.kernel.org>; Tue, 22 Dec 2026 21:55:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gPIL4qfC;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VnTpYQom
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=q57DsH+c;
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=ze4oll0a
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
@@ -14,90 +14,102 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ER8HV3hnaCwZopHmSh+V6bm3Mk77tBRIe8oFSvalgG8=; b=gPIL4qfCwwcgKrNgC0JW0LebGr
-	d0TlNP4/NGNLXfg3V0u2JXlC3bu2day5ClYeERr4xpI7YUjDT4ADJHBuBmMnJ53gm2VS+ta0FMa6z
-	w/E9B6Uef0Ujbgxp+cwjF0hMe1S5cUDaytvw+gBiIgaeTVsv0/uto9Gsd7PWgLnigZlR2RIkVT0K9
-	/NqMlXauv4kQOZwagFBky2Hkedne6J6bUY5lnYxFMl61OxCTbt2bjd519K5myAQp2AQBaodeO7OAQ
-	6ZunwIpN2OAfhmrGnAOaer8E2dE/EZT3SqymmntoPY/oz9BlJanqBPeUFrOw3Fy/+KjmfIxx4noUc
-	ny+fgFCw==;
+	bh=3v68SKmqq/GZVJ2D+sCGRXSNuAzPsbN5WmdOfLdXEsM=; b=q57DsH+cZGqFGHa2mo0fXCYOtk
+	oTqHXntMBMOPnotAE5DZe8iH4wo2BOl9vTNLrZUFXHQ0ulg9zn0sRrin1HMMLC8lKDznb76Q7PnhH
+	qiI72dIfRLEu5gcXHyZI/Zlq7UcfCPVLNsJ9Zbucx1ZS69rUESDioomh6coxVm33NdWOPJXMWggET
+	x0rMOyWXIkCteU7SbcVtnH+bEuL8LnQHKuQD5mjsKZc7cYgpoAmS2vdxF/9cTCjFqt1tUdEOYcpSh
+	GiiPE/YC2BD7LHJEIGWtlH6s+asy8Un5pNedSPHvd+7lYWi+CGgsx+W3Sw8wxewfDzsGQnB24T+4g
+	33VpcAvw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg7mF-0000000Be9w-2MrR;
-	Tue, 22 Dec 2026 21:52:11 +0000
-Received: from mail-ot1-x332.google.com ([2607:f8b0:4864:20::332])
+	id 1xg7p4-0000000BefF-0PLO;
+	Tue, 22 Dec 2026 21:55:06 +0000
+Received: from mail-ed1-x52c.google.com ([2a00:1450:4864:20::52c])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg7mD-0000000Be8U-07n8
+	id 1xg7p0-0000000BeeP-2UaP
 	for ath11k@lists.infradead.org;
-	Tue, 22 Dec 2026 21:52:10 +0000
-Received: by mail-ot1-x332.google.com with SMTP id 46e09a7af769-8665b74fb4fso742181a34.3
-        for <ath11k@lists.infradead.org>; Tue, 22 Dec 2026 13:52:08 -0800 (PST)
+	Tue, 22 Dec 2026 21:55:03 +0000
+Received: by mail-ed1-x52c.google.com with SMTP id 4fb4d7f45d1cf-6b4bd3d98bfso1353897a12.1
+        for <ath11k@lists.infradead.org>; Tue, 22 Dec 2026 13:55:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797976328; x=1798581128; darn=lists.infradead.org;
+        d=bairaktaris.de; s=google; t=1797976500; x=1798581300; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ER8HV3hnaCwZopHmSh+V6bm3Mk77tBRIe8oFSvalgG8=;
-        b=VnTpYQomu9wG6LxvXEHX8qLIUDIB4O4JywckeUqHyzSrVdkRV1pmECHfzCNyMJiyOB
-         UTUxF0K2yDV/Dv8vv2zaDTNGTE5dQrde2B2ONcvHS1ZQddRqUtCfEvw4iGNo1D8jPHqC
-         IFUGB5GnQ9JnDqpwwbW4sRuozXKOuCsisKKSvGXG6J+MqB+wARokguKbF4IHTlDGDlQZ
-         4qoLhUEBO45VQgDu5ogFVFDR3zhU6ObbNpriqYrWecV4sFF1uO7b70tVCTvnPiz2TcoK
-         tPCtcQ/qgwAGYLse2+TgkIvPlqMrFSQ8GX8JNicgXFYc2Oi7szkLFRIxM3nvivP8gMcY
-         SWgA==
+        bh=3v68SKmqq/GZVJ2D+sCGRXSNuAzPsbN5WmdOfLdXEsM=;
+        b=ze4oll0aWBFKs2r8KecA+9H8jH+weTFP/H6VcRGoNxlXg04LWBvNTvm4XoG9QVUUjA
+         OQdxqE4SDbVDeyENUVVKh5HFn5me0ZVmDZ8SrMiKgXoYiFy9aLQ0srv9yA1LZtUZNItD
+         46UgyODRmMWjD87Q+JALli3SMnwmfgZkA1mZhL5QNiOKJ5gcTIOZBorP5DBAoNkofOOp
+         tPsCqn4J0qLaUhOhPsWYQLIbDAbBUkgwQgL13mJhVdmJtpBdFWKbXMehVV/BWj/J+OM8
+         R1NmGwCYxkkBYSFeiZvp9qHqu+i3GDWvouvf61O48Kv/H8BLeD70MaCEPgupi2hPWwug
+         MrNg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797976328; x=1798581128;
+        d=1e100.net; s=20260707; t=1797976500; x=1798581300;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ER8HV3hnaCwZopHmSh+V6bm3Mk77tBRIe8oFSvalgG8=;
-        b=eIkD0D7Pd5JR2eVngecTVuxC+vXDgKfQiP76AuNAsaALuxd+Hyf3+vbFmof6M+FB5V
-         FVg5ah6ze5gYTboP6OObrLdmzWRvcD2mgbcB0BZcITqw1rW2J9EQQgJ54gk3jNukpVk7
-         IgMMlQ2yXb1KsoC9JU75QDH1aXfNeiOkWvPUmvLd/Bzi1gVi/C6XbiuSdMvyVcH022C5
-         jJCeENLvSr7EsgU2M1/WP6Um4KYKoyi1zcoUZXPqhWqRmd/vUBMmNOo8CBt7V2Tir8sM
-         0YtvCPxLEGkkjmFeOFtQIhiXiX7WwMzrpNVgj1JrDeNHU8cNqbLHcz2p+7jXQkFMDF5g
-         zBRg==
-X-Forwarded-Encrypted: i=1; AL+hErFtepA0VGt5RfwQtv4OnuMV+PP2LRrg+9P0f9CaFAt2nqigL3XG8mpFqKdgkgviwBxdhYyeoao=@lists.infradead.org
-X-Gm-Message-State: AB4q+uFrCPo70U0ijdGN9/3pTn4/4bCywMl/qdVRXoPaVey5Gvk5Q4rm
-	zV5BO9RqKlbsjKfby+lwpeLSdsdc5nsRKZzubifdZ50oY7Uc75W4lpCb
-X-Gm-Gg: AZFdTZcKFMNdmfSyRh+1T/nL9X9UzRoqhwJqBCFXyH20KCw4SN/3rkGHaTweyHvYDbU
-	5ADFthTzJ3Qhd1MOHo8aCoabesUKNSz3vdk55fhPM7WPlbdONpHYRtfFJePMr2ZbuZFCBAh7AF8
-	aUHLTLhZM2AS+YWDBT8QRtEBG7vFN8iJcIG3037e09EtPjcSgoG+K1i3mj2cSJ57Mnf/yc7WeuV
-	7JE76A8g0FYTmpDkQcQBLgHvFiqamFEb8eBME9mI+k4PgPWayY58ljbSwQDYGtdgQOpBkbhq9v9
-	sVQDunF29GJVPaN5rg70rTAkCBlYSu19M8JUxjjF9FRICsK758Pb8rxu0/nVtfY74AZVSaOUhwn
-	JTl8509MIAy6yQ4Jm+1kBhyyIHVoCQsLdAk8dc/jOmSFUFtFv3rVRrTNQMzjLfZcQLnNuTv0mMc
-	jCmwJBewUoxKs4KC3tijl3bmgrbCJ/MmPj1M4z4g4P7Q5yX0gwL7zEemeX3QI+zin1fJrEwRz/3
-	X2vJv+WeKfQszIrRMU69bb9nSjJq+fUeAFXO96Gcsve+k+f+6nmYct2vV+K76yz3UtQ55Yulgu/
-	aunSctEtmNKaQ31cmvEaOiWy7HgwPrxuEECarIcNOeKAQu9RlTzMhnukPxaoxiFKf9TOI4DtvTf
-	uC4PFNs8r3NjYGwi3/fQC+oOmQiJusG5KkljXT7o=
-X-Received: by 2002:a05:6820:2a3:b0:71b:c097:e22a with SMTP id 006d021491bc7-73ac997e6b1mr2109351eaf.87.1797976327934;
-        Tue, 22 Dec 2026 13:52:07 -0800 (PST)
-Received: from Ai-Server.localdomain (131-193-35-125.cs.uic.edu. [131.193.35.125])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d1bfebcsm12440403a34.12.2026.12.22.13.52.07
+        bh=3v68SKmqq/GZVJ2D+sCGRXSNuAzPsbN5WmdOfLdXEsM=;
+        b=qAiyvg4i8crOCEi0pavadWpu5HlQxeTfFzjgDLRvIEw0lwFjg2RVxiChWWOA77wF1p
+         2m09kCYdJwjRKprJA6PEvhHs7TJueTM/08u3YnBYi6BEIEOXt1UpCIZpYUQHVPilFEGt
+         TQfyFa7qRlDKr/Vd8gosKBb6anA02veBMEZXxz9ttBW16FrHksU0PaK2206t+p2FcLMO
+         sD9+ZEV6yqm+VNPj/0XiwfxHP85ONBY2lVGaG71KE6s+Ctq0XYN9vlAc4nfUvILGshw5
+         aHV5CjwcKOY5iXUEyxiBZNcMf430GlysSTsWlkyfF5P0o7zjqiO/f2hPYn+QxB39IMvR
+         77gw==
+X-Gm-Message-State: AB4q+uEpV8UjXpiOPHgjTQgRShfWUDQ4tKf2nlox1S8ceKVVsncLlruc
+	8HRWtSE4ZjolJDeyP/ninutPzfRgpip6fcdPtU2IJterK45V8UrrhSltG48lpw/Hig==
+X-Gm-Gg: AZFdTZfHYmEy77NEEPvPQPFz+v30x/8DuiIkxBf/Gfpz1/HqGODxzzk8LdwV2RyOix9
+	SflA58aRMNJChoso5MmtrER7cUI4cRgY2ydBQn4FBfa3/nCzE5PzaxY0FtGQg6UJrkgnhXRxNVT
+	VoykfgJB78KzqhQeP0STFvBhxcDzKrgL4G0TLhgo0BxoOEINYM7AxsxJwRPX7brz8hwwJc0+q30
+	OKCV5nco321fJlZ5EkE5pSuoCEyubf1PvSfdi6VtM/BHsVXnTlAMr4S5nHfRp5VDNNtz1+l9soM
+	6mAw9qpXVjj1hsntNBeChEPdmv8v2oPVHRS0Df1SJY6jFme8uNILOrIBH9WKVsiVNqptpaMHHTO
+	tBlhxzz0prSaWF3FacaYXn7LrK7TTrjazb18CmrWE8BY8k1kYE4oOSuTlJBwcCxqh8hdtBjzleM
+	3bWLahVoMmBlK84O7ZQNYJ2G38EihNmSnypyCu1TMDPZI9geTAjafJLhXcJiGQUgdUtkgUxJrv5
+	5vu4TREVrTrk5u8J4rNr427Fp9nuy/TDv6kHE7vPouXMQg+TlYS/YY1WqmYGl6txBfuoebLUUQE
+	P6odJq9V7m4YY6QB7b/Ippld+VnrMHY5KeKa0bEF/CQs94vFfA63Ja1ZYsD3zEJ4xsX2xOuVbke
+	YGgvupAmgIlY2MfOW+B71hp0trBEcjXJbcoqMXTIQYvxtMsxG94Lk07/G3nho1tHwaP9Qr1qmq/
+	18OAJtDGqQ7BAbCmJI0XYTpfiySUYTQK3sEXJymTh2gkZnobZgFAb7P8f7OijN+/Lhq5pXxhcCW
+	ogpxuJ6by5p54On2MOf1/BgIo0CMVgK6C0LvZntWkjts5e1bI03lkmwTtkhOLkcmLVEzB1K7Z1M
+	HcYKlWaDHpoEDXtWNmm9m6Qb9lsLp1w=
+X-Received: by 2002:a05:6402:234f:b0:6c0:88dc:ff72 with SMTP id 4fb4d7f45d1cf-6d2fff8efc1mr2252029a12.26.1797976500582;
+        Tue, 22 Dec 2026 13:55:00 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net ([207.22.62.70])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d05609ad59sm2051375a12.16.2026.12.22.13.54.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 13:52:07 -0800 (PST)
-From: Luyao Bai <bailuyao1997@gmail.com>
-To: Jeff Johnson <jjohnson@kernel.org>,
-	Anilkumar Kolli <quic_akolli@quicinc.com>,
-	Rajkumar Manoharan <rmanohar@codeaurora.org>,
-	Govindaraj Saminathan <quic_gsamin@quicinc.com>,
-	Shashidhar Lakkavalli <slakkavalli@datto.com>,
-	Miles Hu <milehu@codeaurora.org>
-Cc: Sven Eckelmann <sven@narfation.org>,
-	Venkateswara Naralasetty <quic_vnaralas@quicinc.com>,
-	Maharaja Kennadyrajan <quic_mkenna@quicinc.com>,
-	Ganesh Sesetti <gseset@codeaurora.org>,
+        Tue, 22 Dec 2026 13:55:00 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: ath11k@lists.infradead.org,
 	linux-wireless@vger.kernel.org,
-	ath11k@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH ath-next] wifi: ath11k: update unsupported bandwidth flags in reg rules
-Date: Tue, 22 Dec 2026 21:52:04 +0000
-Message-ID: <20261222215204.2693841-1-bailuyao1997@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	linux-kernel@vger.kernel.org,
+	Florian Maurer <fmaurer@disroot.org>,
+	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
+	Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>,
+	Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>,
+	P Praneesh <praneesh.p@oss.qualcomm.com>,
+	Kalle Valo <kvalo@kernel.org>,
+	Muhammad Usama Anjum <usama.anjum@arm.com>,
+	John Crispin <john@phrozen.org>,
+	Sriram R <sriram.ramachandran@oss.qualcomm.com>,
+	Miaoqing Pan <miaoqing.pan@oss.qualcomm.com>,
+	Karthikeyan Periyasamy <karthikeyan.periyasamy@oss.qualcomm.com>,
+	Rosen Penev <rosenp@gmail.com>,
+	Jiale Yao <yaojiale02@163.com>,
+	Manikanta Pubbisetty <quic_mpubbise@quicinc.com>,
+	Pradeep Kumar Chitrapu <quic_pradeepc@quicinc.com>,
+	Sathishkumar Muruganandam <quic_murugana@quicinc.com>,
+	Muna Sinada <quic_msinada@quicinc.com>,
+	Shashidhar Lakkavalli <slakkavalli@datto.com>,
+	Julius Bairaktaris <julius@bairaktaris.de>
+Subject: [PATCH ath-next v5 00/15] wifi: ath11k: firmware crash recovery fixes
+Date: Tue, 22 Dec 2026 22:54:42 +0100
+Message-ID: <20261222215457.2646267-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_135209_076313_078A2C04 
-X-CRM114-Status: GOOD (  15.06  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261222_135502_675734_E5855F71 
+X-CRM114-Status: GOOD (  14.97  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: ath11k@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -108,119 +120,106 @@ List-Help: <mailto:ath11k-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/ath11k>,
  <mailto:ath11k-request@lists.infradead.org?subject=subscribe>
 Sender: "ath11k" <ath11k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The firmware regulatory event reports the maximum bandwidth allowed in
-each band for the current country, and ath11k_reg_build_regd() puts
-min(rule max_bw, band max_bw) into the rule's max_bandwidth. But the 5
-GHz and 6 GHz rules are marked NL80211_RRF_AUTO_BW, and for such rules
-cfg80211 (reg_get_max_bandwidth()) recomputes the bandwidth from the
-span of contiguous rules and only limits it by the bandwidth flags of
-the rule. ath11k sets those flags only from the flags of the individual
-firmware rule (ath11k_map_fw_reg_flags()), never from the per-band
-maximum, so that limit is lost for the AUTO_BW rules. The ath12k commit
-below describes the effect for the Central African Republic (CF), where
-the band maximum is 40 MHz but an interface could still use wider
-channels; ath11k builds its rules the same way.
+Firmware crash recovery on IPQ8074 resets a waitqueue under a sleeping
+WMI sender (1/15), frees radios and ring memory still in use when it
+fails (2/15, 3/15), sends on rings it has not rebuilt yet (4/15), and
+lets cfg80211 commands crash the restarting firmware again (5/15).
 
-Map the band maximum to the matching unsupported bandwidth flags and
-add them to the 2.4 GHz, 5 GHz and 6 GHz rules.
+6/15 to 8/15 are Florian Maurer's AHB recovery fixes [1]. 9/15 to 11/15
+fix error and teardown paths of the QMI service and the AHB probe that
+12/15 relies on. 12/15 stops the restart work of an earlier crash before
+remoteproc takes WCSS down: a crash while that work sets up the rings
+ends in an asynchronous SError. 13/15 keeps the thermal cooling devices
+across a recovery, and 14/15 sends the throttle state to the restarted
+firmware. 15/15 does for ath11k_core_reset(), which PCI devices use to
+recover, what 12/15 does for AHB. 14/15 and 15/15 are new and were found
+by an LLM review (Claude) of the code.
 
-This is the ath11k counterpart of commit 2109e98503bc ("wifi: ath12k:
-update unsupported bandwidth flags in reg rules").
+Tested on a Xiaomi AX3600 (IPQ8074 hw2.0, firmware
+WLAN.HK.2.12-01460-QCAHKSWPL_SILICONZ-1) with both radios as APs:
 
-This was found with a static analysis script. The hit was then checked
-by an AI code review agent, and I confirmed it by reading the code.
+- 1/15 to 13/15 on OpenWrt's 6.18 kernel: nine runs, eight of them with
+  a second crash at a growing delay after the first. The router kept
+  running, both radios came back and the firmware took the next
+  simulate_fw_crash command each time. When the second crash came during
+  ieee80211_reconfig(), mac80211 warned once in
+  ieee80211_reconfig_stations().
+- 14/15 on OpenWrt's 7.3 kernel: a cooling state of 80 takes TCP to a
+  5 GHz client from 95 to 32 Mbit/s. To a client connected after a
+  firmware crash it is 95 Mbit/s without the patch, although cur_state
+  still reads 80, and 32 Mbit/s with it. A state set while the radio is
+  down gives the same two results. One run each.
+- 15/15 on the same kernel, with the reset fixes [2]: ten debugfs
+  hw-restarts during the recovery from a firmware crash, eight of them
+  74 to 216 ms after the new firmware was up and two within 10 ms after
+  the first radio had recovered. Both radios came back each time. In the
+  last two mac80211 warned in ieee80211_parse_p2p_noa(), as it does
+  without 15/15. On this device the SSR notifier of 12/15 already makes
+  the calls that 15/15 adds.
 
-Tested in QEMU with a test module that registers a self-managed wiphy
-and passes the driver a regulatory event with a band maximum of 40 MHz.
-Without this patch cfg80211 allows 80 MHz on all 25 and 160 MHz on 20 of
-the 5 GHz channels. With this patch it allows neither. The 6 GHz rules
-were not exercised.
+I used Claude (Anthropic) to help write these patches.
 
-Also build-tested: x86_64 allmodconfig with W=1 and sparse (C=1), no new
-warnings.
+Changes in v5 (v4 was not posted):
+- 14/15, 15/15: new.
+- 1/15 to 13/15: code unchanged, rebased onto ath-next 6c17058df513.
+- 6/15: the sentence on the pcic change is dropped from the message, as
+  agreed with Florian.
+- Christopher Griffin's Tested-by added to 1/15 to 6/15 and 8/15 to
+  13/15.
+- v3: https://lore.kernel.org/r/20261121230731.1206043-1-julius@bairaktaris.de
 
-Fixes: d5c65159f289 ("ath11k: driver for Qualcomm IEEE 802.11ax devices")
-Signed-off-by: Luyao Bai <bailuyao1997@gmail.com>
----
- drivers/net/wireless/ath/ath11k/reg.c | 31 ++++++++++++++++++++++++---
- 1 file changed, 28 insertions(+), 3 deletions(-)
+[1] https://lore.kernel.org/r/cover.1793531790.git.fmaurer@disroot.org
+[2] https://lore.kernel.org/r/20261219055956.3803827-1-julius@bairaktaris.de
 
-The fix, this changelog and the test code were drafted with an AI coding
-assistant and checked by a separate AI review pass; I reviewed the
-analysis and the change before sending. The test code is not part of
-this patch; I can send it if that is useful.
 
-diff --git a/drivers/net/wireless/ath/ath11k/reg.c b/drivers/net/wireless/ath/ath11k/reg.c
-index 1030e119fd90..04e8f3e56c1f 100644
---- a/drivers/net/wireless/ath/ath11k/reg.c
-+++ b/drivers/net/wireless/ath/ath11k/reg.c
-@@ -316,6 +316,29 @@ ath11k_map_fw_dfs_region(enum ath11k_dfs_region dfs_region)
- 	}
- }
- 
-+static u32 ath11k_get_bw_reg_flags(u16 max_bw)
-+{
-+	switch (max_bw) {
-+	case 20:
-+		return NL80211_RRF_NO_HT40 |
-+			NL80211_RRF_NO_80MHZ |
-+			NL80211_RRF_NO_160MHZ |
-+			NL80211_RRF_NO_320MHZ;
-+	case 40:
-+		return NL80211_RRF_NO_80MHZ |
-+			NL80211_RRF_NO_160MHZ |
-+			NL80211_RRF_NO_320MHZ;
-+	case 80:
-+		return NL80211_RRF_NO_160MHZ |
-+			NL80211_RRF_NO_320MHZ;
-+	case 160:
-+		return NL80211_RRF_NO_320MHZ;
-+	case 320:
-+	default:
-+		return 0;
-+	}
-+}
-+
- static u32 ath11k_map_fw_reg_flags(u16 reg_flags)
- {
- 	u32 flags = 0;
-@@ -709,7 +732,7 @@ ath11k_reg_build_regd(struct ath11k_base *ab,
- 			reg_rule = reg_info->reg_rules_2ghz_ptr + i;
- 			max_bw = min_t(u16, reg_rule->max_bw,
- 				       reg_info->max_bw_2ghz);
--			flags = 0;
-+			flags = ath11k_get_bw_reg_flags(reg_info->max_bw_2ghz);
- 		} else if (reg_info->num_5ghz_reg_rules &&
- 			   (j < reg_info->num_5ghz_reg_rules)) {
- 			reg_rule = reg_info->reg_rules_5ghz_ptr + j++;
-@@ -722,12 +745,14 @@ ath11k_reg_build_regd(struct ath11k_base *ab,
- 			 * BW correction if required and applies flags as
- 			 * per other BW rule flags we pass from here
- 			 */
--			flags = NL80211_RRF_AUTO_BW;
-+			flags = NL80211_RRF_AUTO_BW |
-+				ath11k_get_bw_reg_flags(reg_info->max_bw_5ghz);
- 		} else if (reg_info->is_ext_reg_event && reg_6ghz_number &&
- 			   k < reg_6ghz_number) {
- 			reg_rule = reg_rule_6ghz + k++;
- 			max_bw = min_t(u16, reg_rule->max_bw, max_bw_6ghz);
--			flags = NL80211_RRF_AUTO_BW;
-+			flags = NL80211_RRF_AUTO_BW |
-+				ath11k_get_bw_reg_flags(max_bw_6ghz);
- 			if (reg_rule->psd_flag)
- 				flags |= NL80211_RRF_PSD;
- 		} else {
+Florian Maurer (3):
+  wifi: ath11k: don't disable ext IRQs twice
+  wifi: ath11k: depend on RPMSG instead of selecting it
+  wifi: ath11k: ahb: stop TX before WCSS is reset on a firmware crash
 
-base-commit: 64d0b2eb8742862beb59c400a33fafcf924f1165
+Julius Bairaktaris (12):
+  wifi: ath11k: initialise the CE descriptor waitqueue once per device
+  wifi: ath11k: keep the radios when a firmware recovery fails
+  wifi: ath11k: keep the srng allocations when a firmware recovery fails
+  wifi: ath11k: clear CRASH_FLUSH only after recovery rebuilds the rings
+  wifi: ath11k: hold back WMI commands while the firmware restarts
+  wifi: ath11k: release the QMI handle when the QMI service init fails
+  wifi: ath11k: ahb: configure the IRQs before the firmware is booted
+  wifi: ath11k: free the queued QMI events when the QMI service is torn
+    down
+  wifi: ath11k: stop the restart work before WCSS goes down
+  wifi: ath11k: keep the cooling device across a firmware recovery
+  wifi: ath11k: send the throttle state when a radio starts
+  wifi: ath11k: stop the work of the old firmware before a reset
+
+ drivers/net/wireless/ath/ath11k/Kconfig   |   3 +-
+ drivers/net/wireless/ath/ath11k/ahb.c     | 135 +++++++-
+ drivers/net/wireless/ath/ath11k/ahb.h     |   4 +
+ drivers/net/wireless/ath/ath11k/ce.c      |  16 +-
+ drivers/net/wireless/ath/ath11k/core.c    | 123 ++++++-
+ drivers/net/wireless/ath/ath11k/core.h    |   5 +
+ drivers/net/wireless/ath/ath11k/dp_tx.c   |  11 +-
+ drivers/net/wireless/ath/ath11k/htc.c     |  22 +-
+ drivers/net/wireless/ath/ath11k/hw.h      |   1 +
+ drivers/net/wireless/ath/ath11k/mac.c     |   5 +
+ drivers/net/wireless/ath/ath11k/pcic.c    |   4 +-
+ drivers/net/wireless/ath/ath11k/qmi.c     | 391 ++++++++++++++++++----
+ drivers/net/wireless/ath/ath11k/qmi.h     |  38 ++-
+ drivers/net/wireless/ath/ath11k/thermal.c |   4 +-
+ drivers/net/wireless/ath/ath11k/wmi.c     |  44 ++-
+ 15 files changed, 689 insertions(+), 117 deletions(-)
+
+
+base-commit: 6c17058df51333bde765894cdb421862187d8c9d
 -- 
-2.43.0
+2.53.0
 
 
