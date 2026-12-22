@@ -2,79 +2,97 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9FA8606A336
-	for <ath11k@archiver.kernel.org>; Mon, 21 Dec 2026 23:33:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41912606A333
+	for <ath11k@archiver.kernel.org>; Tue, 22 Dec 2026 19:01:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=P55J2m45;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=AxpJTDru
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sGUI9UgH;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QAKiPP8G
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=IOTw1HLO6A1bwMhjeHcqne9iTQTd2Rby6VH1bWwD3FI=; b=P55J2m45svWRvBUC6djEUI1QCs
-	GAExR7y+MGZmylhH4pZd8dvhZndnQSuxn9924P3md+KtSFw/a5/9rwSm+/p9/c+gyCRHXnJbSbwKE
-	fHzvgke5lTvJnNh9DnhEnz/GqJ6iLhe9Ad40zLMSy6+UAmEUMZ+iB6AAd+PlCm/ibpQXCJPvNpSUG
-	PFK3U1uynYu+SLJ8VGzafUKN0BRfs8FE8VyhCTyO3n9gi79xEzX4bcOoANQElFhK+qu2pl6gVSIwQ
-	FWnPyeedpzuX08TtQEHVoSzhApbxTCaIMiyWMzzSRJpFi6Hx+2qrkx9XLjkhflf/DvGC4XrRSrXG0
-	m7P9X+rg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=xVJ4XUjr/AH+M5aStdLcr8zUflRc3qfU82uEUHYixms=; b=sGUI9UgHjGj3br
+	nPd90xtLIeRtqfFTa4HLbcfkHjf56qEI6JbxtCIPxqMkRCRRNxuBQmEEmsRJAU8VnQNQfXIBlKNSw
+	uynjZylgRZKbWtuLF49UxOOuYLW/pPr0ioEeOvPuuVv0/E+vqZLSjUoupeUapchyZmyeA1XCYSRY9
+	6FrR9ZxMgPUY+hObzreHsnoCNw2Wq/uGRpWfv3IPKuAJQGZWFvgfS9yJ+yZmC1XJD+PmRImf7gpRg
+	3GL9C4vySGjlpqDr1ikIOYCyOzBHdWtRXmPOQqDVuSXBg509s2W4uE9hG6ozLKOucp8QELq9INYXx
+	tHqX7zypRy9bgqrt5GMw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfmsR-00000009LEI-2D93;
-	Mon, 21 Dec 2026 23:33:11 +0000
-Received: from zg8tmja2lje4os43os4xodqa.icoremail.net ([206.189.79.184])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfmsP-00000009LDw-0OXU
+	id 1xg57Q-0000000BKMg-46AC;
+	Tue, 22 Dec 2026 19:01:52 +0000
+Received: from mail-wr1-x430.google.com ([2a00:1450:4864:20::430])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xg57O-0000000BKLk-2uK4
 	for ath11k@lists.infradead.org;
-	Mon, 21 Dec 2026 23:33:11 +0000
+	Tue, 22 Dec 2026 19:01:51 +0000
+Received: by mail-wr1-x430.google.com with SMTP id ffacd0b85a97d-4f1378581f6so60256f8f.3
+        for <ath11k@lists.infradead.org>; Tue, 22 Dec 2026 11:01:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=IOTw1HLO6A1bwMhjeHcqne9iTQTd2Rby6VH1bWwD3FI=;
-	b=AxpJTDruUiO2I5R03Wq/fjLXGMa2Z5nV3XtSyncq28IOSiNTkiXZG8ghnB6NuC
-	S36hbgpaiQzawTgn0zpLGOBxws8Hoh7T1XVhlMHqhaHnpMRhkoF0R4Mgoob4JXUY
-	QIq9bHC3uu9tNdZTdRFSXI5wxZP8N9K3dq7PSV5P6rRSg=
-Received: from whu.edu.cn (unknown [10.1.14.9])
-	by app2 (Coremail) with UTF8SMTP id Bw4BCgC3rBcwtylr4eaLAA--.31027S2;
-	Tue, 22 Dec 2026 07:33:04 +0800 (CST)
-Received: from [127.0.0.1] (unknown [111.183.82.25])
-	by mtasvr (Coremail) with SMTP id _____wDnk1kutylrt2gzAQ--.48240S2;
-	Tue, 22 Dec 2026 07:33:04 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: linux-wireless@vger.kernel.org, ath11k@lists.infradead.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH] wifi: ath11k: release conf_mutex around scan.timeout cancellation
-Date: Tue, 22 Dec 2026 07:33:02 +0800
-Message-ID: <179789598239.243262.8331506807951988639@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+        d=gmail.com; s=20260707; t=1797966108; x=1798570908; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xVJ4XUjr/AH+M5aStdLcr8zUflRc3qfU82uEUHYixms=;
+        b=QAKiPP8GWOixHRSVSY6WSBsDcVNbSZSdOxi/yzvKJ9oyYoKL0KxLV0TxYNuQFwkrQT
+         nKXPvY8XXoH6rOhGMDq3KXeem5GjwcOQ+bPqEmDCdZfuTQ20ft5yKnWu5++R5zoWDKCy
+         cZ7gExBWKJyIRuwP9r5fOvUDIkDFQOQX2WWyWvuWfBRGhbgh6GHdYSWhawFc/606wi/q
+         2bcV2iSOPKoRfKDAKynuTZ0JCJ2Lca5ZkMfwws2iwwq1nRE1D5IdWekDHmar1V8DZMhy
+         ZrKH/SOro6pai1fyQtzLFj+YTTz8fDNOhotOzMMb+dupXu3WtOGpKXpf7H7ZaxRCMOeP
+         BCng==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797966108; x=1798570908;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xVJ4XUjr/AH+M5aStdLcr8zUflRc3qfU82uEUHYixms=;
+        b=Uf65nK8YuTEsd2bQ7ofB/4ZRh2ye/VXffKDI4I/29yB7/tvSRSf7LKJbJGhc3inybc
+         8sNiiylLhnPfGEzTMWPpa8VwZOXZ8W/nhnrvOBTuA4REZduL7daQpwrsvEbBXE0pU/0x
+         X1zatsDNSV1rF0t/ypoyjwgRweJOOj7nm08zMVy0LnsHu0UjLKje3muGM9Kwf8pRd77w
+         ThHt/ccDBJrGrkfcPl2PYGny+tout/oGLFZ+COUFZMRYdotxeWWvBWwG6/tj7K0Sa0ba
+         FJ6NRJEsmatI5zRo4xsaP7i30BJfAZmH1tVK8+57V9A4eZ6s65T77fWx8fuIhCcweA9k
+         qVfw==
+X-Forwarded-Encrypted: i=1; AL+hErHdY7jL0S0rBQYlq7MYusVLvybD5IAq6lflkOdhVJwAlRkGNQUXZI56tvgcMy5coxVJlGXzT5M=@lists.infradead.org
+X-Gm-Message-State: AB4q+uFdNBw2dPobo0gTZjCwoakjoeL2/1vJDExBTC8P+8KgZF+hcima
+	nTBPWUm76YTnES+iTY+oJvRAxcFMlZw74JDrlYsn4+8SZk2TdNYWdTno7vpsFg==
+X-Gm-Gg: AZFdTZeSKFUFzrdu86yOfFlZ+bDw2aLrlngmCIN39pps5p8JCAVXxNyXFKsoifW8glw
+	dLusLTHfg+6PMFIvCuijE8pylKpVGf7Z1/czToQZwJtxbFWycaaTAawYX/Uhu4WsLw+19xBKbcm
+	clqgXp6uAoC3UTmZ7xPqAxyXSbZwX/ZUX6mnWtPRBWZdHIw4PetLDD000Jo2hRHe6Hmbi/P61NO
+	P2f2TtsXw+ZTYeuXKBTgBdnSNlXVMPu4iN3wn9gbzU7g7Il1bOIjEbjA7XzjzYS+n5F/R9hssud
+	Eovu2ka9A19/cQ2PeOK3w/t9jJJ8AcHwShN7Zet9uoN7kOFiAQGuYYutm501q6lkOfVmD9GOy/0
+	atpErnO753KnxZOZ7JLwOJf0OxxQcazj9XRuKWv84UfolexXQ4Tg2s0h2uLqGcT5nSTkFPw0f9B
+	9esR4YHOoOfieDwcYglEzlIdRv4y/BkQ4aeeF6bB1iAnhVG9wedEt6Nq3BLAMu0w1ek7L6YVClr
+	fS6uTz0epub4YGu1XBWMYgb2+LHdI9AG2XzrvwkNstb6O2z5La/9ECgDk0w82gH1t2OcfvK1gsH
+	2u4xyTIcv878t0/oJJmNxbY5dbEFS960jg+AZ5s9HN590ErWKvo+AxqrrbIms1QQXB7TJwbGUPR
+	G/ZiqxmhvBWW99Mi+lvIvLT2GFt/CCZXjS4tGtMm/HqnaoHLreh3N4lD3
+X-Received: by 2002:a05:6000:290d:b0:4f1:3c9d:5b9 with SMTP id ffacd0b85a97d-4f13c9d084amr1615725f8f.3.1797966108194;
+        Tue, 22 Dec 2026 11:01:48 -0800 (PST)
+Received: from ?IPV6:2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3? ([2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1419895sm23877244f8f.22.2026.12.22.11.01.47
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 11:01:47 -0800 (PST)
+Message-ID: <6dbcece8-6711-4833-a36e-d85e5ba1d763@gmail.com>
+Date: Tue, 22 Dec 2026 21:01:46 +0200
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CM-TRANSID: Bw4BCgC3rBcwtylr4eaLAA--.31027S2
-Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoW7Ar1fCF4DGw47ZrW7Xr17GFg_yoW5JFykpF
-	Z0934DJa4UZayjvr1DXrWxuFW8G3Z8KFWUKr45t34rZF1kKF1SvF45Wa4qqFs0qr4DJFW2
-	vr4YqrWa9ryvg3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUkSb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26r1I6r4UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r1j6r4UM28EF7xvwVC2
-	z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAac4AC62
-	xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AIYIkI8VC2zVCF
-	FI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VCjz48v1sIEY20_GF4lOx8S6xCaFVCjc4
-	AY6r1j6r4UM4x0Y48IcVAKI48JMxkIecxEwVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE
-	74AGY7Cv6cx26r4xMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr
-	4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxG
-	rwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8Jw
-	CI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Cr0_Gr1UMIIF0xvE
-	x4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuYvjxUT5fHDUUUU
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQUICGspRmUIMwAAse
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH ath-next] wifi: ath11k: support system suspend on WCN6750
+To: "Yu Zhang(Yuriy)" <yu.zhang@oss.qualcomm.com>,
+ Jeff Johnson <jjohnson@kernel.org>
+Cc: linux-wireless@vger.kernel.org, ath11k@lists.infradead.org
+References: <20261208-wcn6750-suspend-pub-v1-1-79920c899cc8@oss.qualcomm.com>
+Content-Language: en-US
+From: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
+In-Reply-To: <20261208-wcn6750-suspend-pub-v1-1-79920c899cc8@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_153309_138269_96A73C00 
-X-CRM114-Status: GOOD (  10.02  )
+X-CRM114-CacheID: sfid-20261222_110150_760673_F9B422CC 
+X-CRM114-Status: GOOD (  11.72  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: ath11k@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -86,75 +104,71 @@ List-Help: <mailto:ath11k-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/ath11k>,
  <mailto:ath11k-request@lists.infradead.org?subject=subscribe>
 Sender: "ath11k" <ath11k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FROM_LOCAL_DIGITS,
-	FROM_LOCAL_HEX,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-4.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ath11k_core_post_reconfigure_recovery() acquires ar->conf_mutex and
-calls ath11k_core_halt(), which calls
-cancel_delayed_work_sync(&ar->scan.timeout) while ar->conf_mutex is
-still held.  Meanwhile, ath11k_scan_timeout_work() acquires
-ar->conf_mutex to call ath11k_scan_abort().  If scan.timeout fires or
-is running while recovery holds ar->conf_mutex,
-cancel_delayed_work_sync() deadlocks.
+I tried this on a Motorola Edge 50 Pro (SM7550, WCN6750 hw1.0) and
+resume fails here. The base is v7.4-rc5 plus SM7550 support that is not
+upstream yet, so the wifi node and its "wlan-smp2p-out" smem state come
+from my own board file and may be part of the problem.
 
-ath11k_mac_scan_finish() already transitions ar->scan.state to
-ATH11K_SCAN_IDLE and completes ar->scan.completed under ar->data_lock,
-so any running ath11k_scan_timeout_work() exits immediately once it
-acquires ar->conf_mutex.  Move cancel_delayed_work_sync(&ar->scan.timeout)
-to the end of ath11k_core_halt() and temporarily unlock ar->conf_mutex
-around it, matching ath11k_mac_op_stop() and
-ath11k_mac_op_cancel_hw_scan().
+Firmware is WLAN.MSL.3.0-00417-QCAMSLSWPLZ-1.55783.10.
 
-Fixes: d5c65159f289 ("ath11k: driver for Qualcomm IEEE 802.11ax devices")
-Cc: stable@vger.kernel.org
-Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
----
-Hi maintainers,
+Without the patch, s2idle (rtcwake -m freeze -s 25) suspends and
+resumes, and the station reassociates afterwards.
 
-I noticed this potential deadlock while reviewing the code paths on
-v7.4-rc4 and would appreciate your review on this minimal fix.  Please
-let me know if you prefer a different locking order or any adjustments
-to the commit message or Fixes tag.
+With the patch, associated to an AP, two runs out of two:
 
-Thank you very much for your time and review.
+  ath11k 17110040.wifi: PM: dpm_run_callback(): platform_pm_resume returns -110
+  ath11k 17110040.wifi: PM: failed to resume: error -110
+  qcom_q6v5_pas 8a00000.remoteproc: fatal error received: cmnos_assert.c:400:Asserted in htc.c:_HTC_PipeSendMsg:1544
+  remoteproc remoteproc2: crash detected in wpss: type fatal error
+  ath11k 17110040.wifi: failed to enable dynamic bw: -11
+  ieee80211 phy1: PM: dpm_run_callback(): wiphy_resume [cfg80211] returns -11
+  ath11k 17110040.wifi: failed to send htt version request message: -110
+  ath11k 17110040.wifi: failed to start core: -110
+  qcom_q6v5_pas 8a00000.remoteproc: fatal error received: ceosal.c:684:Error Fatal called
+  ath11k 17110040.wifi: failed to reconfigure driver on crash recovery
+  Unable to handle kernel paging request at virtual address ffffffc0831c5090
+  Workqueue: ath11k_wq ath11k_core_restart [ath11k]
+  pc : ath11k_hal_srng_access_begin+0x8/0x48 [ath11k]
+  lr : ath11k_ce_tx_process_cb+0x74/0x1d0 [ath11k]
+  Call trace:
+   ath11k_hal_srng_access_begin+0x8/0x48 [ath11k] (P)
+   ath11k_ce_cleanup_pipes+0xec/0x118 [ath11k]
+   ath11k_core_restart+0x64/0x174 [ath11k]
 
-Best regards,
-Keqin Zhang
+With ath11k debug on, the suspend side is fine: WoW is enabled and the
+last message before sleep is "ahb device suspended". On resume the
+power save exit is sent and nothing comes back:
 
- drivers/net/wireless/ath/ath11k/core.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+  ath11k 17110040.wifi: timed out while waiting for wow wakeup completion
+  ath11k 17110040.wifi: failed to resume hif during resume: -110
 
-diff --git a/drivers/net/wireless/ath/ath11k/core.c b/drivers/net/wireless/ath/ath11k/core.c
-index 766ae27306f4..689d92fcac7d 100644
---- a/drivers/net/wireless/ath/ath11k/core.c
-+++ b/drivers/net/wireless/ath/ath11k/core.c
-@@ -2373,7 +2373,6 @@ void ath11k_core_halt(struct ath11k *ar)
- 
- 	ath11k_mac_scan_finish(ar);
- 	ath11k_mac_peer_cleanup_all(ar);
--	cancel_delayed_work_sync(&ar->scan.timeout);
- 	cancel_work_sync(&ar->channel_update_work);
- 	cancel_work_sync(&ar->regd_update_work);
- 	cancel_work_sync(&ab->update_11d_work);
-@@ -2387,6 +2386,10 @@ void ath11k_core_halt(struct ath11k *ar)
- 	spin_unlock_bh(&ar->data_lock);
- 
- 	idr_init(&ar->txmgmt_idr);
-+
-+	mutex_unlock(&ar->conf_mutex);
-+	cancel_delayed_work_sync(&ar->scan.timeout);
-+	mutex_lock(&ar->conf_mutex);
- }
- 
- static void ath11k_update_11d(struct work_struct *work)
+and the firmware asserts 0.2 s after that.
 
-base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
--- 
-2.43.0
+I think the difference is in the SMP2P entries. The vendor device tree
+for this SoC (crow-cnss.dtsi) gives icnss2 three outbound entries on
+the WPSS edge, not one: "wlan", "wlan_soc_wake" (with an inbound entry
+for the ack) and "wlan_ep_power_save". My board file only has "wlan",
+like sc7280. In an earlier experiment on this phone, with the other two
+entries added to the DT and only supports_suspend set, the same WoW
+suspend and resume worked and WPSS power collapsed for the whole
+suspend. But with those entries present, data traffic stalled on most
+boots, I assume because the firmware then expects the host to vote on
+the EP link state (the ICNSS_PCI_EP_POWER_SAVE_ENTER/EXIT messages)
+around register writes, which ath11k does not do.
 
+So on WLAN.MSL.3.0 this seems to need more than the "wlan" entry. Is
+that expected, and is the EP power save handshake something ath11k
+should implement for this firmware? I can test patches or collect
+other logs.
+
+The oops after the failed recovery is probably a separate, existing
+problem.
 
