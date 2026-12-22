@@ -2,80 +2,81 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB2F360A2625
-	for <ath11k@archiver.kernel.org>; Tue, 22 Dec 2026 22:15:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93E2B60A2639
+	for <ath11k@archiver.kernel.org>; Tue, 22 Dec 2026 22:15:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=e62/YS0/;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=tRSLmZeq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=e+rzkyUF;
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=nSog5mz2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Lsiy1108BiJPkhtmL88F7BWORMHoI26AjvnQHKPg4iI=; b=e62/YS0/SE8PnY
-	ehYOHayCRyNpuf06HvXWu68C4JhAE5g/MEGIix6zfdu2GKyOxBPoKuHPFBLhMzZf4av7xn8D46z1s
-	uBs00hur6gmE6UsbxSOdtvlZF/f5XJ9ffUoMA2twLpU0YD6IRGDK23suhf0CmLIkuIJIFpo5wktzN
-	80+I4iS1rfhY+oHmB4tcSmZNMgEKx8Kg4y2kAEYZPsV7tAQT2ie6feikqc7bRMjmr18GBcMKVJN0r
-	AO1TSla43zWW9FqZE44NlL6w8a8AA8iHPnzyeEGih9h1NILpWFZyjtGASzhcaBlmg8pvwOR2TwQ/s
-	CwbuknJiFijqbYGm575w==;
+	List-Owner; bh=+SybcR3NOESNyAFAzIjr5W3Zwp3VlI6GiNw6UYhVYvs=; b=e+rzkyUFDHhv1s
+	mk6OOFcs6HegYE7RDxwdMqwoe/uePdilSgqzywk+QmtMG283a/1LIe65eaXZPHievAEqeolhUY/PG
+	1L22EgUntQauhT8sQPPTJtwqrkOlyq6CPRZ6H+eyLDz5/etMirXHI38P9stdzREBZrNOjA1amowQg
+	xTaZjRXTzJh+RllwFi738gGBPItnve2y78+TUL3M9MYnt3tNzss0RnJZax13a03AjKR+YwVQST2/3
+	998kooxXiFh/UIKVDqo8bKmJ1csip3xCTj+k/Fzpt7iM8jv69zcKib4/QyRZh5H/5Cn8F4k4FOHpt
+	8XAS+6Bed23R5wvEmzzA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg894-0000000BgqL-1JDk;
-	Tue, 22 Dec 2026 22:15:46 +0000
-Received: from mail-ej1-x634.google.com ([2a00:1450:4864:20::634])
+	id 1xg896-0000000Bgu1-0i5J;
+	Tue, 22 Dec 2026 22:15:48 +0000
+Received: from mail-ej1-x629.google.com ([2a00:1450:4864:20::629])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg891-0000000BglO-0tX6
+	id 1xg892-0000000BgmJ-2z9J
 	for ath11k@lists.infradead.org;
-	Tue, 22 Dec 2026 22:15:44 +0000
-Received: by mail-ej1-x634.google.com with SMTP id a640c23a62f3a-c559930c761so161192266b.2
-        for <ath11k@lists.infradead.org>; Tue, 22 Dec 2026 14:15:42 -0800 (PST)
+	Tue, 22 Dec 2026 22:15:46 +0000
+Received: by mail-ej1-x629.google.com with SMTP id a640c23a62f3a-c5690bc00e9so216018666b.3
+        for <ath11k@lists.infradead.org>; Tue, 22 Dec 2026 14:15:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797977741; x=1798582541; darn=lists.infradead.org;
+        d=bairaktaris.de; s=google; t=1797977743; x=1798582543; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Lsiy1108BiJPkhtmL88F7BWORMHoI26AjvnQHKPg4iI=;
-        b=tRSLmZeqxzWeL0TON1L8O7LciSW4ZNa13hwV3kGr1ZOQ0lCIihrN2wcyz+spbLewB4
-         xYPpnC15o7VUJIAE5D3+ltPLPIgK/FDC+RFOKlK6ttnvr0VunyJs22yHJZBZEGTlsrPa
-         Bmdo6XD66cXuoT1MMDuuKRNUGipdlUO9t9KPo6dNerqX0ogq8atcnp+ht04Ge01jC+fh
-         1UKJmrzIEo3yhfabW0Ykon1iSUicnNDfw0wTqXY7nzrWUREVuyYCM4mL74TWfarFopsG
-         5pPlZ4mn3MrFiyerq8J07qPiwVTT7YR4YzYpioFWnogKQqFy6rbA1fUBRCWxit6MyoEm
-         n8AQ==
+        bh=+SybcR3NOESNyAFAzIjr5W3Zwp3VlI6GiNw6UYhVYvs=;
+        b=nSog5mz2dtxHHNqlkzZo9SzLETots/JN4jKsU/oIvi/tvSjS4J1ZoGJKJgWewaDUP4
+         GuV36FHJal88rU3V4mkyNUU0c2lXU7ZnSn4NaWDJdvM+8StXpUFvlD+oEt4aqfLOE7wE
+         kUqMoTpq9w6gzU0lQ4Zj84QhlmmZs315tS+kMMjLcpS5BZPvEcROTwX/UhSS7zwrTGv+
+         B/SzbuyPP51ItT0+xuEdICPdqMvq54FR01HBdVsNXhl+/EaRlnfRZjpv+ODfTO1JuELs
+         OqUanbrb8+B9er6Ptwb+lO4mo4G1Wh7awyvCT81xJf2scLpzWprAleDTHzJfSNmV+0f/
+         Y0qA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797977741; x=1798582541;
+        d=1e100.net; s=20260707; t=1797977743; x=1798582543;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Lsiy1108BiJPkhtmL88F7BWORMHoI26AjvnQHKPg4iI=;
-        b=tw7EbC46gy1d1M+AGtuHKTtrUbuZHIqqKt4+m99sOC/ZxLOuqcuCRRzvgp/Y0JvrM1
-         tdZCC7+l374nrQ0WlHu5ZweK2JmwFULo4ft6QEuD++/89k68d94LGpWqGKRc1V+xU0TQ
-         TGMbJedQCs5mzwsxjJ8rRB1SidBwhEJHiq67dGvRDyM6xlJyK+Sy8aJbJaMlUetYhoBo
-         58yQuZlzw4Lnj2EWFLa5o59xEpxuwKJI3exGQxfKMHMlQG9lXZLu3kQtAx6l/xPCFfo2
-         0d/XiBY/ULWdm3+f0oixpPO6tXe9jQ++75J8sr6j69T23BazPIGJEdUwPwYRQXkFFJKq
-         OV5Q==
-X-Forwarded-Encrypted: i=1; AL+hErFQAvCXfmZ9AjJiLN3O2ytqmv+IQEqSCM+Un7iwsvorgDyIg6SoFtHc4xqOTJYkiQ96w1mLmCA=@lists.infradead.org
-X-Gm-Message-State: AB4q+uEVHFfllwgUpx75+Kk9DFmHRlFW7mAjnj93P1uo7fx7K7XSms4c
-	/WStZyjjXG7WH2hn6xlTGlBYWF5J/UfyaN0891uYTPNh/GCEaB8964iAg1lK8Hctcw==
-X-Gm-Gg: AZFdTZfHlV9+ibzRvaY+ou1Eqt9DwUV52MhTFRst1qgQVhS7nQFZGPU8PK4xBTzMZUu
-	Lqyc6dfaFImjLGCW4Vl3xGDyxdTbx2Bpbe0xOiohlYx3KygYvWQxPBHAy9Ok/SGQIAev7UjdaT9
-	X9y4QauG3oCZInKA75K88RZljOflysTYDI5y2EyTdw/RSikERU+S7/+75udOdfqyNrUBTEtAENX
-	eXJjar8ySRff4weriQqK5grrMyCb1jrmIbmqvLth5egjpfcA1W1Qj7f87kdk0D5qQvZ52EYNLEx
-	C7D+KVc2or23oilLQHIQxrL4nZZkM/vHozyHyUR1n1CfUgAoRSvrQNo2dNNCRm6xUgQcFCk12mW
-	mVHWBIIAx4YiHBIkAaoiQVoCPDeGEu/E0hrOEScsKA2f/W1f+VNU4/IqVgRlJ5Z6nB/47gyGBLF
-	vsqlCZADf7l8j8mEsNo9EympATSZQ0yIlGgqR2s4any0m9B72O3O4MRohz18yEi2cHPyCjgkrAJ
-	vZRkf6BNE53mtHe+Mj2Fcp/ir4EoIQ+lwCn99NNqLZyt0CEngF5Ast4UnEuZUGSdvDlJzz/yRGX
-	UCOeL8IZDK6N89GMf/sofMQGFVFPkhZ4vRvIhZQBg6jW83SJxnX08xkfmulAO1gj+JCi8VId5GP
-	9ghkg1MbZVfxL4mb5kb6w1P+Qk971N2cdSnSMa4lD9ui92Ay0QFxoarHKe4ZUpVj84XqI7rIfQo
-	DhbOduQlAUeSPbIz1KSPNpSfWu88q3UONZq88n6IpJbhbtsYfc4QgV1qqEu9z7EBNLhu4foicND
-	ymwKYZMui0iLsUyhJ9gWA6PgvriyDkbu/quXl2ckldKZQfN5sg5C6XKqTIc7u4QJoxTLDKbM04W
-	yUcK60hcWGOHgDJSiRfEh6L1sqYG3Rk=
-X-Received: by 2002:a17:907:a287:b0:c59:9a7b:58e6 with SMTP id a640c23a62f3a-c59ea7fe1fbmr237107166b.9.1797977741540;
-        Tue, 22 Dec 2026 14:15:41 -0800 (PST)
+        bh=+SybcR3NOESNyAFAzIjr5W3Zwp3VlI6GiNw6UYhVYvs=;
+        b=lPQ1Y3kts029Ph7vxq/MNtV6yPm/8Ps/gkxLf/PSM3U6fsCK1Ay1+lxNHdl/sMKhGK
+         /10tBMeqrh1THIbfluex9BNCk355OrW81l/2s2Bl51vLJ//oV0TYaEXTFff8VcAHHYS9
+         GDi6WMujVnIP1Zq3SIAXYXAKxqp40XVO4pwBhRusKyzOSvlIu7ErmHfB9Pdo8JYifsl3
+         ZvuLePqVkNMMrHkR5pX9FPuQPFi4cQsnIelGpi/u7ABxEOGCqNc2rihJp4aBcWDOenO9
+         XWQmx1lxm6u6AUTMjRAD7qvDm1PBwocdc+mYLNqyTV4i4ermD/3M9XW9ydL6nGb/7o+K
+         xbmw==
+X-Forwarded-Encrypted: i=1; AL+hErGtGDkV+u46Re5pI8t7hyaG3nYJawGw77Y0t+2bhbFKt1cALxjW4ypUDxfOhXcqfuszXyT4dvc=@lists.infradead.org
+X-Gm-Message-State: AB4q+uHJlH+jA6eCzbltq32ARW3wYqfJQ/P9hSaBLNADNikR6PnO0p5z
+	qR6vee59YFbrqQxViKY5FMDbRUkoqiAmwfgQwz2ajsv7cGEkdfs5YctcB5B1syAzt2g3b7jSPi7
+	uQ0aE1LM/
+X-Gm-Gg: AZFdTZcvyB3hP3WsroK/yY7L5A+GGQktnuWiYCPODsqDrdiCpz1Lq9BymgkLwHUJypY
+	hZV+bDe8xIww9cfCxQDPVf80RgVO39JV2rsEZKIH72aY95T8uPsZOwSIy6qVsg9wNjFawNSnMnn
+	wEoCb7YCEGOKMom/UcuIE0aJ36BaVvXUqh/0xBKem7JtgFrT46B0kQAh8LSgRjXctOqjldsLj0s
+	42SO+QqoQaq9LnrZWwzYRIxKdHzaXv6GrilY7KsuWDlLyjfTbTkhQiBit21tt/7r5DYn4iKsIYd
+	Y3SmPfje/Q21AIsWK7OXeY2/sZmr+/0EYYROa73JujD1C5Qh6E8Dn03Ahy5LP430Rw+MlCXg39I
+	L/UOAK/7eQWL+N5Gbbd/hUXnS9vdd8ReA64ntoJw0NdOAKLUZTqD40hHpM5Dk5uuQfXrby/JfGP
+	GdMg85vo1fTqnmcv4rsVtWBX6KKSS5it8/AjqDvod7bnEIfHmszlY/zrT6UzXFFO/+4f/oZjqNt
+	fwkugPHZzPCazE0BAvVKdxBpr+uDKtduBmg88y4/8j9yXgdyMm25ky4W07jZix2nZGKVfk3L1+v
+	frbhFGUzleEpJTSqnU/1aLfKAx1tokJ8iU+VrEkOnA0x36Cv6OFEE+GH8nPJiBrXr9tPrhV0n3i
+	r3H2zdC/momU5DFucv1kstw34pjZTk0lnMe+Fq5vnPo6lZ+KxtMvBa1/hGNVgFweq1KwWk/gUwV
+	JKMVNjf2wN2NzsnLIcPW0uECfyYE+t8cWkY+0SCKcZ8XQX4j+c/y7cdKmTVDiDaI4sWhG3MGHDG
+	r8W+AteQ51HAG1r6832RyJbPRAMHcWqZOse+DPgX5Nx9qF9aA2ZaXgTgT5A5iRQjoaPRnU2hZYq
+	7jivhmoZQKQcjbPfnsaPbJ14Mqeavxs=
+X-Received: by 2002:a17:907:2d23:b0:c55:5357:607d with SMTP id a640c23a62f3a-c59ea7c03f8mr227944266b.15.1797977742660;
+        Tue, 22 Dec 2026 14:15:42 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([207.22.62.70])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5f33b6sm280320566b.46.2026.12.22.14.15.40
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5f33b6sm280320566b.46.2026.12.22.14.15.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 14:15:41 -0800 (PST)
+        Tue, 22 Dec 2026 14:15:42 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Johannes Berg <johannes@sipsolutions.net>
 Cc: linux-wireless@vger.kernel.org,
@@ -88,9 +89,9 @@ Cc: linux-wireless@vger.kernel.org,
 	ath11k@lists.infradead.org,
 	ath12k@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH wireless-next v5 3/6] wifi: mac80211: need the band only for a legacy rate in the AQL estimate
-Date: Tue, 22 Dec 2026 23:15:32 +0100
-Message-ID: <20261222221535.3685834-4-julius@bairaktaris.de>
+Subject: [PATCH wireless-next v5 4/6] wifi: mac80211: take the TID of an 802.3 frame from the driver
+Date: Tue, 22 Dec 2026 23:15:33 +0100
+Message-ID: <20261222221535.3685834-5-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261222221535.3685834-1-julius@bairaktaris.de>
 References: <20261222221535.3685834-1-julius@bairaktaris.de>
@@ -98,8 +99,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_141543_277955_E23AD18D 
-X-CRM114-Status: GOOD (  17.38  )
+X-CRM114-CacheID: sfid-20261222_141544_777196_31F22FBF 
+X-CRM114-Status: GOOD (  14.88  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: ath11k@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -114,134 +115,79 @@ Sender: "ath11k" <ath11k-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ieee80211_calc_expected_tx_airtime() takes the band from the channel
-context of vif->bss_conf. An MLD vif has none there, and band 0
-(2.4 GHz) is used instead. ieee80211_fill_rate_info() then rejects every
-rate when the wiphy has no 2.4 GHz sband, although only a legacy rate is
-looked up in the bitrate table of the band, and AQL charges each frame
-4 us.
+__ieee80211_rx_handle_8023() clears struct ieee80211_rx_data and never
+sets seqno_idx, so ieee80211_rx_8023() counts every frame received with
+RX_FLAG_8023 in rx_stats.msdu[0], whatever its TID. The native path
+takes the TID from the QoS header, which an 802.3 frame no longer has.
 
-mt7996 and mt7925 support AQL and MLO and report the rate as rate_info.
-They take their bands from the EEPROM and from the firmware, so a card
-without 2.4 GHz is affected.
+ieee80211_parse_qos() also puts the TID into skb->priority (0 for a TID
+above 7), and mt76_rx_convert() already sets skb->priority from the QoS
+control of every frame it passes up, 802.3 ones included. Take
+seqno_idx from skb->priority on the 802.3 path and document that for
+RX_FLAG_8023. A value above 7 counts on TID 0. ath11k and ath12k, the
+other drivers that set RX_FLAG_8023, leave skb->priority at the 0 of a
+new skb until the next two patches, which counts their frames on TID 0
+as before.
 
-Check the band only for a legacy rate. Pass NUM_NL80211_BANDS when the
-vif has no channel context, and look a legacy bitrate up in each band
-then: its duration depends only on the bitrate and on whether it is CCK,
-and cfg80211 marks a bitrate as CCK in every band that has it. A legacy
-last_rate index means nothing without its band, so that fallback gives
-no estimate then.
+skb->priority does not tell a non-QoS frame from one of TID 0, so on
+this path a non-QoS Data frame counts on TID 0, where the native path
+counts it in msdu[IEEE80211_NUM_TIDS].
 
-Fixes: 8ed37e791960 ("mac80211: use rate provided via status->rate on ieee80211_tx_status_ext for AQL")
+Fixes: 80a915ec4427 ("mac80211: add rx decapsulation offload support")
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
 v5:
-- Was patch 4. Name the affected drivers in the message, and shorten
-  the message and the comments.
+- Was patch 6. Shorter comment.
 
 v4:
-- No change.
+- Take the TID from skb->priority instead of a new field in struct
+  ieee80211_rx_status: ieee80211_parse_qos() fills skb->priority on the
+  native path, and mt76 already sets it for 802.3 frames. A non-QoS
+  Data frame now counts on TID 0.
 
 v3:
-- New.
+- No change.
 
- net/mac80211/airtime.c | 47 ++++++++++++++++++++++++++++++++----------
- 1 file changed, 36 insertions(+), 11 deletions(-)
+v2:
+- No change.
 
-diff --git a/net/mac80211/airtime.c b/net/mac80211/airtime.c
-index d3b911fb711af..88ebe296d2c83 100644
---- a/net/mac80211/airtime.c
-+++ b/net/mac80211/airtime.c
-@@ -622,15 +622,34 @@ u32 ieee80211_calc_rx_airtime(struct ieee80211_hw *hw,
- }
- EXPORT_SYMBOL_GPL(ieee80211_calc_rx_airtime);
+ include/net/mac80211.h | 4 +++-
+ net/mac80211/rx.c      | 2 ++
+ 2 files changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/include/net/mac80211.h b/include/net/mac80211.h
+index a825801fda50e..8b0aca262e189 100644
+--- a/include/net/mac80211.h
++++ b/include/net/mac80211.h
+@@ -1645,7 +1645,9 @@ ieee80211_tx_info_clear_status(struct ieee80211_tx_info *info)
+  *	in &struct ieee80211_rx_status.  Note that if this value isn't
+  *	known the frame shouldn't be reported.
+  * @RX_FLAG_8023: the frame has an 802.3 header (decap offload performed by
+- *	hardware or driver)
++ *	hardware or driver). The driver sets skb->priority to the TID of a QoS
++ *	Data frame (0 to 7) and to 0 otherwise; mac80211 counts the frame on
++ *	that TID in the station statistics, and on TID 0 for any other value.
+  * @RX_FLAG_RADIOTAP_VHT: VHT radiotap data is present
+  */
+ enum mac80211_rx_flags {
+diff --git a/net/mac80211/rx.c b/net/mac80211/rx.c
+index fb65a87b63cdb..6cb8ce6c04dd7 100644
+--- a/net/mac80211/rx.c
++++ b/net/mac80211/rx.c
+@@ -5314,6 +5314,8 @@ static void __ieee80211_rx_handle_8023(struct ieee80211_hw *hw,
+ 	rx.skb = skb;
+ 	rx.local = local;
+ 	rx.list = list;
++	/* selects the per-TID MSDU counter of the station */
++	rx.seqno_idx = skb->priority < IEEE80211_NUM_UPS ? skb->priority : 0;
  
--static bool ieee80211_fill_rate_info(struct ieee80211_hw *hw,
--				     struct ieee80211_rx_status *stat, u8 band,
--				     struct rate_info *ri)
-+static bool ieee80211_fill_legacy_rate(struct ieee80211_hw *hw,
-+				       struct ieee80211_rx_status *stat,
-+				       u8 band, u16 bitrate)
- {
- 	struct ieee80211_supported_band *sband = hw->wiphy->bands[band];
- 	int i;
+ 	I802_DEBUG_INC(local->dot11ReceivedFragmentCount);
  
--	if (!ri || !sband)
--	    return false;
-+	if (!sband)
-+		return false;
-+
-+	for (i = 0; i < sband->n_bitrates; i++) {
-+		if (bitrate != sband->bitrates[i].bitrate)
-+			continue;
-+
-+		stat->band = band;
-+		stat->rate_idx = i;
-+		return true;
-+	}
-+
-+	return false;
-+}
-+
-+static bool ieee80211_fill_rate_info(struct ieee80211_hw *hw,
-+				     struct ieee80211_rx_status *stat, u8 band,
-+				     struct rate_info *ri)
-+{
-+	if (!ri)
-+		return false;
- 
- 	/*
- 	 * ieee80211_get_rate_duration() only handles these widths. Drivers
-@@ -678,13 +697,16 @@ static bool ieee80211_fill_rate_info(struct ieee80211_hw *hw,
- 	if (stat->encoding != RX_ENC_LEGACY)
- 		return true;
- 
--	stat->rate_idx = 0;
--	for (i = 0; i < sband->n_bitrates; i++) {
--		if (ri->legacy != sband->bitrates[i].bitrate)
-+	if (band < NUM_NL80211_BANDS)
-+		return ieee80211_fill_legacy_rate(hw, stat, band, ri->legacy);
-+
-+	/* every band that has the bitrate gives the same duration */
-+	for (band = 0; band < NUM_NL80211_BANDS; band++) {
-+		if (band == NL80211_BAND_60GHZ || band == NL80211_BAND_S1GHZ)
- 			continue;
- 
--		stat->rate_idx = i;
--		return true;
-+		if (ieee80211_fill_legacy_rate(hw, stat, band, ri->legacy))
-+			return true;
- 	}
- 
- 	return false;
-@@ -727,6 +749,8 @@ static int ieee80211_fill_rx_status(struct ieee80211_rx_status *stat,
- 	} else if (rate->flags & IEEE80211_TX_RC_MCS) {
- 		stat->encoding = RX_ENC_HT;
- 	} else {
-+		if (band >= NUM_NL80211_BANDS)
-+			return -1;
- 		stat->encoding = RX_ENC_LEGACY;
- 	}
- 
-@@ -827,11 +851,12 @@ u32 ieee80211_calc_expected_tx_airtime(struct ieee80211_hw *hw,
- 	int rateidx;
- 	bool cck, short_pream;
- 	u32 basic_rates;
--	u8 band = 0;
-+	u8 band = NUM_NL80211_BANDS;
- 	u16 rate;
- 
- 	len += 38; /* Ethernet header length */
- 
-+	/* NULL for an MLD vif */
- 	conf = rcu_dereference(vif->bss_conf.chanctx_conf);
- 	if (conf)
- 		band = conf->def.chan->band;
 -- 
 2.53.0
 
