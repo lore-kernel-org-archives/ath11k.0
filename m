@@ -2,89 +2,89 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65577606A336
-	for <ath11k@archiver.kernel.org>; Tue, 22 Dec 2026 19:22:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8B3A606A31A
+	for <ath11k@archiver.kernel.org>; Tue, 22 Dec 2026 19:22:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=m50DOzEI;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=b+kh1I7l
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1yeSYDZg;
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=KL0RMmtF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=v+1uF3T1V2AqXAUd8h2ZqsDJCMVA4qYKXRGf8s3qZzo=; b=m50DOzEIpiBR57
-	fgBD3/qrTRdNz7AsOsATFKvr29LLmQOyNe9gerjQf6rPYMbSM/SDVTFc0YAAmU9ZOjtOs0pJzzXyB
-	agZ5tnTKn+Ryjh98W8MflCvkh50sp1CUQXA74mnDBARi8goyaVaWY/m0UFRmLhkMy6SOLJDsEgdPc
-	3BCHU+fJwNDzq52vdA+e3OlnlAUhm7ka3CHFQbsOAaxgXnV9k6HuzOaCwDqRMPngE0qDUK5DKa29y
-	pmeR+tB4W86zkqmODFMTAfGAygDmKN868XUkAARj98o4n30cmlVA2LIl6iU6ZrEYpqJ3+ne+1+WzM
-	PbGt4LeO8dwdwrWWZ6JQ==;
+	List-Owner; bh=UnOTHkmcHLlGy4YzZkdR84sY793HH2ae9R/VOmlB1zc=; b=1yeSYDZgyfYSzO
+	U9CBSVdRP/F9cWif0V7i1D6ht4zBBj1X0ykyfDpr9KS7+znTHTsR9pIckoHs2V6R/aobQLLkzM7Bq
+	N6d3suYaWCdR2p5EldfFzItqmYZ5KIf7jiOdBTX3LXOvB04d4+z+W3P00HKvFd9TcYuC2ypvwpr6N
+	zxOnlQnGJ4PtzeO9ZVWGbQd8CxiIFaK5zOvb7q/3GIV0ywkv199pDhvByAqpIsBI7UG0ApB7m6AU0
+	rneAk+V5c3QZ3tMXVZsOWaUYZmlCQcV6Q7nIv7s3HxfGnZzhTPc23zzC7L+I8e/h34wSfyNW14ERD
+	94CN1cVdLKhJA9/Xuz3g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg5Ra-0000000BLzm-1Jtj;
-	Tue, 22 Dec 2026 19:22:42 +0000
-Received: from mail-ed1-x532.google.com ([2a00:1450:4864:20::532])
+	id 1xg5Rc-0000000BM1S-1oVZ;
+	Tue, 22 Dec 2026 19:22:44 +0000
+Received: from mail-ed1-x534.google.com ([2a00:1450:4864:20::534])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg5RY-0000000BLyj-02ct
+	id 1xg5RY-0000000BLyl-2s11
 	for ath11k@lists.infradead.org;
-	Tue, 22 Dec 2026 19:22:41 +0000
-Received: by mail-ed1-x532.google.com with SMTP id 4fb4d7f45d1cf-6cf7fdc7806so1132990a12.1
-        for <ath11k@lists.infradead.org>; Tue, 22 Dec 2026 11:22:39 -0800 (PST)
+	Tue, 22 Dec 2026 19:22:42 +0000
+Received: by mail-ed1-x534.google.com with SMTP id 4fb4d7f45d1cf-6b4bd3d98bfso1226619a12.1
+        for <ath11k@lists.infradead.org>; Tue, 22 Dec 2026 11:22:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797967358; x=1798572158; darn=lists.infradead.org;
+        d=bairaktaris.de; s=google; t=1797967359; x=1798572159; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=v+1uF3T1V2AqXAUd8h2ZqsDJCMVA4qYKXRGf8s3qZzo=;
-        b=b+kh1I7l2+2Anff39+d1dXxP81uj4UMHYFEPMROCNanqGG1yvCYFLR0y8dNQc+TLvn
-         OS+GATJEM4z4ztEwmazIXBge0gNShGsSQIB/ENIKkYQYqcnbfKVAklXGKfDRsnaCq5k3
-         7IYBM49iqYJylDyt9pVsa4xjARXcBMpfJX2PFToDwqjDyLHukYPaIUSaERL3Y5oRg4/S
-         floFAXU0hZT/FEXNPrN8hTgULXt7L37MI6p/fdzyaTcJPvZ9VsNEtWeYhhbA4xOhsoqp
-         C0qQAwHH2V5x6AAMMLJH1oZR9COyJS98D88ojAr/Z3LY51zCaQS+CwJdiPFu1NPI7nH9
-         46lw==
+        bh=UnOTHkmcHLlGy4YzZkdR84sY793HH2ae9R/VOmlB1zc=;
+        b=KL0RMmtF0QAqum9bUA/ye29kNOp5gvzgFgJ8re+Rw+R/6vUGs6PPt9xdZUj6108U2N
+         mLNMjN6gDBpZBPmGLzN9V69wKOww9lazD51otSi9mCp71L78BvSMygJsEx+22MwZ6OLx
+         FAJdVq0hP36vV2Sf/V2yMrLFpV3ju2wWivWEACXFfyrZSPQWn2tGGKB2B0KW2frtiEpV
+         E1a0vnY6adMbFYjrrWm7lDDF6vlKkFAB0/A71rLB8UcEPrCu1mfSMfO+TFiC0t5EncBR
+         +MI4Hm8javqfXgI/u6shFeq6VFRjBGKJPQnlO9uxBOKucEvwlt8UTYo0N8ClM+PoJlce
+         6jDQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797967358; x=1798572158;
+        d=1e100.net; s=20260707; t=1797967359; x=1798572159;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=v+1uF3T1V2AqXAUd8h2ZqsDJCMVA4qYKXRGf8s3qZzo=;
-        b=hFk7p+cJmQ7Fm/MBeu8P+ySlwJKe/tGdfvLo8wHXPbLVGjga5q2Ql3nITvWza1bES5
-         +m3jQ2w1aNhI4Q8h0X8x5lGbqu10vYMHPLE7aMektxGVeomhE5E6sp8UEAbECsO2VSKn
-         qtx355Vne4AzABD7CF0MAuluALw005XFj2lZzS9TBEC8pLOcEx02YsZ00Pn38EDkk4NS
-         nyI4lkJ+g6fnJJHM6rwAGZnf+gqP7KO7k0S6i791oBdV5CVpYDtTx6UC2P3f4OHuqFtS
-         /Dnxu/3LY8Ko+LO70GYKTRMc4yoMirfBtbRJO+/lc/lRhHeJHBwO3P4xO3JySZfurQx5
-         ZrPA==
-X-Forwarded-Encrypted: i=1; AL+hErH8bsxEC9kJ9WWYtfxzQjFkTFIO9smANDL9BoqerfA8Lb7das/1s55ouVE6COGtskBHyLiL6fQ=@lists.infradead.org
-X-Gm-Message-State: AB4q+uEuxDh6tN+g7muOuxzm/HE1MYUGoBasIZusMVy0gat0fWoqPB2F
-	iwker7+7lBvlhHx229txV4szO5VWfUfqnEQYhXz+BolSyW+avvAn1hH5l/mAmKieHQ==
-X-Gm-Gg: AZFdTZdDrlro8gOJfft6smQhnwJgeXw0LMiOVksmPw+nsaUNNVklp5Yg+Ie62Hbznhs
-	DvR3Fm+xLEmmfFzybDzLYAJK+v9Pkvmr3fDZP7VG6e1zBSLqmWj1xc422DrlUvLKn4zEMIYnaK+
-	alnF7oWwz3wCkukpS+ZXdb+a9Th0JHWsmJGZrxKH0cBiySMZnaXej7JvMC7TlRKwCUAqocIQWpu
-	rTlaJqipyPQU7CrWAicxmZhG1nptKQhYHWIq25d5HkQsVPp3/5eSN0gfFMK2q59CQKo/BPsLRkt
-	m2X9KR/K3vxXNkiNC/H2tcuYhNVZYZ0OuwuRf4MB1Fw3FrcdkoSg7i8sQm9UpB4wQSfJroVg3Ys
-	ymPedvxDQu++Vr6MKwf1fWr27ChWfSjTRysAQfZrf/1bQ9d3DhUtNrQ/1xJ9Fqrq9cSrJk4OjNF
-	rULYpli9U+lpSk3xiPy8njW5SL3k32Q305jAqmQopRB+Cch8/Udj+JeZKLjwIKPMmCK40cgHKHo
-	ztsbnttOnO3/7Py+YD4H4Cx78Z9iDEuklHyKOtoOLzkLlgH0Ao9QDAEsmQfrKU4P8TH0DMt9zBx
-	O1ov1mQehrHZSdexLXrAkzLhOKUwSd4DhSAEOy+dKchYBfKtIvUVpMFO8i/UBWp3n3bq6odPrIv
-	Cw5K/3WsMtsot2bvsvUg1PizkdhxARm+Q4CAdTY1+U6kMrluXNbvKBkt3j6BHdMpJ5bNn6SXoYK
-	JCv4PDil1EZqUiO6xSe/8cknsT9T9K3ll6t4moGjeJdw8GxqKPHW7gJX23C/ujSzvHkueN+c9iy
-	s3bWOrNvEBJPeEHIkW5dd+KsSNkHK+lLTkNZdXRLA2J/CEoj2PjRHeFJUgJOEvnS5hWglfTwE8N
-	kn6mPztyyEDxl/HyhuzN/STVCU1WK8E=
-X-Received: by 2002:a05:6402:1d53:b0:6ba:857e:ae8b with SMTP id 4fb4d7f45d1cf-6d30055977amr1940216a12.44.1797967358056;
+        bh=UnOTHkmcHLlGy4YzZkdR84sY793HH2ae9R/VOmlB1zc=;
+        b=rjwhsS0Bq1ZtblO101ekrPlYl9+0A2V7PBxGU8M2l+xH4gynxBR1JstH6GZPu3mDJY
+         kJQYEv1KlKvdT9qo5BFoEmI4ZigKix1ZWVi44aoqoFm6jjAx4smqxk9i9EdfkxMach9S
+         Dh/DcOn72dABZSc8+6Z3CbRK6ilfTIIPbsmrLX2F5KoIm3fVhNYSDOPWLCcWa61eL/mb
+         yKPYmyIb1M14xONImuQqog2YgTveA1vB8UfP2IkTvmH1g+w7PQzxE6lQWTWM4voNlZ0s
+         EYqFPyYGWt2/vhxZzK/hf5MgUVaeuAkHNTwBXEElCVI5bKqiEktg5PSeoN1No/ElV6zd
+         DXXw==
+X-Forwarded-Encrypted: i=1; AL+hErHb/evVVz1UsJbE5J2JjE1zpC0PDdDa2JiVoatpFP1QMOmZPfz+6AipnTe3UQ8e2wJ8T2j6kiI=@lists.infradead.org
+X-Gm-Message-State: AB4q+uFX46np1A3a2RBLlmtUHENLQKYJXBfCs0eXU2c35ZrSAlNY+C1l
+	GbNHpMObh7iUSliM6P9Rk0osxzOSahMUCugHcodJHwjxyFSS069cxqBoNx6GNIbgtA==
+X-Gm-Gg: AZFdTZdXwjczAlUo/qP4t204oCuLQeGlifv/YdAoCAgR00xGEs24DdsgwsBgrZCkoYM
+	VRPV5FwtciTBMLs2aIDLwnIc2XtgSfnb0yzzthq9OUvPKlx/3CgHHj/O34n3pVwwP9IGjzyHSRJ
+	0LiXz5qgQSjGM8TRmYUJH9A4sVfHc3FvYgxTpCLb7txy4uU/0g6GNBjelPUYB5JrQkdfxTUc7vS
+	XGPieGLAmnnYk6LYqgEPQ1Y3GUa9F/BG04r/X1ckvqMRK16tOQva40Nn67s0552lgTAafpe7BAM
+	XaUEbSCSKKhIncWvJMQ+dOvt2Pjzddzg1BldbbPTZNVxjFdY5tYY4ojGgaPbnf7igTth5ySWICN
+	mQLX2EYfJRDT2DsIHTdXgObfpsq7oSc5iEy69PLUxh2Ni8AlUqXd7GD0AWB9mWQQha+FvfygNak
+	cf2vkkUQyGPogbW3p0aXH4v9fSmjF1fY8bEPJifkXZREYdhLlBeF9u18qpw1JC0G7RCn+UkA6FT
+	DHkwDDcSabYKzUQkLJiFCwckfCk/IzIYYf9+wcFfvoQ5NAYNzobOFMFsZsiLsTWMmpfJkj+7UA3
+	1TE4m3+DAiTExupLtQm9IAbdr2HGPiDz9Q066nj1QNw5JA1fvA2gqsMTjMiNkqhrLmyt2HTksDH
+	lq1H7SoLSFShuggHGpUHOkO4QpxLYRGO+ybE/EzKejCTqkFnqIqcFeJ7A6JG08/cqgnULN9PHju
+	z8Vi4xDZlj9zUY0ixE1+LlOjHLSMAaq1x/1cbYPGttxUd2tpdmM9Td6D+ce36vxeiWDW/ekWPgi
+	M30rmzwTnbjKpW4aQpm8CgF/yYzkKIFjvrELK0dvOv+7N4rJJeVpQ3a3flPUYQ/8X1timCp6UgG
+	xFQthMiC1lE8wlmWtIi1sOyXxKQieNM=
+X-Received: by 2002:a05:6402:4591:b0:6ba:38c1:57ea with SMTP id 4fb4d7f45d1cf-6d2ff4f0202mr1911744a12.13.1797967358779;
         Tue, 22 Dec 2026 11:22:38 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([207.22.62.70])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6cecdb3195fsm2894341a12.2.2026.12.22.11.22.37
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6cecdb3195fsm2894341a12.2.2026.12.22.11.22.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 11:22:37 -0800 (PST)
+        Tue, 22 Dec 2026 11:22:38 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Johannes Berg <johannes@sipsolutions.net>
 Cc: linux-wireless@vger.kernel.org,
 	ath11k@lists.infradead.org,
 	Jeff Johnson <jjohnson@kernel.org>,
 	Felix Fietkau <nbd@nbd.name>
-Subject: [PATCH wireless-next v3 1/3] wifi: mac80211: count the segments of a received GSO frame
-Date: Tue, 22 Dec 2026 20:22:33 +0100
-Message-ID: <20261222192235.294999-2-julius@bairaktaris.de>
+Subject: [PATCH wireless-next v3 2/3] wifi: mac80211: keep the headers of a GSO frame between stations
+Date: Tue, 22 Dec 2026 20:22:34 +0100
+Message-ID: <20261222192235.294999-3-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261222192235.294999-1-julius@bairaktaris.de>
 References: <20261222192235.294999-1-julius@bairaktaris.de>
@@ -92,8 +92,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_112240_072011_7F8B4DE8 
-X-CRM114-Status: GOOD (  12.00  )
+X-CRM114-CacheID: sfid-20261222_112240_730395_5115DC9E 
+X-CRM114-Status: GOOD (  12.02  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: ath11k@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -113,100 +113,39 @@ X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A driver with RX decap offload can merge consecutive TCP segments of a
-station into one GSO frame, as GRO does later in the stack. mac80211
-counts it as one packet and misses the headers of the merged segments,
-so the counters of the station and of the netdev come out too low.
+A received 802.3 frame for another station of the same interface is sent
+out again with ETH_P_802_3 as the protocol and the network header on the
+MAC header. A GSO frame cannot be segmented like that and is dropped.
 
-Count the segments and their headers.
+Leave the protocol of the frame and its network header in place then.
 
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- net/mac80211/rx.c | 40 +++++++++++++++++++++++++++++++++++-----
- 1 file changed, 35 insertions(+), 5 deletions(-)
+ net/mac80211/rx.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
 diff --git a/net/mac80211/rx.c b/net/mac80211/rx.c
-index fb65a87b63cdb..6201471f864ce 100644
+index 6201471f864ce..4ce44127e6f8a 100644
 --- a/net/mac80211/rx.c
 +++ b/net/mac80211/rx.c
-@@ -19,6 +19,7 @@
- #include <linux/export.h>
- #include <linux/kcov.h>
- #include <linux/bitops.h>
-+#include <linux/tcp.h>
- #include <kunit/visibility.h>
- #include <net/mac80211.h>
- #include <net/ieee80211_radiotap.h>
-@@ -4946,6 +4947,28 @@ void ieee80211_check_fast_rx_iface(struct ieee80211_sub_if_data *sdata)
- 	__ieee80211_check_fast_rx_iface(sdata);
- }
+@@ -5059,9 +5059,15 @@ static void ieee80211_rx_8023(struct ieee80211_rx_data *rx,
+ 			 * reclassifying the frame (see cfg80211_classify8021d).
+ 			 */
+ 			xmit_skb->priority += 256;
+-			xmit_skb->protocol = htons(ETH_P_802_3);
+-			skb_reset_network_header(xmit_skb);
+ 			skb_reset_mac_header(xmit_skb);
++			if (skb_is_gso(xmit_skb)) {
++				/* needed to segment it */
++				xmit_skb->protocol = eth_hdr(xmit_skb)->h_proto;
++				skb_set_network_header(xmit_skb, ETH_HLEN);
++			} else {
++				xmit_skb->protocol = htons(ETH_P_802_3);
++				skb_reset_network_header(xmit_skb);
++			}
+ 			dev_queue_xmit(xmit_skb);
+ 		}
  
-+/* @extra: bytes of the headers that merging the segments removed */
-+static unsigned int ieee80211_rx_8023_segs(struct sk_buff *skb,
-+					   unsigned int *extra)
-+{
-+	unsigned int segs, hdrlen;
-+
-+	*extra = 0;
-+	if (!skb_is_gso(skb) || !skb_is_gso_tcp(skb) ||
-+	    !skb_transport_header_was_set(skb))
-+		return 1;
-+
-+	hdrlen = skb_transport_offset(skb) + sizeof(struct tcphdr);
-+	if (skb_headlen(skb) < hdrlen)
-+		return 1;
-+
-+	segs = max_t(unsigned int, skb_shinfo(skb)->gso_segs, 1);
-+	hdrlen += tcp_hdrlen(skb) - sizeof(struct tcphdr);
-+	*extra = (segs - 1) * hdrlen;
-+
-+	return segs;
-+}
-+
- static void ieee80211_rx_8023(struct ieee80211_rx_data *rx,
- 			      struct ieee80211_fast_rx *fast_rx,
- 			      int orig_len)
-@@ -4956,6 +4979,8 @@ static void ieee80211_rx_8023(struct ieee80211_rx_data *rx,
- 	struct sk_buff *skb = rx->skb;
- 	void *sa = skb->data + ETH_ALEN;
- 	void *da = skb->data;
-+	struct pcpu_sw_netstats *tstats;
-+	unsigned int segs, extra;
- 
- 	if (WARN_ON_ONCE(!link_sta)) {
- 		dev_kfree_skb(rx->skb);
-@@ -4995,12 +5020,17 @@ static void ieee80211_rx_8023(struct ieee80211_rx_data *rx,
- 	stats->last_rx = jiffies;
- 	stats->last_rate = sta_stats_encode_rate(status);
- 
--	stats->fragments++;
--	stats->packets++;
-+	segs = ieee80211_rx_8023_segs(skb, &extra);
-+	stats->fragments += segs;
-+	stats->packets += segs;
- 
- 	skb->dev = fast_rx->dev;
- 
--	dev_sw_netstats_rx_add(fast_rx->dev, skb->len);
-+	tstats = this_cpu_ptr(fast_rx->dev->tstats);
-+	u64_stats_update_begin(&tstats->syncp);
-+	u64_stats_add(&tstats->rx_packets, segs);
-+	u64_stats_add(&tstats->rx_bytes, skb->len + extra);
-+	u64_stats_update_end(&tstats->syncp);
- 
- 	/* The seqno index has the same property as needed
- 	 * for the rx_msdu field, i.e. it is IEEE80211_NUM_TIDS
-@@ -5008,8 +5038,8 @@ static void ieee80211_rx_8023(struct ieee80211_rx_data *rx,
- 	 * frame, so count MSDUs.
- 	 */
- 	u64_stats_update_begin(&stats->syncp);
--	u64_stats_inc(&stats->msdu[rx->seqno_idx]);
--	u64_stats_add(&stats->bytes, orig_len);
-+	u64_stats_add(&stats->msdu[rx->seqno_idx], segs);
-+	u64_stats_add(&stats->bytes, orig_len + extra);
- 	u64_stats_update_end(&stats->syncp);
- 
- 	if (fast_rx->internal_forward) {
 -- 
 2.53.0
 
