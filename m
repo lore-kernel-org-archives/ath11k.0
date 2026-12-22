@@ -2,81 +2,80 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBC76606A68F
-	for <ath11k@archiver.kernel.org>; Tue, 22 Dec 2026 21:30:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F080E606A696
+	for <ath11k@archiver.kernel.org>; Tue, 22 Dec 2026 21:30:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZGfmbBMT;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=vKGVfPzM
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pBDGP6P4;
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=er2jWuQ0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=tC0/YuaOVJQERYM5O5kgxt815SJeRV9gd2haa+gFxPM=; b=ZGfmbBMTWUZOO3ad4/kQaoeSdW
-	SJSti8qTSYi0iZXmevsFuxHygIPpVN+4NvoxOZCLD9257ItkJXysMeky2SY1kCNC5BqlJhSfIVqEt
-	wJ0imR5ev86zoYIeX7r5opOwOX0Tt5QbKcBprVVxxoOFIy2ow0/h6X2CKHMELevOEqBU56qkgp6pd
-	Fayabqf5McMDC3+cc3CHF01FPWPCvimFqapxaW/6BhAtVKLki7Jn+q+Bz/HNOxTKF7PMvTsfPLI69
-	E1abPd5Tzr8NzJ38fUaSP004VuvcVuRsmtSUs+zZqAvrhFwcpD7LepmRZ/EcJKg1OTharQlh2TNHH
-	o0gM6mtw==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=ygKwa3gnoPH7C8sKn7n3J7rTlaNqGDIXBmLpBMsLvzg=; b=pBDGP6P4rLb8PC
+	5gnVntiPf7e+rClIHKTV4fGNpbPyUv8wQ5BtFn/XSAZzSGIhXJUI6RNm4jFK860EZol0JGPQQHYxM
+	fUY0hP7yGDheUofDaQhMlVFvcX7tzVHw9/y7e+GrJdI0tH3LW98gvnUtcSxGmL9pkepj8lrOrhnyR
+	oK2fLHu/GJF2xbCiBPWkco7TmnTOVogdO1E74oGdK+zV3T6vau/S2rqd1nkYHzFZBCIQqB5XNFUVR
+	TghPS/MizFCtid+B4zgPEhb1jyuHrw6iOVt/zzeFdzNEqGYRBaWqMZk/E0X98P3j65/KkaY2MoKAh
+	7f638oMopWZw6Gc914nA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg7Qn-0000000Bc1q-2BWk;
-	Tue, 22 Dec 2026 21:30:01 +0000
-Received: from mail-ej1-x62f.google.com ([2a00:1450:4864:20::62f])
+	id 1xg7Qp-0000000Bc2x-2Zi7;
+	Tue, 22 Dec 2026 21:30:03 +0000
+Received: from mail-ed1-x529.google.com ([2a00:1450:4864:20::529])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg7Ql-0000000Bc0r-2tx8
+	id 1xg7Qn-0000000Bc1I-27F8
 	for ath11k@lists.infradead.org;
-	Tue, 22 Dec 2026 21:30:00 +0000
-Received: by mail-ej1-x62f.google.com with SMTP id a640c23a62f3a-c599d98db65so167708266b.1
-        for <ath11k@lists.infradead.org>; Tue, 22 Dec 2026 13:29:59 -0800 (PST)
+	Tue, 22 Dec 2026 21:30:02 +0000
+Received: by mail-ed1-x529.google.com with SMTP id 4fb4d7f45d1cf-6b8627e0eb2so1470272a12.2
+        for <ath11k@lists.infradead.org>; Tue, 22 Dec 2026 13:30:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797974998; x=1798579798; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tC0/YuaOVJQERYM5O5kgxt815SJeRV9gd2haa+gFxPM=;
-        b=vKGVfPzMjq8oDtYUoOx9Avx3XwaUpc5sKeFcu5YXQrEVlm7j99om2yr06EJCMbzdnR
-         y3I5/Vc6qyFoEZzZnCAZ1ouZ70WBEQM72fa3d6Sd7oqdkeSxj79r6uvkbNnF7W2L+Cqc
-         u05FiRKSSMF+vACbDz6EhhwHNG7zmkIZFVKGHJHA2hqiTfpYOdlav6gSBVZEU1Lf2HAS
-         gVXjbpU8z3t9IBj2z5t/fWSCD0Xl99OejPBhGXMBX3YnWTkDLw7r2c8PbO9+nK6t9WTL
-         Fq091JV2207mn1z2jSDYWd/mfvDanJptF36GKlD78agAHscta00OaJqlr1rc6RMcw7eC
-         xLHA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797974998; x=1798579798;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=bairaktaris.de; s=google; t=1797974999; x=1798579799; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=tC0/YuaOVJQERYM5O5kgxt815SJeRV9gd2haa+gFxPM=;
-        b=VZGBJ6o3bdjKk8qWF+384kAP8torwOU47dIw782uYJ/8zsf40F5E7xwBQi/e4ENQdb
-         NwylJMvFhKX4Eq+MAaERp8UJSEDedRPuGPiwtfY/i4b1VN3gDEPFM0IUZIYsaeLfLS7g
-         DZB4J5Y8zmiCqGbqpMwCzd8OwWYCC5HeFdVBPoQ9gla5lpgTwuPY1M0az7k7fVy727kn
-         p0uog+3JY7EyKNvfYkBhSPbVOC7TqnUCaZAkuQf++5T+vfISm6PVTRb3EsueClzD7EAg
-         CdLA8OfJIoZQ0sx3o5WR9rlBKuPOQ3isP/eO0LKsJtDDfa9L72ya3KLDEzcdalEUdg/4
-         QjzQ==
-X-Forwarded-Encrypted: i=1; AL+hErGbQ0ohJOTspN9QqLMBIxGiiILgfrUcyKVCFrEznG9mg2T3Stix5hU6Wxgqxbs0bCeXnFQ61YI=@lists.infradead.org
-X-Gm-Message-State: AB4q+uEE3eAy0bJr9pzwSRuY7AuSDHopDBqBe2yB7tWjg/VMxytdebLN
-	BICbtZroK+KoRmU3oY/bvKb3idrxbnhBYSHoLyOaSVTMzwPNCravGJ1n+QgHf5IONQonqo3q2BM
-	ek28AzBwH
-X-Gm-Gg: AZFdTZd6kQbuJ480nVLvLEIDrNkp/n/KNv0o+e2FDpXc44aXhnSLsrzTuNVUd/tLvam
-	RLn00M9jG6zOG0jGzwa5S3NFPP0VDtHowbM3G7PqRU0GSlSYz6oNBL4EvdEQlXZo827rjzsa4Kj
-	SkZT3djd0FsBVPj3+sWGiNzTNFdvkOzMg5Dc61rXKauFFcXjtK3xPYiPoVjH5Oz+N8QcCCE/cKx
-	wYiwEYdh4kxAhzmvuCvEVKG8OAjSW2IlQEcvsOiKgtvuhhFeopg0AA2XyvIfU3x0AJoslR7BV8L
-	9XxI4Wj+yk7X/FO5hldD5jQM9nEToAymVojd0asEE9wNy6jhfn6rKHbI4sOGzNz1hd/hlVhftdh
-	Tq1yaWuq2sn2lvdqGQITC0P7xInMeRXaLBcjTx+kEfNlZ5H6NpJCox94mDpsjblddLpAXf5IHx9
-	Em0VODYz5XSomuRasnFO4WKFIJXEpl1RtsHUJMpzVQG3BhnCnrPnr08ubOd5kb1BSegGykhwjXj
-	Fw5SPb7PesSbGBWteSUk8+zm5/kPL34i+ofuyWr+O/I2KVbVtHljRLsdmmfID/Rpa0ygxAcp3j/
-	4DpRTSoZBSc9C+i9Fc6oWBLpSIOjy5iWTSIzMVAJgXn+wXO7HPn8CFjSexijIgnfKzKvhh6NJl2
-	q6mPIVnal0+BhbxtLczurPv9CmrS1HDWeSLOk+dLmgn2/f46PrtFCbLLamB4iZ0XgGav1d97Sz6
-	plk+G86w5iOPN+fvO4vUVTmaoLQoC6i5ekpxJGhV2Bw1eLmxsfFpoXe/TgJ2x563I/KOBMBoBaW
-	5XGL9Nr1mS1R+3qDjtQq4WjHBK1Cgmt7CCXwiMp3kGdT72QG5e43MTnthDrYpTaNYOfPMh2IHJN
-	City/KsfdL7CuuQvWllUfoUogUklwso=
-X-Received: by 2002:a17:907:3e0b:b0:c59:8939:43e4 with SMTP id a640c23a62f3a-c59ea811697mr229449466b.19.1797974997350;
-        Tue, 22 Dec 2026 13:29:57 -0800 (PST)
+        bh=ygKwa3gnoPH7C8sKn7n3J7rTlaNqGDIXBmLpBMsLvzg=;
+        b=er2jWuQ0Tc1fliVMWGrlKUxmEtd0H0oT1O5H+mYUs6iCbf5Tz7oSqbPoT3quoJz09E
+         ocTOVzyN5uUWZQ1kPa3bfRaGOPR22HdH49ZG2dGi+CO7qOHThiq8zedU+ZvCIJETFQVJ
+         1I+C3k0MRghaSFw8YjPqzdlyVNN/7Qa5KQQNxlvGGtrroa9YIAHk026Vyz4DRdwdo1YX
+         INEtFzfdFxSm2Z/5Kh9lMkDEku2sqGKnRmbH3Q1r218EiNJjA7/lufVI8UpQjqn/ofgI
+         wyHnQV8yA0IxaVy/+GHSRu89GcOdxVasyXnytg9ZALwyyJjv8Nl5cLRpo4LFDXKe7AS2
+         agsQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797974999; x=1798579799;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ygKwa3gnoPH7C8sKn7n3J7rTlaNqGDIXBmLpBMsLvzg=;
+        b=ae235wkN9OLY0zyr7DpVWRV4ITTdiU9wMKZ7CWXh3GWbs2V5JRE132jWKnXQSE2MOH
+         Gl0Z4d3tpHrAoPmPk3tAb6AdlZNwxW/a/mEoMJgWAX0P7gRr6P3tdLDO3V48tioYPvgX
+         lgRrBa6MKbx/NWYTOSah2F9RqMXD8Eq+jPmu0349Oq7U+EIw+DCEKHm9QvG2oUC/PvpL
+         lsqBi6G9xp5Y2Sfhy4p3MLHGP33NOmpwp/iR7qxN6tXSXamFNboUXwMhDjB2fGpzszZj
+         oVTjzprD2Wdq7NIRAGxnbnZECxrFhlV/PGMdYnK7vxaow66A+Jf3BbCFifmGjhAj769o
+         Fqvg==
+X-Forwarded-Encrypted: i=1; AL+hErGqa/cTFZbJ35so3q9rgpZnpGWoAJA+WHMOWfXiEgh65fK/ve5raZ2N5sDkF2OEEeO1EN27p98=@lists.infradead.org
+X-Gm-Message-State: AB4q+uE3xurjax/TIVJNBbVyfa5txMKl2Lq9tsygmwXB8xjLmWwxVCMd
+	EFUENbJ4h9PHfkCUdU0XMs5ym/lnIatVnOg703Qnlga3VGSCoyWF6koThguciJGHTw==
+X-Gm-Gg: AZFdTZdupMmWFciLBxZ1MF1sMy9uLrx6KHXWK4NtibFoV1iVL4pSDrrlWqA7JnxbSqh
+	wKMgr1aPcUYfdFfoFCdT7JGMI1f7JJKZ9nt36nxvsZEZuIq8O28rzc7oc32+T2v5VPg/8MU+SYt
+	B/FWyaOYuiOM33ePkco17pvmenuLAH9G64I+C6J4v2/Sk1/CYlPcLaaSELWVCQ6z+OMMDmRBEhS
+	+EXrCQBPkHO/tT41HUqdW1+o+JuTRUFJQj3GqOZ+t5J2+ncmvOh0yXkDXuTZuLOHjBP16WiRFT+
+	hvzSVUmLIMUK+ZJuvUfeSEUu1wBek79jBCPZMJQOPTjT2QH0oMY8z3+/48Zs9scuI87eNfrDJvZ
+	id9mBjrExJLO4neaTuEU3MjUOsgd6jk66kgK2noeBv7q4jYbZ+CSAjY6dUqy9ch2DBf4YsrHXkw
+	A2UZZwYnjH9g8uZwn6V+7iiG32OG4HZy2v0uGrQH8wa2DI6Tb2Sy8FZjM11Ese9WxA9l1v2jEEy
+	pCOJqZyv6P3dKbVXJSbGh4kmrbJQUZno5AgAMXq3MhtZ3SsnqsJTq5d9y3k0IWClNAK9nvvyTxs
+	5H7avzhZxvnC0f5QMxVnSKxduambnNLpdVegczLIOim+55B4RG18yECLXg1xcz0piEvCzzIL2oi
+	lrGWEbi6sPZ+WZHyL1Z8Zb6eytNhOLOapL3ogOUTGyuMTkN4seb4tFL/nNbvuNnY01EkuMZQPbr
+	Jxg7G1P+I1vj5C0QCsU4BHNk1U/8J/SFPROfu3xa82AlHeBL6WwT/74sv+w4hhPyhd/uxWm+vNB
+	2tcB9tL43N7a37knlw6VymLO9y+OzBl3hv8rGMtN6/KFWpjq9NT5cWDQPvnyvhrZYqucOQRAe/g
+	E6SRC6a1wkQhIzEcv3HScqWdZt6dCS6ikoAOPm8yuGpVfGK8H7sE
+X-Received: by 2002:a05:6402:1e90:b0:6bc:5423:2976 with SMTP id 4fb4d7f45d1cf-6d2fcc616c2mr1938555a12.2.1797974999585;
+        Tue, 22 Dec 2026 13:29:59 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([207.22.62.70])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d3f3ae0924sm388995a12.8.2026.12.22.13.29.55
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d3f3ae0924sm388995a12.8.2026.12.22.13.29.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 13:29:56 -0800 (PST)
+        Tue, 22 Dec 2026 13:29:58 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: Johannes Berg <johannes@sipsolutions.net>,
@@ -88,16 +87,18 @@ Cc: Johannes Berg <johannes@sipsolutions.net>,
 	devicetree@vger.kernel.org,
 	ath11k@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH ath-next 0/2] wifi: ath11k: read the calibration data from NVMEM
-Date: Tue, 22 Dec 2026 22:29:52 +0100
-Message-ID: <20261222212954.1594349-1-julius@bairaktaris.de>
+Subject: [PATCH ath-next 1/2] dt-bindings: net: wireless: ath11k: describe the nvmem cells
+Date: Tue, 22 Dec 2026 22:29:53 +0100
+Message-ID: <20261222212954.1594349-2-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261222212954.1594349-1-julius@bairaktaris.de>
+References: <20261222212954.1594349-1-julius@bairaktaris.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_132959_754157_D8759851 
-X-CRM114-Status: UNSURE (   8.26  )
+X-CRM114-CacheID: sfid-20261222_133001_589918_35ED9E51 
+X-CRM114-Status: UNSURE (   7.68  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: ath11k@lists.infradead.org
@@ -110,44 +111,51 @@ List-Help: <mailto:ath11k-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/ath11k>,
  <mailto:ath11k-request@lists.infradead.org?subject=subscribe>
 Sender: "ath11k" <ath11k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Many boards keep the calibration data of their radios in a flash
-partition. ath11k reads it only from a firmware file, so userspace has to
-copy it there before the driver probes. ath10k already reads the same data
-from a "calibration" nvmem cell. Do the same in ath11k.
+The calibration data of the AHB radios is in a flash partition on many
+boards. Describe it as an nvmem cell named "calibration", the name that
+qcom,ath10k.yaml uses for the same data.
 
-1/2 describes the cell and the "mac-address" cell that ath11k already
-reads.
+ath11k already takes its MAC address from a "mac-address" cell through
+device_get_mac_address(). List that one as well.
 
-Robert Marko wrote 2/2 for OpenWrt and agreed to this posting. I changed it
-to release the cell after each read, because a firmware restart reads it
-again.
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+---
+ .../bindings/net/wireless/qcom,ath11k.yaml         | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-Tested on a Xiaomi AX3600 with kernel 7.3.10 and no calibration file in
-the firmware directory: both radios come up, and they do so again after
-each of three simulated firmware crashes.
-
-I used Claude (Anthropic) to help write these patches.
-
-Julius Bairaktaris (1):
-  dt-bindings: net: wireless: ath11k: describe the nvmem cells
-
-Robert Marko (1):
-  wifi: ath11k: support calibration data from NVMEM
-
- .../bindings/net/wireless/qcom,ath11k.yaml    | 14 ++++++
- drivers/net/wireless/ath/ath11k/qmi.c         | 48 +++++++++++++++++--
- 2 files changed, 59 insertions(+), 3 deletions(-)
-
-
-base-commit: 6c17058df51333bde765894cdb421862187d8c9d
+diff --git a/Documentation/devicetree/bindings/net/wireless/qcom,ath11k.yaml b/Documentation/devicetree/bindings/net/wireless/qcom,ath11k.yaml
+index 929a3d60aaefe..35d4c0bc7f922 100644
+--- a/Documentation/devicetree/bindings/net/wireless/qcom,ath11k.yaml
++++ b/Documentation/devicetree/bindings/net/wireless/qcom,ath11k.yaml
+@@ -73,6 +73,20 @@ properties:
+ 
+   ieee80211-freq-limit: true
+ 
++  nvmem-cells:
++    minItems: 1
++    maxItems: 2
++    description:
++      References to nvmem cells for MAC address and/or calibration data.
++
++  nvmem-cell-names:
++    minItems: 1
++    maxItems: 2
++    items:
++      enum:
++        - mac-address
++        - calibration
++
+   wifi-firmware:
+     type: object
+     description: |
 -- 
 2.53.0
 
