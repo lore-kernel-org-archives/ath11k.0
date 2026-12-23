@@ -2,96 +2,96 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AD1660A5BC1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BACC7606A6B5
 	for <ath11k@archiver.kernel.org>; Wed, 23 Dec 2026 13:26:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mYdKLndf;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=kFzAdqYd;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=x7pdVIZk
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BYfPlW5M;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=j5UHRQg3;
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Wn3MggMy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=GV4dv9OyrHSaya7uIYTnyGdzGnTMu5BWff9FMgRPnbc=; b=mYdKLndfOr6EHJ
-	nOrHVHDUByL8Pr4W/USsFl9mjSe7EeIeFxFEm/GL5Du6g2Vn2AcRxljWQKtJq8U6b0fY6c1vYX7J3
-	37OrSCtmSS+Up46Va5oeMWCgzu94gIWuxYgCQ8hUPj+GS3M1Gjlg5h9BP6k0ZDOdAO/nXXvd8QSAi
-	LFRXxJOVrHVGKOiJmLmC3uTb8h2n4lKI/lvbAbqqqS3suklV4NRnNrYXSygdtHE6V75JOzCL8uDjo
-	VMRv6Q+sZOh1ovOJec246rKqVDBQytSPbsFi7n2lcWy9k3Jj+hmgg5A+ngftwdRr3+n1bBgpA2x1Z
-	BX6Sve4YG7+45p/XuZmw==;
+	List-Owner; bh=6roNM74xJ0R3JfEsgdPNivJ0nihAjlFcmjj/kBaa0JE=; b=BYfPlW5MG01/dE
+	8atXtX5grib/RJU7Mz7sygh4fKacTzTlHif9Wgc5yLZlHlZDg5+m8RsxMaOw7F7Um+bkR7YgG/gou
+	5kWzbaz0PXjCvPXUd2GSZoH55tAtNaidNmkGVGj1IMHUp5OdEfsi1VQeeiDfGVwZuIVcEFq280x8r
+	FvJ+SxlHI1Z8ij11PTcg+EzOIMOjC1bsHZrl3kyZCTTlrYaaQL105660wD8MouNOrd729RQByEa4p
+	fbamS+xnTDRa0MjS7MOESeFMVI/MREECm2Oa6s+mKapTBv1VHPEooZNDcquu+vs8yMXfOlQNvXeJ0
+	JMIkH6VEIUpcRGXMKKrw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgMMl-0000000DTdE-3Ji8;
-	Wed, 23 Dec 2026 13:26:51 +0000
-Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
+	id 1xgMMl-0000000DTdg-47NQ;
+	Wed, 23 Dec 2026 13:26:52 +0000
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgMMi-0000000DTUQ-3qIP
+	id 1xgMMj-0000000DTVe-3ms7
 	for ath11k@bombadil.infradead.org;
-	Wed, 23 Dec 2026 13:26:49 +0000
+	Wed, 23 Dec 2026 13:26:50 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
+	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:MIME-Version
+	:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
 	Content-Type:Content-ID:Content-Description;
-	bh=GV4dv9OyrHSaya7uIYTnyGdzGnTMu5BWff9FMgRPnbc=; b=kFzAdqYd0xZphVRfC7RlevTtE8
-	WP5AU9J2qwS353uby55+o8tA0ePk+27j1ua+trg/PVLiIuY+BpCWtjL/2lLYXoGKmeOuBEES2CwBo
-	b6c+qWEyu+mxB6CudY7hKycScKu1gYhxS7t2moi1oWNzRJFw+mf+6LzRmUAxBRKGGGGMi8ONgDsRI
-	FK4k5STk3f0co2qK5TrGt0v/H2aV4+C6BIuN5PGM9arZoA6YMnDIzNe0jEhxcolxRAWBwbycmixAK
-	pC4Y6Af5E3IVKdFopXkFg/aOHPESmX4ItywdS657SnHCqxt1Zo/cg+Ayb0FimzmOei+BeI2HxgCG9
-	1Q1FWWPA==;
-Received: from mail-ej1-x62b.google.com ([2a00:1450:4864:20::62b])
-	by casper.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgMMe-00000008LUy-2xBN
+	bh=6roNM74xJ0R3JfEsgdPNivJ0nihAjlFcmjj/kBaa0JE=; b=j5UHRQg3Aeaod848jKaBD24+Q+
+	hrzPF7YzXyj4qGpyLipmYhUnj8GpxbcOAsj9+Aqnav2iu3lS4DG1vRsKSwGJeeFbHyfHhfXb5OF5Y
+	i4kXWj+Dj28R3qv5Mjtzcd+CUrcT3dQxFjq0eTqDtdgJVWTtermoyA7/G99H0TCf2dYL7ZpGcUSaQ
+	ntQCPi8fMV7EZwEBgz9SLlj1qbYo8VjtKvrPx05bu5HJnr8pxyfkoJudoua6F6/CGoTPpuiZ3Godm
+	rU8wWoyfPnxwK1JUt3pa0ZHo/8hPJVQzQgctQhakfMH1SKdfGvFJ3vxIZ9w3bbI4tp3UhntfYmZM/
+	EavfW0+A==;
+Received: from mail-ej1-x636.google.com ([2a00:1450:4864:20::636])
+	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xgMMf-0000000CHhz-49lH
 	for ath11k@lists.infradead.org;
-	Wed, 23 Dec 2026 13:26:47 +0000
-Received: by mail-ej1-x62b.google.com with SMTP id a640c23a62f3a-c567aacc198so297954066b.3
-        for <ath11k@lists.infradead.org>; Wed, 23 Dec 2026 05:26:44 -0800 (PST)
+	Wed, 23 Dec 2026 13:26:48 +0000
+Received: by mail-ej1-x636.google.com with SMTP id a640c23a62f3a-c5678b92ac1so271235466b.0
+        for <ath11k@lists.infradead.org>; Wed, 23 Dec 2026 05:26:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1798032403; x=1798637203; darn=lists.infradead.org;
+        d=bairaktaris.de; s=google; t=1798032404; x=1798637204; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=GV4dv9OyrHSaya7uIYTnyGdzGnTMu5BWff9FMgRPnbc=;
-        b=x7pdVIZkMiyFF5T1LP9PZo565oXHQetS0e+Vb/KSPld0ZIsKKKQbOX/CI1ksLY7gss
-         +Q9TXdS7imUzo2LDD+Wl+mlC/a0ZPwVVQyP30oKITaT/9W9lCv34kxclXahOD1DCtm3d
-         RZVSY8ZZiYDwCXaT7g+LeWxdoNGH32HlGkFgjHrSys84HDaGejgPrgu0BrH5ZG+ZyTdp
-         9tt6RKAmciKWFwvI0zTus+NaclzOwPIKkc5QnmipKkCEOA1hzrTPyqcMZMezaWkBUvQC
-         m1GOxF7futUyVDyRn5u9uno7fPpmXUqSZ52MkAL9JUzISRJISl6w+c+luIOOCY4CAXO7
-         mbng==
+        bh=6roNM74xJ0R3JfEsgdPNivJ0nihAjlFcmjj/kBaa0JE=;
+        b=Wn3MggMy/Xz80jrXivxUaJpObL6gGDekwYkxgRr+ru6RqKc4U4yf364dadcGkspDqB
+         ZE/hXJr9ENw4XCs4wUvVYpDqeO5uv6h8gzkAy38v4hUUhHZsz7kvjg5QXQxKpS1mMMhS
+         b899PcFPeb/UrDkBDn3HgwWll/ixQ3hhVkz2DeA1dOe3lN18UwcV35jxd5+l9tMPQ7WB
+         LQsspdTo+Yjroqpr2MOfREIGmluskIHDxf1J1Xc3qBWvxrW1a5RFauNWx+EP0IQKRZWx
+         ZiKPAdZHWfuZEqxWy73O50jCsk8KBKzcWYrVKqF/v5MDC21IoLTg/DDDbv9ZmXVS80N8
+         /Byg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798032403; x=1798637203;
+        d=1e100.net; s=20260707; t=1798032404; x=1798637204;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GV4dv9OyrHSaya7uIYTnyGdzGnTMu5BWff9FMgRPnbc=;
-        b=vIT08sRVG0seX0xpAgNDBaNjxE9dMP4MH+fsRXjhPOby5d+WmX4JMj6DZd3Y3fMDxl
-         pL0nP2R0NmmiX45WRIVA9yvCu0795W0TyIUWE2+dP0JEU/OXSHusspgAVRttucYgxJJ/
-         ruWpG8KUmM8ANfWovYivIKzz5CgJxaqDLO41ziR+TK1E1GIeEZ9pJXLXJO9ZFzZs8cPK
-         UOFNXQExNBeyI8vyEc68XiRQbKJa/6iPWYn7Yv2Q1ltgFu3P6KgWX6UzoFicZXGjQPau
-         9QSEVxNtem6dB6YREbR7zSk0SSVjOzIXzqQJsKOFP8euvexEk+T9xKMVUhRfsKdSMtgA
-         jbTQ==
-X-Forwarded-Encrypted: i=1; AL+hErF/D39LAB/PKWk2XQoa65ymIby1fAiQN4SZY71OSX6npl1AHEuRPS06n3RVfoMQQGSCzCPTBpc=@lists.infradead.org
-X-Gm-Message-State: AB4q+uFNL/1MS/z8LRvwPdSRlAfdp6ka2C8/Dl6Sk//Lea1YuxVog4Jm
-	RTkDcazGQUhdGpHoawxYGMnIEfXvQ/ai8ap6q/jWmjOJXE2W8lgFwr9moOyCDWyo2Q==
-X-Gm-Gg: AZFdTZdbH/sHgKTasVV9LZGaItvDQ1/P14OYwoEOZ+fKwgdgDsCoRcaewJ+9QOJqOwL
-	WtURAmRReJv2tT5Q/Y/evgAa+0xbp1b+6a8Y9Ij/Msy7i9P0oO9Z4UXZ9rNrYxuKbFFkv5pUIDx
-	RKREhW4M8eluJzv3DjWqVZNddmDBeQ146R+xxxklWcmWmBMS4EwYfAPGb5V107rvGWaXWeECISg
-	mZIJnwMdDrAgevnLfrK5yYSqfwq/KiQ2FhVhISze6L5BlKiZm7LqO5VqCdDjbqW8VkwNQsEhJSv
-	OEO30g/6rI6EtHLkbIdHUoIH8Xz8qFNLlfFjSJNozi8s3EKpcgCzXG6NTKlb4qgRq8lxR70dKRj
-	Bi6nPSKnyw0bUsblz47/WvDMmH4nuooqhcV+1zQg8raDf8NextLjbsSogRLSLO4vYu8dZJk88gP
-	hUcBrY3cGGg8ExbvwtIqUSPesD8sJs9nYUq/Qqdo9sJBxJJVloMmdns7K62UWHmNkOJzOLcffn8
-	U3C9+0cDkC1JrgnLspXWtF7qttMSIikZ24QwpsYhZMOwVQCjacI8Oi488fyHBPqnDhbSUOT/rO1
-	+VFfY5jai6FCmsqkGfDrnhCpvfNcT018sFOth22XUAc7JVMZrOlpOCDbiS6x06vUMLz22sCBxir
-	ekLr5hwgGjOTc4/cD1sVnki966//o3OjBxLRyzn9m49SkqMZJP09zDbMa5FQpWR3gH3q2u1wzGB
-	wuMTCundLPsQIGmIm/4ZnBkI25mdnci6tju9vi0wy6/bcYb3DRvqyraG+UxQdQucDtk40o7MUSB
-	LvVJj2ykJ5TQ3xUTxmxPfCHazLuha3rlrpXF4zwnowHLU8ZSiYsOlXsJjFX7F34DGZbmHpxlAOo
-	TlBez2QIgQ3OpQHFNeEkqRobAHnxSpeBkg==
-X-Received: by 2002:a17:906:99c2:b0:c59:c1ed:e4e5 with SMTP id a640c23a62f3a-c59ea82506amr366363766b.38.1798032402990;
-        Wed, 23 Dec 2026 05:26:42 -0800 (PST)
+        bh=6roNM74xJ0R3JfEsgdPNivJ0nihAjlFcmjj/kBaa0JE=;
+        b=CTM5104Pr0K0XtMMhchwfVn/jCnaCaUye/OeOHg4CteiChx/TBGaLHrsMX74Kox/4r
+         HERN0Gp1PHLloAoEmY73dGU9FBPz3mxQEurUXGvL6vpuzZvR4+e5xSUzJkXElHKhJb+r
+         FU6WgiZtGmzWKz7m50NXNVmirasAhIs/oTDfTQ2GyGojs+P9JnIwZiMab3fNeRYzjv/3
+         vuOd037iblrTBIVoswqIba+Lz63xTue/7i1Cdt9WYiEnSDf2yLhdYigV8bonb+HGymf+
+         pFVWMR/khW5zfqjdU/SVou1wJMXKjF9g5snkRAAa3FmmqL2qOckeb8qj9CIGCY1Cp8v6
+         NBqA==
+X-Forwarded-Encrypted: i=1; AL+hErHA8NQs7wMBsojOeq6KlAyrIVVqYNdG2mo+03RFSwuwZF+dVwcCSfkLIdIbcmCESWPoYhuGVHc=@lists.infradead.org
+X-Gm-Message-State: AB4q+uEev76/GOp5G1DFAnUpZpSZZGL/dLzoJebzWmSzqhDqS3WTrHfS
+	qVHZeQOmXRlbgH+k9uvspzw2bqwi7V0xVPz3JO0RkEcAjDSnURBfP/atcZfomsStXg==
+X-Gm-Gg: AZFdTZcpFyJ+6icJ0B9mpOmTTfQfWSLY4n5fjfuIv6juWaKcWmwNDcfY96sIUbLOpSz
+	uyq4e9l9A6+50wtZvm4Mjbo8qnqm6a0gim/z+ZEOGscpwIAGQC2A1cuSBB9+/uPdTDqS5jjWtFo
+	HIdr+OwXhZb9zHEju6YamP/26tonVrYLXz1eICfIcee3O+EP5URMALCMO0v+sUZfqM3M1r9jxn2
+	xsW0GeES+SCWFO7fCeMrS/vIC+6e1+PIo6ypm80bXIjipuKc5QaC7n5r/2EWNixn9dajGtovuA4
+	KsenBQ+dP9/ARd0QaO+iCJy+9hUQqPgk/529wMqTrGG6PJfD6OAaArGDnzpzxr0ky0nYqCKs9MI
+	2iCipv9LBdR+u4w0exOwbvyltbs1S+TJ8itn/BjylJCk7vyz9qUXrPK5Zh7EJSlKqiN42XOgkeD
+	uz0HXOKtxEYcQLCBt0B9Sa0AddVVIewyPwfnGTYmy3huRN2jp9+0sZg+09y6T3HcS3NW/AnbXzy
+	pNMnTrPTzEwOTOG6X5FZ5B+z2G1kDRT7kA0xVxbj6EwyHfcn4xUC3P3C2SQHULN0sXoQ753S+x7
+	jThGefXCcp0AGiL9gzGCxnqGfsYdPE5g4nkfCvRnF7nVI6RTscrWOhls5tH7yqyvBfFPlj5AECO
+	D8E+3b5XtTYJfogu24l32rrmWPKIOrD9mJuG+bMthm1ZO4nmj8s9TjCavyvRx3mTm0I+Jt4L3SL
+	njGG/eZ7WKKt/4TCbLv9Q/8ZbC0NFsJSRYt6nzvvN46O6Bfcm1V+krqSOCsO91L+wYEwbeUY9c2
+	cy+OgqE7eOleXVJhY/lA2wORGBz8+uzrAcyWUX8MoTU0B+onQ/y76KekXv1KUPr0xAhb/GrWF0U
+	glSlIOcZ4IxaUm4ByjeAD2o7qOo8YXNm5A==
+X-Received: by 2002:a17:907:94cd:b0:c59:9e88:5d93 with SMTP id a640c23a62f3a-c59ea961fbfmr398572266b.48.1798032404290;
+        Wed, 23 Dec 2026 05:26:44 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([113.30.223.165])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5c9b6asm334668266b.24.2026.12.23.05.26.41
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5c9b6asm334668266b.24.2026.12.23.05.26.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 05:26:42 -0800 (PST)
+        Wed, 23 Dec 2026 05:26:43 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: linux-wireless@vger.kernel.org,
@@ -123,9 +123,9 @@ Cc: linux-wireless@vger.kernel.org,
 	Aishwarya R <aishwarya.r@oss.qualcomm.com>,
 	Reshma Immaculate Rajkumar <reshma.rajkumar@oss.qualcomm.com>,
 	Giuseppe Piscitelli <ooonea@gmail.com>
-Subject: [PATCH ath-next v2 06/14] wifi: ath11k: do not read a peer after dropping its lock
-Date: Wed, 23 Dec 2026 14:26:25 +0100
-Message-ID: <598f53df9d2acdd9b6a2d52fdb0ea06fb57cce4f.1798032364.git.julius@bairaktaris.de>
+Subject: [PATCH ath-next v2 07/14] wifi: ath11k: clear a station's peer before mac80211's grace period
+Date: Wed, 23 Dec 2026 14:26:26 +0100
+Message-ID: <4b32e646f1cb7c2c8b402ec456552f1ffa6e5aeb.1798032364.git.julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1798032364.git.julius@bairaktaris.de>
 References: <cover.1798032364.git.julius@bairaktaris.de>
@@ -133,10 +133,9 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_132644_735767_59F62884 
-X-CRM114-Status: UNSURE (   9.84  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261223_132646_689450_E99FABB1 
+X-CRM114-Status: GOOD (  14.67  )
+X-Spam-Score: -0.2 (/)
 X-BeenThere: ath11k@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -150,51 +149,85 @@ Sender: "ath11k" <ath11k-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ath11k_peer_unmap_event() frees a peer under base_lock, without a grace
-period. The events for a peer kickout and for a change of its power save
-state drop that lock before they print the vdev id of the peer in the
-warning about a vdev without a radio. They read freed memory when an
-unmap on another CPU comes in between.
+The RX and TX completion paths and the WMI peer power save event look up
+the peer under base_lock, take peer->sta and use it after dropping the
+lock, in softirq context or under rcu_read_lock(). mac80211 waits for a
+grace period after it unhashes a station, but calls drv_sta_state() for
+NONE -> NOTEXIST only after that, and frees the station as soon as the
+call returns. ath11k deletes the peer inside that call, so a CPU that
+read peer->sta just before the peer went away can still pass the station
+to mac80211 after it has been freed.
 
-Print the copy of the vdev id taken under the lock in the first, and
-warn before the unlock in the second.
+Clear peer->sta under base_lock in the sta_pre_rcu_remove callback,
+which mac80211 calls before that grace period. A reader that took the
+station before is in a section the grace period waits for, and a reader
+after finds none, which each of them handles. Look the peer up by vdev
+and address: a band change takes it out of the hash tables while the
+station still uses it.
 
-Fixes: 4c375743c5fe ("ath11k: avoid unnecessary BH disable lock in STA kickout event")
-Fixes: 710a95f95586 ("wifi: ath11k: Add support to get power save duration for each client")
+The fallback in sta_state that frees a host peer entry left by a failed
+delete can no longer compare peer->sta and goes by vdev and address
+alone, which only one peer can have.
+
+Fixes: 2167fa606c0f ("ath11k: Add support for RX decapsulation offload")
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- drivers/net/wireless/ath/ath11k/wmi.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/net/wireless/ath/ath11k/mac.c | 20 ++++++++++++++++++--
+ 1 file changed, 18 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/wireless/ath/ath11k/wmi.c b/drivers/net/wireless/ath/ath11k/wmi.c
-index 82f85df481cbf..2ef1714c45973 100644
---- a/drivers/net/wireless/ath/ath11k/wmi.c
-+++ b/drivers/net/wireless/ath/ath11k/wmi.c
-@@ -7546,9 +7546,9 @@ static void ath11k_wmi_event_peer_sta_ps_state_chg(struct ath11k_base *ab,
- 	ar = ath11k_mac_get_ar_by_vdev_id(ab, peer->vdev_id);
+diff --git a/drivers/net/wireless/ath/ath11k/mac.c b/drivers/net/wireless/ath/ath11k/mac.c
+index 74e552149bcdb..87c9c596a1673 100644
+--- a/drivers/net/wireless/ath/ath11k/mac.c
++++ b/drivers/net/wireless/ath/ath11k/mac.c
+@@ -9948,6 +9948,22 @@ static int ath11k_mac_station_remove(struct ath11k *ar,
+ 	return ret;
+ }
  
- 	if (!ar) {
--		spin_unlock_bh(&ab->base_lock);
- 		ath11k_warn(ab, "invalid vdev id in peer sta ps state change ev %d",
- 			    peer->vdev_id);
-+		spin_unlock_bh(&ab->base_lock);
- 
- 		goto exit;
- 	}
-@@ -7906,7 +7906,7 @@ static void ath11k_peer_sta_kickout_event(struct ath11k_base *ab, struct sk_buff
- 	ar = ath11k_mac_get_ar_by_vdev_id(ab, vdev_id);
- 	if (!ar) {
- 		ath11k_warn(ab, "invalid vdev id in peer sta kickout ev %d",
--			    peer->vdev_id);
-+			    vdev_id);
- 		goto exit;
- 	}
- 
++static void ath11k_mac_op_sta_pre_rcu_remove(struct ieee80211_hw *hw,
++					     struct ieee80211_vif *vif,
++					     struct ieee80211_sta *sta)
++{
++	struct ath11k_vif *arvif = ath11k_vif_to_arvif(vif);
++	struct ath11k *ar = hw->priv;
++	struct ath11k_base *ab = ar->ab;
++	struct ath11k_peer *peer;
++
++	spin_lock_bh(&ab->base_lock);
++	peer = ath11k_peer_find(ab, arvif->vdev_id, sta->addr);
++	if (peer)
++		peer->sta = NULL;
++	spin_unlock_bh(&ab->base_lock);
++}
++
+ static int ath11k_mac_op_sta_state(struct ieee80211_hw *hw,
+ 				   struct ieee80211_vif *vif,
+ 				   struct ieee80211_sta *sta,
+@@ -9993,11 +10009,10 @@ static int ath11k_mac_op_sta_state(struct ieee80211_hw *hw,
+ 		mutex_lock(&ar->ab->tbl_mtx_lock);
+ 		spin_lock_bh(&ar->ab->base_lock);
+ 		peer = ath11k_peer_find(ar->ab, arvif->vdev_id, sta->addr);
+-		if (peer && peer->sta == sta) {
++		if (peer) {
+ 			ath11k_warn(ar->ab, "Found peer entry %pM n vdev %i after it was supposedly removed\n",
+ 				    vif->addr, arvif->vdev_id);
+ 			ath11k_peer_rhash_delete(ar->ab, peer);
+-			peer->sta = NULL;
+ 			list_del(&peer->list);
+ 			kfree(peer);
+ 			ar->num_peers--;
+@@ -10104,6 +10119,7 @@ static const struct ieee80211_ops ath11k_ops = {
+ 	.set_key                        = ath11k_mac_op_set_key,
+ 	.set_rekey_data	                = ath11k_mac_op_set_rekey_data,
+ 	.sta_state                      = ath11k_mac_op_sta_state,
++	.sta_pre_rcu_remove		= ath11k_mac_op_sta_pre_rcu_remove,
+ 	.sta_set_4addr                  = ath11k_mac_op_sta_set_4addr,
+ 	.sta_set_txpwr			= ath11k_mac_op_sta_set_txpwr,
+ 	.link_sta_rc_update		= ath11k_mac_op_sta_rc_update,
 -- 
 2.53.0
 
