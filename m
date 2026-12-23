@@ -2,114 +2,92 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A225606A31A
-	for <ath11k@archiver.kernel.org>; Wed, 23 Dec 2026 17:23:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0D83606A31A
+	for <ath11k@archiver.kernel.org>; Wed, 23 Dec 2026 17:27:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IsjC9i1+;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X4OcaqN7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nnvl1Qw/;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LlL5hV6Y
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
-	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=XtSsd5S3mZyJfwbKAYyHxHrcLYefyZdeGekCi2RfBHc=; b=IsjC9i1+Ki9An5AmJRIdeYVGRX
-	zmUm3pcKq7ZHgynbuAYySHmuiJuvlGA34sQR2JvcqJFQrlQzUE5OIVGYKV4mUlyFXGDSI3M8o6Bhk
-	IdQLygioUZG2kLSiT1dACvwkQh7GdmlLhbdN5Bd+HwGS6rsT5qxc811vQXnaka42ekBkgbkqyVStR
-	2Gz54HDM3uiR1lmzncU1QVoMjn5UX85a/KGXgioE5p+vENIOI5rbh+r3i70SEvFfI4QSRaFVn9HQe
-	iHgntItTLDNaS7NqUiv2froQClJkfZ+d2R8NweL2f8G6zR18cl7qDMwDVSteJXg577t3a8MqdqoxK
-	RWxImhcw==;
+	bh=K6klSwTDyO9sDpV9jwFSwm/lGs1Z6UdWq6Nx0nmfYeI=; b=nnvl1Qw/muNZcY3betF8fhfvN3
+	8yJL1I1P367xl441Gux8lFM579BVvbl/E1x7zTRtov1qPtJK+sARBiD7//H9NppywuYZ68Hvr2o+/
+	9nh1J6vBtZBkBX+psEllPcG09K35Sbt0ly4Y2AR4Q6p/g0r1gYGeThWscc9K0Wq+zPffXRh2N52JV
+	HbcoJPW+1UaCGDi0MujoYU4cnN/a8rilH67VGg0HPwZ2i59KzOxRdBbXpiz2iJE7/zmtU32hR3UdO
+	kRc/AsrMERT5EQpGf/AFIZ//zQCN4wmocAgrL69tWpNWda0CyVUNoXPXhKsu6wsXJpcB+z7MvUrPQ
+	PFYyRdYA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgQ4B-0000000Du28-3LQ1;
-	Wed, 23 Dec 2026 17:23:55 +0000
-Received: from mail-vs1-xe2a.google.com ([2607:f8b0:4864:20::e2a])
+	id 1xgQ7V-0000000Duh8-0Ri6;
+	Wed, 23 Dec 2026 17:27:21 +0000
+Received: from mail-pf1-x432.google.com ([2607:f8b0:4864:20::432])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgQ48-0000000Du1g-39xm
+	id 1xgQ7P-0000000Duem-2fSF
 	for ath11k@lists.infradead.org;
-	Wed, 23 Dec 2026 17:23:54 +0000
-Received: by mail-vs1-xe2a.google.com with SMTP id ada2fe7eead31-7db2122e74dso1019793137.1
-        for <ath11k@lists.infradead.org>; Wed, 23 Dec 2026 09:23:52 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798046631; cv=none;
-        d=google.com; s=arc-20260327;
-        b=gAkbvQY937ZkO10/l0Ygzse0r3gWfXLzLI43v/ilekHrAALbBLke2QaUZWQuABk0aI
-         aCCsyhtaTLUcg4CHHmYv82H4nIYUFCCrdIR5zv/E+bPh1vRsmReC8pzoiurWYtHkBywV
-         bR4DY8gW//QqZzjdkqIuS5Vq7Y+xjJJae2xvhOEkz9He6newl6rYEkpW8G8j0u6S6oCp
-         pGKotHRPBjdOMXZNBClvS9dIxrc6gX5EFkd4OCyXaxPAnNSQKL2GW750RXuSuBYyiMVW
-         NNOzphjSVanprgqSaR/SKxQRVS4ONqLla582bRm1vkRhM6AwAxYDm1rpA5WZwHzLmNCz
-         GzQg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=XtSsd5S3mZyJfwbKAYyHxHrcLYefyZdeGekCi2RfBHc=;
-        fh=SgDwtRp3MHz3HbFNUjFyUxv4CCbX5jIMZY1Xkxrp+Ls=;
-        b=YDCmkRyzmWke4wQzhLtlpOKDW4kEDKe9nW337yygLwFyPX9zYEyeDn7K9Uirf6hjEw
-         yLMUV3sLMklt1pCWwJyK1wnk0U2Ok1dH5JqRjPYBR2QQQcm3YSOz7Fvz6iOCJ4cKVhUS
-         vNttx21Oz02TKXu58yMRxOf4hNn0dAXbrEWj2PGA6ODd7nvj73HzI11epXkiL5eMHqVQ
-         8x4hVXPsIxyGiosi1vpXechNvutM6rJwiiGuCio4loqYkc3pxFQHe5aUV1c4SDj/lyGN
-         dQW1lKXzngWNw2d5SZ8AeA4M6a1kw5p711KB8Hg9rt3kT7K/HFpg9SVhNIPBbTGqwPRW
-         9tBw==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	Wed, 23 Dec 2026 17:27:20 +0000
+Received: by mail-pf1-x432.google.com with SMTP id d2e1a72fcca58-8e62bd929acso1018448b3a.1
+        for <ath11k@lists.infradead.org>; Wed, 23 Dec 2026 09:27:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798046631; x=1798651431; darn=lists.infradead.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=XtSsd5S3mZyJfwbKAYyHxHrcLYefyZdeGekCi2RfBHc=;
-        b=X4OcaqN77MxVWcTIKNk930pq1r7tzwckPuHXyxz6PlwJbQFeRhihpBgeCghY0R4p4I
-         +y/0yzs2drTBt5ww5FkahLCnx0NC5oQ8APuzkuAUx7aY7l4RGrcCA7P309AhYDye/W8F
-         /g6kJHOmXWlqFQp6A7TBt2zYtDrQbVK7CxNRvQ8QmoHjubUN//K76e9Dn2VN1S1/42b+
-         Jh6FEjJJV7LkpqgxCohwfyLu2b6RRANAVVGljOji7MrLvAgxdafdf1S3mkJjBhsDGDev
-         kloEva3Xz8SVu9yaNEzKM1r1lWPIqNxAgTYAtGCkT5cdHII40L03nhnTFlh2F7J7spzZ
-         t2BQ==
+        d=gmail.com; s=20260707; t=1798046833; x=1798651633; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=K6klSwTDyO9sDpV9jwFSwm/lGs1Z6UdWq6Nx0nmfYeI=;
+        b=LlL5hV6YJxv5Q1Uu06qmpoV8wMFlBapkk8gLTZcLdWywGky00xRc2k/kByXf0FFB8Z
+         ODPxYlPfIRdtp/U7EkhGNJmKol++gwmok0abEo36wmwUlvSXaAA5UvHAL6a8yber6xpU
+         WK9sGs/8S2EzW70gQf9E1Hwtw8XIu7sctScW8wFadjqTC2pHSS3hQafR1N5a1L3vIJBC
+         kN7jFF7bxkOTMeJtDERtML2Rydzd62YdXsD8btrm+LMAq2rG0JKOjtafT65asrXfIDq1
+         REANbfoL+oYJWzPYfAjmqbiOJxrCO8D+wVeHsfr4AMHJp8nZ0h5mA2PjUsISAgLfOMqf
+         BhSg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798046631; x=1798651431;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=XtSsd5S3mZyJfwbKAYyHxHrcLYefyZdeGekCi2RfBHc=;
-        b=u5e2HtUmubl9cxh2LEsS0Sx+8XhdGBTx3L5foExH0gLQyGouUBFcUXp8yv+Y3h4TXw
-         +SSOMBzy5CNp+u6O4TVT8xMwQZYD/OZ/qNdM8t7hbfPgpB8GNNJcg69d92Lj/THuUHfi
-         Cb2HTNpWNCb39mPIVIU5hzDVGNtc18rcvhtM1fgv+D4tf846LOZ8uNCiTn21G01BzTaP
-         aSvznz9nZw5e8ScLesfgG6mWMyDRtWFPFBE91ridFy4QJCul6aJDaSX1aiSsESchtFnN
-         031fdw6LHc4G3Z8+4D2kTT5FjPuP25kmHUgh5DakGnNESM3SFXu7U9d1r13nDQebHkuv
-         3Kkw==
-X-Forwarded-Encrypted: i=1; AL+hErGZZ3Bp0eIvODe8TQeWyyCg2RDqnSxxDbKXOC8mdlUc/5xfk57rtBoUGytu6mGoXkORHjDAoFs=@lists.infradead.org
-X-Gm-Message-State: AB4q+uGad9ZV+BoD96NmB+UraEe6yivxiWj15GMtLBELc6eNaIatobqN
-	tyBJg1XhpAqWqe6hN8Pw5aPe/KtM7JgCpO+QX1BzXWxqVyrHLEamI+UIH5l4fVsjQ5i3a+IgDMf
-	ss6bp2+4v/8q4VtVrBdfZ4/rUXC3yoUQ=
-X-Gm-Gg: AZFdTZcQ1Twk9get83yIt/YH8AxKEWO2VIAoxaq0UqJWrWL6tbUTbe6k+sXaOFYbHrh
-	2y/pmOVkZSbOevOeqoqkC1ODVmFpoPMOE2KGwTdXmiqIZGaeTW+CniCb7Lse77USwgBoalqT1/5
-	V3AEBh3WW3uME7d9EA1n0rq3M4ncOSWi1UNLrDHr5wZOWO7Jk4WKo4YFuuMk5fxRZNRr18KM95Y
-	AzezyiJBSDozsuCuGzG50sSzXa0oisNsYMXhEI5RD3sm2A5gA2zUNyExbnWoDCCRcw6ddvdKnW9
-	zQkqkAEXQSFCFdMiX5ilDIMcuHulRaM9K9xCZAmUHFGr2L9689VNTGGMUKmdyrrBfOQx2rpbax8
-	2Dthu5N2CK6ORLbyfh3KWP/BxF3r2gCLAJEKjj2XT0GvMe6KGFtfVWc2W7TcXUZLFlTFOiATK2G
-	I7IHqaMl8uOB8hdYUaWdg1BGvmqkBgZs7bVzTuSTY=
-X-Received: by 2002:a05:6102:3e84:b0:7db:b79a:47db with SMTP id
- ada2fe7eead31-7ddbffe5f67mr2652899137.10.1798046631081; Wed, 23 Dec 2026
- 09:23:51 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798046833; x=1798651633;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=K6klSwTDyO9sDpV9jwFSwm/lGs1Z6UdWq6Nx0nmfYeI=;
+        b=hRcDoELYkdPm5RR0MEnUmT+mq2TwnFRJlbrHsh3Ypt7VTQbsWsrQJxSANk23v4iIbd
+         nQ84UNW2zOGyKRoQzG77/tgitFLmIdVZMlFTFgBwdpHbsTMN0uWV4FbyO3UU7+O7BkUO
+         w7bvm53dAaQCh3DIeT1yJfFblYGYz1OfrCs4duEHDB0CXktqV4CghnlYB9k44ADadQkK
+         JupI0M7hLxmsuxEQqunYCWt0LvDk4+HT51uYgaC+t64Od8CX2pP4IAUfAZdZA0JIPF+N
+         omSJbcKjged0ZYolbsZItyH/GGgLegIt9NuYfzlIbJNuHFGuyuGSoEp/FHYZxH/KGo63
+         GNuw==
+X-Forwarded-Encrypted: i=1; AL+hErH46y6jkX2DQiIc0BGwhp+06o2bPSwY0GfxlZ3ylOSACj48yJs1jn/br0KcpBvtHNge63F+UWA=@lists.infradead.org
+X-Gm-Message-State: AB4q+uGLOkVLTiXKZcTO4qZrVIEJkb8hQZFezUZ/FsGwUZeE73yT9kYl
+	8qAiTfes+qUOrSEC2bUtq2L0PzuveVUWVb53v3Iirr/ZTu93IoSmNXmS
+X-Gm-Gg: AZFdTZe/thTzvOpZ1X4PmHi/y8BmUv0zZzEOtm/3VbacMDJ3a2ENoXHgglxYsAXQxGt
+	yNa6UQfkJZzJNHYKMY1NqcqZbtZPiGriJzt5v9X0J7JvLJSfG+yP2+UmxvwYNhAgrQEXmuVTXKD
+	ey8cSMgEe3+HkadxOemYKCiA+XMcS30nxHiiaJaHOTeD6sVXO3SN95mKaV0hE5X+fY0iErP0HMi
+	lA9/K34SFjzgV3DFTzzsIZ0SZZAGiLZsKvQJm3czccQYMaCwpdGPKzQodQgyedLnKaoHyPTdu9R
+	MvH1HOlwmbD+17D31ulHW7AiTu0nAqLsd6ijeDtaenDjAF5fGu1pDHstIkyaX0MVGiYDVLFvO4K
+	57WBUSEMxXeR1H7+cRLpG3udooa4lBwbLJRMr7IPulQ/jW2+yUg77qV5HxCmj2qMe1vsBxKGf5q
+	+1nnr0PK4Eg90ntGAnoxKn3SlyoUV5fcMVSFqwsOk+ktIw22unKFA5M5wooZA92wGCmeOMDeeLo
+	hfLA28aIgynCZQVniYk9pPaWdOabHS8nSsBqGnyYuZzwluis5mgfTT7ArbwxIziEhHjAwrjeIgH
+	bh0QDbFu7ZgBwMSnbBU6oSGs3eXRZ8U+ZBvg8WT1Zo23BoC1k5isRSQ8HRWdkuws0uVH1qQQwvr
+	mjgXl8is4bpMf7eNsDDzlTiFCR4CSUStkgNxYbiUwQ3vMKVU2cA==
+X-Received: by 2002:a17:90b:5590:b0:3bb:7b71:4f9 with SMTP id 98e67ed59e1d1-3bbbaeb5c2fmr5954148a91.2.1798046832187;
+        Wed, 23 Dec 2026 09:27:12 -0800 (PST)
+Received: from CHARIZARD.lan ([152.59.81.180])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7c841951sm18067818a91.14.2026.12.23.09.27.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 09:27:11 -0800 (PST)
+From: Sahil Bakshi <sahilbakshi2001@gmail.com>
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: linux-wireless@vger.kernel.org,
+	ath11k@lists.infradead.org,
+	Sahil Bakshi <sahilbakshi2001@gmail.com>
+Subject: [PATCH] wifi: ath11k: scale DP rings on low-memory systems
+Date: Wed, 23 Dec 2026 17:24:53 +0000
+Message-ID: <20261223172453.1577-1-sahilbakshi2001@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261222201106.1923711-1-julius@bairaktaris.de>
-In-Reply-To: <20261222201106.1923711-1-julius@bairaktaris.de>
-From: Christopher Griffin <christophergriffin05@gmail.com>
-Date: Wed, 23 Dec 2026 11:23:39 -0600
-X-Gm-Features: Aa3M54pdSjXxbRgZgPq_f6YUvBl9QRvaalNcHAjU9S4Vsus0bvMUu6ngBU3iOaQ
-Message-ID: <CAKobHXD0bAM_Wt9-YH05_P=QAzsD2KNWP9zrimkm2M7HWZ6ZLA@mail.gmail.com>
-Subject: Re: [PATCH ath-next v2] wifi: ath11k: report TX retries in station statistics
-To: Julius Bairaktaris <julius@bairaktaris.de>
-Cc: Jeff Johnson <jjohnson@kernel.org>, linux-wireless@vger.kernel.org, 
-	ath11k@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	Baochen Qiang <baochen.qiang@oss.qualcomm.com>, 
-	Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>, 
-	Tamizh Raja <tamizh.raja@oss.qualcomm.com>, Nicolas Escande <nico.escande@gmail.com>, 
-	John Crispin <john@phrozen.org>, Kalle Valo <kvalo@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_092352_805872_BB0ED66C 
-X-CRM114-Status: GOOD (  10.29  )
+X-CRM114-CacheID: sfid-20261223_092715_746535_B2B49523 
+X-CRM114-Status: GOOD (  17.22  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: ath11k@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -121,84 +99,266 @@ List-Help: <mailto:ath11k-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/ath11k>,
  <mailto:ath11k-request@lists.infradead.org?subject=subscribe>
 Sender: "ath11k" <ath11k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Julius,
+ath11k sizes its datapath rings for >= 1 GB platforms: three 32768-entry
+TX completion rings (both DMA rings and kmalloc-backed tx_status
+arrays), a 4096-entry RXDMA refill ring, a 1024-entry monitor status
+ring, and four 2048-entry REO destination rings per chip. On 512 MB
+devices, these enterprise-sized rings and their backed RX skb pools
+consume ~27-31 MB of RAM per dual-radio system.
 
-I tested v2 on an Arista C-360 AP: IPQ8074 (AHB) on 5 GHz and
-QCN9074 (PCI) on 6 GHz, OpenWrt main with backports 7.2. One 2x2 HE
-station (WCN7850) downloaded for 12 s per run, and I compared the
-change in iw's "tx retries" with the pdev mpdu_requeued counter.
-That driver carries other ath11k patches too, so I placed the core.h
-and mac.c hunks by hand; the dp_rx.c hunk is as you posted it.
+Select a datapath ring profile in ath11k_dp_alloc() from totalram_pages():
+- > 512 MiB: keep the default ring sizes unchanged.
+- <= 512 MiB: shrink tx_comp_ring_size (32768 -> 8192), reo_dst_ring_size
+  (2048 -> 1024), rxdma_buf_ring_size (4096 -> 2048), and
+  rxdma_mon_status_ring_size (1024 -> 256).
 
-On the QCN9074 (160 MHz, about 1.3 Gbit/s) they agree in all six
-runs: 22001 to 29649 retries, never more than 58 apart.
+Gating on totalram_pages() avoids coupling to downstream DT properties
+and leaves high-RAM systems unaffected even on targets whose fw_mem_mode
+defaults to 1 or 2 (such as QCN9074).
 
-On the IPQ8074 (40 MHz) v2 counts too many under a full TCP load:
+Signed-off-by: Sahil Bakshi <sahilbakshi2001@gmail.com>
+---
+Tested on OpenWrt (backports-7.2, Linux 6.18.67) on a 512 MiB dual-radio
+JioRouter AX6000 JIDU6411 (IPQ9574 AHB 2.4 GHz WLAN.HK.2.9.0.1-01890 +
+QCN9074 hw1.0 PCIe 5 GHz fw 0x290b8862, FW memory mode 2):
+- MemAvailable: 198,492 kB -> 225,588 kB (+27,096 kB)
+- MemFree: 201,900 kB -> 229,004 kB (+27,104 kB)
+- Order-10 free: 45 -> 52 (+7)
+- Sustained 30s iperf3 over 5 GHz 160 MHz: 1,892 Mbits/sec TCP UL (0
+  retransmits), 1,604 Mbits/sec TCP DL (6 retransmits), 1,901 Mbits/sec
+  UDP UL (0.082 ms jitter), 1,109 Mbits/sec UDP DL (0.025 ms jitter,
+  0.0081% loss); 0 RXDMA overflows, 0 HAL REO errors, 0 TCL ring full
+  failures in soc_dp_stats, and clean dmesg.
+ drivers/net/wireless/ath/ath11k/dp.c    | 33 ++++++++++++++++++++++---
+ drivers/net/wireless/ath/ath11k/dp.h    | 16 ++++++++++--
+ drivers/net/wireless/ath/ath11k/dp_rx.c |  6 ++---
+ drivers/net/wireless/ath/ath11k/dp_tx.c | 12 ++++-----
+ 4 files changed, 53 insertions(+), 14 deletions(-)
 
-run | tx retries | mpdu_requeued
-TCP, 4 streams | 3379 | 2262
-TCP, 4 streams | 3353 | 2250
-TCP, 1 stream | 2675 | 2080
-UDP, 300 Mbit/s | 899 | 887
+diff --git a/drivers/net/wireless/ath/ath11k/dp.c b/drivers/net/wireless/ath/ath11k/dp.c
+index be65d73b9..60e38e4a4 100644
+--- a/drivers/net/wireless/ath/ath11k/dp.c
++++ b/drivers/net/wireless/ath/ath11k/dp.c
+@@ -5,6 +5,8 @@
+  */
+ 
+ #include <linux/export.h>
++#include <linux/mm.h>
++#include <linux/sizes.h>
+ #include "core.h"
+ #include "dp_tx.h"
+ #include "hal_tx.h"
+@@ -13,6 +15,28 @@
+ #include "dp_rx.h"
+ #include "peer.h"
+ 
++static const struct ath11k_dp_profile ath11k_dp_profile_default = {
++	.tx_comp_ring_size = DP_TX_COMP_RING_SIZE,
++	.reo_dst_ring_size = DP_REO_DST_RING_SIZE,
++	.rxdma_buf_ring_size = DP_RXDMA_BUF_RING_SIZE,
++	.rxdma_mon_status_ring_size = DP_RXDMA_MON_STATUS_RING_SIZE,
++};
++
++static const struct ath11k_dp_profile ath11k_dp_profile_low_mem = {
++	.tx_comp_ring_size = DP_TX_COMP_RING_SIZE_LOW_MEM,
++	.reo_dst_ring_size = DP_REO_DST_RING_SIZE_LOW_MEM,
++	.rxdma_buf_ring_size = DP_RXDMA_BUF_RING_SIZE_LOW_MEM,
++	.rxdma_mon_status_ring_size = DP_RXDMA_MON_STATUS_RING_SIZE_LOW_MEM,
++};
++
++static const struct ath11k_dp_profile *ath11k_dp_get_profile(void)
++{
++	if (totalram_pages() <= (SZ_512M >> PAGE_SHIFT))
++		return &ath11k_dp_profile_low_mem;
++
++	return &ath11k_dp_profile_default;
++}
++
+ static void ath11k_dp_htt_htc_tx_complete(struct ath11k_base *ab,
+ 					  struct sk_buff *skb)
+ {
+@@ -414,7 +438,7 @@ static int ath11k_dp_srng_common_setup(struct ath11k_base *ab)
+ 
+ 		ret = ath11k_dp_srng_setup(ab, &dp->tx_ring[i].tcl_comp_ring,
+ 					   HAL_WBM2SW_RELEASE, wbm_num, 0,
+-					   DP_TX_COMP_RING_SIZE);
++					   dp->profile->tx_comp_ring_size);
+ 		if (ret) {
+ 			ath11k_warn(ab, "failed to set up tcl_comp ring (%d) :%d\n",
+ 				    i, ret);
+@@ -1057,6 +1081,9 @@ int ath11k_dp_alloc(struct ath11k_base *ab)
+ 	int i;
+ 
+ 	dp->ab = ab;
++	dp->profile = ath11k_dp_get_profile();
++	BUILD_BUG_ON(!is_power_of_2(DP_TX_COMP_RING_SIZE));
++	BUILD_BUG_ON(!is_power_of_2(DP_TX_COMP_RING_SIZE_LOW_MEM));
+ 
+ 	INIT_LIST_HEAD(&dp->reo_cmd_list);
+ 	INIT_LIST_HEAD(&dp->reo_cmd_cache_flush_list);
+@@ -1084,7 +1111,7 @@ int ath11k_dp_alloc(struct ath11k_base *ab)
+ 	if (ret)
+ 		goto fail_link_desc_cleanup;
+ 
+-	size = sizeof(struct hal_wbm_release_ring) * DP_TX_COMP_RING_SIZE;
++	size = sizeof(struct hal_wbm_release_ring) * dp->profile->tx_comp_ring_size;
+ 
+ 	for (i = 0; i < ab->hw_params.hal_params->num_tx_rings; i++) {
+ 		idr_init(&dp->tx_ring[i].txbuf_idr);
+@@ -1092,7 +1119,7 @@ int ath11k_dp_alloc(struct ath11k_base *ab)
+ 		dp->tx_ring[i].tcl_data_ring_id = i;
+ 
+ 		dp->tx_ring[i].tx_status_head = 0;
+-		dp->tx_ring[i].tx_status_tail = DP_TX_COMP_RING_SIZE - 1;
++		dp->tx_ring[i].tx_status_tail = dp->profile->tx_comp_ring_size - 1;
+ 		dp->tx_ring[i].tx_status = kmalloc(size, GFP_KERNEL);
+ 		if (!dp->tx_ring[i].tx_status) {
+ 			ret = -ENOMEM;
+diff --git a/drivers/net/wireless/ath/ath11k/dp.h b/drivers/net/wireless/ath/ath11k/dp.h
+index 84f66839f..e5131a84a 100644
+--- a/drivers/net/wireless/ath/ath11k/dp.h
++++ b/drivers/net/wireless/ath/ath11k/dp.h
+@@ -78,7 +78,8 @@ struct dp_rxdma_ring {
+ 	int bufs_max;
+ };
+ 
+-#define ATH11K_TX_COMPL_NEXT(x)	(((x) + 1) % DP_TX_COMP_RING_SIZE)
++#define ATH11K_TX_COMPL_NEXT(ab, x)	\
++	(((x) + 1) & ((ab)->dp.profile->tx_comp_ring_size - 1))
+ 
+ struct dp_tx_ring {
+ 	u8 tcl_data_ring_id;
+@@ -206,20 +207,23 @@ struct ath11k_pdev_dp {
+ #define DP_TCL_DATA_RING_SIZE		512
+ #define DP_TCL_DATA_RING_SIZE_WCN6750	2048
+ #define DP_TX_COMP_RING_SIZE		32768
+-#define DP_TX_IDR_SIZE			DP_TX_COMP_RING_SIZE
++#define DP_TX_COMP_RING_SIZE_LOW_MEM	8192
+ #define DP_TCL_CMD_RING_SIZE		32
+ #define DP_TCL_STATUS_RING_SIZE		32
+ #define DP_REO_DST_RING_MAX		4
+ #define DP_REO_DST_RING_SIZE		2048
++#define DP_REO_DST_RING_SIZE_LOW_MEM	1024
+ #define DP_REO_REINJECT_RING_SIZE	32
+ #define DP_RX_RELEASE_RING_SIZE		1024
+ #define DP_REO_EXCEPTION_RING_SIZE	128
+ #define DP_REO_CMD_RING_SIZE		256
+ #define DP_REO_STATUS_RING_SIZE		2048
+ #define DP_RXDMA_BUF_RING_SIZE		4096
++#define DP_RXDMA_BUF_RING_SIZE_LOW_MEM	2048
+ #define DP_RXDMA_REFILL_RING_SIZE	2048
+ #define DP_RXDMA_ERR_DST_RING_SIZE	1024
+ #define DP_RXDMA_MON_STATUS_RING_SIZE	1024
++#define DP_RXDMA_MON_STATUS_RING_SIZE_LOW_MEM 256
+ #define DP_RXDMA_MONITOR_BUF_RING_SIZE	4096
+ #define DP_RXDMA_MONITOR_DST_RING_SIZE	2048
+ #define DP_RXDMA_MONITOR_DESC_RING_SIZE	4096
+@@ -254,8 +258,16 @@ struct ath11k_hp_update_timer {
+ 	struct ath11k_base *ab;
+ };
+ 
++struct ath11k_dp_profile {
++	u32 tx_comp_ring_size;
++	u32 reo_dst_ring_size;
++	u32 rxdma_buf_ring_size;
++	u32 rxdma_mon_status_ring_size;
++};
++
+ struct ath11k_dp {
+ 	struct ath11k_base *ab;
++	const struct ath11k_dp_profile *profile;
+ 	enum ath11k_htc_ep_id eid;
+ 	struct completion htt_tgt_version_received;
+ 	u8 htt_tgt_ver_major;
+diff --git a/drivers/net/wireless/ath/ath11k/dp_rx.c b/drivers/net/wireless/ath/ath11k/dp_rx.c
+index 6d95f7b34..6166923ce 100644
+--- a/drivers/net/wireless/ath/ath11k/dp_rx.c
++++ b/drivers/net/wireless/ath/ath11k/dp_rx.c
+@@ -552,7 +552,7 @@ int ath11k_dp_pdev_reo_setup(struct ath11k_base *ab)
+ 	for (i = 0; i < DP_REO_DST_RING_MAX; i++) {
+ 		ret = ath11k_dp_srng_setup(ab, &dp->reo_dst_ring[i],
+ 					   HAL_REO_DST, i, 0,
+-					   DP_REO_DST_RING_SIZE);
++					   dp->profile->reo_dst_ring_size);
+ 		if (ret) {
+ 			ath11k_warn(ab, "failed to setup reo_dst_ring\n");
+ 			goto err_reo_cleanup;
+@@ -578,7 +578,7 @@ static int ath11k_dp_rx_pdev_srng_alloc(struct ath11k *ar)
+ 	ret = ath11k_dp_srng_setup(ar->ab,
+ 				   &dp->rx_refill_buf_ring.refill_buf_ring,
+ 				   HAL_RXDMA_BUF, 0,
+-				   dp->mac_id, DP_RXDMA_BUF_RING_SIZE);
++				   dp->mac_id, ab->dp.profile->rxdma_buf_ring_size);
+ 	if (ret) {
+ 		ath11k_warn(ar->ab, "failed to setup rx_refill_buf_ring\n");
+ 		return ret;
+@@ -613,7 +613,7 @@ static int ath11k_dp_rx_pdev_srng_alloc(struct ath11k *ar)
+ 		ret = ath11k_dp_srng_setup(ar->ab,
+ 					   srng,
+ 					   HAL_RXDMA_MONITOR_STATUS, 0, dp->mac_id + i,
+-					   DP_RXDMA_MON_STATUS_RING_SIZE);
++					   ab->dp.profile->rxdma_mon_status_ring_size);
+ 		if (ret) {
+ 			ath11k_warn(ar->ab,
+ 				    "failed to setup rx_mon_status_refill_ring %d\n", i);
+diff --git a/drivers/net/wireless/ath/ath11k/dp_tx.c b/drivers/net/wireless/ath/ath11k/dp_tx.c
+index cac970c92..e8dc8f6b9 100644
+--- a/drivers/net/wireless/ath/ath11k/dp_tx.c
++++ b/drivers/net/wireless/ath/ath11k/dp_tx.c
+@@ -122,7 +122,7 @@ tcl_ring_sel:
+ 
+ 	spin_lock_bh(&tx_ring->tx_idr_lock);
+ 	ret = idr_alloc(&tx_ring->txbuf_idr, skb, 0,
+-			DP_TX_IDR_SIZE - 1, GFP_ATOMIC);
++			dp->profile->tx_comp_ring_size - 1, GFP_ATOMIC);
+ 	spin_unlock_bh(&tx_ring->tx_idr_lock);
+ 
+ 	if (unlikely(ret < 0)) {
+@@ -701,17 +701,17 @@ void ath11k_dp_tx_completion_handler(struct ath11k_base *ab, int ring_id)
+ 
+ 	ath11k_hal_srng_access_begin(ab, status_ring);
+ 
+-	while ((ATH11K_TX_COMPL_NEXT(tx_ring->tx_status_head) !=
++	while ((ATH11K_TX_COMPL_NEXT(ab, tx_ring->tx_status_head) !=
+ 		tx_ring->tx_status_tail) &&
+ 	       (desc = ath11k_hal_srng_dst_get_next_entry(ab, status_ring))) {
+ 		memcpy(&tx_ring->tx_status[tx_ring->tx_status_head],
+ 		       desc, sizeof(struct hal_wbm_release_ring));
+ 		tx_ring->tx_status_head =
+-			ATH11K_TX_COMPL_NEXT(tx_ring->tx_status_head);
++			ATH11K_TX_COMPL_NEXT(ab, tx_ring->tx_status_head);
+ 	}
+ 
+ 	if (unlikely((ath11k_hal_srng_dst_peek(ab, status_ring) != NULL) &&
+-		     (ATH11K_TX_COMPL_NEXT(tx_ring->tx_status_head) ==
++		     (ATH11K_TX_COMPL_NEXT(ab, tx_ring->tx_status_head) ==
+ 		      tx_ring->tx_status_tail))) {
+ 		/* TODO: Process pending tx_status messages when kfifo_is_full() */
+ 		ath11k_warn(ab, "Unable to process some of the tx_status ring desc because status_fifo is full\n");
+@@ -721,12 +721,12 @@ void ath11k_dp_tx_completion_handler(struct ath11k_base *ab, int ring_id)
+ 
+ 	spin_unlock_bh(&status_ring->lock);
+ 
+-	while (ATH11K_TX_COMPL_NEXT(tx_ring->tx_status_tail) != tx_ring->tx_status_head) {
++	while (ATH11K_TX_COMPL_NEXT(ab, tx_ring->tx_status_tail) != tx_ring->tx_status_head) {
+ 		struct hal_wbm_release_ring *tx_status;
+ 		u32 desc_id;
+ 
+ 		tx_ring->tx_status_tail =
+-			ATH11K_TX_COMPL_NEXT(tx_ring->tx_status_tail);
++			ATH11K_TX_COMPL_NEXT(ab, tx_ring->tx_status_tail);
+ 		tx_status = &tx_ring->tx_status[tx_ring->tx_status_tail];
+ 		ath11k_dp_tx_status_parse(ab, tx_status, &ts);
+ 
+-- 
+2.53.0
 
-Five more TCP runs were 28% to 79% too high, and UDP at 100 Mbit/s
-showed 197 against 184.
-
-In the four runs of the table I also summed the TLVs. The completion
-TLV's mpdu_success adds up to less than the MPDU count in the ack_ba
-TLV (HTT_PPDU_STATS_ACK_BA_INFO_NUM_MPDU), and the difference is the
-excess, exactly in three runs and within 10 in the first. On the
-QCN9074 the two sums were equal. I don't know why the IPQ8074 firmware
-reports them differently; maybe someone at Qualcomm can say.
-
-Taking the larger of the two fixes it here:
-
-acked = usr_stats->cmpltn_cmn.mpdu_success;
-if (usr_stats->tlv_flags &
-    BIT(HTT_PPDU_STATS_TAG_USR_COMPLTN_ACK_BA_STATUS))
-        acked = max_t(u16, acked,
-                      FIELD_GET(HTT_PPDU_STATS_ACK_BA_INFO_NUM_MPDU_M,
-                                usr_stats->ack_ba.info));
-if (usr_stats->cmpltn_cmn.mpdu_tried > acked)
-        arsta->tx_retries += usr_stats->cmpltn_cmn.mpdu_tried -
-                             acked;
-
-With that, on the same radios (the v2 column is v2's sum for the same
-traffic):
-
-run | tx retries | mpdu_requeued | v2
-IPQ8074, TCP, 4 streams | 1839 | 1839 | 2928
-IPQ8074, TCP, 1 stream | 1908 | 1908 | 2504
-IPQ8074, UDP, 300 Mbit/s | 972 | 972 | 992
-QCN9074, TCP, 4 streams | 28598 | 28596 | 28566
-
-(I ran it without the final "if". No PPDU had more MPDUs acked than
-tried, so the "if" doesn't change these numbers.)
-
-There were no warnings or firmware crashes in any run. With that
-change folded in:
-
-Tested-on: IPQ8074 hw2.0 AHB WLAN.HK.2.9.0.1-02146-QCAHKSWPL_SILICONZ-1
-Tested-on: QCN9074 hw1.0 PCI WLAN.HK.2.5.r4-00683 (AP vendor's build)
-
-Tested-by: Christopher Griffin <christophergriffin05@gmail.com>
-
-Jeff, please drop my patch for the same thing,
-https://lore.kernel.org/r/20261101-b62-tx-retries-v1-1-c00d4e6e2739@gmail.com
-I sent it without having found Julius's. It counts the transmissions
-of each MSDU, so an A-MSDU counts several times: in the last QCN9074
-run above it would have shown 184403 retries.
-
-The tests and this report were done with Claude, an AI coding
-assistant.
-
-Christopher
 
