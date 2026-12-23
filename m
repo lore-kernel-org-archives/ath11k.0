@@ -2,96 +2,121 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1932C606A31A
-	for <ath11k@archiver.kernel.org>; Tue, 22 Dec 2026 22:53:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42D14606A68C
+	for <ath11k@archiver.kernel.org>; Wed, 23 Dec 2026 03:01:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=t/MhjShj;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Vaum/8Em
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RTOoFrNt;
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=SwEl4oZg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=ntPTmhlpMAeowqByJeoGCBGcB2cNllOlVeHABnvlMck=; b=t/MhjShjhJglP22N8EV1m2wFqW
-	nUzgLWBAdzD5i3VQnFAwf1KoG3qKmrFPIE7cd71k0wk7xGurWldx6L08jDj4cDHmL+fCzq7haPbcI
-	GLdzVtEFEzvUwX0W/r/Dj1QqCe4YySLILEc8zEnzEoBqfe3H4++1xsFEYf8TfZ5pIZjNgdYNVq62K
-	vdJO6LKppbsKs4UdUTfWSafoek+4M6T1y91ZCd5BXdQgKsoroXu4npxjZe56QnQ/+i9XX3uxm8ln6
-	5u01HSfupS2xCH/spAO54ZUM/icleoy1PxUkdZ9UcDoAllas3vsueBo8eJYuMrwDtoarAaDotmvyJ
-	ywukS1RQ==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=g5OnvFUSNayAAQCKBpyv0vmqnyEecSn06b+CauuXgE0=; b=RTOoFrNtv2xpiu
+	rMFLyl5ZLE0nh3uy/1oKNrhqfIXNYFpXtDdz2fO3gD0w4l4hqvlncIoCNwexuKaWxA4rwU/r6alwZ
+	5a7/F77qM2BRzEDAQ37hIBYTsjlz8pvjGsiIn7u1UqwHD7w21cSwHiQySFPKrxAV6aZnQKS2BjIK5
+	QoKNHpflqz52/j2vQy4EEvcDjsacRTLxiVS0p/sQhoJiK1vya4gxO1H5Kd20p951rBKuUr+ySsbbv
+	EFIsMF4apiMxqBveV901WLogCi9c7eqAh+OQ+7oxeZz1YMCwFW9yghWJOrCe+6+vvZQXcz0JwgbyX
+	ZaQuUdSbev+mlABvF1VA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg8j8-0000000Bl7P-3gcv;
-	Tue, 22 Dec 2026 22:53:03 +0000
-Received: from mail-ed1-x531.google.com ([2a00:1450:4864:20::531])
+	id 1xgCb6-0000000BzwF-0Ef7;
+	Wed, 23 Dec 2026 03:01:00 +0000
+Received: from mail-ej1-x629.google.com ([2a00:1450:4864:20::629])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg8j6-0000000Bl71-2i9W
+	id 1xgCb2-0000000Bzu8-3eww
 	for ath11k@lists.infradead.org;
-	Tue, 22 Dec 2026 22:53:02 +0000
-Received: by mail-ed1-x531.google.com with SMTP id 4fb4d7f45d1cf-6d0207e15b8so1766509a12.0
-        for <ath11k@lists.infradead.org>; Tue, 22 Dec 2026 14:52:59 -0800 (PST)
+	Wed, 23 Dec 2026 03:00:58 +0000
+Received: by mail-ej1-x629.google.com with SMTP id a640c23a62f3a-c59a3761303so230301766b.3
+        for <ath11k@lists.infradead.org>; Tue, 22 Dec 2026 19:00:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797979978; x=1798584778; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ntPTmhlpMAeowqByJeoGCBGcB2cNllOlVeHABnvlMck=;
-        b=Vaum/8EmkmCRQMBPLfssOV9vf2DcS56ffhxT1qrMmSErdlBHfhlFmf5L/voZEUChPf
-         RyOqmk4LkCEGUVKdb+w6FUR0rKJ1qFZoSwI4yo+Z6MhYUBr/CKnYKO9zVgA2oP7nLIRN
-         v/CkdSaVRuXLvU853ggo3iN7zYhGb2yXe/EvS7ZE8+95sbfukI6xGhAGpe2NDILvAV3R
-         Oly1HoGTFLtj3fke13KcFXnrdNuLUUh2D5jM7Me4cEP75DIla7tgDj/JrCVmFVbP+wZO
-         Ifl7n0i+YQCqWfrOTsUvkZdkhUBpxdkaeHA6ZvJCziyNgkuJqRUDjVLfq+cXMLflLVrl
-         4yoA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797979978; x=1798584778;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=bairaktaris.de; s=google; t=1797994855; x=1798599655; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ntPTmhlpMAeowqByJeoGCBGcB2cNllOlVeHABnvlMck=;
-        b=GX6FwprOL1d5dtsYaBSEDhwDE/MqAei17z62e2ZRKba12ZXp6fxN5obVxuIvkKfluw
-         ob1QR1rw396igUDB0roh3YYCQXtUpEOy92MsJfsV+KcIvvTupP67uLCllXMGVDQMm9wy
-         GPVkxCOkTV/4cQSmhrOTkuY/ZKvYAwf2S34T9zSEPKvPTJfNIB9GNFGrYEaMWunLaUBU
-         nRJ+4S+yqBJQIxjjVjnjGsIaZ2ACjVqpQ6kJ670paoN0wtlW9Y2oZogLvlw81qeWyQ7t
-         CK/RO2VyD3li5YI7G57/r3NMt0wa7nXVELH798gBpBnRYs/KgT/VuyGG+5jG6k8/sqoP
-         5bmg==
-X-Forwarded-Encrypted: i=1; AL+hErHwr9SM1hYonrLn+bgo//io9Dazt6gSxwZgSbdib2CQy7eGBZYZct3i/UOxOF82Q3o0tndRRKg=@lists.infradead.org
-X-Gm-Message-State: AB4q+uGWXCL4EF7y5thrgwPLB73/OC95lmOdM7ryJirgk1WBxeMjqFwa
-	hkG1FgFynu+78o+OW5/vBHlyWn4SoO76XybOdaz2z9Zwanu8Jy4BAdxX8i3OuJEVCw==
-X-Gm-Gg: AZFdTZdGIv47iCIfJJSkOaHlB3V2xaCuREdwXFSOgw7SCh08c69/5I6sy43M+/UfcQ6
-	4evtb1vrsLsiwH8YcraMG00YOMZz/iJ1s/hoHiXwkXL5R8aXZbAE6HASnt7VAz7snu5RL/Rqw0g
-	ruqGhDKCRzbgx89SGP4vBRVtKP8k3Zsyxhr77YrHuXuT+7T6zHqT1eTWtgeMS2FqYEXsS0RrrRj
-	NVDx/RI3zjhSQdgJCAR16mmIf6OWObyiVzPb9j9rSUg6vXLeyEHuQ+fwe+H5GeEAa0LDMRFMidX
-	9xSye4zn2ee9fLbxltlgPxcyWFzNbxmPmiEcRGr+XvE44loIJanb4fJ6rW04Cbe6z4q/zOvbtiA
-	bvYx57q99x9XOShZo3/7GqJlXqSpAr7X7Q5y+rX90tQaDpiB3C1sc5iF2dHCJaBWdwzjb6a4C//
-	JVH5kMqraAdONsYindLifhnPpeFtUEsRIUt/xMirhGtsZ7ZSUyTu9s5hhs2nWZYdk1gdf7QphLC
-	cFw+rmHbfKOJisroMV4aklscj0j+X2nGXx38cmw7VLJwD1NP1WB4twnBF3VKa63zcjESnUEafPh
-	lrfgXemH5mRSZ3dCSgPPVIjCEHUK26hWy0vXiytrCD5esYDBt4THVbPd4mKgDeJdRQ2MtfpY54r
-	t+NrksRt81wEK6FPvMvs3SZ/rNgNjw1yA1tNMOIICWG4hqV7Z4z1jR+tWWW86pj4IH6p/KRUjg3
-	4WfZixRXJwphUn5mQNrRC+i20ot7cM0y99v89c03Y8UyOUTp64hpuvZBf4t1ziRqqFjCIGNPTeV
-	4Z42B2JVZ+gqWhwvHI4pp7kVX+1N8vTeG/dXM2UHhN4xxfgUw16REcBWyReJriduI+9wh12dbQK
-	OJ9jFmFeliuTg7YyPOxc8o6UUDstMY4=
-X-Received: by 2002:a05:6402:4504:b0:6d3:46bb:719a with SMTP id 4fb4d7f45d1cf-6d346cab9c0mr1971076a12.41.1797979978592;
-        Tue, 22 Dec 2026 14:52:58 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([207.22.62.70])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d36e358512sm796509a12.13.2026.12.22.14.52.57
+        bh=g5OnvFUSNayAAQCKBpyv0vmqnyEecSn06b+CauuXgE0=;
+        b=SwEl4oZgSNzrFcw9Lu4InhToANm4ttaoRWLQWbSKwSEoAucv/N9fDxFMuiAmG+Xi8S
+         gqFR5ygfteoWjqUzdi7hxMLEbFwj9tl9B+HaWedOBUcgwWKVxkCsWQ9fziOfirgCdrh3
+         pJJrvgb2TY5I+/dVNXsT9k2SlmMfYfxAcESEiwLrM/CJq6+oKOjIas321uT2+CEmAgba
+         pWJwi3JIBSTuFQ1B/VAeFZW6tFLAzRRmCAG8d56omxcGjeX4TC31twXLUGM7M+MC2QNd
+         ro4tlXNapcZT9EjAsMS7YocpovNaRtYLvxMNDalbpPVxUtId3YiwLfDkr/Wj8O0VP78l
+         F3Xg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797994855; x=1798599655;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=g5OnvFUSNayAAQCKBpyv0vmqnyEecSn06b+CauuXgE0=;
+        b=eIT6PfUbR3xbcKGvlX9uQm0Ky4sXBbuG/migGFL9nQNcoNo7UFwYLLTZIK3NY9kn2M
+         JjcRGzZ6UVoyBVfmZ1mb8Wc2ZOS1UdNT6I3NuIWTqr5GJ0Qv6H5OMXE/O1D8xErQn0pD
+         D2y+z6JWR8j0lm83VuJDMVZrBnfKzFjpK3+qGtEpNpuLWG1yMCfQkWhH/MiPIlYSHreU
+         zQxoPhGClj2ApArTUadD3GEzCqgm0hxPVoPxy9ij6v2uMVC5nfF5SAo8ckvSRL9eavm2
+         rPAEUoznjVqU87zh5Ju9WTnaF6YF1U55+htkJhNghvTN+J893pwbhc++4YhXLx0g2dNQ
+         y4SA==
+X-Forwarded-Encrypted: i=1; AL+hErGtdNnOTeFiNJyqACF4N3lQBdpYb3mG06rPxdQfrRUF4OHwOHl6SxGe48lGbVYauC5SOHKAMkY=@lists.infradead.org
+X-Gm-Message-State: AB4q+uEOHT43mwyTHEgiyc6AIUdA+r2xFlmPcbLoq8Ad5PtmMX8RDoQN
+	uE7z8CCwRDYdqOadL5DkB5JLJxXnDv+LCqiZ1qBuEW6UodfSEecipRpOmA79hCRXFA==
+X-Gm-Gg: AZFdTZd4Rlr0lZfU6Ad1zGPGTdctwLk4Aj4Lt1zDY1xK1OG9fbciivZlLT8xNcbKgoY
+	qjupAGjND0GAg8kTaYlDNrTLf1u41nCTQL0If6GzLIPLan8RPAaUF1QOpiouCDPi51E+ulEejj8
+	zD5RbXjEA9f483jFvtNgjkB6XYIFprbxBhMqhoXvf6N5cYoBhS9r6EXoYohYM777S1Myetl9Z49
+	bXACelrLz6zlFYntcZb97UnAvsq6aWMpDC2M2X+7sYfQwknGWVv661OW64BF+w8ibZ77QpmwfKy
+	zpIIpBAQ3JgzGduS2FEofPN6s6RMW0M3bumN0e+okJBVdLUdOHTmotBWV45SgJOPtlqJZSGjZiM
+	UKLG289ILB0QSVEKtP4u4il7OArawnXNRCcB2DYQM0tlSf/5FuW1ctEW1rRxOxvXcIka9ow/F0y
+	l11rRgNuWjV8kWkm1P6ims4VbkwEBIjMFprsGkzqqxPP2gna5228hcN5co5VIRFlyu69jFPvEJf
+	zDSOnC+A13O4d8LgeyJxb7YPt+LYBEIt5ecN06xauUA5F9vw/WvZep4W0/red0q4BvNFRhHN8Dl
+	t33oMnqPMa+S3cq/MRXGeOmqodDMgNgFWSyLIGNKkoQRMgDMKmHc09jeM66aOUWhHz0SrimK4Ku
+	IJ2Kkq+gC6xwFXIpFZ2x7srJMj0a77RSDLxg0gi4rsClSO1e/TLntX8ytp83WxuE+uzPVeWjSoo
+	ueeg5Xqx/QTqDK8GutOD7eTVWBELJDFOH2RdKhN9P4FNshuerByo7A8x8Ai+O8VSElqoDKQ+vQj
+	cDqDNjsFG+Z4Oqr6P05pQXIXtcgAYgfjg8eV3jaP0bZWHAPrEA8UVKMcVOQPZo5UU0B+y0pk+Wv
+	8EDBLbmeh6V9XUA1HrcraSQBabpcd9nZMg==
+X-Received: by 2002:a17:907:7b8e:b0:c55:822b:18c9 with SMTP id a640c23a62f3a-c59ea805c37mr332788666b.27.1797994854882;
+        Tue, 22 Dec 2026 19:00:54 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net ([113.30.223.165])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a663265sm290831166b.84.2026.12.22.19.00.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 14:52:57 -0800 (PST)
+        Tue, 22 Dec 2026 19:00:54 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
-To: Johannes Berg <johannes@sipsolutions.net>
-Cc: "John W . Linville" <linville@tuxdriver.com>,
-	linux-wireless@vger.kernel.org,
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: linux-wireless@vger.kernel.org,
+	ath11k@lists.infradead.org,
+	ath12k@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	ath11k@lists.infradead.org
-Subject: [PATCH wireless-next v2] wifi: mac80211: fix a restart requested during a reconfig
-Date: Tue, 22 Dec 2026 23:52:56 +0100
-Message-ID: <20261222225256.1828950-1-julius@bairaktaris.de>
+	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
+	Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>,
+	Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>,
+	Karthikeyan Periyasamy <karthikeyan.periyasamy@oss.qualcomm.com>,
+	Aaradhana Sahu <aaradhana.sahu@oss.qualcomm.com>,
+	P Praneesh <praneesh.p@oss.qualcomm.com>,
+	Sriram R <sriram.ramachandran@oss.qualcomm.com>,
+	Tamizh Chelvam Raja <tamizh.raja@oss.qualcomm.com>,
+	Kalle Valo <kvalo@kernel.org>,
+	John Crispin <john@phrozen.org>,
+	Manikanta Pubbisetty <quic_mpubbise@quicinc.com>,
+	Pradeep Kumar Chitrapu <quic_pradeepc@quicinc.com>,
+	Venkateswara Naralasetty <quic_vnaralas@quicinc.com>,
+	Muna Sinada <quic_msinada@quicinc.com>,
+	Sowmiya Sree Elavalagan <quic_ssreeela@quicinc.com>,
+	Balamurugan Selvarajan <quic_bselvara@quicinc.com>,
+	Jouni Malinen <quic_jouni@quicinc.com>,
+	Ramya Gnanasekar <quic_rgnanase@quicinc.com>,
+	Carl Huang <quic_cjhuang@quicinc.com>,
+	Maharaja Kennadyrajan <quic_mkenna@quicinc.com>,
+	Sathishkumar Muruganandam <quic_murugana@quicinc.com>,
+	Sven Eckelmann <sven@narfation.org>,
+	Gaole Zhang <gaole.zhang@oss.qualcomm.com>
+Subject: [PATCH ath-next v5 01/15] wifi: ath11k: only trust the RX checksum of a frame the hardware checked
+Date: Wed, 23 Dec 2026 04:00:35 +0100
+Message-ID: <210df65234962c7013ec5f7e261e936d820f6ae2.1797994596.git.julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <cover.1797994596.git.julius@bairaktaris.de>
+References: <cover.1797994596.git.julius@bairaktaris.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_145300_723087_3C1760BC 
-X-CRM114-Status: GOOD (  21.09  )
+X-CRM114-CacheID: sfid-20261222_190056_962927_F70BFC44 
+X-CRM114-Status: GOOD (  14.17  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: ath11k@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -103,7 +128,7 @@ List-Help: <mailto:ath11k-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/ath11k>,
  <mailto:ath11k-request@lists.infradead.org?subject=subscribe>
 Sender: "ath11k" <ath11k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
@@ -111,134 +136,202 @@ X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A driver can call ieee80211_restart_hw() while ieee80211_reconfig() is
-still running, e.g. mt7996 does when an MCU command times out. When the
-running reconfig then finishes, it clears in_reconfig and wakes the
-queues, so the second restart runs with TX and RX enabled. And if
-->add_interface() fails in the first one, all interfaces are shut down
-even though another restart is already queued.
+ath11k sets CHECKSUM_UNNECESSARY unless the attention TLV reports a
+checksum error. The error bits are also clear when the hardware computed no
+transport checksum at all: for ICMP and every other protocol besides TCP
+and UDP, for IP fragments, and for headers it did not parse. The stack then
+skips its own check and takes a damaged frame of that kind as good.
 
-Set in_reconfig and stop the queues in ieee80211_restart_work() as well,
-under the wiphy lock, and end a reconfig early when another restart is
-queued. A request that comes in just before the reconfig finishes can
-still have the queues woken until ieee80211_restart_work() runs, but
-that is no different from the time before the driver notices a crash.
+The flags also cover only the MSDU the hardware received. They say nothing
+about the rest of a frame reassembled from 802.11 fragments, or about the
+later subframes of a raw A-MSDU.
 
-Fixes: f2753ddbadb0 ("mac80211: add hardware restart function")
+Set CHECKSUM_UNNECESSARY only for TCP and UDP whose headers the hardware
+parsed, as the MSDU start TLV reports, and never for an IP fragment, a
+reassembled frame or a raw A-MSDU.
+
+Fixes: d5c65159f289 ("ath11k: driver for Qualcomm IEEE 802.11ax devices")
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
-I used Claude (Anthropic) to help write these patches.
+ drivers/net/wireless/ath/ath11k/dp_rx.c | 45 +++++++++++++++++++++++--
+ drivers/net/wireless/ath/ath11k/hw.c    | 22 ++++++++++++
+ drivers/net/wireless/ath/ath11k/hw.h    |  1 +
+ 3 files changed, 66 insertions(+), 2 deletions(-)
 
-Tested with mac80211_hwsim changed to request a restart from inside a
-reconfig and to fail from there on, with KASAN and lockdep, 3 runs each:
-without the patch the AP goes down when ->add_interface() fails, and 74
-to 104 frames of a flood ping are given to the driver during the second
-restart. With it the AP stays up and there are none.
-
-v2:
- - rewritten and smaller: return early instead of going on with the
-   warnings disabled
- - handle a failing ->start() like any other, local->started was wrong
-   otherwise (Sashiko)
- - don't call ->reconfig_complete() if there's another restart (Sashiko)
- - never return early in resume (Sashiko)
- - return before IBSS and NAN are configured, that still warned
-   (Sashiko)
- - return before the virtual monitor is freed, which leaked its channel
-   context (Sashiko)
- - return before interfaces are rolled back, which broke the debugfs
-   directories of MLD links (Sashiko)
- - return before an MLO station is reduced to one active link, the
-   others could stay off (Sashiko)
- - not changed: a crash while channel contexts or stations are added can
-   still warn, and in the second case leave an MLO station with one
-   active link
- - say in the commit message that the queues can be woken for a short
-   time (Sashiko)
- - drop the kernel-doc, add Fixes
-v1: https://lore.kernel.org/r/20261206230433.619549-1-julius@bairaktaris.de
-
- net/mac80211/main.c |  7 +++++++
- net/mac80211/util.c | 18 ++++++++++++++++++
- 2 files changed, 25 insertions(+)
-
-diff --git a/net/mac80211/main.c b/net/mac80211/main.c
-index e03c2dbf4fb84..cdf51b5a5e065 100644
---- a/net/mac80211/main.c
-+++ b/net/mac80211/main.c
-@@ -483,6 +483,13 @@ static void ieee80211_restart_work(struct work_struct *work)
- 	rtnl_lock();
- 	/* we might do interface manipulations, so need both */
- 	wiphy_lock(local->hw.wiphy);
-+
-+	/* an earlier reconfig may have undone this since the request */
-+	ieee80211_stop_queues_by_reason(&local->hw, IEEE80211_MAX_QUEUE_MAP,
-+					IEEE80211_QUEUE_STOP_REASON_SUSPEND,
-+					false);
-+	local->in_reconfig = true;
-+
- 	wiphy_work_flush(local->hw.wiphy, NULL);
- 
- 	WARN(test_bit(SCAN_HW_SCANNING, &local->scanning),
-diff --git a/net/mac80211/util.c b/net/mac80211/util.c
-index c8c9ee63c1103..3ba1e705e37d2 100644
---- a/net/mac80211/util.c
-+++ b/net/mac80211/util.c
-@@ -1927,6 +1927,13 @@ static void ieee80211_reconfig_ap_links(struct ieee80211_local *local,
- 	}
+diff --git a/drivers/net/wireless/ath/ath11k/dp_rx.c b/drivers/net/wireless/ath/ath11k/dp_rx.c
+index 6d95f7b343a55..e31cb1099d260 100644
+--- a/drivers/net/wireless/ath/ath11k/dp_rx.c
++++ b/drivers/net/wireless/ath/ath11k/dp_rx.c
+@@ -1860,18 +1860,59 @@ static struct sk_buff *ath11k_dp_rx_get_msdu_last_buf(struct sk_buff_head *msdu_
+ 	return NULL;
  }
  
-+/* restart_work is queued again and will redo a reconfig that is not a resume */
-+static bool ieee80211_reconfig_superseded(struct ieee80211_local *local,
-+					  bool suspended)
++static bool ath11k_dp_rx_h_is_raw_amsdu(struct ath11k_base *ab,
++					struct sk_buff *msdu)
 +{
-+	return !suspended && work_pending(&local->restart_work);
++	struct ath11k_skb_rxcb *rxcb = ATH11K_SKB_RXCB(msdu);
++	struct ieee80211_hdr *hdr = (struct ieee80211_hdr *)msdu->data;
++
++	if (ath11k_dp_rx_h_msdu_start_decap_type(ab, rxcb->rx_desc) !=
++	    DP_RX_DECAP_TYPE_RAW)
++		return false;
++
++	/* What cannot be told counts as an A-MSDU */
++	if (!rxcb->is_first_msdu || !rxcb->is_last_msdu)
++		return true;
++
++	if (msdu->len < sizeof(hdr->frame_control))
++		return true;
++
++	if (!ieee80211_is_data_qos(hdr->frame_control))
++		return false;
++
++	if (msdu->len < ieee80211_hdrlen(hdr->frame_control))
++		return true;
++
++	return *ieee80211_get_qos_ctl(hdr) & IEEE80211_QOS_CTL_A_MSDU_PRESENT;
 +}
 +
- int ieee80211_reconfig(struct ieee80211_local *local)
+ static void ath11k_dp_rx_h_csum_offload(struct ath11k *ar, struct sk_buff *msdu)
  {
- 	struct ieee80211_hw *hw = &local->hw;
-@@ -2037,6 +2044,8 @@ int ieee80211_reconfig(struct ieee80211_local *local)
- 		/* in HW restart it exists already */
- 		WARN_ON(local->resuming);
- 		res = drv_add_interface(local, sdata);
-+		if (res && ieee80211_reconfig_superseded(local, suspended))
-+			return 0;
- 		if (WARN_ON(res)) {
- 			RCU_INIT_POINTER(local->monitor_sdata, NULL);
- 			synchronize_net();
-@@ -2054,6 +2063,9 @@ int ieee80211_reconfig(struct ieee80211_local *local)
- 		if (sdata->vif.type != NL80211_IFTYPE_AP_VLAN &&
- 		    ieee80211_sdata_running(sdata)) {
- 			res = drv_add_interface(local, sdata);
-+			if (res &&
-+			    ieee80211_reconfig_superseded(local, suspended))
-+				return 0;
- 			if (WARN_ON(res))
- 				break;
- 		}
-@@ -2096,6 +2108,9 @@ int ieee80211_reconfig(struct ieee80211_local *local)
+ 	struct ath11k_skb_rxcb *rxcb = ATH11K_SKB_RXCB(msdu);
+ 	struct rx_attention *rx_attention;
+ 	bool ip_csum_fail, l4_csum_fail;
++	u32 info2;
  
- 	ieee80211_configure_filter(local);
- 
-+	if (ieee80211_reconfig_superseded(local, suspended))
-+		return 0;
+ 	rx_attention = ath11k_dp_rx_get_attention(ar->ab, rxcb->rx_desc);
+ 	ip_csum_fail = ath11k_dp_rx_h_attn_ip_cksum_fail(rx_attention);
+ 	l4_csum_fail = ath11k_dp_rx_h_attn_l4_cksum_fail(rx_attention);
++	info2 = ar->ab->hw_params.hw_ops->rx_desc_get_msdu_start_info2(rxcb->rx_desc);
 +
- 	/* Finally also reconfigure all the BSS information */
- 	list_for_each_entry(sdata, &local->interfaces, list) {
- 		/* common change flags for all interface types - link only */
-@@ -2366,6 +2381,9 @@ int ieee80211_reconfig(struct ieee80211_local *local)
- 		}
- 	}
- 
-+	if (ieee80211_reconfig_superseded(local, suspended))
-+		return 0;
++	msdu->ip_summed = CHECKSUM_NONE;
 +
- 	/*
- 	 * If this is for hw restart things are still running.
- 	 * We may want to change that later, however.
-
-base-commit: 73726e7bf8e67ff0c71e4034a23d16afb6412304
++	if (rxcb->is_frag || ath11k_dp_rx_h_is_raw_amsdu(ar->ab, msdu))
++		return;
++
++	if (ip_csum_fail || l4_csum_fail)
++		return;
++
++	if (!(info2 & (RX_MSDU_START_INFO2_TCP | RX_MSDU_START_INFO2_UDP)) ||
++	    (info2 & RX_MSDU_START_INFO2_IP_FRAG) ||
++	    !(info2 & RX_MSDU_START_INFO2_IP_FIXED_HDR_VALID) ||
++	    !(info2 & RX_MSDU_START_INFO2_IP_TCP_UDP_HDR_VALID))
++		return;
+ 
+-	msdu->ip_summed = (ip_csum_fail || l4_csum_fail) ?
+-			  CHECKSUM_NONE : CHECKSUM_UNNECESSARY;
++	msdu->ip_summed = CHECKSUM_UNNECESSARY;
+ }
+ 
+ int ath11k_dp_rx_crypto_mic_len(struct ath11k *ar, enum hal_encrypt_type enctype)
+diff --git a/drivers/net/wireless/ath/ath11k/hw.c b/drivers/net/wireless/ath/ath11k/hw.c
+index 93f9a03c48dc0..096366b85849e 100644
+--- a/drivers/net/wireless/ath/ath11k/hw.c
++++ b/drivers/net/wireless/ath/ath11k/hw.c
+@@ -272,6 +272,11 @@ static u8 ath11k_hw_ipq8074_rx_desc_get_decap_type(struct hal_rx_desc *desc)
+ 			 __le32_to_cpu(desc->u.ipq8074.msdu_start.info2));
+ }
+ 
++static u32 ath11k_hw_ipq8074_rx_desc_get_msdu_start_info2(struct hal_rx_desc *desc)
++{
++	return __le32_to_cpu(desc->u.ipq8074.msdu_start.info2);
++}
++
+ static u8 ath11k_hw_ipq8074_rx_desc_get_mesh_ctl(struct hal_rx_desc *desc)
+ {
+ 	return FIELD_GET(RX_MSDU_START_INFO2_MESH_CTRL_PRESENT,
+@@ -449,6 +454,11 @@ static u8 ath11k_hw_qcn9074_rx_desc_get_decap_type(struct hal_rx_desc *desc)
+ 			 __le32_to_cpu(desc->u.qcn9074.msdu_start.info2));
+ }
+ 
++static u32 ath11k_hw_qcn9074_rx_desc_get_msdu_start_info2(struct hal_rx_desc *desc)
++{
++	return __le32_to_cpu(desc->u.qcn9074.msdu_start.info2);
++}
++
+ static u8 ath11k_hw_qcn9074_rx_desc_get_mesh_ctl(struct hal_rx_desc *desc)
+ {
+ 	return FIELD_GET(RX_MSDU_START_INFO2_MESH_CTRL_PRESENT,
+@@ -626,6 +636,11 @@ static u8 ath11k_hw_wcn6855_rx_desc_get_decap_type(struct hal_rx_desc *desc)
+ 			 __le32_to_cpu(desc->u.wcn6855.msdu_start.info2));
+ }
+ 
++static u32 ath11k_hw_wcn6855_rx_desc_get_msdu_start_info2(struct hal_rx_desc *desc)
++{
++	return __le32_to_cpu(desc->u.wcn6855.msdu_start.info2);
++}
++
+ static u8 ath11k_hw_wcn6855_rx_desc_get_mesh_ctl(struct hal_rx_desc *desc)
+ {
+ 	return FIELD_GET(RX_MSDU_START_INFO2_MESH_CTRL_PRESENT,
+@@ -914,6 +929,7 @@ const struct ath11k_hw_ops ipq8074_ops = {
+ 	.rx_desc_get_encrypt_type = ath11k_hw_ipq8074_rx_desc_get_encrypt_type,
+ 	.rx_desc_get_decap_type = ath11k_hw_ipq8074_rx_desc_get_decap_type,
+ 	.rx_desc_get_mesh_ctl = ath11k_hw_ipq8074_rx_desc_get_mesh_ctl,
++	.rx_desc_get_msdu_start_info2 = ath11k_hw_ipq8074_rx_desc_get_msdu_start_info2,
+ 	.rx_desc_get_ldpc_support = ath11k_hw_ipq8074_rx_desc_get_ldpc_support,
+ 	.rx_desc_get_mpdu_seq_ctl_vld = ath11k_hw_ipq8074_rx_desc_get_mpdu_seq_ctl_vld,
+ 	.rx_desc_get_mpdu_fc_valid = ath11k_hw_ipq8074_rx_desc_get_mpdu_fc_valid,
+@@ -954,6 +970,7 @@ const struct ath11k_hw_ops ipq6018_ops = {
+ 	.rx_desc_get_encrypt_type = ath11k_hw_ipq8074_rx_desc_get_encrypt_type,
+ 	.rx_desc_get_decap_type = ath11k_hw_ipq8074_rx_desc_get_decap_type,
+ 	.rx_desc_get_mesh_ctl = ath11k_hw_ipq8074_rx_desc_get_mesh_ctl,
++	.rx_desc_get_msdu_start_info2 = ath11k_hw_ipq8074_rx_desc_get_msdu_start_info2,
+ 	.rx_desc_get_ldpc_support = ath11k_hw_ipq8074_rx_desc_get_ldpc_support,
+ 	.rx_desc_get_mpdu_seq_ctl_vld = ath11k_hw_ipq8074_rx_desc_get_mpdu_seq_ctl_vld,
+ 	.rx_desc_get_mpdu_fc_valid = ath11k_hw_ipq8074_rx_desc_get_mpdu_fc_valid,
+@@ -994,6 +1011,7 @@ const struct ath11k_hw_ops qca6390_ops = {
+ 	.rx_desc_get_encrypt_type = ath11k_hw_ipq8074_rx_desc_get_encrypt_type,
+ 	.rx_desc_get_decap_type = ath11k_hw_ipq8074_rx_desc_get_decap_type,
+ 	.rx_desc_get_mesh_ctl = ath11k_hw_ipq8074_rx_desc_get_mesh_ctl,
++	.rx_desc_get_msdu_start_info2 = ath11k_hw_ipq8074_rx_desc_get_msdu_start_info2,
+ 	.rx_desc_get_ldpc_support = ath11k_hw_ipq8074_rx_desc_get_ldpc_support,
+ 	.rx_desc_get_mpdu_seq_ctl_vld = ath11k_hw_ipq8074_rx_desc_get_mpdu_seq_ctl_vld,
+ 	.rx_desc_get_mpdu_fc_valid = ath11k_hw_ipq8074_rx_desc_get_mpdu_fc_valid,
+@@ -1034,6 +1052,7 @@ const struct ath11k_hw_ops qcn9074_ops = {
+ 	.rx_desc_get_encrypt_type = ath11k_hw_qcn9074_rx_desc_get_encrypt_type,
+ 	.rx_desc_get_decap_type = ath11k_hw_qcn9074_rx_desc_get_decap_type,
+ 	.rx_desc_get_mesh_ctl = ath11k_hw_qcn9074_rx_desc_get_mesh_ctl,
++	.rx_desc_get_msdu_start_info2 = ath11k_hw_qcn9074_rx_desc_get_msdu_start_info2,
+ 	.rx_desc_get_ldpc_support = ath11k_hw_qcn9074_rx_desc_get_ldpc_support,
+ 	.rx_desc_get_mpdu_seq_ctl_vld = ath11k_hw_qcn9074_rx_desc_get_mpdu_seq_ctl_vld,
+ 	.rx_desc_get_mpdu_fc_valid = ath11k_hw_qcn9074_rx_desc_get_mpdu_fc_valid,
+@@ -1074,6 +1093,7 @@ const struct ath11k_hw_ops wcn6855_ops = {
+ 	.rx_desc_get_encrypt_type = ath11k_hw_wcn6855_rx_desc_get_encrypt_type,
+ 	.rx_desc_get_decap_type = ath11k_hw_wcn6855_rx_desc_get_decap_type,
+ 	.rx_desc_get_mesh_ctl = ath11k_hw_wcn6855_rx_desc_get_mesh_ctl,
++	.rx_desc_get_msdu_start_info2 = ath11k_hw_wcn6855_rx_desc_get_msdu_start_info2,
+ 	.rx_desc_get_ldpc_support = ath11k_hw_wcn6855_rx_desc_get_ldpc_support,
+ 	.rx_desc_get_mpdu_seq_ctl_vld = ath11k_hw_wcn6855_rx_desc_get_mpdu_seq_ctl_vld,
+ 	.rx_desc_get_mpdu_fc_valid = ath11k_hw_wcn6855_rx_desc_get_mpdu_fc_valid,
+@@ -1114,6 +1134,7 @@ const struct ath11k_hw_ops wcn6750_ops = {
+ 	.rx_desc_get_encrypt_type = ath11k_hw_qcn9074_rx_desc_get_encrypt_type,
+ 	.rx_desc_get_decap_type = ath11k_hw_qcn9074_rx_desc_get_decap_type,
+ 	.rx_desc_get_mesh_ctl = ath11k_hw_qcn9074_rx_desc_get_mesh_ctl,
++	.rx_desc_get_msdu_start_info2 = ath11k_hw_qcn9074_rx_desc_get_msdu_start_info2,
+ 	.rx_desc_get_ldpc_support = ath11k_hw_qcn9074_rx_desc_get_ldpc_support,
+ 	.rx_desc_get_mpdu_seq_ctl_vld = ath11k_hw_qcn9074_rx_desc_get_mpdu_seq_ctl_vld,
+ 	.rx_desc_get_mpdu_fc_valid = ath11k_hw_qcn9074_rx_desc_get_mpdu_fc_valid,
+@@ -1155,6 +1176,7 @@ const struct ath11k_hw_ops ipq5018_ops = {
+ 	.rx_desc_get_encrypt_type = ath11k_hw_qcn9074_rx_desc_get_encrypt_type,
+ 	.rx_desc_get_decap_type = ath11k_hw_qcn9074_rx_desc_get_decap_type,
+ 	.rx_desc_get_mesh_ctl = ath11k_hw_qcn9074_rx_desc_get_mesh_ctl,
++	.rx_desc_get_msdu_start_info2 = ath11k_hw_qcn9074_rx_desc_get_msdu_start_info2,
+ 	.rx_desc_get_ldpc_support = ath11k_hw_qcn9074_rx_desc_get_ldpc_support,
+ 	.rx_desc_get_mpdu_seq_ctl_vld = ath11k_hw_qcn9074_rx_desc_get_mpdu_seq_ctl_vld,
+ 	.rx_desc_get_mpdu_fc_valid = ath11k_hw_qcn9074_rx_desc_get_mpdu_fc_valid,
+diff --git a/drivers/net/wireless/ath/ath11k/hw.h b/drivers/net/wireless/ath/ath11k/hw.h
+index 4996536fbd14f..8725e119707b2 100644
+--- a/drivers/net/wireless/ath/ath11k/hw.h
++++ b/drivers/net/wireless/ath/ath11k/hw.h
+@@ -249,6 +249,7 @@ struct ath11k_hw_ops {
+ 	u32 (*rx_desc_get_encrypt_type)(struct hal_rx_desc *desc);
+ 	u8 (*rx_desc_get_decap_type)(struct hal_rx_desc *desc);
+ 	u8 (*rx_desc_get_mesh_ctl)(struct hal_rx_desc *desc);
++	u32 (*rx_desc_get_msdu_start_info2)(struct hal_rx_desc *desc);
+ 	bool (*rx_desc_get_ldpc_support)(struct hal_rx_desc *desc);
+ 	bool (*rx_desc_get_mpdu_seq_ctl_vld)(struct hal_rx_desc *desc);
+ 	bool (*rx_desc_get_mpdu_fc_valid)(struct hal_rx_desc *desc);
 -- 
 2.53.0
 
