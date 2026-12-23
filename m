@@ -2,97 +2,80 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7316A60A5BD4
-	for <ath11k@archiver.kernel.org>; Wed, 23 Dec 2026 12:22:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACBC0606CC00
+	for <ath11k@archiver.kernel.org>; Wed, 23 Dec 2026 12:22:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Xt0m84S/;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=pAY7TBdr;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=tYoAkf8T
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GVGXfORJ;
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=bIWMjkFz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=MbAFObf9iNnGf0Gk1moETwK4Oz9jHUFsrGt+kRNOFVw=; b=Xt0m84S/9WKE3d
-	4oH1Q7eHOk8AcUPPOj7I+TV+tdpwlDWpej0aepMcQMjsCmrVwoUz8evq5tfGh4PH2WaBqq2gaM8q2
-	z8WODTi+UXadWji4lQ3sQ7Wb8042+aJRfbU/ihr8dFXpaU9vvgUr7JCAZOM4zdxdaLE/U6cRhzUeR
-	WxH/k5gze2Wlxpk+0Wpr6V/zUimUEnO2MScwwgd82vX2Rh4/H/7wllrnHt/1hFiqFc5SZRqSsRATo
-	m7NeomsqsJv3OUx5N9qOL3OwUZjQAI0AqggXUZZ3o/1xIjyyHGNfK3UbNhQeNyD3t4u/CUC98th/P
-	RRjOBOXgt6YbnWWfBigw==;
+	List-Owner; bh=HqxDRckE0Zb8JTVl1Q4G9LR3PvB+dWeNuPqHkupAymM=; b=GVGXfORJ8E0YQx
+	zjFQwk44yJDkNy4d69x0/80c/19ArczOpMMb65YAFOAWa1OVbV9L/GDG4meDImG9MYDbosRmL4mX5
+	dXkLZmvrC14ATdDceXt1PO8ml4B9HVa18lP/CKiLVt9sh5YdXSX74fbIxImBtZAHLtToMmKFvsCQ3
+	RJqvun2QJsUg97Y3oP0qAebRa1zFQon51hg0kFVRJ88abZ7e+RAe30sVxfoqImdFfASWQk0P0uH3l
+	14RkaYIjZ5FWPGnSpu7r9FdD85kuFugGzPV4TDOtuJjw3Y+7YoP8QyQCOSIvTGIjFd6sRoTmFFBfk
+	Bgc+dZpURBPPb3QMbsJw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgLLx-0000000D9vU-4Bg7;
-	Wed, 23 Dec 2026 12:22:00 +0000
-Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
+	id 1xgLM3-0000000DAAi-1Ycj;
+	Wed, 23 Dec 2026 12:22:04 +0000
+Received: from mail-ed1-x52e.google.com ([2a00:1450:4864:20::52e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgLLv-0000000D9lp-2X9h
-	for ath11k@bombadil.infradead.org;
-	Wed, 23 Dec 2026 12:21:55 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
-	Content-Type:Content-ID:Content-Description;
-	bh=MbAFObf9iNnGf0Gk1moETwK4Oz9jHUFsrGt+kRNOFVw=; b=pAY7TBdrNt7YHF+3GbtjTc3Ysb
-	FTW4h06Uqq3i94byG4/sPLd4QWyZ6pli7QuffEk4zjgWlHpaS4tFQdB2dMlnzo3RM/vgaC2BBlJmx
-	zevchdiI4Xqte8UsZnndoDOZOl7SPMHfGB19OPuvGLYsRwjN8Xy3WnAbjsMzzIFLiclkKQlcGS35B
-	TLzLT/GxaNbr9FwHVeCcDfoxFTyq6HB1ivgWDtVIX9eMfqj7Fx2xqKfFWLRYpZsHLsUHDOhuXVNCE
-	l+C3zmW/DkGUZS9Fk0W2ynkF73dXz0hnMvTVVzZ7l77YHPpROQEiyAFx0/Bz8uuK4C0B40Pzbvje9
-	m6ezmp7g==;
-Received: from mail-ej1-x636.google.com ([2a00:1450:4864:20::636])
-	by casper.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgLLf-000000088GW-1oZg
+	id 1xgLLk-0000000D9EQ-3RLZ
 	for ath11k@lists.infradead.org;
-	Wed, 23 Dec 2026 12:21:54 +0000
-Received: by mail-ej1-x636.google.com with SMTP id a640c23a62f3a-c521de65d01so268752066b.1
-        for <ath11k@lists.infradead.org>; Wed, 23 Dec 2026 04:21:39 -0800 (PST)
+	Wed, 23 Dec 2026 12:22:00 +0000
+Received: by mail-ed1-x52e.google.com with SMTP id 4fb4d7f45d1cf-6cf0c1da5adso2087819a12.3
+        for <ath11k@lists.infradead.org>; Wed, 23 Dec 2026 04:21:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1798028497; x=1798633297; darn=lists.infradead.org;
+        d=bairaktaris.de; s=google; t=1798028503; x=1798633303; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=MbAFObf9iNnGf0Gk1moETwK4Oz9jHUFsrGt+kRNOFVw=;
-        b=tYoAkf8TkQM45TR7QspKtJgQ4jQjXDlAr/9ThOwO8VvgSD8fWkN3WXpSrtTGrts0mY
-         r6zijlJ2vTN9xq33XlE1XJOPib3FNLY98QzYac3XwinmmgH0tdt7kbX8P+i7w5ehYvmz
-         v164X6mv/Ojlu5PZ9Aidj+5YWrwbRMN6/YL6lxrVKdTLKbKasr29mdb0716RoYr6arKi
-         0ADrKm5zCIXBaeVwSB8IF0fnf9pl90ucDnAe7Ekgoo8KdZgfDBy57bU4B4/rUcqcPu3W
-         VAy3Q0qUJJ8iKWQMGRAhuoKxI8ucL69GUiFzJe/u+Iaan84LGRQ5ZTKskdd89Jkab/Z6
-         KzXA==
+        bh=HqxDRckE0Zb8JTVl1Q4G9LR3PvB+dWeNuPqHkupAymM=;
+        b=bIWMjkFzlC48dDlROKWgoiKktja8a55wEMvfFfEgih3khJnDaoySQoZqQI6XB/xAvl
+         dUt5lNd8eWk9o5edT/NkqRCX/pNS+5lYT9p4dI2qsRDFcQbsKpb64LYozEKjwhKbVFeF
+         SX8+zx2IyJldYxCyQ7Zmkrk006DyhOlQwzKYBKnfhKYRwYT8XMAqVhNH9a039w6RsX9i
+         eGdQSYvBK+6ReS9xrfMuEZUt7E6s/A29+xF0sg9oUO4GujLCg/0aoX+zLcxdn+6tUJ9B
+         xFo/gweGuD3dM2OsqihXHBYs39cyo1FlkWK79VAszvssINzP26MWTFKgHvf9WjkLcTjp
+         nVbQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798028497; x=1798633297;
+        d=1e100.net; s=20260707; t=1798028503; x=1798633303;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MbAFObf9iNnGf0Gk1moETwK4Oz9jHUFsrGt+kRNOFVw=;
-        b=rh+cC+TMTMF/bVuSfWjb5SkqwQljAzTT47Kh1xBk7nlmby1SNi8/V4m2FhK9dMZNe3
-         4V5ZrzRycrVzDCyIKSgPvB3HUyn/kTRZO3BkxRcj3LyWdkmZ0hAiQH1Bs6xqUBCZgV3y
-         Nlg8qSYe6Iy6zM7Nsy7ZkrGpLI743A7PkabjCaKCmlDs2MwNvS1QwT1wDpqduj+nGNPw
-         weyn5p+wVdINMzH1kWnvjXV6j+HGtmlZpxHmf/uD8v1Xa3I8ikjl1vCwxqxvkbZUcUbS
-         ZBESy4hW1wALY3h9UIoZvXjayEqu82bBy0GUzio4MVOU3yOuDMX+W57G7rh1Gn2J0/Sd
-         EA1Q==
-X-Forwarded-Encrypted: i=1; AL+hErFE0rgk3X/z2WlOZC8KJKCfKmALmmP1KUo6e+jjEBU7GBKHAcrvcFf9OmTBiHCbP0OGsIojZPc=@lists.infradead.org
-X-Gm-Message-State: AB4q+uGhry9XzDNqm3OhGQvPcLJFoDBpkn9tAO78gNv4GsbO9+MRUHsa
-	Sl/FXm9Eo+RzCshBbs5QQUOszZKnEbpdGl0jsVscel/kgoan8cCmOFyTTVT8zKcT5x/S3LaWCpQ
-	Td37nZGGx
-X-Gm-Gg: AZFdTZdj0Cz+McMw0+ts74yezkhBGk3SXjkjBCXZBmcOJssUljCjlPgCUzJ6qlENICu
-	E70h4ppLsnEqU879ISsQKOVjACxXyXpiORz9EkJdbbdpmNHAF4ZgBJX43aNbeJmTPY0/3BN9I4e
-	Lt7fy3Wul/gw59niMMCQJrGWv1lzwqP/SIjSVpGVJ8xVVRVPT6i6wK6zB41WYXh1rjcEY4YQsl/
-	baFeXZ0z5AhzY+a4fYrswwM8TcDityqTslalQnQcq0Tc3XWCTwKBqlpai+WdPhYTcqnoxklTTa4
-	AMTYRw3ufnEMoYQwu6w6Lp/WTQ1DLuDP8RXogMiWKdMeHfZwzSNFn1m35m20d0+nrxFl7v6llIP
-	qfwHsj+zO3U9BwULDeN+MJqr0+SE0NVScxtRSxSrH7IsDDl9NIqn5+EOybYOPagt4t6dUZ+V/Oi
-	eO1xMuzgyB+Q/1iO2LZ08NDwwj3Sy2VPzzVPbd+L42VKicTdaZf+hr47+uupqHtmDs9B0Jg4y1x
-	jI1DStjoof0K7Jo+V2CpDd7uKo6nra7fBWw/QCCdCwYKEiBTNKOc3E9AbxrO+CecxJwhm21lrHi
-	JYAD5UEvQiQaVSan99hmr/jvVONSvuBd4a2P0TECgQRcc9h7c7KRW5SuilBSS1aI2a7MLFEKfRB
-	tBAp++ci8ZEvzW6MCYDgsx9NYqbQjj3kQPEoycesN0yhydgpq1dVQSNeCf0hS5J2pY74ZcVxdzC
-	Ksb8obe1lODouQNq4e+VvdJ2tOf+HOZmnJrJebyYTFl/Kn8UqX0vgzZ5RbSCALXXt2ixBEs6Rt1
-	iVfitsSWtPmoqeB80kFb8NUT4x52I0DtKiFf6OeXpLs2rdBLXBHK5iaYhzJQZ+CvtSO7QdLFnGw
-	MyYE8LA04zqGx/A1PBBXjKcPjZqSa8tCeQ==
-X-Received: by 2002:a17:907:6591:b0:c59:dc8a:c7ba with SMTP id a640c23a62f3a-c59ea94961fmr407140566b.42.1798028497388;
-        Wed, 23 Dec 2026 04:21:37 -0800 (PST)
+        bh=HqxDRckE0Zb8JTVl1Q4G9LR3PvB+dWeNuPqHkupAymM=;
+        b=e5r5mY9fdxjmyK6A1nvdFd44eKqOCvkO52Fm0bOCAv7TsqSIRN+AzigJl024wFAPjJ
+         vSTw9A5BZUysFHusdpKUMkUCRy5YIT18HG/SSkdRefhAb8F8Z2TgNfDzzdKI1RlfkMe2
+         s2tGuS6o/rjhlPV9VvpRnTj8F93L8KB27Qtk+Z2kk7alk/BwdpvUsI1O3pKjWSlvOqOp
+         qu9OY4rfonHBhaH/gfiACmcUssZQzAoLKPuy7Uk1A7qqucfb64X6h9Kx25Q1i0rR0Afv
+         76UaEbW+B07E/cW85eNL81axFxGc1szq9i9UTIpyhYZdu9y9AgK/vsHR05AdfKM/D56G
+         JRZA==
+X-Forwarded-Encrypted: i=1; AL+hErETKr1ld1pac0rclCh5FBysX55UDj+lXoS7H3IaAlDrnUS3N6htE9u4FKN3k8EPWNQjJrR1jOg=@lists.infradead.org
+X-Gm-Message-State: AB4q+uHzHtmPHia5NwY99dGbqEATWAgG8Nku6nIdevVd1yyvc3Zb5BE8
+	kTcTndp8z0S6P+99OYX+BeX3Y1F48cNFpEFdLAiUJTB85ORzU+qIWRLQI0kcH7I19Q==
+X-Gm-Gg: AZFdTZc8GSUD5hNni5fouDlSz9kwrQUBtkHqgWylxTJFMFROeaAjEUqoF+SR8bAfXhI
+	NceT92NB4G5IBtbvrm0RAKe7nj3AfaI2kQRxBjOTnwEWgEBDEzpuO48ZtUPwM2umMP/aKArewj9
+	pWpTspTkXcKrUOKns4z5fQ8dPIY7uFUULTpU4NEHu7VY6HyUuCtAkE83xF4bTzvr97JfbqQFemy
+	k2cRZITU4EYc6l8798tHaL3pMt5s/xZODVfqgZxef0Ugv7DHsApdQ3wjb+4J/fV0D4G6U+qPH+b
+	CjHxnA7cB7RGiFiMVZWrHQHMumadtllR29ZMk5fAd4GG5R9PbkoBWxNs8G9uOAe84OudQkO6904
+	mIBQ1M72HHsrq3I8bZ0GfS6cU+sRQct7+jA/V/r9z7M028EJi6QdmTutD238629crjocF8Ghw4y
+	idNoqMywtagS4nZ2Tr+Se7i6YjcdQSUXZmiGIHk4dV+tcgql/o905ebAji/m0XLg+FrdC1aJNpW
+	gL1X4N0Gme2pac7dSx4tfxpralXByBLjiayQzsrJ0TRAd4vKnIfuLqHdZNt1LwbO8g3ugi6bIYl
+	/Fx8yQkc/qPLVjjAZVQ0n/5Px6lPGaieQq32iYzjEmIAT0tn8CRG13XF3pOGtQkMEdlYiIGncxi
+	l13ks5FGg/IeN8q9Unqhln4nG2XCMhuj+PaQKqO2OTwItoO1OVg6XInezRUm7w8e1NnMIhtxxOW
+	aLu8pFAZYM4Ix95oG671yNOmSrO4n98o2/8JsgjXGpRfXvphsxrsBz+jU5eueW8EX+s3A08IE0H
+	0/0vpXkit9nfMa577Xa06+yDhryBLFMmn677GkjDb01F/CBI02r1HbUeWurf9YTkW/tuszqRLGd
+	jxLyg9H4rp8r6WJKkRiS4D07q1dOBDoMWA==
+X-Received: by 2002:a05:6402:1955:b0:6d3:f4b6:ad6b with SMTP id 4fb4d7f45d1cf-6d3f4b6b0f7mr1963340a12.31.1798028502662;
+        Wed, 23 Dec 2026 04:21:42 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([113.30.223.165])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5999fa7f9esm318152866b.0.2026.12.23.04.21.36
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6cf94c8ecbesm3016221a12.30.2026.12.23.04.21.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 04:21:36 -0800 (PST)
+        Wed, 23 Dec 2026 04:21:41 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: linux-wireless@vger.kernel.org,
@@ -100,28 +83,28 @@ Cc: linux-wireless@vger.kernel.org,
 	ath12k@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Kalle Valo <kvalo@kernel.org>,
-	Manikanta Pubbisetty <quic_mpubbise@quicinc.com>,
+	Muna Sinada <quic_msinada@quicinc.com>,
+	Pradeep Kumar Chitrapu <quic_pradeepc@quicinc.com>,
+	Sven Eckelmann <sven@narfation.org>,
+	P Praneesh <praneesh.p@oss.qualcomm.com>,
 	Carl Huang <quic_cjhuang@quicinc.com>,
 	Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>,
-	Kang Yang <kang.yang@oss.qualcomm.com>,
-	Aloka Dixit <quic_alokad@quicinc.com>,
 	Karthikeyan Periyasamy <karthikeyan.periyasamy@oss.qualcomm.com>,
-	P Praneesh <praneesh.p@oss.qualcomm.com>,
 	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
 	John Crispin <john@phrozen.org>,
-	Sriram R <sriram.ramachandran@oss.qualcomm.com>
-Subject: [PATCH ath-next 10/11] wifi: ath12k: give a monitor only the frames it asked for
-Date: Wed, 23 Dec 2026 13:21:25 +0100
-Message-ID: <af559873d80ac0f0c7088c647103ce6018224190.1798009677.git.julius@bairaktaris.de>
+	Shashidhar Lakkavalli <slakkavalli@datto.com>
+Subject: [PATCH ath-next 2/6] wifi: ath12k: use the receive chains for the HE receive MCS maps
+Date: Wed, 23 Dec 2026 13:21:34 +0100
+Message-ID: <27cc25a9611b8d909c8a649fc1f46f5ec1cb4b73.1798010039.git.julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1798009677.git.julius@bairaktaris.de>
-References: <cover.1798009677.git.julius@bairaktaris.de>
+In-Reply-To: <cover.1798010039.git.julius@bairaktaris.de>
+References: <cover.1798010039.git.julius@bairaktaris.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_122139_500036_09D936F4 
-X-CRM114-Status: GOOD (  14.40  )
+X-CRM114-CacheID: sfid-20261223_042144_981368_6F8760FC 
+X-CRM114-Status: GOOD (  10.10  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: ath11k@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -136,158 +119,48 @@ Sender: "ath11k" <ath11k-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A monitor interface can leave out control frames and the frames of other
-networks, for example with "iw dev mon0 set monitor none". ath12k stores
-the flags for the first radio and does nothing with them, so every frame
-on the channel goes to memory and to the user.
+The HE receive MCS map for 160 MHz is made from the mask of the transmit
+chains. After "iw phy phy0 set antenna 1 3", a radio that can use all its
+chains at 160 MHz announces that it receives one spatial stream there,
+although two chains listen.
 
-The filter of the monitor ring has separate bits for frames that are
-sent to this device and for all others, by frame type. Set those of the
-others from the flags on every radio, and set them again when the flags
-change.
+The map for 80 MHz has the right mask but shifts it by the position of
+the first transmit chain.
 
-Frames for this device stay enabled in the hardware, because the
-statistics of the stations come from them. Drop control frames later
-instead when no monitor wants them.
-
+Fixes: 5ab7479a063d ("wifi: ath12k: generate rx and tx mcs maps for supported HE mcs")
+Fixes: a82ce08775bc ("wifi: ath12k: add extended NSS bandwidth support for 160 MHz")
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- drivers/net/wireless/ath/ath12k/dp_htt.c      | 49 +++++++++++++------
- drivers/net/wireless/ath/ath12k/mac.c         | 19 +++++--
- .../net/wireless/ath/ath12k/wifi7/dp_mon.c    |  7 +++
- 3 files changed, 58 insertions(+), 17 deletions(-)
+ drivers/net/wireless/ath/ath12k/mac.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/wireless/ath/ath12k/dp_htt.c b/drivers/net/wireless/ath/ath12k/dp_htt.c
-index acccc929a8697..894bc06b17c3f 100644
---- a/drivers/net/wireless/ath/ath12k/dp_htt.c
-+++ b/drivers/net/wireless/ath/ath12k/dp_htt.c
-@@ -1206,6 +1206,40 @@ int ath12k_dp_tx_htt_monitor_mode_ring_config(struct ath12k *ar, bool reset)
- 	return 0;
- }
- 
-+static void ath12k_dp_tx_monitor_pkt_filter(struct ath12k *ar,
-+					    struct htt_rx_ring_tlv_filter *filter)
-+{
-+	/* The statistics of the stations need all frames sent to this device.
-+	 * Those that no monitor asked for are dropped on delivery.
-+	 */
-+	filter->pkt_filter_flags0 = HTT_RX_MON_FP_MGMT_FILTER_FLAGS0;
-+	filter->pkt_filter_flags1 = HTT_RX_MON_FP_MGMT_FILTER_FLAGS1;
-+	filter->pkt_filter_flags2 = HTT_RX_MON_FP_CTRL_FILTER_FLASG2;
-+	filter->pkt_filter_flags3 = HTT_RX_MON_FP_CTRL_FILTER_FLASG3 |
-+				    HTT_RX_MON_FP_DATA_FILTER_FLASG3;
-+
-+	if (ar->filter_flags & FIF_BCN_PRBRESP_PROMISC)
-+		filter->pkt_filter_flags0 |=
-+			HTT_RX_MO_MGMT_PKT_FILTER_TLV_FLAGS0_BEACON |
-+			HTT_RX_MO_MGMT_PKT_FILTER_TLV_FLAGS0_PROBE_RESP;
-+
-+	if (ar->filter_flags & FIF_PROBE_REQ)
-+		filter->pkt_filter_flags0 |=
-+			HTT_RX_MO_MGMT_PKT_FILTER_TLV_FLAGS0_PROBE_REQ;
-+
-+	if (!(ar->filter_flags & FIF_OTHER_BSS))
-+		return;
-+
-+	filter->pkt_filter_flags0 |= HTT_RX_MON_MO_MGMT_FILTER_FLAGS0;
-+	filter->pkt_filter_flags1 |= HTT_RX_MON_MO_MGMT_FILTER_FLAGS1;
-+	filter->pkt_filter_flags3 |= HTT_RX_MON_MO_DATA_FILTER_FLASG3;
-+
-+	if (ar->filter_flags & FIF_CONTROL) {
-+		filter->pkt_filter_flags2 |= HTT_RX_MON_MO_CTRL_FILTER_FLASG2;
-+		filter->pkt_filter_flags3 |= HTT_RX_MON_MO_CTRL_FILTER_FLASG3;
-+	}
-+}
-+
- int ath12k_dp_tx_htt_rx_monitor_mode_ring_config(struct ath12k *ar, bool reset)
- {
- 	struct ath12k_base *ab = ar->ab;
-@@ -1232,20 +1266,7 @@ int ath12k_dp_tx_htt_rx_monitor_mode_ring_config(struct ath12k *ar, bool reset)
- 		tlv_filter.enable_rx_tlv_offset = true;
- 		tlv_filter.rx_tlv_offset = HTT_RX_RING_PKT_TLV_OFFSET;
- 
--		tlv_filter.pkt_filter_flags0 =
--					HTT_RX_MON_FP_MGMT_FILTER_FLAGS0 |
--					HTT_RX_MON_MO_MGMT_FILTER_FLAGS0;
--		tlv_filter.pkt_filter_flags1 =
--					HTT_RX_MON_FP_MGMT_FILTER_FLAGS1 |
--					HTT_RX_MON_MO_MGMT_FILTER_FLAGS1;
--		tlv_filter.pkt_filter_flags2 =
--					HTT_RX_MON_FP_CTRL_FILTER_FLASG2 |
--					HTT_RX_MON_MO_CTRL_FILTER_FLASG2;
--		tlv_filter.pkt_filter_flags3 =
--					HTT_RX_MON_FP_CTRL_FILTER_FLASG3 |
--					HTT_RX_MON_MO_CTRL_FILTER_FLASG3 |
--					HTT_RX_MON_FP_DATA_FILTER_FLASG3 |
--					HTT_RX_MON_MO_DATA_FILTER_FLASG3;
-+		ath12k_dp_tx_monitor_pkt_filter(ar, &tlv_filter);
- 	} else {
- 		tlv_filter = ath12k_mac_mon_status_filter_default;
- 
 diff --git a/drivers/net/wireless/ath/ath12k/mac.c b/drivers/net/wireless/ath/ath12k/mac.c
-index 92f54e5078dc0..6686298bf7c6b 100644
+index 429925b6270d8..ccc5e2d5e24a1 100644
 --- a/drivers/net/wireless/ath/ath12k/mac.c
 +++ b/drivers/net/wireless/ath/ath12k/mac.c
-@@ -11288,13 +11288,26 @@ void ath12k_mac_op_configure_filter(struct ieee80211_hw *hw,
- {
- 	struct ath12k_hw *ah = ath12k_hw_to_ah(hw);
- 	struct ath12k *ar;
-+	int i, ret;
+@@ -8991,7 +8991,7 @@ static void ath12k_mac_set_hemcsmap(struct ath12k *ar,
+ 			txmcs_map |= IEEE80211_HE_MCS_NOT_SUPPORTED << (i * 2);
  
- 	lockdep_assert_wiphy(hw->wiphy);
+ 		if (i < ar->num_rx_chains &&
+-		    (ar->cfg_rx_chainmask >> cap->tx_chain_mask_shift) & BIT(i))
++		    (ar->cfg_rx_chainmask >> cap->rx_chain_mask_shift) & BIT(i))
+ 			rxmcs_map |= IEEE80211_HE_MCS_SUPPORT_0_11 << (i * 2);
+ 		else
+ 			rxmcs_map |= IEEE80211_HE_MCS_NOT_SUPPORTED << (i * 2);
+@@ -9003,7 +9003,7 @@ static void ath12k_mac_set_hemcsmap(struct ath12k *ar,
+ 			txmcs_map_160 |= IEEE80211_HE_MCS_NOT_SUPPORTED << (i * 2);
  
--	ar = ath12k_ah_to_ar(ah, 0);
--
- 	*total_flags &= SUPPORTED_FILTERS;
--	ar->filter_flags = *total_flags;
-+
-+	for_each_ar(ah, ar, i) {
-+		if (ar->filter_flags == *total_flags)
-+			continue;
-+
-+		WRITE_ONCE(ar->filter_flags, *total_flags);
-+
-+		if (!ar->monitor_started)
-+			continue;
-+
-+		ret = ath12k_dp_tx_htt_monitor_mode_ring_config(ar, false);
-+		if (ret)
-+			ath12k_warn(ar->ab, "failed to set monitor filter: %d\n",
-+				    ret);
-+	}
- }
- EXPORT_SYMBOL(ath12k_mac_op_configure_filter);
- 
-diff --git a/drivers/net/wireless/ath/ath12k/wifi7/dp_mon.c b/drivers/net/wireless/ath/ath12k/wifi7/dp_mon.c
-index 1c4fa29626a13..bde0eaf3a5d77 100644
---- a/drivers/net/wireless/ath/ath12k/wifi7/dp_mon.c
-+++ b/drivers/net/wireless/ath/ath12k/wifi7/dp_mon.c
-@@ -2479,13 +2479,20 @@ ath12k_wifi7_dp_mon_rx_deliver(struct ath12k_pdev_dp *dp_pdev,
- 			       struct hal_rx_mon_ppdu_info *ppduinfo,
- 			       struct napi_struct *napi)
- {
-+	struct ath12k *ar = ath12k_pdev_dp_to_ar(dp_pdev);
- 	struct sk_buff *mon_skb, *skb_next, *header;
- 	struct ieee80211_rx_status *rxs = &dp_pdev->rx_status;
-+	struct ieee80211_hdr *hdr;
- 
- 	mon_skb = ath12k_dp_mon_rx_merg_msdus(dp_pdev, mon_mpdu, ppduinfo, rxs);
- 	if (!mon_skb)
- 		goto mon_deliver_fail;
- 
-+	hdr = (struct ieee80211_hdr *)mon_skb->data;
-+	if (ieee80211_is_ctl(hdr->frame_control) &&
-+	    !(READ_ONCE(ar->filter_flags) & FIF_CONTROL))
-+		goto mon_deliver_fail;
-+
- 	header = mon_skb;
- 	rxs->flag = 0;
- 
+ 		if (i < maxrxnss_160 &&
+-		    (ar->cfg_tx_chainmask >> cap->tx_chain_mask_shift) & BIT(i))
++		    (ar->cfg_rx_chainmask >> cap->rx_chain_mask_shift) & BIT(i))
+ 			rxmcs_map_160 |= IEEE80211_HE_MCS_SUPPORT_0_11 << (i * 2);
+ 		else
+ 			rxmcs_map_160 |= IEEE80211_HE_MCS_NOT_SUPPORTED << (i * 2);
 -- 
 2.53.0
 
