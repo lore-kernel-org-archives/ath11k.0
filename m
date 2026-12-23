@@ -2,135 +2,112 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EECA606A337
-	for <ath11k@archiver.kernel.org>; Wed, 23 Dec 2026 12:29:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB979606A31A
+	for <ath11k@archiver.kernel.org>; Wed, 23 Dec 2026 12:30:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jONbUrsE;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=N8O9rw/m;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=U9GuamMi
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=C/trV5e7;
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=enr4v+Z6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Qr0GajkUO5q/G6zMmjmXXMpNaUcaDfsLv+OgbrQReWk=; b=jONbUrsEFIN9X8
-	VbiG4pOxtTOFuiGdPgOzi1fKJsz4w1xbVJw3ilT5DjPSAp0tMbPwBGPKuWn7aibSixfacJL6z89GP
-	M3WtnXSCcBzjkU1npa1VH+KpSbLviB0ABEv9dLUZk6eJPM0pXtaoinmLEPksMK1QucfJpgjWLfMMM
-	gb2ZgMhMlEZsQHFFogIz5GvSSiPofdOXXEdp0bGD59Ib7S8VnSNKIAwK5PkqvwzBwXcFLMGs1AQ3p
-	3aLRm1BwR4NCxf2IwyijqZdo0i5aPuAv8RNhXwbwwNGiZH16uWMj7YMMQOVJ11pap667WQjUk0Qq+
-	LrbkY+eI/MWsqFDsipXA==;
+	List-Owner; bh=YOBsXMxtaKxO1cnjHLCAKy8P8mZaJOpO5iONEc+joSY=; b=C/trV5e70zHxKF
+	JVVv+7rDfrq21XToCBI7470UOfRRjr7uyqq0X/qZ/VsYgd3gW2THvDOS/6/lpWjE0WdXyAw2b85wG
+	Whg2f1ts+luRgkCVWsbCgv4rcyRAIi0FFlKyXmC6O96zstuxudltLkx//+eYMc55zKwC4qNX6GQpv
+	ZCHoKOz7tp0TYPc/8G8laQ61mt9GTb7AvMt2PYHkb8nkc+8fPWm57jK5rhZ7eySPo9jeVhmjF4sKw
+	ob8fYY9moU9QJDYK31iF0QOzfbYPR7wKGFu8UsSDiVpk5HYds5pVobui7lhwN53qH/a2rkxwsSOUZ
+	khrJOoF9knMOX87W8klg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgLTh-0000000DGn4-1KNO;
-	Wed, 23 Dec 2026 12:29:57 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xgLTn-0000000DGsM-3Fl9;
+	Wed, 23 Dec 2026 12:30:04 +0000
+Received: from mail-ej1-f54.google.com ([209.85.218.54])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgLTe-0000000DGm3-3gXO
-	for ath11k@bombadil.infradead.org;
-	Wed, 23 Dec 2026 12:29:55 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:MIME-Version
-	:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
-	Content-Type:Content-ID:Content-Description;
-	bh=Qr0GajkUO5q/G6zMmjmXXMpNaUcaDfsLv+OgbrQReWk=; b=N8O9rw/mtu+cr4lEMOFXaGj4Gv
-	1Lbg6erwiv6eKJoQ011hwOPnqW0ddiBmElWfsPsB1V53hAo+cRJu/mo7xYStXDHVOOPIa24cOT+Nw
-	xJQf9vARJIcbf0yyRk+G3W7gWCqHB82lxlTfCfkI3qvwOjF0okHZ5RL/khjD8Iz0hLAMUTtQX6Hne
-	z29hXP2PF4S9FyMojAruvc3ScD9pnPjcKW2FOZsNhYyvn7hvzB+aL75KOL8P+AIuzxuYhwwTIRmBV
-	evoGG743iTwBwzSIGOrZdcCwZnpS/NPjq7+AxrdO5IYczM5oJ7CsfHPj+YaGCLZNadQcs/3M4TO5I
-	MvRoNLtw==;
-Received: from mail-lj1-x22e.google.com ([2a00:1450:4864:20::22e])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgLTV-0000000CCzV-3kU8
+	id 1xgLTW-0000000DGj4-3pSf
 	for ath11k@lists.infradead.org;
-	Wed, 23 Dec 2026 12:29:50 +0000
-Received: by mail-lj1-x22e.google.com with SMTP id 38308e7fff4ca-3c3a4fd24eeso6015461fa.0
-        for <ath11k@lists.infradead.org>; Wed, 23 Dec 2026 04:29:45 -0800 (PST)
+	Wed, 23 Dec 2026 12:30:02 +0000
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c598e3634b5so343335366b.1
+        for <ath11k@lists.infradead.org>; Wed, 23 Dec 2026 04:29:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1798028984; x=1798633784; darn=lists.infradead.org;
+        d=bairaktaris.de; s=google; t=1798028985; x=1798633785; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Qr0GajkUO5q/G6zMmjmXXMpNaUcaDfsLv+OgbrQReWk=;
-        b=U9GuamMiQkCNBFrwt4t0QVfSO6LHz9cMiNfZoVHVITuelAAqVC6nlZNN18BpSenr6/
-         6XKjsrllKwZ9XbAHHnj2OSqlOus5RAkTU0AyNn5Ne3V3arDVJ6iOL9kRoZjE7Dl0pxt8
-         h/9A4ctr8xxzX+ZOLDbyMpEaxf/GYQb3z8jWJaIUnSxPVg/9hG9EmzXl28r9VtnjXDKX
-         Q/Uop20ZfojLiUHwgVLS3I0OYYX1DSrR6FTDgwJHwBnoHeX6ruGB/i5EG5arozkfxE0N
-         QCtxkqLd1mUegkqQS6YrRcVlSK/775ObHQmdPdbJN8to17x8kWk2aZTvMjvZF8q7QPD8
-         N3KA==
+        bh=YOBsXMxtaKxO1cnjHLCAKy8P8mZaJOpO5iONEc+joSY=;
+        b=enr4v+Z6o9NHEoZ0Qe6ElIj4IlRmkRm+8W4IocoyQzjfSWYWv0DPqyuHLEH3x53e5r
+         CDAUVdCj+lRVDrcLkcllLk3iDPLWzrFJEq/o/Hscl6BymAwJ9/mO5Gr28r8aWM2xTHLx
+         lbHMDkG4lKhjUyLjduI+OgmGL3KXO0+IpkKXWyRjCnem+8XOchkAeyPv9NcNiQe2aTTC
+         7DWbH+1aMyXrpuLIuSs528NFc5OyzACS62Fr3Laexn8J6gUM54BBmwMb5BK8eXIqEG9E
+         1wqNOL0VK0RvPiXBDLAPHJd/cfN1dvEpGFu1JvdOQwNXMrO9IKnvd3MXn8kvjDQr1yCc
+         Ou5A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798028984; x=1798633784;
+        d=1e100.net; s=20260707; t=1798028985; x=1798633785;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Qr0GajkUO5q/G6zMmjmXXMpNaUcaDfsLv+OgbrQReWk=;
-        b=CNYqBnmXf4q+afrQiqxaudIkKKoT5CkMftFIWq8IT2GJGnUN1EWfQO/Wyxs/IPgdqa
-         uyRdT3u4mhehF1vyzpnk7pW8JUvAWfuMovUqXQqT+2T+PkRj5i40ATNjlKCgmg06sZ1p
-         bHUnZxQYIUFunsRAqYvSQp50GHCI9kwIOSzPBdgz+4gZrFR7Wx+lz5d++MSxKtFbnDXA
-         /LP6jW18iluLt0l35O+qthhU560e3eoYEjv8YokUSUYH6TcBgiDS/9vBFM6zYWeR3jCX
-         sxm3Kmr61u4+m+hZx2UHCnDTVz3uK8bTz+b6ZJ1Nmk/PJZ3VwS9FeZbevLG0X2+SuAHr
-         WQ3w==
-X-Forwarded-Encrypted: i=1; AL+hErGCyYO9jRjCgofos+YneGCjb3Z53f+D9Algc0SYJRX6X9jO8FgJwJTAGAxffwfpw4nl6Lb1kFg=@lists.infradead.org
-X-Gm-Message-State: AB4q+uEN69b364DMnEFIY56xIaF4Fu12ZZpnzlOYPGObKGYFj/Ku7A50
-	NDm1332D0aMAzfnrOxxPUaNvRKKS0nD8mlrF35gRNFfys5udTExKHKY7F20rPB4OByiX+diIEhv
-	kOU/iIuvW
-X-Gm-Gg: AZFdTZexXtwKtxzHWaGGJf8NDsnwNTowuoZOfXeJsoChAvGklKLc6/70M3FQMBBOq2h
-	NwAGMAhNr+5lBJaHHA/C4PQNIFyXsIiS6wRZ6EvJc9GwD5wnrE8J3vEC4E9YzQmc/XZcDs9I/gY
-	3yvBLB0ea14V66baYpHBIGFKScae6O2kGETnJw3uOUhrJdXQKw+uvvAp81GH+lgYAl3X4NiUbTz
-	FlXL+YWT75kLuJIV5gyrnyAnCBl4dy9+ovBMIFQObw2UtSOxQKJKmtSzW+Vl5hRly3Ra7N+pGhj
-	gMfonpOS+ZPdYVUJjT/wZEAjVHpKyOjcNZ8Je0pcuuUaG9rX5T6kvMszRx425pfbZmDs9FDFaTO
-	IIYAVUVcQIyn6ptyNTyNhdWk58/6e5MOKUC/3sR4NgzV5iju9q3rbwbFyahshw1E5VNh88eJGmN
-	+CL87M/qknZAjrro+e5q1AT4YPDFqUj1eL52ngq0HINMn4gydEcYPmrpsXRLEgBtiEzPrJEJncA
-	lwPL1Ft0F+DDChSPqQYmS0t4YP6uzOfgiZaXblzmWfv9+3qcM512so8SEfAOgREmHHjne+vtRZq
-	mz4+lVIUNSEANxdfukAwONf+zfFuOHq1x3vC2bQj7mLTaeKKMo7NiTUFf5ZHEGKFpkkhkRniUAk
-	Lwr4PSSmejo2mMZNAh8dZYEn/1cl3wiPAYtYg2+WtW6sdf/zbsoRpW553Cy3XHS6y0zVpyEPzSS
-	Czill9+4AZUOAMd5c0OX95TKH6oWZA48kg/izvVExf/s+dGhDTYChx2Z6SMyaxikcftBEh4iDOP
-	mcd7F6EnXRWj4KjeAsE/uGHqgkiloHlBrj1B5ZUEG1ZnbCtybH34VGa+L2zLAFb6fyKpW6fRigN
-	ZibapX5HsnKB1F7n+t5lKLFBNxxh7MNv+A==
-X-Received: by 2002:a17:907:60d2:b0:c59:a638:7767 with SMTP id a640c23a62f3a-c59ea8114femr344842166b.21.1798028516951;
-        Wed, 23 Dec 2026 04:21:56 -0800 (PST)
+        bh=YOBsXMxtaKxO1cnjHLCAKy8P8mZaJOpO5iONEc+joSY=;
+        b=VF1mmwz9huFE/2EQ8m48Xttp2arskonuWswSCSEvc41eUHmymZeiIPUgTjfips3KPf
+         qVHwILAGfQ2nN+y3+/7ZSqTgbzt0lAex/JlEHM+5ywRHkz5+Wbkux0Dz8ja0cyukRsvf
+         5rqfqikQZJ2epmB7ce6+xV6dlKKYM1xV/8zs8TosDnaa1KetWdd6vEAeXHWn2Tm9W3ed
+         wKaOcZBG4/6p4H9bleTfvVRItYU4Xbr4WqgToXW+Hsitpv+vcBXuGMQxc1UHSNP7PbU3
+         tl+PfR9Dq5hKOk8Yyt9bbq3uJa2cUDLJgBYrojMUIZSx3w2V33ZprY9ydTKdScCZwEIP
+         TFzA==
+X-Forwarded-Encrypted: i=1; AL+hErEwFkJnhzTrm6W3F7mjEQQwbDGXRKTXwEq2QZzNRMtwRAZ68xpd4bWjftE9g88LUwY+Ll8jJ/Y=@lists.infradead.org
+X-Gm-Message-State: AB4q+uE3kCZymOeoz2dVX9tqqgT9aQG4XEWuXSAlPzjtneFAlk+Q4fHF
+	reZSpniAgLGx5Hnj65tP+no850sMYGupac4iEoJBPI4X/pCk5HFBGq+0BY046FfbtSxwWeGMfPc
+	g+zgSTFWc
+X-Gm-Gg: AZFdTZdFGbmA/QDwTAGAOl4IHnnGS3xIFzKgGSnvOe0p0m5MDFqgfwo4FLDVqmmhh6a
+	dhLi8efkbFgyxcDHa7xylrNlgjOiyqy/kBz6yXt/hWFnuw2yOFV/fHkNExcKqZ3t7dRJJL4J9nW
+	3H8gVbKzV/cWoA5f1Irw5fe0dQkJBcfdSloPlxdhbX9fUwl4/SFvpl/VCU0vv3/DYMvq7WKk4mY
+	1SPgQIvDoDPHiSHtERjFczriuGiJvNWbn2Cwi6cGHkSNfzngajQjVDZsiB9QP1i1uKEdpAzFOoQ
+	HEg9hTolW6FWABg9e/HnnO/71U+zVmPLYtep5wsG3Qc01o9sGojfwvDdm5GQhPHD6W8bdr7TA9f
+	AMIx5ZYScXqSW42CoEV+f80mUXX2XMpB7DhGz012JgAYkSskv9Ld+logprelSKKHimXkgmmPrEk
+	l0fmlgD//TT6nadwQ53J+1mGflfgYE6lfWyd6CgDGIftDUz0Nk4xdZDI0OjnrukwIi06auwH5sQ
+	4JRftwPfrG/1cWjb8j6H3h8mIe3dSciQd0L3BXa+WLpnot0/IdOJ76R/m9Qrkz1ByQVA8Zfd5Zh
+	owj6FmipBuXiHJy0+cNM6oveuUVnXgA6hBCpNvceityu2FCqL+tESbEFbzneXs/sfb4mqDfKxOq
+	+8hZAiEvhmrti/sNp+jQWlmUOuWePOp7PODtBV5++nt6rN7VyiOwOeUtckTXI2U9uwfTBXYJhyd
+	b1bz01ku3WTyJUsZC9GepuSUBhCFRsRlWeMIOlb6flNJADwZcVJe/ZvRAYZgjigPPy2/XnwuhmG
+	N3y6Y317MG4TZV1WsbLwM4Bud1d7gEaKTGeVMm12kCJR/6qM5MBlwyWJjZwDFapHOe8BnfwL+Lt
+	b2HtWSOHsMxCJsgUS0UqQ9ij0MWV7z/t1AONMjE2w1b25x59ulhVKvA=
+X-Received: by 2002:a05:6402:450c:b0:6ba:7bee:e0b0 with SMTP id 4fb4d7f45d1cf-6d2ff4f0375mr3428542a12.8.1798028501039;
+        Wed, 23 Dec 2026 04:21:41 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([113.30.223.165])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a65de1bsm323884666b.81.2026.12.23.04.21.55
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6cf94c8ecbesm3016221a12.30.2026.12.23.04.21.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 04:21:56 -0800 (PST)
+        Wed, 23 Dec 2026 04:21:40 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: linux-wireless@vger.kernel.org,
 	ath11k@lists.infradead.org,
 	ath12k@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	Muna Sinada <quic_msinada@quicinc.com>,
-	Sven Eckelmann <sven@narfation.org>,
-	Sathishkumar Muruganandam <quic_murugana@quicinc.com>,
-	Shashidhar Lakkavalli <slakkavalli@datto.com>,
-	Karthikeyan Periyasamy <karthikeyan.periyasamy@oss.qualcomm.com>,
-	Ramya Gnanasekar <quic_rgnanase@quicinc.com>,
 	Kalle Valo <kvalo@kernel.org>,
-	Dinesh Karthikeyan <quic_dinek@quicinc.com>,
-	Manikanta Pubbisetty <quic_mpubbise@quicinc.com>,
+	Muna Sinada <quic_msinada@quicinc.com>,
 	Pradeep Kumar Chitrapu <quic_pradeepc@quicinc.com>,
-	Jouni Malinen <quic_jouni@quicinc.com>,
-	Venkateswara Naralasetty <quic_vnaralas@quicinc.com>,
-	Roopni Devanathan <quic_rdevanat@quicinc.com>,
-	Sidhanta Sahu <quic_sidhanta@quicinc.com>,
+	Sven Eckelmann <sven@narfation.org>,
+	P Praneesh <praneesh.p@oss.qualcomm.com>,
+	Carl Huang <quic_cjhuang@quicinc.com>,
 	Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>,
-	Sriram R <sriram.ramachandran@oss.qualcomm.com>,
+	Karthikeyan Periyasamy <karthikeyan.periyasamy@oss.qualcomm.com>,
 	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
-	Goran Sustek <gsustek@gmail.com>,
-	John Crispin <john@phrozen.org>
-Subject: [PATCH ath-next 01/12] wifi: ath11k: check the payload length of HTT statistics messages
-Date: Wed, 23 Dec 2026 13:21:41 +0100
-Message-ID: <3de3404986ca10a3634fd6363bf04fbb8f5ff92d.1798009677.git.julius@bairaktaris.de>
+	John Crispin <john@phrozen.org>,
+	Shashidhar Lakkavalli <slakkavalli@datto.com>
+Subject: [PATCH ath-next 1/6] wifi: ath11k: shift the receive chain mask by its own offset
+Date: Wed, 23 Dec 2026 13:21:33 +0100
+Message-ID: <481cac2a4af720f2fa47824c4b9876c9aa28ee8c.1798010039.git.julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1798009677.git.julius@bairaktaris.de>
-References: <cover.1798009677.git.julius@bairaktaris.de>
+In-Reply-To: <cover.1798010039.git.julius@bairaktaris.de>
+References: <cover.1798010039.git.julius@bairaktaris.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_122947_032445_CADA4884 
-X-CRM114-Status: GOOD (  14.04  )
-X-Spam-Score: -0.2 (/)
+X-CRM114-CacheID: sfid-20261223_042946_968000_89277A98 
+X-CRM114-Status: UNSURE (   9.79  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: ath11k@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -149,67 +126,30 @@ X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ath11k_htt_pull_ppdu_stats() and ath11k_debugfs_htt_ext_stats_handler()
-take the length of the TLVs from the header of the message and parse as
-many bytes. Nothing compares it with the size of the message, so a wrong
-length from the firmware makes them read past the end of the skb.
+The HE receive MCS map takes the mask of the receive chains, but shifts it
+by the position of the first transmit chain. The two are reported apart by
+the firmware. If they differ, the map has the wrong number of spatial
+streams.
 
-Drop such a message. The PPDU statistics need room for four bytes more
-than the message has: for a control frame, such as a block ack request,
-the firmware of the IPQ8074 counts the header of the TLV twice. The frame
-itself is complete.
-
-Fixes: d5c65159f289 ("ath11k: driver for Qualcomm IEEE 802.11ax devices")
+Fixes: ebf82988f844 ("wifi: ath11k: generate rx and tx mcs maps for supported HE mcs")
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- drivers/net/wireless/ath/ath11k/debugfs_htt_stats.c | 8 +++++++-
- drivers/net/wireless/ath/ath11k/dp_rx.c             | 7 +++++++
- 2 files changed, 14 insertions(+), 1 deletion(-)
+ drivers/net/wireless/ath/ath11k/mac.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/ath/ath11k/debugfs_htt_stats.c b/drivers/net/wireless/ath/ath11k/debugfs_htt_stats.c
-index 731f3ca867111..26a7fde8da8d0 100644
---- a/drivers/net/wireless/ath/ath11k/debugfs_htt_stats.c
-+++ b/drivers/net/wireless/ath/ath11k/debugfs_htt_stats.c
-@@ -4578,6 +4578,13 @@ void ath11k_debugfs_htt_ext_stats_handler(struct ath11k_base *ab,
- 		return;
- 	}
+diff --git a/drivers/net/wireless/ath/ath11k/mac.c b/drivers/net/wireless/ath/ath11k/mac.c
+index 74e552149bcdb..3ce0dcf90543b 100644
+--- a/drivers/net/wireless/ath/ath11k/mac.c
++++ b/drivers/net/wireless/ath/ath11k/mac.c
+@@ -5953,7 +5953,7 @@ static void ath11k_mac_set_hemcsmap(struct ath11k *ar,
+ 			txmcs_map |= IEEE80211_HE_MCS_NOT_SUPPORTED << (i * 2);
  
-+	len = FIELD_GET(HTT_T2H_EXT_STATS_INFO1_LENGTH, msg->info1);
-+	if (struct_size(msg, data, len) > skb->len) {
-+		ath11k_warn(ab, "invalid length %u for HTT stats in a message of %u bytes\n",
-+			    len, skb->len);
-+		return;
-+	}
-+
- 	stats_req = ar->debug.htt_stats.stats_req;
- 	if (!stats_req)
- 		return;
-@@ -4590,7 +4597,6 @@ void ath11k_debugfs_htt_ext_stats_handler(struct ath11k_base *ab,
- 
- 	spin_unlock_bh(&ar->debug.htt_stats.lock);
- 
--	len = FIELD_GET(HTT_T2H_EXT_STATS_INFO1_LENGTH, msg->info1);
- 	ret = ath11k_dp_htt_tlv_iter(ab, msg->data, len,
- 				     ath11k_dbg_htt_ext_stats_parse,
- 				     stats_req);
-diff --git a/drivers/net/wireless/ath/ath11k/dp_rx.c b/drivers/net/wireless/ath/ath11k/dp_rx.c
-index 6d95f7b343a55..17623496d968e 100644
---- a/drivers/net/wireless/ath/ath11k/dp_rx.c
-+++ b/drivers/net/wireless/ath/ath11k/dp_rx.c
-@@ -1568,6 +1568,13 @@ static int ath11k_htt_pull_ppdu_stats(struct ath11k_base *ab,
- 
- 	msg = (struct ath11k_htt_ppdu_stats_msg *)skb->data;
- 	len = FIELD_GET(HTT_T2H_PPDU_STATS_INFO_PAYLOAD_SIZE, msg->info);
-+	/* The firmware counts the header of a TLV with a control frame twice */
-+	if (struct_size(msg, data, len) > skb->len + sizeof(struct htt_tlv)) {
-+		ath11k_warn(ab, "invalid length %u for HTT PPDU stats in a message of %u bytes\n",
-+			    len, skb->len);
-+		return -EINVAL;
-+	}
-+
- 	pdev_id = FIELD_GET(HTT_T2H_PPDU_STATS_INFO_PDEV_ID, msg->info);
- 	ppdu_id = msg->ppdu_id;
- 
+ 		if (i < ar->num_rx_chains &&
+-		    (ar->cfg_rx_chainmask >> cap->tx_chain_mask_shift) & BIT(i))
++		    (ar->cfg_rx_chainmask >> cap->rx_chain_mask_shift) & BIT(i))
+ 			rxmcs_map |= IEEE80211_HE_MCS_SUPPORT_0_11 << (i * 2);
+ 		else
+ 			rxmcs_map |= IEEE80211_HE_MCS_NOT_SUPPORTED << (i * 2);
 -- 
 2.53.0
 
