@@ -2,80 +2,80 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D01B660A260D
-	for <ath11k@archiver.kernel.org>; Wed, 23 Dec 2026 12:21:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 658DF60A2639
+	for <ath11k@archiver.kernel.org>; Wed, 23 Dec 2026 12:21:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2NP8IgLr;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=OIhMQ3Ip
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4InPX46m;
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=I6/tSUJR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=w4zJAKRBydDEX5KVGg2BT59TeRWZc/kNZOWCxbfce7I=; b=2NP8IgLr0KgzUZ
-	EX+MmT5b23omxG0VVw3hOtiTgGbDG434K7bNgfFr7W/OOKBQAtVR9q5NLg9p453mLitFD/7vzFizU
-	bFrcw57AzDDY1EdOrXAdstW+tbupziOWACn7o0gA5B5c4k3KIPBqlbfLqlrh5gtkGgk6In2HTmPB/
-	8eB/EzXxRzuSBMZLtpLSibKVXWp4KGTZwkHsqLKb/TaKrb/wUFCu1mBwgs36zUoRjp3YA1oXUB1qx
-	I6IaUKM0ib9uZ/pl3ldnlO0e8sNgR/gqo6mpjMnLa5q6F2/f+4OshBgV7XXqc/GpwNCXZ1zPYQKdT
-	5+mUo+ER2pXn++XQttYg==;
+	List-Owner; bh=MNWWWwy4sl9EHYsC+W/kJ9B1HFX+IP0mmJ8TTaXmPbM=; b=4InPX46mTQn5kr
+	WFlK5xl4ojQnvvJq7Fna8+CuwXHZ5RA6mUfe+0bMqdssMXq5j7nI6TDV6lMPkv/kZ98s85V30nJBZ
+	jC29OCANUgIQHGDNtK60DzYa2FQQf7tiaaY9jRTLtplroDgP5HZhxLlkEHohbCzRkVjKn8YiQCdyv
+	jaNg/14/TH03t/KXuzLexoLys5l7oVCeEdZq/q5xKu2LSsRu+oib43zcZZzKIiBmD3LhxXJu4mtdv
+	NuADQoRbyEla4PXKqfSS6Y5FyPFTThO3nd3SJd83a5Q78gC6ZPRDPlzPlfcOIgYt9z0omhqIAU07B
+	7aBhyeuJP7tePgszrb4w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgLLT-0000000D8fc-1AYO;
-	Wed, 23 Dec 2026 12:21:27 +0000
-Received: from mail-ej1-x633.google.com ([2a00:1450:4864:20::633])
+	id 1xgLLW-0000000D8mC-3wkt;
+	Wed, 23 Dec 2026 12:21:30 +0000
+Received: from mail-ej1-x630.google.com ([2a00:1450:4864:20::630])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgLLO-0000000D8YW-2mXn
+	id 1xgLLP-0000000D8ZC-4BQC
 	for ath11k@lists.infradead.org;
-	Wed, 23 Dec 2026 12:21:24 +0000
-Received: by mail-ej1-x633.google.com with SMTP id a640c23a62f3a-c59f8a10782so130625866b.2
-        for <ath11k@lists.infradead.org>; Wed, 23 Dec 2026 04:21:22 -0800 (PST)
+	Wed, 23 Dec 2026 12:21:27 +0000
+Received: by mail-ej1-x630.google.com with SMTP id a640c23a62f3a-c4d28f75d62so276527766b.0
+        for <ath11k@lists.infradead.org>; Wed, 23 Dec 2026 04:21:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1798028481; x=1798633281; darn=lists.infradead.org;
+        d=bairaktaris.de; s=google; t=1798028482; x=1798633282; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=w4zJAKRBydDEX5KVGg2BT59TeRWZc/kNZOWCxbfce7I=;
-        b=OIhMQ3IpNvrsOkG4MTB8XNMuTVydf9njLqqSdJsglnEm22Vsn49C/tvNEGhLMXpp+3
-         BVjrrNE4qCS6WYwUomZM1CDOlmBPV/J2qakMFHE1atgGnMPqpzxJB4orZjHzkuB+lvtX
-         qBQ/gjgNJmyYqzPZ2YpDxWBMLBZ7XPyngVwIC40x9Hr5YMcpscBGLTgMI/LOYGbs+6mV
-         jTnUj/wOzv1DKtmXQB2V4DUZ1tfLoW8F1joAczYFYBufeDKc7Sw+LOx6t/6qYLmIL9ME
-         z3BFZj4H3H/S1JzV/XmMvxkjaNvfa6tx3SiRU+5Mllbgzd9VTl/ADKsGElptaWKTN3qN
-         Ij8g==
+        bh=MNWWWwy4sl9EHYsC+W/kJ9B1HFX+IP0mmJ8TTaXmPbM=;
+        b=I6/tSUJRphg0M2cq+2Z9dI7ObY6p8LVP7c8S4FrmlaebhSH3/DqfOsW3z7/EeJyNyO
+         gSgksPKG+ioqgTXPp9BuAAUQt2huhGLYnoP/cAczFqhi7m9qBlv18aGB3ZudBQiAlisb
+         Vdsv42IsRQ8yuAW8DnHiUMyI/Z+MSq3QP6AHkAttmv7Ean1aPC5wK7shHlf+8yJengIU
+         M3Y9ql0bL6JTv9T3g76OnDsEfq+klIfYYDEANPbbVogZaIXJfz5ZWSbYnYBwFklVCvx2
+         3bV01EatCAfO5q0Kku3IvH2u0QPyVM4pQdkcn1BVm0MFkr/iXpY4wob5s8LtWAx2o+JX
+         7uoA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798028481; x=1798633281;
+        d=1e100.net; s=20260707; t=1798028482; x=1798633282;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=w4zJAKRBydDEX5KVGg2BT59TeRWZc/kNZOWCxbfce7I=;
-        b=SC3uLA8/gPeet/t+bPYlP7Qon56FfcZeGgVlNcWSWPI1RfXzczSEdCqOOiIRIK9mTl
-         iSLW8FK3X9NehDbpW+bhZvCaQKrm7/tB3Cp/NiMVNf1OK54pdhiqEDG3OB1BUFH10rbO
-         9gJKbkVdm1rGgznSAs5NDZMQw/oBBH5T9GUwBm08EWYnCrjeWaRNoFmmv0pHdblxXhPq
-         +8PoSQcprzsF+GdopU128lv7gAXnL/EowzvdScnzFL+uHTCiu2b02S0sdLRejwB5UjPR
-         xDjRAyZy0BPr7YeIx593QxpSupIzS+/8CGNC09PTD4zLeI+C7tLrYDacGfUB45C8Jaiq
-         ICvA==
-X-Forwarded-Encrypted: i=1; AL+hErGy5aBFggGliDXqItBNUQIXpwA/HM4bjwM4pS6XZzBGJelBvGzl4wk4bk102ADD5hg+xUVNS8k=@lists.infradead.org
-X-Gm-Message-State: AB4q+uHH8eib9M4Z3l5Z3/dxxQ4wbUEqzG6RwPQYTSCu/tvZDudmmnh1
-	DEUGy2FpxUvTlzvbkSw/Gemcdh2rAaBlG3qFuuqNlQYeYhMO8nGQspD9SrIYiOndFA==
-X-Gm-Gg: AZFdTZdFGZNcwuKUYoZcAxZ7ZR/YsTfql2JsxdMVrWz95u6G4giRVDUDacseSdacXO5
-	NpIQ1EcnyYEFzX2tJeeSFWLLesWPmC9D9o92Xabevn7ArvJ24FdKpELVVoHG6wrCe2J3pNdglrt
-	Ek0quRk8954UAORjRrMtwiBUkLGiqlyINN7eSQNkSLqTm7wX3aXgyEqx1d66lw3p5/Y8Ht55c1E
-	FHTA/skeKB6hmPFxqZmjh3J+N9hIQ5wyy2magqqFto5NwcLmy97Xo8RNs2KV4VihWKdxjhRr6FR
-	69MPZ1umnXXwItI8qQtmSn1T+u4xaBgnY1NzMhN1Dwgoj9tQbim3cZDEsuZFp33h83PC5LCiHWU
-	NEI9xOZxxKv32UKBEfYxKvrPmRqjSxY1Qg+/3bHCUitqI178okFDeqg7t8+KoJM+48uyASVMxzA
-	0wlSBxqUoZG9sPCIRBQvtjU/+BI6paqXjpoEO0tbpuXsAUllqVPv3/DVqqihUt8K6fDtPDOAO23
-	9wZwl8aOfvhXGMvdVq16zhDsTWyETsMEicUl6G+ieGoMDnH+Qx9juW6XCbxdm0C4n7gLpUe9X9Q
-	mJH3AtUDgqWDUIqL2E81R9IYMjebJ4002zTC64J6TVIvqZStzt2V4wALsRREPXz57nsMvo8mNgY
-	Peuk8JVYsWpu2oy4kz99/guvEBc30sa7JJo5DXa/EDBWp7534pCz35m/yVAcVBdjkEz3MaTVbDY
-	iADnIMC2x24rN2ooI/nRDBDNZDy3S49moJKPJPYGd5SWiPPHNQT+zTKWChtp+HLFgz6h/cKDFz5
-	LlC0sKALDdCSIV8biqgA/PHw2Utw93S3GEkuOgAS8hRa6+HCml3HpV7Xn1nIwmsEhjIzmV7adVf
-	5f3HKsZqHPMX1DTa/U6xAdRAomuAdCUYxw==
-X-Received: by 2002:a17:907:a287:b0:c55:410f:73a1 with SMTP id a640c23a62f3a-c59ea7bfd12mr369532966b.14.1798028480894;
-        Wed, 23 Dec 2026 04:21:20 -0800 (PST)
+        bh=MNWWWwy4sl9EHYsC+W/kJ9B1HFX+IP0mmJ8TTaXmPbM=;
+        b=xry+obEREGArP0DnBMkGYiKB5q0MY3QamzZ3f9JuGkpiTZCpdgvFSSNFKelTe8A0cK
+         xH+Pg8WZ3HEos5aj9iyHgKcLJGc7fz/9yVwK8kqRAYNmdaGxEqeL5ZsAbIQK3MezUhmB
+         +0ic6L+dtKNyeOzfzZcWdXr8S4Qo2h27R+PPvwzcWRtbFoAIRPd0gctMpeum45kLFJdJ
+         I1bZvThyqNKmOvfE07K7oIK1xfgMrJDDKgSlCE51Ak5a1KHgSHOrurxy6h2rprUle5hF
+         Elwkm6LkcPbDo7nEOA65n7+bW0vtNBjQJsF26wvut87vWarIVPJc4+zTax+9erE9kDs3
+         FLEA==
+X-Forwarded-Encrypted: i=1; AL+hErE1z3GORKB9YHCpf2u0UTvbxQQ7tYWCSh2zT4FQOZmByXle4LFPnYKEkP38JvlZ17vaeRP/x1M=@lists.infradead.org
+X-Gm-Message-State: AB4q+uFjx20OKj+1PaUgMsCbvdQYznlVzEMs2gKMt9PhW+ENyqnrD0dJ
+	JJCxI11aJmU8Hs3Z9csO82d0bmv0cEC8ceF7eLr0ARAo2YYR5GGfQl1gzeUgNcz56w==
+X-Gm-Gg: AZFdTZdjAsQhNkRcGj3pkfXM/Cs5TljLoUWnNqXoC02Mwn3x38sm7DPM5wK6MQEj85U
+	V10nd21lBfWUyQYZyLje5PxeQFlnjHKX7MN/9HEsToiUUuhXvyw8ycxS6WADpjxBXl2dMP2eSvw
+	+zntMd+Z64Sh9uF88sD2Mm832F6FS1l/3vnY8wvDLpJTmGIIPd8nlmsYcUMbNdTYUhcUADtvv1Y
+	42YvTqd1EtomecIY0Dk29MqqUJVpUL3MvQHidmhUn0CuNHlbV06JV66hQylgnhlY2BcCVX+Lkyn
+	z0zl+cmCFravdquPWLj+6OriDmGXs2Y3mEBlWgTG5aRZenfaPO30KWsKj4nUyS4pCGSRSBGWzxb
+	5ppEc4DC2ztplBkysNefSfU71ykf73e7/uiGVNW4jostusapbUT3HNCLAR7T33hEgn4U6GnV35P
+	YWKvnMJ7AMT1A3qU7bGrKlKjEBb3F0vfQscIyNkuCwaMnEJxkwZZQrKw3lAvpB6uAq6ZwCnOZSX
+	joxKLIrteJazZJHzcMCeourQu6U8PFrzcKc+9ga5Eye8+UPF9MAs1P7dzQ1GHtb0CDNzWcC/TFg
+	zkHDdP+2RyQKF6/XxITxNboZEGY9XqY1lUsrNmy8MPur0g8XNUSNh8YJcZ83ZmnO9znGrEEZr+K
+	HTuElG7Yn9NXLMkldq5xX+vKACdlL81plvwd939cci5oJCw/EHevuTlrHgo2aKWUb+4Xx/OvF6V
+	QoKGndtEKAyIaMo2bva6Wkc74aR7Oj0v29V8oKF2P7Txe8JTsS2OVL4yUwvrnedTkoOMMXR4Auz
+	p6jIc2S9AOQ4h+MZS/eN8z3rhmFrshYN2gCq5QRcVfeNRArbv5LKkj2gXFOehlftHcQkYiVtwhT
+	H2QfSUKGdZy8UAE/fIdrdI/nNmqesja0qKeB0faRG7iuVYqdKJUSmvw=
+X-Received: by 2002:a17:907:608d:b0:c2e:317e:d711 with SMTP id a640c23a62f3a-c59ea80edadmr329916766b.27.1798028481996;
+        Wed, 23 Dec 2026 04:21:21 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([113.30.223.165])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5c9b6asm330889566b.24.2026.12.23.04.21.19
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5c9b6asm330889566b.24.2026.12.23.04.21.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 04:21:20 -0800 (PST)
+        Wed, 23 Dec 2026 04:21:21 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: linux-wireless@vger.kernel.org,
@@ -99,9 +99,9 @@ Cc: linux-wireless@vger.kernel.org,
 	Hangtian Zhu <hangtian.zhu@oss.qualcomm.com>,
 	Christopher Griffin <christophergriffin05@gmail.com>,
 	John Crispin <john@phrozen.org>
-Subject: [PATCH ath-next 3/7] wifi: ath11k: register the cooling device of every radio without hwmon
-Date: Wed, 23 Dec 2026 13:21:11 +0100
-Message-ID: <b788164bc31585c072b66ceb17205a37a09c856e.1798010044.git.julius@bairaktaris.de>
+Subject: [PATCH ath-next 4/7] wifi: ath12k: register the cooling devices without hwmon
+Date: Wed, 23 Dec 2026 13:21:12 +0100
+Message-ID: <9eb6225b9d454362d9b267fb2313f02ebf50e568.1798010044.git.julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1798010044.git.julius@bairaktaris.de>
 References: <cover.1798010044.git.julius@bairaktaris.de>
@@ -109,8 +109,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_042122_747735_1ABCFA63 
-X-CRM114-Status: GOOD (  10.21  )
+X-CRM114-CacheID: sfid-20261223_042124_058751_D8CEF931 
+X-CRM114-Status: GOOD (  12.21  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: ath11k@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -130,32 +130,66 @@ X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ath11k_thermal_register() returns from the loop over the radios when the
-hwmon core is not reachable, for example with a built-in ath11k and hwmon
-as a module. Only the first radio then gets its cooling device. The others
-cannot be throttled by the thermal framework.
+ath12k_thermal_register() returns before it does anything when the hwmon
+core is not reachable, for example with a built-in ath12k and hwmon as a
+module. The function also registers the cooling devices, which do not need
+hwmon. Without them the thermal framework cannot throttle the radios.
 
-Skip only the hwmon sensor of the radio and go on with the next one.
+Skip only the hwmon sensors.
 
-Fixes: a41d10348b01 ("ath11k: add thermal sensor device support")
+Fixes: e12d2d3983ac ("wifi: ath12k: add thermal cooling device support")
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- drivers/net/wireless/ath/ath11k/thermal.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/wireless/ath/ath12k/thermal.c | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/net/wireless/ath/ath11k/thermal.c b/drivers/net/wireless/ath/ath11k/thermal.c
-index 67246b5ca5bf1..ad3b53d992eaf 100644
---- a/drivers/net/wireless/ath/ath11k/thermal.c
-+++ b/drivers/net/wireless/ath/ath11k/thermal.c
-@@ -192,7 +192,7 @@ int ath11k_thermal_register(struct ath11k_base *ab)
- 		}
+diff --git a/drivers/net/wireless/ath/ath12k/thermal.c b/drivers/net/wireless/ath/ath12k/thermal.c
+index 97fc49c40ac15..55799afbc0769 100644
+--- a/drivers/net/wireless/ath/ath12k/thermal.c
++++ b/drivers/net/wireless/ath/ath12k/thermal.c
+@@ -229,6 +229,9 @@ static int ath12k_thermal_setup_radio(struct ath12k_base *ab, int i)
+ 		goto unregister_cdev;
+ 	}
  
- 		if (!IS_REACHABLE(CONFIG_HWMON))
--			return 0;
-+			continue;
++	if (!IS_REACHABLE(CONFIG_HWMON))
++		return 0;
++
+ 	ar->thermal.hwmon_dev =
+ 		hwmon_device_register_with_groups(&ar->ah->hw->wiphy->dev,
+ 						  "ath12k_hwmon", ar,
+@@ -260,8 +263,10 @@ static void ath12k_thermal_cleanup_radio(struct ath12k_base *ab, int i)
+ 	if (!ar)
+ 		return;
  
- 		hwmon_dev = devm_hwmon_device_register_with_groups(&ar->hw->wiphy->dev,
- 								   "ath11k_hwmon", ar,
+-	hwmon_device_unregister(ar->thermal.hwmon_dev);
+-	ar->thermal.hwmon_dev = NULL;
++	if (IS_REACHABLE(CONFIG_HWMON)) {
++		hwmon_device_unregister(ar->thermal.hwmon_dev);
++		ar->thermal.hwmon_dev = NULL;
++	}
+ 
+ 	scnprintf(pdev_name, sizeof(pdev_name), "cooling_device%u",
+ 		  ar->hw_link_id);
+@@ -275,9 +280,6 @@ int ath12k_thermal_register(struct ath12k_base *ab)
+ {
+ 	int i, ret;
+ 
+-	if (!IS_REACHABLE(CONFIG_HWMON))
+-		return 0;
+-
+ 	for (i = 0; i < ab->num_radios; i++) {
+ 		ret = ath12k_thermal_setup_radio(ab, i);
+ 		if (ret)
+@@ -296,9 +298,6 @@ void ath12k_thermal_unregister(struct ath12k_base *ab)
+ {
+ 	int i;
+ 
+-	if (!IS_REACHABLE(CONFIG_HWMON))
+-		return;
+-
+ 	for (i = 0; i < ab->num_radios; i++)
+ 		ath12k_thermal_cleanup_radio(ab, i);
+ }
 -- 
 2.53.0
 
