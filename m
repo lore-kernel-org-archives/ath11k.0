@@ -2,80 +2,80 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A836606A338
-	for <ath11k@archiver.kernel.org>; Wed, 23 Dec 2026 12:21:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39FF760A380E
+	for <ath11k@archiver.kernel.org>; Wed, 23 Dec 2026 12:21:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yjnjlBHq;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=bAePBIiM
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2+jUCNxa;
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=jY+woNqh
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=nvCRGhArKy58tN3ayTfB+fiP5PzcTAq2PikoceH1vdM=; b=yjnjlBHqpKopdp
-	LCHBs0qkPmnBNDEf4BMfC7IOuSSdwl3bQWiKmIs2dNpY1TdgUWdl8cLypn4nKH7RhEWbUxoPhYpe9
-	QuMSYe88EG+wrQHiBLIjQC2aPGDjgvB426XhEocYsZO+zYTcTu8sKZNhnokZ4eg8iu2ENfIXsrcDv
-	W53D4i7LoRnBsGRZF1ijisa7qcsGNP7LgGzQqLP7L28iL1PsM9Cf0HPSMNNVbIl6YaLgJtCMkkj/l
-	sqV4dqnLx3AklFrQVzrJK3G4+ylC5wNL6KrTP/dR/5BA55txKZPqxBUiRBwgQOJ67X3HOBWfq3R5t
-	QHdJum+kzR3xk1pIrpAg==;
+	List-Owner; bh=MQoHmxHRtq0dX0Pn2ZyOddSLxBc+e2BVK6TQ573RzuA=; b=2+jUCNxaGTCEbD
+	XANeeJJHQxlrL5GKss3MrrouVbECeThxLOqtGSuu88Q+azGI9v6JoTrLpayj1FlN7daoILnAGXDex
+	LfO3a9MkYPwxYlGyO3bZst6oYIpJ6VpwEac6aNGN+D3T86XcBwbH9EMbZ+uI7he9JUMza9teDRrGc
+	K9AuAZMJaYbvYLQAOrnhxNVUSQk9ZHhcZpSMWILj+RWm8n3op6JD31FtrFFTnbrr0cYvANHU2PqGy
+	e95P8s5xt6o4qwFk9TsuIIZEEQWaVyUD9ZNfUv/Lbhpn1PcPV7jBYLdpe8sA0huZ4Tr6Gmgi14h5c
+	kyRUJ+Su/wKPSvhdcw+g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgLLX-0000000D8mS-0itw;
-	Wed, 23 Dec 2026 12:21:31 +0000
-Received: from mail-ej1-x62e.google.com ([2a00:1450:4864:20::62e])
+	id 1xgLLY-0000000D8ow-1k6O;
+	Wed, 23 Dec 2026 12:21:32 +0000
+Received: from mail-ej1-x62b.google.com ([2a00:1450:4864:20::62b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgLLR-0000000D8c9-3xYM
+	id 1xgLLT-0000000D8dP-023Q
 	for ath11k@lists.infradead.org;
 	Wed, 23 Dec 2026 12:21:29 +0000
-Received: by mail-ej1-x62e.google.com with SMTP id a640c23a62f3a-c56ac34384bso300983866b.0
-        for <ath11k@lists.infradead.org>; Wed, 23 Dec 2026 04:21:25 -0800 (PST)
+Received: by mail-ej1-x62b.google.com with SMTP id a640c23a62f3a-c4d28f75d62so276535166b.0
+        for <ath11k@lists.infradead.org>; Wed, 23 Dec 2026 04:21:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1798028484; x=1798633284; darn=lists.infradead.org;
+        d=bairaktaris.de; s=google; t=1798028485; x=1798633285; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=nvCRGhArKy58tN3ayTfB+fiP5PzcTAq2PikoceH1vdM=;
-        b=bAePBIiMTXcAEUoplrRKKyp+ZUBXeRm/PnnyYWoLYnr6meEnNRbHQe4JT9UXsfDK75
-         SGre1J1kpPUjZCHtcypwo8XjVty+Apb5H2BbkLKo6b7HXbcrKSBRBTEHSIJ/lgZbLRjx
-         fMjPR9eY716WgBeiN/NiBN6uwl47IKp7FAxzgc+6DUHDftyEJSr8iS2x21UhnniprZMm
-         1K0HRi2GswA5srWnQ5fcdGml4ynWBMRSckrNJFJVEINtk5XkwIyFJgU6WwMTm7RZ7vmu
-         58zcJ/E7hbC5Tn6X40JtHXvooopHkZ7qM1nM1gGfzi10+jhMhlJK9useXsftqNPCa9WA
-         AZ1w==
+        bh=MQoHmxHRtq0dX0Pn2ZyOddSLxBc+e2BVK6TQ573RzuA=;
+        b=jY+woNqh1XL5k2ek8xTtf+Jg4hIxXu6em6LhX9M5kPbUAuFwDov36wbo/f3hemP2ay
+         ZEnz/REW+olOl01hLdHDF1PevtjokRZ77Wu4CWFSgaTp9nnfgCvLafu1m+3wkxe09ssT
+         Yqr68qD045N8CNKWR9ogfIwUT2zb0oKYWBbpnGBrPmwBIoLa06Fy3pUjuJ2B5V6WqVIM
+         LSaF++8rbw8qMjexDQcnueE9pM9Y4Vgf1J3U++UBdm1gKpWYyrFsNTudeCsP6RSdbdgF
+         Zfg3JxLrzu90QMWHhKG7zCLbCYFaFO990/V5Wac12+5zETDP+nv935kAVxwT+lh4hJDZ
+         GIoA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798028484; x=1798633284;
+        d=1e100.net; s=20260707; t=1798028485; x=1798633285;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nvCRGhArKy58tN3ayTfB+fiP5PzcTAq2PikoceH1vdM=;
-        b=KY4YfcHlv6zygCPOrJMBLveMDrldr5bF3+PFHafMcZ4j1nqtE5Hd7I8qYBvNLMNkGn
-         ozvQklgsGvzZmOxmZ3fWBs3J1R5XChU8QdjM1P+WdUbkRpcZKFxHM0GPt/RPN4eRlebp
-         7nw3h37HBIddej7fqW1mB5lBr8fuhxaC6kbLN2dF0ZCATUTC5R/MkPaYATbdzc0gh3de
-         bN3i9iz5YfhxH8tL4MesFW8dDbqaKVh6ohpFMNvrkSIiWJj6fARbW33csY5cRDQHkV+F
-         qKTE7TNSdaB2ddoxHxYSYzNlf28e3RJHXdlxhLTF0IqFJQ6QMrKrnN6X7c3xUZPvEfnU
-         TekQ==
-X-Forwarded-Encrypted: i=1; AL+hErEthAD1jXfMpK7jEFqW4fo1CrZQry62bQPLg+VL8hqDuyh4lVehrJNkexrIakfwyJHryCJ8BWg=@lists.infradead.org
-X-Gm-Message-State: AB4q+uH1aqlD/P4wOiqNOiufNpPRRPjwZg/JYJQhRqSy7THMvD72G0G9
-	kJ7cYtLXCheehtSTq5tDESzCG5yHRgdrhfJdkNHVhD2JEd1DA9WdhSMInsAwVO0XQg==
-X-Gm-Gg: AZFdTZdq7248qlv5SmIIEw6xKUPzNWuy2okBxgKnQubQq/n579f9UJkiKUZRZg9cdZx
-	/XrHEjD9iAy+bGYbHUUxBjyzhG7TqxEkl8i/v+uKasd2ZS6vFqtchz3MvkmEHfAGAvEO7mrGK6F
-	/cfF5mZdUXCP2BtweA4NVBbESqgs7YY0hDu4g2/v596bY373U9QoAeUiTrn67/XRDfN1ho+l4V+
-	p/oT5Ci14hImVREhrgEpaVwS5GsQ3si8Gd1ZUqtyU8DGnLk8ps2fWN+Gw0NBR5eOEeSQkp8WxQf
-	ovBJD0r0Mv+irGXJU6TMjkDH1QNwRTBWZt0JuA/HqIJuK60Hc64/Ke6oI4BubIhvyWdH7nChFgO
-	1tagDXz1CUwS7K2elW326Du8H0eLvR7IXr1pj15wP7/iMdSpI58EfYDfc3hb31Lrywco9U3SbIl
-	+Yc+Y9VtuiYTR36vvLuIP6Q/mu3NgAnvrTDv34us42wCzRb5Jckj4fT1EqFyC7foBkwxDG+BUM4
-	VZCGiyavsNgQtMs0Vv109f0x8PU63vpfy1201hWcAOhGiUOCuklcgXpvyAbfjlzSUSrIwyqDvqq
-	kJ2/uHTMhqbPzrjUwfOMSyc6SDIady4LuVKb87tL7m7Ld0IlknJOJSIk07nmgxPJkPh5u/pL07v
-	h5W+QNc3+MifHgV2+P+OxziB6xalOr03hFeIDxFHAFCyvhvL5sKWVZEmeyet2pLFV2UGRncJq87
-	BiDq9kbJSb9dt+0J0N00fvsq7NdT7lJnRt/1SDFyqxIhXmgCo+6bCwab5WR3iyqopSX+LwpvJz3
-	mWUO4cKZVfQJtlbIOOyjX1UHx/6epud7jc4OflE+05jt95FtaCaAoNBfKtFZGZ+9aYvfwIVKmMu
-	4hMpLfIUtx1OJ7ZB3GzQMcWAdd4Jy+bHZA==
-X-Received: by 2002:a17:907:1611:b0:c59:90be:189d with SMTP id a640c23a62f3a-c59ea80eeb1mr379055266b.27.1798028483825;
-        Wed, 23 Dec 2026 04:21:23 -0800 (PST)
+        bh=MQoHmxHRtq0dX0Pn2ZyOddSLxBc+e2BVK6TQ573RzuA=;
+        b=bqKddUWhfwewcL9Br7oBiE06XdWM7xLGEcD0Whc1oBK2Ok1HR5CnwB86jBUMea31TL
+         MdLFDkU0mTb3NWvPj7SaZ5vA8DmCj498c5QBB2Duzm3HWWJgDf/r8cQWtJPxdkyEeGcd
+         WyXdVU8hmWlvxPxyvHknpOIRohwYV5t8+2i9d4WgC2mwnKbV/szGcWIwTeIr0M4Gnh9o
+         WibOX0lmUBDqtxePKmdHrH+2yieCdY7rSgPPaPnmFzGd25IPhPy+h8JkHyInlx70dOvs
+         Nr5Vejb8Ms7zHyeFLFZ++n/ZctwtKtNkPUEoMh0vXg7IsnaGp/EFNt9mmMVMUK3uOJtg
+         dHpA==
+X-Forwarded-Encrypted: i=1; AL+hErFaA2nRKMLgXBbt1MG/H+kp+bmP53ti4Hy+/yFMGYv7zIDB7Qhg0Fhe5Xmg+yuwrhyBPgZurVA=@lists.infradead.org
+X-Gm-Message-State: AB4q+uGAxg4XLb5iTMuMnnrnTGDCNdPjX85/R08p7T7OyD1qGQ1DIqc3
+	nRI8dhqTrOlrHQd46Qb9PCE7vo4aANWf6yNKfPCWydj5XLGE6E1ftx957eCWauNw2A==
+X-Gm-Gg: AZFdTZeDzrUQbmq5RRij5KrkbPXMpIARs46q2sQ/8HZM98aH+jFU4pjIBcCOEKLh0Y2
+	XneT1bH90qE0ZP1mERcjqMZxcRjmzr3v+cAXD6vOfxI1BSqemYk5EgdffO9neU/2nlHxqArzcK1
+	IjX2QIcCFdsWUpn7MC47cXzvLQvRwvaNkIxZ0ZxLaDxA92NPxm7lBmb6FFwk6PgzYmaqADeeIFa
+	OXZZIKq/rhkLBSCLoqKMTuDQQ/cq5WA1L0gwVT9FiJ3qEjW1TFah7vtnk6oRa0VtZ1np0tKWkNR
+	oGF+YhyRRianFCS3O1iBcowsbdUWRkLGPhCWwBimaLsrN+GY+cbnjqWL4VO/gW11gQGku41PglJ
+	JXPavyb8gsn147Ib3+cAtxVlOhabzo6KgVHeiYp23xxDqotMT7A8OsLf4bMamKPYgmbSdsEvLEP
+	bZQJFWxXg0rWd4aypHXwW8cb+fZEc5sxmMFLkeyxCo9v8mLVZX98x8uYV5x1aEn4GcQxOXScPAa
+	ouH4S64lVlat8PPxhjHcwTapPiQ4F8SYf1FW4DGsZzoG55NVEkBJ6vEEvB4YuxBbK7EkUOmgj20
+	7MrTzbmlz5Vzr+kKc8bX3l+7XqmPDLVb3Qf/IHpZ5EJ8iWwKC5U150w+bFevdKtkX0CtXyBz9FV
+	rHIPSNuWzMRB7lo5f+tzbZybtJPaN5KZ7Ixzk8E2D6itT5hPx1iy6q+9xKB6s9VWqaaXvZDfvUQ
+	bz5yVvE5FPPlqpo5DylcReunuBxKsGLde6+Xa1FNzfPT1FBguuI81VFjCKZffB6mZ+OfnRkTdaT
+	StYYxVUSNpHfy2oOm4xnckZMmcXhTW1a7ASWsnYZbSo/oj8g3pnQQ/y3qlbyia+jRXRNmMnvWIQ
+	9AB77TPUyCYC7hiliDXLD3bpW8MRZVifsw==
+X-Received: by 2002:a17:906:c10b:b0:c55:ce7f:e2f7 with SMTP id a640c23a62f3a-c59ea7ef541mr366519966b.13.1798028484953;
+        Wed, 23 Dec 2026 04:21:24 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([113.30.223.165])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5c9b6asm330889566b.24.2026.12.23.04.21.22
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5c9b6asm330889566b.24.2026.12.23.04.21.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 04:21:23 -0800 (PST)
+        Wed, 23 Dec 2026 04:21:24 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: linux-wireless@vger.kernel.org,
@@ -99,9 +99,9 @@ Cc: linux-wireless@vger.kernel.org,
 	Hangtian Zhu <hangtian.zhu@oss.qualcomm.com>,
 	Christopher Griffin <christophergriffin05@gmail.com>,
 	John Crispin <john@phrozen.org>
-Subject: [PATCH ath-next 5/7] wifi: ath11k: do not send the old beacon on the new channel after a CSA
-Date: Wed, 23 Dec 2026 13:21:13 +0100
-Message-ID: <f26408fb792186a41796787055489ed87ef95106.1798010044.git.julius@bairaktaris.de>
+Subject: [PATCH ath-next 6/7] wifi: ath12k: bring up the non-transmitting vdevs after a CSA
+Date: Wed, 23 Dec 2026 13:21:14 +0100
+Message-ID: <03ce8e600a5102503522e1f80502c4720efa730f.1798010044.git.julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1798010044.git.julius@bairaktaris.de>
 References: <cover.1798010044.git.julius@bairaktaris.de>
@@ -109,8 +109,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_042127_151142_B1B44F31 
-X-CRM114-Status: GOOD (  21.74  )
+X-CRM114-CacheID: sfid-20261223_042127_163263_6A6518D0 
+X-CRM114-Status: GOOD (  10.42  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: ath11k@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -130,189 +130,54 @@ X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When the countdown of a channel switch ends, mac80211 calls
-switch_vif_chanctx() and sets the beacon for the new channel afterwards,
-in a work of its own for each AP. ath11k restarts the vdev in the callback,
-installs the beacon again and brings the vdev up. That beacon is still the
-one of the countdown. It names the old channel and announces a switch with
-the full count.
+After a channel switch the vdevs of an MBSSID group wait for the beacon of
+the transmitting BSS. When it is set, ath12k_mac_bss_info_changed() walks
+the waiting vdevs to bring them up, but passes the transmitting vdev to
+ath12k_wmi_vdev_params_up() each time and then clears is_csa_in_progress of
+the waiting one. The transmitting vdev gets one vdev up for each BSS. The
+others get none, also not with their own beacon update, because the flag is
+clear by then. They stay down after the switch.
 
-The vdev sends it on the new channel until the work has run. The work waits
-for the wiphy mutex, which is held until the vdevs of all APs of the radio
-are restarted, one after the other.
+The walk covers all vdevs of the radio. A vdev that is not part of the
+group loses its flag as well and stays down, too.
 
-Leave the vdev of an AP down after the restart and bring it up when
-mac80211 has set the new beacon. A non-transmitting BSS is announced in the
-beacon of its transmitting BSS, so bring it up after that one. ath12k waits
-for the new beacon in the same way since
-commit 6917e268c433 ("wifi: ath12k: Defer vdev bring-up until CSA finalize
-to avoid stale beacon").
+Pass the waiting vdev with its own BSS configuration, and take only the
+vdevs of the group.
 
-mac80211 can also change the width of the channel context during the
-countdown, with change_chanctx(). The countdown goes on after that, so keep
-bringing the vdev up at once there.
-
-Fixes: d5c65159f289 ("ath11k: driver for Qualcomm IEEE 802.11ax devices")
+Fixes: 6917e268c433 ("wifi: ath12k: Defer vdev bring-up until CSA finalize to avoid stale beacon")
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- drivers/net/wireless/ath/ath11k/core.h |  2 +
- drivers/net/wireless/ath/ath11k/mac.c  | 76 ++++++++++++++++++++++----
- 2 files changed, 66 insertions(+), 12 deletions(-)
+ drivers/net/wireless/ath/ath12k/mac.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/wireless/ath/ath11k/core.h b/drivers/net/wireless/ath/ath11k/core.h
-index 52326c9db6aac..9a808716db508 100644
---- a/drivers/net/wireless/ath/ath11k/core.h
-+++ b/drivers/net/wireless/ath/ath11k/core.h
-@@ -395,6 +395,8 @@ struct ath11k_vif {
+diff --git a/drivers/net/wireless/ath/ath12k/mac.c b/drivers/net/wireless/ath/ath12k/mac.c
+index b5604fa08355c..8fb5f740271b6 100644
+--- a/drivers/net/wireless/ath/ath12k/mac.c
++++ b/drivers/net/wireless/ath/ath12k/mac.c
+@@ -4995,14 +4995,21 @@ static void ath12k_mac_bss_info_changed(struct ath12k *ar,
+ 		arvif->is_csa_in_progress = false;
  
- 	bool is_started;
- 	bool is_up;
-+	/* restarted for a channel switch, waits for the new beacon */
-+	bool csa_up_pending;
- 	bool ftm_responder;
- 	bool spectral_enabled;
- 	bool ps;
-diff --git a/drivers/net/wireless/ath/ath11k/mac.c b/drivers/net/wireless/ath/ath11k/mac.c
-index 524dcbbddd7a9..cd37d07a98cf9 100644
---- a/drivers/net/wireless/ath/ath11k/mac.c
-+++ b/drivers/net/wireless/ath/ath11k/mac.c
-@@ -1707,6 +1707,48 @@ void ath11k_mac_bcn_tx_event(struct ath11k_vif *arvif)
- 	ath11k_mac_setup_bcn_tmpl(arvif);
- }
+ 		if (tx_arvif && arvif == tx_arvif) {
++			struct ieee80211_bss_conf *link_conf;
+ 			struct ath12k_link_vif *arvif_itr;
  
-+static void ath11k_mac_vdev_up_after_switch(struct ath11k_vif *arvif)
-+{
-+	struct ath11k_vif *tx_arvif = ath11k_mac_get_tx_arvif(arvif);
-+	struct ath11k *ar = arvif->ar;
-+	int ret;
-+
-+	lockdep_assert_held(&ar->conf_mutex);
-+
-+	arvif->csa_up_pending = false;
-+
-+	ret = ath11k_wmi_vdev_up(ar, arvif->vdev_id, arvif->aid, arvif->bssid,
-+				 tx_arvif ? tx_arvif->bssid : NULL,
-+				 arvif->vif->bss_conf.bssid_index,
-+				 1 << arvif->vif->bss_conf.bssid_indicator);
-+	if (ret)
-+		ath11k_warn(ar->ab, "failed to bring vdev up %d: %d\n",
-+			    arvif->vdev_id, ret);
-+}
-+
-+/* mac80211 has set the beacon for the channel that the AP switched to */
-+static void ath11k_mac_csa_beacon_set(struct ath11k_vif *arvif)
-+{
-+	struct ath11k_vif *tx_arvif = ath11k_mac_get_tx_arvif(arvif);
-+	struct ath11k_vif *iter;
-+
-+	if (!arvif->csa_up_pending)
-+		return;
-+
-+	/* The beacon of a non-transmitting BSS is part of the beacon of its
-+	 * transmitting BSS, which has to be up first.
-+	 */
-+	if (tx_arvif && tx_arvif != arvif && tx_arvif->csa_up_pending)
-+		return;
-+
-+	ath11k_mac_vdev_up_after_switch(arvif);
-+
-+	list_for_each_entry(iter, &arvif->ar->arvifs, list)
-+		if (iter->csa_up_pending &&
-+		    ath11k_mac_get_tx_arvif(iter) == arvif)
-+			ath11k_mac_vdev_up_after_switch(iter);
-+}
-+
- static void ath11k_control_beaconing(struct ath11k_vif *arvif,
- 				     struct ieee80211_bss_conf *info)
- {
-@@ -3584,6 +3626,8 @@ static void ath11k_mac_op_bss_info_changed(struct ieee80211_hw *hw,
- 					    ret);
- 		}
+ 			list_for_each_entry(arvif_itr, &ar->arvifs, list) {
+ 				if (!arvif_itr->is_csa_in_progress)
+ 					continue;
  
-+		ath11k_mac_csa_beacon_set(arvif);
+-				ath12k_wmi_vdev_params_up(ar, arvif, tx_arvif,
+-							  info, ahvif->aid);
++				link_conf = ath12k_mac_get_link_bss_conf(arvif_itr);
++				if (!link_conf ||
++				    ath12k_mac_get_tx_arvif(arvif_itr, link_conf) != arvif)
++					continue;
 +
- 		if (arvif->bcca_zero_sent)
- 			arvif->do_not_send_tmpl = true;
- 		else
-@@ -7738,6 +7782,8 @@ static int ath11k_mac_vdev_stop(struct ath11k_vif *arvif)
- static int ath11k_mac_vdev_start(struct ath11k_vif *arvif,
- 				 struct ieee80211_chanctx_conf *ctx)
- {
-+	arvif->csa_up_pending = false;
-+
- 	return ath11k_mac_vdev_start_restart(arvif, ctx, false);
- }
- 
-@@ -7862,7 +7908,7 @@ ath11k_mac_update_vif_chan(struct ath11k *ar,
- 			   int n_vifs)
- {
- 	struct ath11k_base *ab = ar->ab;
--	struct ath11k_vif *arvif, *tx_arvif;
-+	struct ath11k_vif *arvif;
- 	int ret;
- 	int i;
- 	bool monitor_vif = false;
-@@ -7893,6 +7939,7 @@ ath11k_mac_update_vif_chan(struct ath11k *ar,
- 			if (ret) {
- 				ath11k_warn(ab, "failed to restart vdev %d: %d\n",
- 					    arvif->vdev_id, ret);
-+				arvif->csa_up_pending = false;
- 				continue;
++				ath12k_wmi_vdev_params_up(ar, arvif_itr, tx_arvif,
++							  link_conf,
++							  arvif_itr->ahvif->aid);
+ 				arvif_itr->is_csa_in_progress = false;
  			}
- 		} else {
-@@ -7911,22 +7958,15 @@ ath11k_mac_update_vif_chan(struct ath11k *ar,
- 			continue;
  		}
- 
-+		if (arvif->csa_up_pending)
-+			continue;
-+
- 		ret = ath11k_mac_setup_bcn_tmpl(arvif);
- 		if (ret)
- 			ath11k_warn(ab, "failed to update bcn tmpl during csa: %d\n",
- 				    ret);
- 
--		tx_arvif = ath11k_mac_get_tx_arvif(arvif);
--		ret = ath11k_wmi_vdev_up(arvif->ar, arvif->vdev_id, arvif->aid,
--					 arvif->bssid,
--					 tx_arvif ? tx_arvif->bssid : NULL,
--					 arvif->vif->bss_conf.bssid_index,
--					 1 << arvif->vif->bss_conf.bssid_indicator);
--		if (ret) {
--			ath11k_warn(ab, "failed to bring vdev up %d: %d\n",
--				    arvif->vdev_id, ret);
--			continue;
--		}
-+		ath11k_mac_vdev_up_after_switch(arvif);
- 	}
- 
- 	/* Restart the internal monitor vdev on new channel */
-@@ -8635,6 +8675,8 @@ ath11k_mac_op_switch_vif_chanctx(struct ieee80211_hw *hw,
- 				 enum ieee80211_chanctx_switch_mode mode)
- {
- 	struct ath11k *ar = hw->priv;
-+	struct ath11k_vif *arvif;
-+	int i;
- 
- 	mutex_lock(&ar->conf_mutex);
- 
-@@ -8644,6 +8686,16 @@ ath11k_mac_op_switch_vif_chanctx(struct ieee80211_hw *hw,
- 	if (n_vifs)
- 		ar->prev_chandef = vifs[0].old_ctx->def;
- 
-+	/* The beacon of an AP is the one for the old channel until mac80211
-+	 * sets the new one with BSS_CHANGED_BEACON.
-+	 */
-+	for (i = 0; i < n_vifs; i++) {
-+		arvif = ath11k_vif_to_arvif(vifs[i].vif);
-+		if (vifs[i].vif->type == NL80211_IFTYPE_AP &&
-+		    vifs[i].vif->bss_conf.csa_active && arvif->is_up)
-+			arvif->csa_up_pending = true;
-+	}
-+
- 	ath11k_mac_update_vif_chan(ar, vifs, n_vifs);
- 
- 	/* A hit on the old channel is reported before the answer to the
 -- 
 2.53.0
 
