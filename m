@@ -2,97 +2,97 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38A15606A31F
-	for <ath11k@archiver.kernel.org>; Sat, 26 Dec 2026 20:38:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 597FF606A323
+	for <ath11k@archiver.kernel.org>; Sat, 26 Dec 2026 20:42:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kjympgcd;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=R2WwXV2e
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eRDCodbo;
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=NvvwsEAA
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:Message-ID:Date:Content-Type:References:In-Reply-To:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=RLFRor9qy070TaAr5/tBfX+mrfumpBDiOo9/qGO9YBA=; b=kjympgcd9LcIRa
-	OUhX/K6pWlhNTNn0qmI8gX0CUYzPZAhEklb6ZxwpLynJv6yAmD6MjRUzZCE1tNmXpAKVRAbYBJYqr
-	seUqU5I62srpfEfYvuJ5aU4vsMEC8wQ/CMYi/XHZ9sGtDs9mU/xdoBDAKGakWOPZFFz7kzHIKAQmd
-	FaXyFk2L3tpkbnllAgn7xuUiAeEJ/UhDGqWfpT/iki9nx+Ia6tzbrf2FLkPyuIK7l2PRZVgo4Zs/g
-	qCWLxXB5VIuLKplIK+xPq2Hp4BPkLigo8dKBY1QRSQM1bbNxn5rB3vsRgIVBpVPDtLfz4VdkH1DFI
-	bjVc8ZPrFY6gTzqtsm2Q==;
+	List-Owner; bh=op3gyXcoxXdRmYUqNz7Y94Q1W+xgqF5zzW5A1nqih/A=; b=eRDCodbogIW9/+
+	N0gJ1mSdhZsi7VrbVMU9yN8+VYxo7whANG0aa+b3fLurU56+CLnzNi/iUTEi352Xq7T6Bk/xLJhRX
+	SmfIWIdPCujSSpYOGKZvww9o1q71mO9Np8iOJmxmgjUf9fAd1tnTdy7vUSbzN+5cesUDBM4LfTJzW
+	vfsLFblbi+LNb4sGEwMxum2ghK9D0Fa097+SxdUc5pHfTKPjstPucCXXVCqdwM4sb0dInjiYPoUSo
+	GQC8AhpYdPeFEdKtNzqnyVt9MVklvuxOfXSrJVFi62SU/W9tigCuKPO6Q2//oGxnmWMKCnmDiHMx3
+	Vwbo1llFulM0QIHctKcA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhYXZ-00000000C7d-0AWa;
-	Sat, 26 Dec 2026 20:38:57 +0000
-Received: from mail-ej1-x636.google.com ([2a00:1450:4864:20::636])
+	id 1xhYaY-00000000CNk-3zA2;
+	Sat, 26 Dec 2026 20:42:02 +0000
+Received: from mail-ej1-x635.google.com ([2a00:1450:4864:20::635])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhYXW-00000000C71-2Tf5
+	id 1xhYaX-00000000CNR-1KuV
 	for ath11k@lists.infradead.org;
-	Sat, 26 Dec 2026 20:38:55 +0000
-Received: by mail-ej1-x636.google.com with SMTP id a640c23a62f3a-c59a3761303so652555566b.3
-        for <ath11k@lists.infradead.org>; Sat, 26 Dec 2026 12:38:54 -0800 (PST)
+	Sat, 26 Dec 2026 20:42:02 +0000
+Received: by mail-ej1-x635.google.com with SMTP id a640c23a62f3a-c59da68672dso656215366b.3
+        for <ath11k@lists.infradead.org>; Sat, 26 Dec 2026 12:42:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1798317533; x=1798922333; darn=lists.infradead.org;
+        d=bairaktaris.de; s=google; t=1798317719; x=1798922519; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:message-id:date:content-type
          :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RLFRor9qy070TaAr5/tBfX+mrfumpBDiOo9/qGO9YBA=;
-        b=R2WwXV2eZL77RdoZ+FU7fkMdgwugngV8p5LNzWoRMnR5Y+9cdmOS5OHgJGHq0kbLBB
-         UuC/t4gofqd4S6C+9z+XNLZQwXSxfqUzugYfMbzACtZKJsmlKYUnyIsTJCx7qsTviS7M
-         Jfuet2Tb6qzSgiZUWllpY/7Nj9INJpZ3NRejQ3GMee5ndFy6pLZt5pdnFPvu4UNOfYSU
-         0W3XmNGSRsy7/tPWpzfdJQweJKPNYh8+Kre0OLgjpw3VuUO5XRV+f5cvaavrnaykMZ8I
-         nhdmqtcJpBYGEmCe2iH68sjHi7rdJ3AaB3CIwroLskAPdSIp6DqS4fSNSYkhP+irxb6I
-         gC+Q==
+        bh=op3gyXcoxXdRmYUqNz7Y94Q1W+xgqF5zzW5A1nqih/A=;
+        b=NvvwsEAAlLcBf0N1yyezSJPmOzM+chJKSK06Z78a13W/ObTBoph5p0FJ7AMRBmlicQ
+         /TUna5fCDpn4s8qYC3MqAx38XSNe7rNHMluR9M4f3rnh5a6K5HwkhmnUoP3Ldks1PYNT
+         mwzGZIHkqwBIXCZoPxoe98cerXynKHykbNr0EXUKgDbJ68/D7A7G1eYqGAwcrTH6dXkq
+         Lr5Jm2yFODx2wcLUFO/9KT5tzPOLmKOXWpSgCp6CtYogj43ll93cfLSyDBDppk0VGgYS
+         Yvguf+g7mlbX2SEGyK8r8tAHGnVj47nxzQT6zGq4Xcn1Lwk82eA1tlw8a5PwFljlkaNK
+         hP0Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798317533; x=1798922333;
+        d=1e100.net; s=20260707; t=1798317719; x=1798922519;
         h=content-transfer-encoding:mime-version:message-id:date:content-type
          :references:in-reply-to:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=RLFRor9qy070TaAr5/tBfX+mrfumpBDiOo9/qGO9YBA=;
-        b=WVliH+Lthwb7wv9MGWp7H3B4P+2b1SapijnJ0D6tVcp2D0NNh7eWxFrpk1O85mamVE
-         4yscJLf3RMrHNUk9Ihxtzom42Dn6rHX+HQXZR3mMEzetq2pg+07xZOx5uDPAZ5MUXImj
-         sEWfQfzddBBsWEVOCeMsFSfRNtuk4fb4GXUnvfw6pDUsibh7xaNo0CJLz/te6wTfZJSR
-         LNfzwJfrrSwRo0iP1PFs0+jBLB8VSWiuCSxq5+766BYz6R7ayz75SXy4GJC3p1klFa9g
-         MCXmf8fmFNXeGE1KsVrjTGu0+ZsbPkoVq23e+HcUWvPe2IyzWmU2vCXIDiIz/Xr4sGHt
-         8BbA==
-X-Forwarded-Encrypted: i=1; AL+hErGdJ8yuoyHf5Hk/MeIfxEjb6Z6JPApTCccFmzXjq3Ww0eo8zJqKrW4Xl73H8p+Q45PO7ArnHlQ=@lists.infradead.org
-X-Gm-Message-State: AB4q+uFHo0hszjcDugv5pw6dXXz4LVM9hfkpCGLafTZnki7xAi2K4+mO
-	UzbJ2PrTgod1796LkEBscQamCa4DkkBqW3qRvW/D44jTDx2rc82vFvXME1KdyfFYow==
-X-Gm-Gg: AZFdTZcN508m3KUjI6Nem/tzgghQ3PLJizojNYTritCGAi2EF7vjOQqQY6fkmGO2b+b
-	y5hI7Ayu665SWHQrTFPRsV1QXNOgvqeMzPvVYOdxHPVMAZHYjvo+MMjQr4HlPCtWG+ajSctYIKd
-	dOR3Zxh2p/fZ/3AcgB90+RsN1GggZhu3rzYPg+13CZBOBHi01vGtHY9CZstXxfefs25aFlxM2nc
-	0mYkacYYtpuaa4szuUJMSoXftXGdoZ9Havx1JMC9zhNYo/f77lSMTIM9YaMWRHjuVbW0l51So3n
-	Qna0F9I68Eu1DlTiGdYbgWxA0GbnMKDASc8ySGv6EwFJd+kX2bRBQvL0TQXjknI5va2xHCyplu3
-	gS/vTksVHs5oHqQ+a02gv713py2gY2+tfj+taAhi56yf+UeZOHI6o2WtkijhYo9/VFxeIViRCF9
-	GsWWKXTN0C+Zv1ppH9xuKFYNcoUKVEEQw2xBax+9PYSumT+FcvsrK2OdfVp7FkyYcXWhu8EafxH
-	7zsYh2UiOUSPLOmnYH8/tanZ2c5765/hYtsouzED1U98Bsdoa8dVzMCsHt9BXZvkXC2Eg9wzyfk
-	sJJTZ/GxoJfkgwWcOONPbfNFtn3bFaCZ8bYZmIf1kcHuyTykjJkkxc7ZosIhrnbmD8G3NsTZSyD
-	8qS57VQ+4FHIKHfvwjU2j/AnteD1MOsWSdGIMiA31sFLQA7LvYTv/vUDAoliU1gXSPEZdamkqwK
-	aJqBoMmGlRWXso+f77TQbtAWrnFTEn42ZVJoHmtlqqu9Ae3Sq7T3GuyZE9fNqmlq3PvYYpHtNHc
-	WPc4q0kCixLKbe8rrkrD4Pl0jXXwh9YXlXeU0KjdJ/3xduozCRwEVr4nHzBUW3c6LOkM9vT5uYS
-	n4pql9ba76kdmwEly2SjQojYEGFI8/wy8zA7tgnuxSUehuyXDilsbPLTbFk1OUCtLJmWr4xlmOU
+        bh=op3gyXcoxXdRmYUqNz7Y94Q1W+xgqF5zzW5A1nqih/A=;
+        b=yEJX4SF7DRSCyO0SnBC/Lww9/TyP30alaTQrHjf73++KNL7fPzla4qNI23rtKdW0u/
+         HPhGEdzo7jVSVJoc9DLdLvCKpJ3cNJR0xWfQvq1qQOEx0l2Xsi/iNrmIjOUIoZWExIFt
+         u5u16hoCZBi+CLL9tSeQBNMITAPNe+BArf2d5/R5OazvkbowPtDecLvrZ2J0coChJ2RJ
+         vIEWjj0yKu9Iv5NDfBKtR95LVmk4H/UnC8RDt1Ub8K9aOVvIQskF6ttPfumRk9xZXgt5
+         7+CrRrnK/oaXhFlPNP+zrRSixCDgV2LsilF/bHmG/d0A59kkTq1MGQsfyToT7vfRpk2h
+         d7/A==
+X-Forwarded-Encrypted: i=1; AL+hErGzrWqTPX8jtKaNxxGUiBGYFvJjtgxxx3ycPAwJdG8DG3wwNvpWd4gPZ0JiRko0nWbaMZKfst4=@lists.infradead.org
+X-Gm-Message-State: AB4q+uGDbkUH8mvCNZjuTBvvWsUUY/L7hc7TzZndcf7dgLuRnqzklWxT
+	SPbUnoWhwJGugz+UMOSK+UJvSm+DtNPGMKz8BMC+3xVMy2+xj7FU1OjLdqwMMmDOPA==
+X-Gm-Gg: AZFdTZccTi79mVwHHMCxYdvSio5QWLa2mGAZAQ3JUoxk3pzby0GS2CFAJq8K4PiaENg
+	jGXnyVBSVSyPdxE5xB4v1TPVBvCpAhxnqhvf/pXfvdGypMoIEVtipzwiKuCyC26WOq5qFcc4wk/
+	THJEB7efqkZoLPha+iN/bloCAnzp2DVo+iVIoGPa7OnnGr3i8lDuJ4q1dnHpTT+UkPEphHPwLtN
+	AhmfDQG4xITHLDSXfJ5NRkjBkCN37sid3tj6MyzXEro9n9cDMK/19Od4GiFlQzLWiga02Y7lFYX
+	ejFTNMyIHvOZRFjJMeoJoA7AixfsoMurRqy/10Yyq++CXMWqDdRhUq0gJFSmY1/u6jCMOYKHkIJ
+	reRkQ3mox/KrbnMAkeEcNhTVglFCIMH1O+B3QLAnb3/YdxsmvZ/lOlFit6iBaUnRV3Jsn4fU60q
+	9NRpAKI/xztcyRjJPw9lzRp6z4gIAn3P06oMizeOzHOcUNKV7oIrDnbQD4mweWcfC1pgKGbh64X
+	ypKSZOLclohAFAwaVTyB4ZgunHRhf2favPob68anRY6uG+3csP0FFC74tESWCCiqrx6YvvVI6ZY
+	hKf4BokxJ1VcDzeHPzUfVIrMHj+b6CjTe1mObSXy3b7NRo8/vQfIxkWi6tqIwoakFUxU/GdoaDh
+	37zjJZAbPMv0z44Gm60eXFMv8QniIoKISXlEjOF1Haef1Z9rrIkjoJaxqRACUpA76f6YjQvU8r2
+	kb6/QK7SY8hAInD8drkOyr6Pdgo6qbLP9aKD9I54TgnzGjxe04Kl/7dJEgOy/7M73eo+QQFMIjN
+	rfv3hfDWsrDwfjGpiPfTbzRgqmywd2v3BPGZwvskEigxUnt/9XWE2sJpsY7Pp4DZdMfGzn6NDHc
+	YzxislP7TgSQhJTzELPUhc32t3fvI4L15TWc1jS/TZdR4dyiwiHT1HgZq27eiv8hchEycAYmylg
 	=
-X-Received: by 2002:a17:906:9fc7:b0:c52:5860:b90a with SMTP id a640c23a62f3a-c59ea94ba16mr1004362466b.49.1798317532775;
-        Sat, 26 Dec 2026 12:38:52 -0800 (PST)
+X-Received: by 2002:a17:907:1991:b0:c56:7a27:5989 with SMTP id a640c23a62f3a-c59ea80cd6cmr922467066b.18.1798317719458;
+        Sat, 26 Dec 2026 12:41:59 -0800 (PST)
 Received: from [127.0.1.1] (p200300f247324800dea632fffe500eda.dip0.t-ipconnect.de. [2003:f2:4732:4800:dea6:32ff:fe50:eda])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5ca777sm632708966b.17.2026.12.26.12.38.51
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a632746sm620386466b.49.2026.12.26.12.41.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 12:38:52 -0800 (PST)
+        Sat, 26 Dec 2026 12:41:58 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Jeff Johnson <jjohnson@kernel.org>
-Cc: linux-wireless@vger.kernel.org, ath11k@lists.infradead.org, ath12k@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH ath-next 00/11] wifi: ath11k, ath12k: monitor mode fixes and filter flags
-In-Reply-To: <cover.1798009677.git.julius@bairaktaris.de>
-References: <cover.1798009677.git.julius@bairaktaris.de>
+Cc: linux-wireless@vger.kernel.org, ath11k@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH ath-next v2 0/3] wifi: ath11k: select the hardware mode
+In-Reply-To: <20261222203328.2715260-1-julius@bairaktaris.de>
+References: <20261222203328.2715260-1-julius@bairaktaris.de>
 Content-Type: text/plain; charset=UTF-8
-Date: Sat, 26 Dec 2026 21:38:51 +0100
-Message-ID: <20261224-08-1252275-julius@bairaktaris.de>
+Date: Sat, 26 Dec 2026 21:41:57 +0100
+Message-ID: <20261224-09-1251609-julius@bairaktaris.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261226_123854_637775_A4E53FB8 
-X-CRM114-Status: UNSURE (   4.76  )
+X-CRM114-CacheID: sfid-20261226_124201_382300_3ABCCFC2 
+X-CRM114-Status: UNSURE (   5.20  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: ath11k@lists.infradead.org
@@ -112,8 +112,8 @@ X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 23 Dec 2026 13:21:15 +0100, Julius Bairaktaris wrote:
-> 1/11 to 8/11 are fixes.
+On Tue, 22 Dec 2026 21:33:24 +0100, Julius Bairaktaris wrote:
+> ath11k always takes the highest priority hardware mode the firmware [...]
 
 I withdraw this series. Too many of my patches are pending, and this one
 can wait.
