@@ -2,107 +2,171 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C79BC606A680
-	for <ath11k@archiver.kernel.org>; Sun, 27 Dec 2026 04:13:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FB33606A31A
+	for <ath11k@archiver.kernel.org>; Sun, 27 Dec 2026 18:54:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tFHErfup;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=En4sxONR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=s+VxgmZT;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=L7B66MrK;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QTN6r5Bs
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ijYLkgq3DgJ8dm/gKf1dBe7FVutYZ/qZ35P+gHNApuE=; b=tFHErfupW/0kmz8Z66uIxP0s+P
-	8jYBq3/vM/Rrda5k0JaOzeEUtQkmAWGh9MtX/gX3PeCWO5xMTy12sg+QJueqlZDGieT7mKD8SiiUt
-	o7ayJx2K6hE8e++C4ByCqewF7nKiug4bIsYJGYeiBs16Jyl6pJdwDc4wwiWHOmftMyK/Cb4nWK4qJ
-	h6Eeak54jFYqVLcvBIrgGAeY/46gcrNyR06qvKwb1KTx3rx4GQ1bn9KtSDqI5NOLyRQ6uOH5HIr9g
-	4Kn1/3RuGe0KIClPPezYmhgqS40znZ4YSc9uPzSRfNqEOiRr+s2aR9+fvGritasEV5BIQbc2YqCv1
-	o3/4Oxww==;
+	bh=BOv2ILRD9+/z3ePq8/9kvVlMUUv5P4Mz20URA2bM09s=; b=s+VxgmZT1k3nu2uoBb2zTLTAXn
+	bO5MGgc5W3SX+Ci7Fxiu4nvFmjQPacStsit1i4pILqZkYhJmo9heHyMvyZm0Ev2Quaq4rbxW+V/Tr
+	b7dTRPftSTb1ionGEiR+oM7KRZFK1nIwwiHCCHXTp/Gv9ZcOrGFcJ6YdaznaIsSKgp8nGFr9UbyHP
+	EsyJxHlzBWvgpN2QRgAkE+qSc7VwPDvHVW/cYpfTa94UYqj/glYi2iHVD2w8br1LE2PlM3pnxh17S
+	X3bRIoACrLTx8xYE6Pv3HaHVI4vazpizq4KaBLgjGVKOOJKUtBDCIe32UrlPa2+TwBGxJ275BulAa
+	rsjgaufg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhfdD-00000000RCs-44zQ;
-	Sun, 27 Dec 2026 04:13:15 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xhtNy-00000001DkK-0wJa;
+	Sun, 27 Dec 2026 18:54:26 +0000
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhfdB-00000000RCP-1Ud4;
-	Sun, 27 Dec 2026 04:13:13 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 56CEE61222;
-	Sun, 27 Dec 2026 04:13:12 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798344792;
-	b=UWabWm803xO5S1/UPVBgAgqeHuonK3Oq6njH9ObSCgYZebkBN4zB20MWdDdf6vnyJW/6
-	 aNWMbaxevgWVnLwSSblnmtNuxMUuMzKsE50XFQTdD7Wobupwb9roJ+iUlUJbc5kLtyNf3
-	 bOEc8+G/lP0c+H0jJvl1PWsxp7PbK+7ffWnVmjzg4KxFjFWTDNYs8Vw0rfm6GVAO2F+wT
-	 g0S9KJ3skZ1cpAR5pyRXtEeTgM6Ve03l/oIDgF5TdjpwHAhc0jYeT6woUVjMBlvntVpTE
-	 tqE7lihpbwZDdJ5OBUS1jep8RmeT0fD5i6TB240Tobqovx1aK3vxRm2fvPxSJEHtgEg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798344792;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ijYLkgq3DgJ8dm/gKf1dBe7FVutYZ/qZ35P+gHNApuE=;
-	b=WAI+4iFYBF7V4SJyEoB6J/eTP22R1mHuKtFnxkK9xQIwBEJlyWFE4F95FD6pAJJpg8Vr
-	 WAjOLKBw1HArscvK4C3C3zr+p7NnZdkjqr585gXR338aIkVxpWLR5oM7HGcyZU2zKmgOi
-	 wymzp9b4RajhN/QgzNHYXuqzDxR4mZqPh95gTzNist17kEwulq4jw1uV/NK6Qr9N9nEJW
-	 LrUv3dNi2IX0xOB/N5DAhDPIXEXUzoHr5VuS7BMpfRMBNXHhhl0curVZ9VOu5yr0dOGXz
-	 xQHJ4prCm1ptW4zrta91mD44gFsSjpGqdhKhX4zAreDmOCfa8kL0KnHHxXBLkZl8RNA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 762621F000DB;
-	Sun, 27 Dec 2026 04:13:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798344792;
-	bh=ijYLkgq3DgJ8dm/gKf1dBe7FVutYZ/qZ35P+gHNApuE=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=En4sxONRWWBYQqa9O9gs7tB14vfNZuFYcob4Z7sFkMTHNJCGK6uEJbLzB+RaqcRPD
-	 fQ5fjKWQzbol+AZDL8jYfFjwloU6a/5YY06uBoGam2qp+LjVQW19uMOEvH+czD3K4C
-	 4MTx9VOUWfVbEJ44V8EveS0wdwGmJKR3x+v4VldhrRF4j6C7y1tpXyeOsJVmKvIYIX
-	 tvWuFgsIV7aTGT9ky9PyX3PRcFD02yQjfsiwsm2ZAdDRnIea+UmVjtUaAKiD5+bRba
-	 5mCSDVlBk0uPMVNQpgAFF6+inUZ94906bKj/kgrG4ghIK6HYQzroDj6QE/Pi2x9Xtp
-	 l/T1a1QOrSh0Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 01B1757F3F;
-	Sun, 27 Dec 2026 04:13:11 +0000 (UTC)
-From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
-Date: Sat, 26 Dec 2026 22:13:10 -0600
-Subject: [PATCH ath-next 1/2] wifi: ath11k: reconnect the stations of an AP
- after a restart
+	id 1xhtNu-00000001Dk0-30h9
+	for ath11k@lists.infradead.org;
+	Sun, 27 Dec 2026 18:54:24 +0000
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BRBo7ew077452
+	for <ath11k@lists.infradead.org>; Sun, 27 Dec 2026 18:54:22 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=BOv2ILRD9+/z3ePq8/9kvV
+	lMUUv5P4Mz20URA2bM09s=; b=L7B66MrKfv+GXATNCm+nj/CkpHs8EE3i1LuE+R
+	aJVQLMhGo4NHRhq4DEZG/e6x7NH263a9wtHOnzFpD0CsLjDVO36FtjH75qSmhp/A
+	T8f66mPXu3Tdu0E56eNCkzhKMINijeRxk7hNjxe0yO1GnmsqhYUOCsGWkRSXZ3GC
+	f249MgG1ySAr1Bm/qVrHEdmPLiQU3GZQTGq6MpUleDsZBEZCTcZoV5MvZuQmWs03
+	O2Vh5Zn7YCKA7xeSOSQNVOCFerN4zp/pOkVVOWVB7dI2MnuD7bCw1pzdYfZ6KKAl
+	ZB+zuv1GfbcL/Y9vV9N/gxbb4jLzy8CHcBZOmnroJRllWRJA==
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt5t0txeh-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <ath11k@lists.infradead.org>; Sun, 27 Dec 2026 18:54:22 +0000 (GMT)
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-953c4593a2dso31247885a.0
+        for <ath11k@lists.infradead.org>; Sun, 27 Dec 2026 10:54:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798397661; x=1799002461; darn=lists.infradead.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=BOv2ILRD9+/z3ePq8/9kvVlMUUv5P4Mz20URA2bM09s=;
+        b=QTN6r5BsLGlI8GQnX+VpydJP3ZPrpflC3sFGynQlSd3iUiXnN5tWlXE9ImdGUm1WHW
+         XWUB11eUjzEOpxVUgEiCoQX518e4m+4xMA2QYsa3qK14IIQltRnDTaKL/dFBsaIwq34e
+         ZQqt2XCofC+fJUPPAgwGkd5Kn8dWy5NWlXY4RlEUg1B41ZQYCuIQBxeOpCXPcKpKfgmv
+         khtRVReUEgmpGsDmh64h6nkf0cmIqEIjoOilTb37toMi1OBKbmApW2n+OSFpkUAzXC9F
+         gWr4U4Isi1Q7++GOaTAj+qKARzT7m68SI34lXBc4hacDDJ4EQjD75QpAenTkHSnr/6s6
+         9oxA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798397661; x=1799002461;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=BOv2ILRD9+/z3ePq8/9kvVlMUUv5P4Mz20URA2bM09s=;
+        b=gZfw45NttctoWGIU4cQUchbw/h7tNJpQS/HkZuQf792DB12KH8ptRkVA4ZKhPCrwMV
+         p34O3hWxMFlQkLTc+5siWleYZAW5Ck6SlyZQW0zrdb4mQ9VyAB0PyexD5ar/cbwH81DZ
+         DuefPy51g9EcqLW1hWT+EmMUkFOeOPHb+3AlBynDpnUS3SdXKJW5CuCxnvtGfuhYyR0Z
+         h3GxTkIwSJ7RrGkw1nF+FRyXv+fDW971jWDc7Hys06P7LMduEHWd9Vmj682811YtpYgK
+         nCTS6sG4/YsRN1TkDT85AFsiSDbhu5T6FsO2q343HKeY3w2C8y6uBiyi2evz5riJ8zC9
+         fI0g==
+X-Forwarded-Encrypted: i=1; AL+hErHf75LOjaCzsBQhz5orckufnbvjb9TWAf1TOH2kG/LG2yo8fizrfKZwAuCVa/Amj/W3Iru6+5s=@lists.infradead.org
+X-Gm-Message-State: AB4q+uHx7yjpMY9crP/tba9Fa4yhFAj3Qb73mv1LCxwpQPdl3isEPRzf
+	AqE5HzsLF9vLOl0cZ3zcfiovu6TNweXd9twRiJvflk6m9ydD28qKvwPYdIJK2iStmDoMkeYs8vZ
+	esUMMzGpTVJl0gGzGhI7/Cirg1qBsD7EwNVlqICMe7ORRHLvpGp9s3c4hZZNGpi9y
+X-Gm-Gg: AZFdTZd50dtlhia40Fdv8wGrD8Mp87xOa/thHqTNWZFYjtIRw3upCkVlGGM3Hwmb/Vs
+	+bkLMZd9wvgdNfwQyO/Doitj5Fu8WgwpdmrAPAF0Th9mC5JzzQIRId1bLTvizqvOJcPFidHzXuQ
+	CfUjIfTdIeAlXV/eZxdXB/nfjwkHL8pJlRllMiUCyTRyynryJmJvRXQFr4CJnWer4fJ1aohjjVM
+	HEYqCB9iDq1q2H5khRqNha/fUDx5iHMUhD3+OFJhoue7Uv4hmNxGdguWVNaKEht8mmKkwz+IFwp
+	Td9unJbcM7PdkMws+b2wpd4V1otLGoCAAxy0MH6KWxpF6t9OHOZV+maL/EZ9YUUSesd1CL5W7Z5
+	nyTGK56Y8FFKeBI5nhu/at2KOy2VoUpq0hHAiRo1rH73D0M1JRo5tdRzn4qeLYSudGpS9ilG5tK
+	KC72h5urz1aeRoXoKbpIMGNXC2M3C7OH02aP6riaSK4xQyLm2iTA26NsZ/imuSHqKIwNIexiJJ
+X-Received: by 2002:a05:620a:4110:b0:94c:9f66:c9de with SMTP id af79cd13be357-9562c7c8318mr3321562285a.73.1798397661207;
+        Sun, 27 Dec 2026 10:54:21 -0800 (PST)
+X-Received: by 2002:a05:620a:4110:b0:94c:9f66:c9de with SMTP id af79cd13be357-9562c7c8318mr3321557985a.73.1798397660693;
+        Sun, 27 Dec 2026 10:54:20 -0800 (PST)
+Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3be4b27baf0sm61430941fa.16.2026.12.27.10.54.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 10:54:18 -0800 (PST)
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Subject: [PATCH v3 0/5] arm64: dts: qcom: enable WiFi/BT on SM8350 HDK
+Date: Sun, 27 Dec 2026 20:54:01 +0200
+Message-Id: <20261227-sm8350-wifi-v3-0-855d557c8922@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261226-b4-ath-recovery-reconnect-ap-clients-v1-1-4873737b2b2b@gmail.com>
-References: <20261226-b4-ath-recovery-reconnect-ap-clients-v1-0-4873737b2b2b@gmail.com>
-In-Reply-To: <20261226-b4-ath-recovery-reconnect-ap-clients-v1-0-4873737b2b2b@gmail.com>
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: Johannes Berg <johannes@sipsolutions.net>, 
- Chaitanya Tata <chaitanya.mgit@gmail.com>, 
- Florian Maurer <fmaurer@disroot.org>, 
- Julius Bairaktaris <julius@bairaktaris.de>, 
- Baochen Qiang <baochen.qiang@oss.qualcomm.com>, 
- linux-wireless@vger.kernel.org, ath11k@lists.infradead.org, 
- ath12k@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Christopher Griffin <christophergriffin05@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798344790; l=3242;
- i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
- bh=djIXOEyLAsKDgv2fmd61Kx6zNYeCsmJGv7k+0BBAzek=;
- b=8NhW7DaozToZpCKYBJ4drVp2NRy8wGaC8OKn01yVcJUDGtjPher3yErP54AyKMSSkCL4UHwtq
- n7zyMjfkoMIA37XDNaBi/IZtoyIgAHACYZWYBL/tS8zhCPDIQEtd7sF
-X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
- pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
-X-Endpoint-Received: by B4 Relay for
- christophergriffin05@gmail.com/20261024 with auth_id=1309
-X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAMleMWsC/23N0Q6CIBQG4FdxXIc7gBJ11Xu0LhQhaSkFSjXnu
+ wd6k1s3Z/u3/3z/hLxyRnl0zCbkVDDe2D4GtsuQbKv+qrBpYkYUKIeSEew7wUrAL6MNZjXw8lB
+ LIliF4sfDKW3ei3a+rNmP9U3JIRGp0Ro/WPdZ5gJJvVXmsJUDwYBpQQ9k3wgBjJys9/lzrO7Sd
+ l0eD0oDgf4SYkvQSChdc6GJ1lDIP8Q8z1+77lUBAgEAAA==
+X-Change-ID: 20260531-sm8350-wifi-3b0659bc183a
+To: Rob Herring <robh@kernel.org>, Jeff Johnson <jjohnson@kernel.org>,
+        Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Bartosz Golaszewski <brgl@kernel.org>,
+        Marcel Holtmann <marcel@holtmann.org>,
+        Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+        Balakrishna Godavarthi <quic_bgodavar@quicinc.com>,
+        Rocky Liao <quic_rjliao@quicinc.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-wireless@vger.kernel.org, ath11k@lists.infradead.org,
+        devicetree@vger.kernel.org, linux-bluetooth@vger.kernel.org,
+        Demeter Barna <me@fromdisposition.org>,
+        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1928;
+ i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
+ bh=Yjy4FRBcuvg+mv28bfD5yBVOL3f/QOUuEVzL1MuGUNA=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrMV7MLIC1vQgFIr5Syn2M2tVT1YmE1HxKvIsoT
+ hL5EYB+kfKJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazFezAAKCRCLPIo+Aiko
+ 1ZMxB/9nfaACHgb8PkX+iqA0JfqcSjZCFum7d6SsBGbe8qPNVML+2F8lKFP/CMtG1DJjGP9tJCz
+ 5aA1I8G/wOZfkjNyetWXfFmVJBQdC/HjlVEoewRSS1/RGB7G9i+1BsVUBAwcoU/hl67QvOznxTt
+ MjKzNo9EQRix/AwysZPSF71yEU69RWo1GIEOK07z3HWsTjI6ydT4Z7fu5JepbwHVT4lLk2QiHyf
+ zYdVynVhtTbckCPtMBV6t5jDflxQDWUumWzKnBHoMzcrojeeCs6QpTMSyOzZyJTSgArZ+XAft8k
+ 70q+alOtmBv1sV2Gw+tp3sNg4X1t4W2pTkK5RtwNDs7sGvMi
+X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
+ fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
+X-Authority-Analysis: v=2.4 cv=T/8Z3PKQ c=1 sm=1 tr=0 ts=6b315ede cx=c_pps
+ a=qKBjSQ1v91RyAK45QCPf5w==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=bC-a23v3AAAA:8
+ a=EUspDBNiAAAA:8 a=nuRQXBBwBaIi6AEN5JMA:9 a=QEXdDO2ut3YA:10
+ a=NFOGd7dJGGMPyQGDc5-O:22 a=FO4_E8m0qiDe52t0p3_H:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI3MDA3NSBTYWx0ZWRfX4F7rnvzseQML
+ iKTPlojlGE5MiTy7cxWuMXivBCfxGmppynbjRhUNxhvu1UfYxpXiqwCGX+h5aT9oVGv0x+KV9a6
+ 3eq3KawWYyV+tduyyB56JOeC7IOJbB2Rnn1iTnqpRTc4/VZjeD2JGYiLiRQLhKosujlCFgmxWaP
+ i2mXgi6FD94CHKP9WAoEzn0kl2A8rtKYLHoAXcE6N+NOzrdrR3WCrGmSpeiFo4onMYTfwcYIWRQ
+ M+K5Yz8S7dmg+7M5d9upe7LMIKdpZq8wprc0IsAaaW7bEl9LU/rdrfh6e5Ot0uY1vYM20F4BK8g
+ MyALh8cBXyZ4qL2rCVizAxvUrogJI7oEqvZ3QAlXFJUUTAVnXCuWt27avAQT6W30AWdxBpZ4PHJ
+ 0oaY8m9oeb4wTUlhDlB9oWz982VMRy8jjBmdWCtTAiTTJub6eDeFwCatxg1EI+mIyucZhAS9d63
+ xDsmMYQ5jkTTUJDSqdw==
+X-Proofpoint-GUID: qidfnEejqvoQ4GZdKXam92JPrhoJ2zvm
+X-Proofpoint-ORIG-GUID: qidfnEejqvoQ4GZdKXam92JPrhoJ2zvm
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI3MDA3NSBTYWx0ZWRfXwgfcfNpXxjJ9
+ OXq/sU+gPbGc84h/z+epje8TlEZxey7oTp2CXj3CLZ1OLdY0rFekfhsxy74x86PskmtbJAefLol
+ 9Zg77KIG7aoiWsyrM2lFTGmPkAXVuts=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-27_04,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 spamscore=0 adultscore=0 priorityscore=1501 impostorscore=0
+ clxscore=1011 malwarescore=0 phishscore=0 bulkscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612270075
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261227_105423_042564_C77BAF6D 
+X-CRM114-Status: GOOD (  12.17  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: ath11k@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -112,100 +176,58 @@ List-Post: <mailto:ath11k@lists.infradead.org>
 List-Help: <mailto:ath11k-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/ath11k>,
  <mailto:ath11k-request@lists.infradead.org?subject=subscribe>
-Reply-To: christophergriffin05@gmail.com
 Sender: "ath11k" <ath11k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Christopher Griffin <christophergriffin05@gmail.com>
+The SM8350 HDK has an onboard WCN6851 WiFi/BT chip, which for a long
+time was not supported. Bring up different pieces required to enable
+this chip.
 
-After a firmware crash and recovery, mac80211 installs the same keys
-again and the stations of an AP stay associated. The restarted firmware
-begins at 0 with two numbers of the data frames it sends:
-
-- the sequence number, so that a station drops the frames as older than
-  its receive window until the number has caught up
-- the packet number (PN) of the pairwise key, so that a station drops
-  the frames as replays, for as many frames as it got before the crash
-
-An encrypted station that has been connected for a while gets no more
-data until it reconnects. It also means that packet numbers are used
-twice with one key, which CCMP and GCMP do not allow.
-
-For its own station interfaces the driver already disconnects after a
-restart. Do the like for an AP: report every station with
-ieee80211_report_low_ack(), as for a kickout by the firmware. hostapd
-then disassociates the station, if disassoc_low_ack is set, and it comes
-back with a new key and new numbers.
-
-Tested on an IPQ8074 access point (ath11k from backports 7.2) with
-forced firmware crashes, one client, and pings from it:
-
-  network  frames before  pings lost after the crash
-  WPA2             3012   3201 of 3600
-  open              210    205
-  open             3010      0 (the sequence number wraps at 4096)
-
-With this patch the client was associated again by itself after 5 of 5
-crashes, on WPA2 and open networks, and data was back after about 8
-seconds. With disassoc_low_ack=0 it was not. On ath-next this is
-compile-tested only.
-
-The change and this message were written with Claude, an AI coding
-assistant.
-
-Tested-on: IPQ8074 hw2.0 AHB WLAN.HK.2.9.0.1-02146-QCAHKSWPL_SILICONZ-1
-
-Link: https://lore.kernel.org/r/20261210113649.3085487-1-fmaurer@disroot.org
-Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
+Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/net/wireless/ath/ath11k/mac.c | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+Changes in v3:
+- Rebased on linux-next
+- Dropped the PERST# parsing patch, already fixed upstream (Mani)
+- Dropped the sm8350 PCIe DT patch, superseded by 23658da80a4f
+- ath11k: added MODULE_FIRMWARE for WCN6855 hw1.1 (Sashiko)
+- ath11k: changed num_vdevs back to 3, 4 crashes the firmware
+- Link to v2: https://patch.msgid.link/20260608-sm8350-wifi-v2-0-efb68f1ff04c@oss.qualcomm.com
 
-diff --git a/drivers/net/wireless/ath/ath11k/mac.c b/drivers/net/wireless/ath/ath11k/mac.c
-index 74e552149bcdb..e2685f738754a 100644
---- a/drivers/net/wireless/ath/ath11k/mac.c
-+++ b/drivers/net/wireless/ath/ath11k/mac.c
-@@ -9256,6 +9256,15 @@ ath11k_mac_op_set_bitrate_mask(struct ieee80211_hw *hw,
- 	return ret;
- }
- 
-+static void ath11k_mac_restart_disconnect_sta(void *data,
-+					      struct ieee80211_sta *sta)
-+{
-+	struct ath11k_sta *arsta = ath11k_sta_to_arsta(sta);
-+
-+	if (arsta->arvif->vdev_type == WMI_VDEV_TYPE_AP)
-+		ieee80211_report_low_ack(sta, 1);
-+}
-+
- static void
- ath11k_mac_op_reconfig_complete(struct ieee80211_hw *hw,
- 				enum ieee80211_reconfig_type reconfig_type)
-@@ -9301,6 +9310,15 @@ ath11k_mac_op_reconfig_complete(struct ieee80211_hw *hw,
- 					ieee80211_hw_restart_disconnect(arvif->vif);
- 			}
- 		}
-+
-+		/* The restarted firmware numbers its data frames from 0 again,
-+		 * both the sequence number and the PN of the unchanged key, and
-+		 * the stations drop them as old. Let user space disconnect the
-+		 * stations of an AP: they come back with a new key.
-+		 */
-+		ieee80211_iterate_stations_atomic(hw,
-+						  ath11k_mac_restart_disconnect_sta,
-+						  NULL);
- 	}
- 
- 	mutex_unlock(&ar->conf_mutex);
+Changes in v2:
+- Bumped num_vdevs to 4 to follow other similar devices (Jeff)
+- Link to v1: https://patch.msgid.link/20260601-sm8350-wifi-v1-0-242917d88031@oss.qualcomm.com
 
--- 
-2.43.0
+---
+Dmitry Baryshkov (5):
+      wifi: ath11k: enable support for WCN6851
+      regulator: dt-bindings: qcom,qca6390-pmu: document WCN6851
+      dt-bindings: bluetooth: qcom,wcn6855-bt: document WCN6851
+      arm64: dts: qcom: sm8350: expand UART18 to 4 pins config
+      arm64: dts: qcom: sm8350-hdk: describe WiFi/BT chip
 
+ .../bindings/net/bluetooth/qcom,wcn6855-bt.yaml    |   8 +-
+ .../bindings/regulator/qcom,qca6390-pmu.yaml       |   4 +
+ arch/arm64/boot/dts/qcom/sm8350-hdk.dts            | 126 +++++++++++++++++++++
+ arch/arm64/boot/dts/qcom/sm8350.dtsi               |   2 +-
+ drivers/net/wireless/ath/ath11k/core.c             |  97 ++++++++++++++++
+ drivers/net/wireless/ath/ath11k/core.h             |   1 +
+ drivers/net/wireless/ath/ath11k/mhi.c              |   1 +
+ drivers/net/wireless/ath/ath11k/pci.c              |  10 ++
+ drivers/net/wireless/ath/ath11k/pcic.c             |  11 ++
+ 9 files changed, 257 insertions(+), 3 deletions(-)
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20260531-sm8350-wifi-3b0659bc183a
+
+Best regards,
+--  
+With best wishes
+Dmitry
 
 
