@@ -2,99 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84ABE606A329
-	for <ath11k@archiver.kernel.org>; Sat, 26 Dec 2026 20:54:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8EE1606A683
+	for <ath11k@archiver.kernel.org>; Sun, 27 Dec 2026 04:13:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hGuJQLZR;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=SZs1+mS1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0Tl/vdDP;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gsz/Hyhk
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Content-Type:References:In-Reply-To:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=IYX64NwdIonJ4cYttKvtyKMk/GkcXLgtCYZWWLZaHAg=; b=hGuJQLZR9R3sf2
-	r9Gs4fDXyXIwoZMn8C0LXZKGPNwNm1Yfno3elGpHBY4rQnPbE03kP1AhbHu1vH0gjmDRmHlZxNVw6
-	1CZoLthUkIB/Iwy2tSk3Td41mAQ7Od3PmYXknG8O5HTb/Mc7AscMmJb+nXovmdT0y8hD0DoFETXFr
-	QVJkLs7CcoErD/qhkZOipxD0bvbfd+GNEcivoYMJepAk/D98c58/2o1dxxNH+aInS4pke2QqJZf10
-	IlS4ZQRo+/EwOMgcZd95269uMNbt9i3Xm1ePGan+5JWj7eze/ezb0flD/NfyqTV7cHaeuApRZPfcf
-	KEHyKtCWwA0HLXU8MG0A==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=uO092hDw/TY7yfBAnnpLVupj4rTrNg3z+QKioLNlhA4=; b=0Tl/vdDPQv0d9JJapzRUlAUi5Q
+	ZQB5ELaeobJtBQ/N/cUx2gewx8JZe0wpTn2h85i+DNQDJnnSZnk0Sxrh1FsGpcJXToZtcRAaUiZBp
+	KrtDztT3t3kihOI0HOF/uiPWQtQ444TzkrPWw290NeE0q86Ez40GKDCI8116tYzFl5NNJmeKLgNSq
+	AZKxI5YpJhU/h/sJAhQk/Gdo+iGHTB84g2EA0GAtWtOQ598eh+3obvtiZFkMUWdA6Ns5DQUvkATyi
+	nRGAtE8OAoA+ee1myw0pFZICJvskfpgo2z/qOIijE3JurY1Roe6Jq8vZ77Ifzw/oYE00hAWe6xR+g
+	BBInMX0w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhYn3-00000000DGc-0g2j;
-	Sat, 26 Dec 2026 20:54:57 +0000
-Received: from mail-ej1-x62d.google.com ([2a00:1450:4864:20::62d])
+	id 1xhfdD-00000000RCo-2J3S;
+	Sun, 27 Dec 2026 04:13:15 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhYn0-00000000DGF-3Kyh
-	for ath11k@lists.infradead.org;
-	Sat, 26 Dec 2026 20:54:56 +0000
-Received: by mail-ej1-x62d.google.com with SMTP id a640c23a62f3a-c55e785b41fso676801366b.2
-        for <ath11k@lists.infradead.org>; Sat, 26 Dec 2026 12:54:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1798318493; x=1798923293; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:content-type
-         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=IYX64NwdIonJ4cYttKvtyKMk/GkcXLgtCYZWWLZaHAg=;
-        b=SZs1+mS1mPr5IVmiKfAY7dZigbbJh0z7/0RHE6UU7cZJ3qy80Zt+vQsNnHHbhWiYQ7
-         obO0BJZj2Zj4FDbQRSy0gvYfWuA8b0B5SakYF6e5UvLspgcpIQxu41luXPUzSNrr1z6M
-         NHiwUqtuLL4YI6Dhl/aC9YUDjpDTITO6i5otGLmbwGTGiOzhBsvPQWc2R8BReX4qdP91
-         Wfl/CBktySgm6w63xPcDd+lti7YtXD/Vr0SsF7NyqGOsukk5RBnOsmZbVN7vJP2zHYEq
-         q4KDmtqiKDFm1dgNGpgb02NG8NRP5ZiosekHhiat1UgdjrWDMJ/Hi288+JQn3vBYE+xx
-         sXDQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798318493; x=1798923293;
-        h=content-transfer-encoding:mime-version:message-id:date:content-type
-         :references:in-reply-to:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IYX64NwdIonJ4cYttKvtyKMk/GkcXLgtCYZWWLZaHAg=;
-        b=GM0MJuIrrfbEGx1rgOvoOSIxRVx7A26VZ2nmq6BLu+oCTXXEvJOXJ6xGD1rp18lynl
-         cmAxt2q7W6N/2ttHmpZ2NcbzzShwPt+CiBNRc7xpup5XSJfdHRtY45Had6n5JyvSXGtM
-         NbFeHiAZAfcuN748HJtQMRVatRs2MtVKPDFACMFpYpUeRjjvx43b2xWaLPGY2KASUHcF
-         aSObjHMTa80yicWutcOlLeOf8TDSpybVuCdqH1BFGbgfPgymOWEObPY8IvHqhjkdEbrK
-         As6FSP120tp9hyFGwo6x81aNZ0WuwYWjjKYxw3SCWqxzQ/ffVuNdjM1PXe4P6EuNo7FF
-         KTeQ==
-X-Forwarded-Encrypted: i=1; AL+hErHn9GM/dK/J4HuRBt1L2PH9H2NdTFEW/RgLLk5saRtrlBaYkogd6xRdOPexBEzAKq4a/hU8WV8=@lists.infradead.org
-X-Gm-Message-State: AB4q+uHfvzMQsJw7TIXegL1Nqk4Ce163TMUmrvnRG5C/9avkLOu8KpTT
-	xuibO38ZbIBbrDM9v+ewaj+wTJNgqPCJbVArhsxE5o32IxkRD9pyjf25Dqit03d37A==
-X-Gm-Gg: AZFdTZeCLY3BNXWLN5RFMNwEMWdP6Mdg3hktwjkWZS6vNZTngGS/rCx3OZaYaaKNpjI
-	h9/8LQrDr3wILMjcIUFhhqCziEZVvXBYyYsjD4xnfHpb8rg4RWuyMiPN+RjOr0elGVw8ruAy9ca
-	q0xbxRweFOBdBrD2scEcLkud48hgTH2Bv/M+rP4YesLaTNZmeDXAFEjU3UMDFlqrBTSTh1rfovC
-	gKe6DAMowjQJuDhWtM1CuBW6dk7ujsTOjwaVzo4dfh18Ebscj1VDtD0wbUcWglQ4yUdI/XnFiJB
-	Je1fdBOnrTKVnwA49rMVjCgbnP2DOgTRjCSW0DA1IbvcuFhm9RsbC1Fo/ZnJMeErboriCYA/Mzt
-	hPKfCVFh+ONSWA3devyfZzYV8vTer12RRtRY2gj19I7Q/iaAoxb+Mdl7cXgWzLV3+drC8o3zZRf
-	y/GOjcBhntCpzINMMO3ssFbebeeqEOGsuv898865wrNHkc1vXaQP02HVlRNYf+LhyuaV2JrFujI
-	Luqm+xJQr4ZTz+90bI0pVQaigz1dkJ0Ct0TjWywcT580QGemWmcm1/xVS5q1JX91vSZ0oOKZx7v
-	qMZOKste/fzpQF52pL20LnwAwLMccvmQyBT2Zh/c8jw/36VnoFgiVGV4EWXZkEbMBqfXH8Gj5OF
-	XRIkRF2HM7XZKRadOm8PH/bcZXRbWHFQa1GlsrdfEz3aJESIf1MMbnZNbuXc/Gwy5y4RhwqzJdu
-	u/xIBfGUU2YDXvfyzngwIJfU/aiadesekOIQ7I3R9zm993tt5CkP47GzTgluYKHqCUG6e62cJRJ
-	QqtOsmzUXLi5iJI/ZXAF0OT5MkJSH6XacHWducQ23kxFFq3LPQScynYg+JuxQIOcs+PJzYOmCn7
-	ZvurqpLa5gXj0DUqdzSBH89Az+wTarZXrjfPoKKyRUidredCpGSeSKypuEbzaFwgOinhAB6HRMY
-	=
-X-Received: by 2002:a17:907:3e9d:b0:c52:1b7a:5e57 with SMTP id a640c23a62f3a-c59ea5d8257mr996216466b.4.1798318492800;
-        Sat, 26 Dec 2026 12:54:52 -0800 (PST)
-Received: from [127.0.1.1] (p200300f247324800dea632fffe500eda.dip0.t-ipconnect.de. [2003:f2:4732:4800:dea6:32ff:fe50:eda])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a43f797sm644434266b.7.2026.12.26.12.54.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 12:54:52 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: baochen.qiang@oss.qualcomm.com, ath11k@lists.infradead.org, linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH ath-next 1/2] wifi: ath11k: guard copy engine access against a cleared srng
-In-Reply-To: <20260805192129.61113-1-julius@bairaktaris.de>
-References: <20260805192129.61113-1-julius@bairaktaris.de>
-Content-Type: text/plain; charset=UTF-8
-Date: Sat, 26 Dec 2026 21:54:51 +0100
-Message-ID: <20261224-14-1140997-julius@bairaktaris.de>
+	id 1xhfdB-00000000RCO-1Ueb;
+	Sun, 27 Dec 2026 04:13:13 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 6C5F241753;
+	Sun, 27 Dec 2026 04:13:12 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798344792;
+	b=vKAtActtncmtJl0Z2lPUMOkdN7nXdPBcjTm5a8MbXxga1ok+FVK1MQRuzJJNdn93kZ7W
+	 j0MbQYxJ6N/mL6ckM9/A619n8jq5Wgo/3Y5wKSmGbYMabv6K7OWqBYuj4C+GWy+U2CzyP
+	 H1Ko/fbCtaLegeS72A3QrkZYcdd6t/vLr3gOtwQaAgBNkIt+dqWgXR1cX6bwo7RbRmT8L
+	 eKbo9JejZhICrD0cr7gXI4boTF/MNB1uEmt/nhudOnQwm2BRT4FM7fmDttUJCUtutEzmJ
+	 EsgZRe2x3FlNbdahhx5L7pZYKa+Gm58IgL2kdFkORaeYneMcKbbJhXKAsKKfJuAgbCA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798344792;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=uO092hDw/TY7yfBAnnpLVupj4rTrNg3z+QKioLNlhA4=;
+	b=qAHBML6GsTWlx5p7/ynCcvzParvlAj+rfyvzxxBAClO+sM84hNgOtLanN1y1wN+u8I+B
+	 BZyIk3CB81E1ETDKAK2IYtDnJ8KEeKEHlpe9e7dGxFJgGnDiuB/AxQqVyMMRTUEGqXSK4
+	 L7rW3Et8/03erCqzaLOhAZ8BtmL74BoCkqvNzBc5M+FzHlMlN5vpMU/eSV6CNDsEsw4yb
+	 frPIl7NYgNO7h4k3y/6aU0cFbBExw2cMYoDXes7OsYtL9Nx4XgLniIryjSpiLTIYgJ2sV
+	 j032UvKfYloaY6HWLGX0vOkc5bK4D5sJJHsEBJYzpqX0RBnUsNq2LdZ4vtJGzUrqckw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id B4A831F000D9;
+	Sun, 27 Dec 2026 04:13:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798344792;
+	bh=uO092hDw/TY7yfBAnnpLVupj4rTrNg3z+QKioLNlhA4=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Gsz/HyhkFc2MtFS+ztdr+h7m4GvZE+PbGeXHJvhohvaNZ8JCMUyhz+hgi7L4c2Fgp
+	 XtUdmuC095J4Q3Dji1EkQO7rwVLSvm5mWjtjj8mhXAlu5NCaz9jUPIBkJeLDQm4h17
+	 P7b5+XJVH5DiL9L1YevvzvaxJUHTkrMwaU3X5bOfw46mAEpDningtSnOgP0AZnLzfH
+	 sYXqT7rUYeGBlQMcRVgpBnbVF/JBtxyPXThhj+L4iyVJbjnF6/vsYaN6ynT4EQ/+wT
+	 8zs2MWV9mZWiSJv9E7C/OjV6vzZ0ru4y4MRCLSDrveqv41MT+s2OdkaglNnt4TR0mB
+	 n5Lk72JirRzZw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4111357F4E;
+	Sun, 27 Dec 2026 04:13:11 +0000 (UTC)
+From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
+Date: Sat, 26 Dec 2026 22:13:11 -0600
+Subject: [PATCH ath-next 2/2] wifi: ath12k: reconnect the stations of an AP
+ after a restart
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261226-b4-ath-recovery-reconnect-ap-clients-v1-2-4873737b2b2b@gmail.com>
+References: <20261226-b4-ath-recovery-reconnect-ap-clients-v1-0-4873737b2b2b@gmail.com>
+In-Reply-To: <20261226-b4-ath-recovery-reconnect-ap-clients-v1-0-4873737b2b2b@gmail.com>
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: Johannes Berg <johannes@sipsolutions.net>, 
+ Chaitanya Tata <chaitanya.mgit@gmail.com>, 
+ Florian Maurer <fmaurer@disroot.org>, 
+ Julius Bairaktaris <julius@bairaktaris.de>, 
+ Baochen Qiang <baochen.qiang@oss.qualcomm.com>, 
+ linux-wireless@vger.kernel.org, ath11k@lists.infradead.org, 
+ ath12k@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Christopher Griffin <christophergriffin05@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798344790; l=3007;
+ i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
+ bh=PH9H2xL3PO7I7iYSFPtJXlfmAIqov0IW6S61hucDixk=;
+ b=nNb0YmaorFMo16YsGVZ7rWVuS0mhEjCK5WS0QmUpLmGWcFn9/z56R5AuYeau3JF95rKLY+NIL
+ sTOWSUP+kK7ASVoNx4zt/+tLAp97jxi+f6NYnPpcw7nqRw8ma5EM0QE
+X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
+ pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
+X-Endpoint-Received: by B4 Relay for
+ christophergriffin05@gmail.com/20261024 with auth_id=1309
+X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
 Content-Transfer-Encoding: 7bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261226_125454_850049_162B7A75 
-X-CRM114-Status: UNSURE (   5.99  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
 X-BeenThere: ath11k@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -104,19 +112,89 @@ List-Post: <mailto:ath11k@lists.infradead.org>
 List-Help: <mailto:ath11k-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/ath11k>,
  <mailto:ath11k-request@lists.infradead.org?subject=subscribe>
+Reply-To: christophergriffin05@gmail.com
 Sender: "ath11k" <ath11k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 05 Aug 2026 21:21:28 +0200, Julius Bairaktaris wrote:
-> ath11k_core_reconfigure_on_crash() zeroes the ring list with [...]
+From: Christopher Griffin <christophergriffin05@gmail.com>
 
-I withdraw this patch. Baochen is right that the copy engine code should
-not check the fields of a HAL ring.
+After a firmware crash and recovery, mac80211 installs the same keys
+again and the stations of an AP stay associated. The restarted firmware
+begins at 0 with the sequence number of its data frames and with the
+packet number (PN) of the pairwise key. The stations drop the frames as
+old or as replays, and an encrypted station that has been connected for
+a while gets no more data until it reconnects. It also means that packet
+numbers are used twice with one key, which CCMP and GCMP do not allow.
 
-Julius
+For its own station interfaces the driver already disconnects after a
+restart, because of the PN. Do the like for an AP: report every station
+with ieee80211_report_low_ack(), as for a kickout by the firmware.
+hostapd then disassociates the station, if disassoc_low_ack is set, and
+it comes back with a new key and new numbers.
+
+Tested on an access point with an IPQ9574 and three QCN9274 (ath12k from
+backports 7.2), with forced firmware crashes on the 2.4 GHz and the
+5 GHz radio, one WPA2 client, and 1000 or 3000 pings before the crash.
+With this patch the client was associated again by itself after 4 of 4
+crashes, and data was back 5 to 8 seconds after the crash. With
+disassoc_low_ack=0, 2 of 2 crashes left it without data to the end of
+the run, 45 seconds. On ath-next this is compile-tested only.
+
+The change and this message were written with Claude, an AI coding
+assistant.
+
+Tested-on: QCN9274 hw2.0 PCI WLAN.WBE.1.6-01243-QCAHKSWPL_SILICONZ-1
+
+Link: https://lore.kernel.org/r/20261210113649.3085487-1-fmaurer@disroot.org
+Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
+---
+ drivers/net/wireless/ath/ath12k/mac.c | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/drivers/net/wireless/ath/ath12k/mac.c b/drivers/net/wireless/ath/ath12k/mac.c
+index 429925b6270d8..c6db9889b4246 100644
+--- a/drivers/net/wireless/ath/ath12k/mac.c
++++ b/drivers/net/wireless/ath/ath12k/mac.c
+@@ -13767,6 +13767,15 @@ ath12k_mac_op_set_bitrate_mask(struct ieee80211_hw *hw,
+ }
+ EXPORT_SYMBOL(ath12k_mac_op_set_bitrate_mask);
+ 
++static void ath12k_mac_restart_disconnect_sta(void *data,
++					      struct ieee80211_sta *sta)
++{
++	struct ath12k_sta *ahsta = ath12k_sta_to_ahsta(sta);
++
++	if (ahsta->ahvif->vdev_type == WMI_VDEV_TYPE_AP)
++		ieee80211_report_low_ack(sta, 1);
++}
++
+ void
+ ath12k_mac_op_reconfig_complete(struct ieee80211_hw *hw,
+ 				enum ieee80211_reconfig_type reconfig_type)
+@@ -13847,6 +13856,14 @@ ath12k_mac_op_reconfig_complete(struct ieee80211_hw *hw,
+ 			}
+ 		}
+ 	}
++
++	/* The restarted firmware numbers its data frames from 0 again, both the
++	 * sequence number and the PN of the unchanged key, and the stations drop
++	 * them as old. Let user space disconnect the stations of an AP: they come
++	 * back with a new key.
++	 */
++	ieee80211_iterate_stations_atomic(hw, ath12k_mac_restart_disconnect_sta,
++					  NULL);
+ }
+ EXPORT_SYMBOL(ath12k_mac_op_reconfig_complete);
+ 
+
+-- 
+2.43.0
+
+
 
