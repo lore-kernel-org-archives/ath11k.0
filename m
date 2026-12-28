@@ -2,103 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF184606A31F
-	for <ath11k@archiver.kernel.org>; Mon, 28 Dec 2026 15:56:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC593606A335
+	for <ath11k@archiver.kernel.org>; Mon, 28 Dec 2026 17:45:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cwhv/K6K;
-	dkim=pass (1024-bit key) header.d=bowers1.com header.i=@bowers1.com header.a=rsa-sha256 header.s=google header.b=GQdX1hOr
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QStINwuA;
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=fzTyIZTj
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
-	Message-ID:Date:From:MIME-Version:Reply-To:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=AuVH3tMP2w4ZsW6m51xw6TD3dBF9Cf7+TPFMMV/BsjY=; b=cwhv/K6KbSQ4UOQCfVeQ0FEx09
-	+M/SQpfuFQn8h/ss87h5oaHgBTmLTI2Al0bC8YjE3yYkpLsC6n0XFDdJqxcensFFEjgevHhgyG4OO
-	NLy2TT+lUa62AF5p+/JtJy9qSUuxbo2AUbxstHGyCWEigJdcHjkKim0cuKNM3K4U7xvZJhjj894pU
-	BW+6q9Z7ZwzBLnhWahgDr328/PLsBOL9cxuURf6jUvplIKgtvTR9rPzlRakrL88KVWb3aH32b2Ra8
-	+kIEKJlbjQkuskpIAReP9Tr06/PDoLIuH/TIttIOePiH5Fi6vKRnBr4PfX23oI7tYBGYIL8syLzgF
-	3b0IdFeA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=RCx3bxKr2X1s4UXUfUTe/FgfMTbySgZ43oKKzUEER2A=; b=QStINwuApO4pfo
+	5ULlqYQ0rUZpQ+/Yodv/ow2VHLGIWqc62s32OJ6Q9k9tw8whdXfh++J6j75WJ84SGltBBGp2zUFd2
+	MjnWWiFJMahoOFFpNoXAGqtuH3eSZKfVS9/ZtT8QqVd7hmKMPN6C1+EI1g+PJiNWME7Y6zv63eOg5
+	VAysVagMpoPAzWTAeq/sYDh01JyjMC/qHPBjs6Q6wDY1/i917xC5CTUDqV7naS8T15xtTry6htmUL
+	Ak96gIFsZrgjZOTx/KMBrkEsLPOQ4kPeVH5bGhIsEPt80TNUQ6Y81oVEC1wwJOT2QJc8FKpRSooGv
+	yAizZaxQgz8xJRXbwHcw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiD5C-00000002XHN-2wsL;
-	Mon, 28 Dec 2026 15:56:22 +0000
-Received: from mail-ua1-x92a.google.com ([2607:f8b0:4864:20::92a])
+	id 1xiEmw-00000002gCS-1uAb;
+	Mon, 28 Dec 2026 17:45:38 +0000
+Received: from mail-ej1-x633.google.com ([2a00:1450:4864:20::633])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiD59-00000002XGy-38v2
+	id 1xiEmt-00000002gBq-2oX5
 	for ath11k@lists.infradead.org;
-	Mon, 28 Dec 2026 15:56:21 +0000
-Received: by mail-ua1-x92a.google.com with SMTP id a1e0cc1a2514c-9a3adc7b548so2462658241.1
-        for <ath11k@lists.infradead.org>; Mon, 28 Dec 2026 07:56:18 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798473378; cv=none;
-        d=google.com; s=arc-20260327;
-        b=qTitWlqQ5JH2SbwIxnIyp34qNSA7IJ1uFhQuGwVIeIYjYEkG6FJcaaionk4VyKOGwx
-         ls3kH3ZLLuRhOXm+b/m6h/34BjKMRF5AmI6ztbi3JeLsFm733EzbYBydMtBAzOzo2mxu
-         lJTEJmS9D+5HRZVXnHeCaeTzWX/7eW00k7q+QQpUSGOGiHIJNW1kuap116BWApO8gLz8
-         zXYNyVjBR/dKSUcBC03meU1vaFslcSZr7uTAlfabBu2o/drV2sLz569YM8uxxvkendHt
-         wV0QL9XujZSuO6V4Wd6xT8oiFAE0oxtkep2Bs8F8x7PZmwKBCC0EBXAxY2ZT7ggJFE4O
-         KJow==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=AuVH3tMP2w4ZsW6m51xw6TD3dBF9Cf7+TPFMMV/BsjY=;
-        fh=IZCn/tqAVKrAKnLw+QxZoAkiROJXIHfdwgTlSYh/vEQ=;
-        b=iBOLFBdE0D/M2nP20MUXZg3jYm7FzTa6b9BnXEIVCgAzVpTLAZKeA0xsC91x4+lZRO
-         1Hfb+H7bhaJMjblcOu3vWWYELPzT4VWWzjANPO8g7DheuV7ZqfmbD9Pjf0W3DVkbtvEt
-         ZevbEIN1qlPmppdvWMs0dugbp9YML9P/v9RqncJDUSYvV76fOULKCuwEIX3fUVp7WFYk
-         /r47oxGqqsmlk2+S9Dci9Rlnb9ieL/Tlm6SoinXvzgXYmmZ1iKzRxarZODDRLjHCzeXt
-         o1wom2wwPjD6peA6OW1EwIWRytqnwKMUWL9fgOYtReVe3rmjIASYw4Kk3ODlBQcg5Qfy
-         XfxQ==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	Mon, 28 Dec 2026 17:45:37 +0000
+Received: by mail-ej1-x633.google.com with SMTP id a640c23a62f3a-c5990c7b0cdso770602766b.3
+        for <ath11k@lists.infradead.org>; Mon, 28 Dec 2026 09:45:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bowers1.com; s=google; t=1798473378; x=1799078178; darn=lists.infradead.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AuVH3tMP2w4ZsW6m51xw6TD3dBF9Cf7+TPFMMV/BsjY=;
-        b=GQdX1hOrmS3MJLh9HhOnsf5AibypD+mX24UrvbxWoKoKNVL0ydDoU8dNZXRLjF+yqo
-         RogH0512qDIwR6JqEKPDua2w4AHQeA343qhYidYkWZcbKuZd4rtI0UFymisdf6txsuzK
-         Pm/DhWGsvqN9mVMqNDF2HLkKHIWNXr95CsIvQ=
+        d=bairaktaris.de; s=google; t=1798479934; x=1799084734; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=RCx3bxKr2X1s4UXUfUTe/FgfMTbySgZ43oKKzUEER2A=;
+        b=fzTyIZTjaPSWCpy/HXLPwakK5pVi5Dwm772qfntDkgAQBUPmbcszXCltuuE39Fg+Fb
+         tLh646wIbpz8B0XUNTYwIjO+K+w3+Ri51dxGX6sZBvUCNmEZM1vudK9mQpUg7tPXl3UJ
+         MnScpjvfKtQKIanmO+ApSELtpZg74a5WgFzWyeUNqule3Q+OpIln0SvY+rIkqnRhZRde
+         SlmtmYiPTimppLX7uF1OQSjUpJgb4ob6EwptzXaQXz0gE/we4g0IY7i2pMn88Ad35NM9
+         3juihf627K7OBwXIuaTKpSLv16Qoc7yG7dcYThUQvOEIvfnDepk9pPm4xXTt1ABLYAKf
+         /oyw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798473378; x=1799078178;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=AuVH3tMP2w4ZsW6m51xw6TD3dBF9Cf7+TPFMMV/BsjY=;
-        b=qHYZNQs1bbxr4fxRXzL8nqL2J9IYDpYGh34LiCktdoM/zqwpK80YQxAI9vKWN8zMHR
-         l0+20i3tJw2eF2seAVLmNL5VtU2/mbRmgPxX6G7/toHZMWOLyyPPEhpk5htzneXb2T5/
-         ZBYk1pYjrjbM0My8vhbChZJsUDA5eQwMy6mCmAKuu1HaQD/VOHM8qGz/SLz96xvN5sz6
-         4K9IpAaM1ynIF8C/QtsWdCGcJok9cjMhe6n9QK/eLHBju2GVU//jK68gtvFOEoOUeonm
-         iJCnzOPvxhTRbBcwrlbeRHwN5kd0PYHPRxJeczPATVzWF+nGAIk8EFHyycb6H/TLYB3f
-         RZqw==
-X-Gm-Message-State: AB4q+uFRm18gDu9JdkI0t3TMf+BS/ipEmQwQmak6SjjHxSZIQRNCRjr8
-	zKx4zv3mfkItDHRnP7w8LnJbEbeS+cRvSJnZy5NmLkC5zyds7BHL8SSZXgqtf7l0KBOytJb/Tm3
-	YssJqQzpFYW8xFA0bCPcDbmjBf1j3mE3zPq/3aLktssCoS1JhBiRVBn5Z8Q==
-X-Gm-Gg: AZFdTZfBYt9nziHF3pU7lrmONLLsLvbXK+bW5gM2zl+zTbZ1r2RaeFzR6sTleRuo9x/
-	akfs020d5I3PcjQnJAHrlQ4WVoxs04QkzOuhxFK6tMAhKNNTdvOTQ/PnZ+qmXM69/wPGGELr8rd
-	729NYk15kyGjbuvNn617KOwIka/aOP/W2f7fLHS6hpIkFgeeyVOL7ZuvZeRFb2qO1dWMrnps4IP
-	e5suZ3vs6XUGtBswzD1ZlgDVCYAm5LSfperJAGEbXkg5mGzbXLUyVxhMh42ekAuV09KkCQOVJgq
-	SdkfQ14cJPTDqUmnAd6+9XO4oGAasvodFgiKG6ZdELStNPvVwmeRkJtWeYtu91mmG5Tgx58stoR
-	BQ7zRMetxwyRztffSsVcVTYj+uVElNGGzQ7Wy3Bre/zvKywzxT9gyIJyzPi5JtTuMfmU+sNjSeZ
-	NTNSLb7WoqhR2vNZSMl6gCbVvBZFmuFIwSwTEOXmFyBuY=
-X-Received: by 2002:a05:6122:4907:b0:5f1:d47f:4e3 with SMTP id
- 71dfb90a1353d-5f1f4bdee4fmr6796417e0c.11.1798473377750; Mon, 28 Dec 2026
- 07:56:17 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798479934; x=1799084734;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RCx3bxKr2X1s4UXUfUTe/FgfMTbySgZ43oKKzUEER2A=;
+        b=MEQAm2dFwxbjHxAfBSlTsKm3mGXXz4nZDK4ft99L+jDDjFH0zDa+6332VbOfCKRjDb
+         Vqs0SvURwpGpBj90XkcQrV8COurc4A7bH7wk4YNvGIKZ2xCViWmlf+oscckMrQm3tyWp
+         f6bkCM+atjgQZ/Bh8/f5ADvYhaQAS31eOCJFTyiBam9FxiMaO07gpws7okmix0vA+1Rv
+         ZrGBBE8l3WwxNMlql7FsHNNc96ZxP94FPnPM5iK3HrqkGmYlU0Wyg3Nb3XiKsICA/2Gp
+         N28sRgT67Dx86abamFV+RAZn934u6H34XrxGYJV7z2UXBuVmetl/mwIYx+RdFHoTGKLR
+         tYCw==
+X-Forwarded-Encrypted: i=1; AL+hErGS757Fj6fotMyGmtU/F80Ju1JkaG2aECC6ZlaAQtNrw0bQYezFrgIkvdG+csuiTUb4F2KQ9+g=@lists.infradead.org
+X-Gm-Message-State: AB4q+uHd76qnAjagtvJm4i7s+gvIRJxaXgla9x2V9x/kcV4nIoPE0DJX
+	ia2vnJiNcJiK074UcCCZ1OBHK2IHxIwgDYF5X2ld/IBUjFlG1CGIKMP47cjaqxradw==
+X-Gm-Gg: AZFdTZeGvuD87AG5eGVrISmUx0NZZkOB/aCT0FQQma2TNOyhfEcMIqR1lU9qgVl9GQa
+	CWfpbZ4hv+VH5jkhi1HI1hbK56wo+UttNLtSTgzKacBSmz6dRUvMWIPydtFDh+sK/jetnbsXlFb
+	IF55Xaepcu+CafpY3jS0IKnltsg5jdaCcgfc0yBuAip5H3faXsj5A2Cn6qCni5yzwu6fYBbIcen
+	cI3YV/nhiskFKE29KCI8012cJu/YFxYp12AG5k6GENks9dmnAOHGJ2jrLlkZEMlzuvV5QOH8eeS
+	//6DeABudDruhfo31nPJN5q/Bg22fTh2mYCP1wDsetBLX8K0NcQNaJZUQXIu/E3o+fCQL1qERbs
+	8zg0+Mirl7AnLji63FBDgfE6pIBTyEmfePn4Lmqjb/RVp8sERn8GWJxHbjz2y0i7G0uS6ex39At
+	rCF5XI3FMqG25yxV7YzbZK1Y/4lRi3vRts1UJLXjtQBY473XXt2YxjJ6IAzJcAVJpTWfnV4pyG6
+	cqC72WboCNeBxgqaRgBRLak+cNwJl1cmoLM5CtoAFEJT7JynSxMhWMzzTaoJT9K7D4b19CWaG7s
+	/NGgzgF+tK+hzZlvlvDE+yaX9KUJhNUHeGiuccfR6YSFxy92wyYb/VusdlnhKdM6TIUMP4RENK8
+	ZNX22vdKBtPpB78W+ZnSdYdJHMg+32yYq1g2E6N2k1GHMbAnaVCjNSCx5daZcf2Ku6ztvzCbtbH
+	NrjuKTqdTeLXYQewvyGM1EUp7sMOagOH9jh1Y1G8dXHuyqPlz8syP2sCwtENN7nJKcKSRLxXGNC
+	0iusNPM+hMvAX+L40Sm/jHW/wnQWxDnQjWLwvfCdwWGzB/170vuuftkgmwJOqsK5iSoP34JHMT6
+	uA4n5chIzykPGSpkh2u7Jxdbmj4/gqhuKs6Oopv3aOAQoO03UuvLkFp6JolrAw==
+X-Received: by 2002:a17:907:94cf:b0:c56:c0e0:900b with SMTP id a640c23a62f3a-c59ea811600mr1211403166b.26.1798479933845;
+        Mon, 28 Dec 2026 09:45:33 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net (pd951383c.dip0.t-ipconnect.de. [217.81.56.60])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a637508sm792708266b.57.2026.12.28.09.45.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 09:45:33 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: christophergriffin05@gmail.com
+Cc: jjohnson@kernel.org,
+	johannes@sipsolutions.net,
+	chaitanya.mgit@gmail.com,
+	fmaurer@disroot.org,
+	baochen.qiang@oss.qualcomm.com,
+	linux-wireless@vger.kernel.org,
+	ath11k@lists.infradead.org,
+	ath12k@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH ath-next 1/2] wifi: ath11k: reconnect the stations of an AP after a restart
+Date: Mon, 28 Dec 2026 18:45:31 +0100
+Message-ID: <20261228174531.3511461-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261226-b4-ath-recovery-reconnect-ap-clients-v1-1-4873737b2b2b@gmail.com>
+References: <20261226-b4-ath-recovery-reconnect-ap-clients-v1-0-4873737b2b2b@gmail.com> <20261226-b4-ath-recovery-reconnect-ap-clients-v1-1-4873737b2b2b@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: Gary Bowers <gary@bowers1.com>
-Date: Mon, 28 Dec 2026 15:56:04 +0000
-X-Gm-Features: Aa3M54oSwl6TSGBsI2ZyK_pT8tVQ5xji_m9l5ho6-1Z8ubgu9Uun0t-GFOHUYgc
-Message-ID: <CANx==Fxp5oY3BW6vZK7rNxeCh37OG2WKgHUof7kcO9YHA6=2tw@mail.gmail.com>
-Subject: Re: [REGRESSION] ath11k: WCN6855 hw2.1 fails to start (-110) with
- linux-firmware 20261224
-To: jjohnson@qti.qualcomm.com
-Cc: ath11k@lists.infradead.org, linux-firmware@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-X-Bad-Reply: 'Re:' in Subject but no References or In-Reply-To headers
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_075619_823772_5392C000 
-X-CRM114-Status: UNSURE (   5.36  )
+X-CRM114-CacheID: sfid-20261228_094535_739095_BBE6C56F 
+X-CRM114-Status: UNSURE (   6.17  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: ath11k@lists.infradead.org
@@ -111,32 +113,30 @@ List-Help: <mailto:ath11k-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/ath11k>,
  <mailto:ath11k-request@lists.infradead.org?subject=subscribe>
 Sender: "ath11k" <ath11k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Jeff,
+Christopher Griffin wrote:
+> hostapd then disassociates the station, if disassoc_low_ack is set, and
+> it comes back with a new key and new numbers.
 
-I see the same failure on a ThinkPad T14s Gen 4 (AMD): QCNFA765,
-17cb:1103, subsystem 17aa:9309, wcn6855 hw2.1, Linux 6.18.71.
+It does so on my AP too, an AX3600 (IPQ8074 hw2.0,
+WLAN.HK.2.12-01460-QCAHKSWPL_SILICONZ-1) with ath11k from backports 7.2
+on 7.3.11 and my recovery series [1]. A WPA2 station pinged the AP five
+times a second while I crashed the firmware, 3 runs per build:
 
-It fails with the 20261224 firmware (amss.bin 3.6510.45). Going back
-to 20261124 (3.6510.41) and powering off fully fixes it on the same
-kernel.
+  without the patch: 0 of 596 pings answered after the crash in each run
+  with the patch: 572 of 597, 590 of 596 and 573 of 597, with data back
+  after 3.4, 1.2 and 3.4 seconds
 
-I've opened a merge request to revert d2f64daf until there is a fixed
-build: https://gitlab.com/kernel-firmware/linux-firmware/-/merge_requests/1485
+Tested-by: Julius Bairaktaris <julius@bairaktaris.de>
 
-3.6510.45 was meant to fix a firmware selection issue on the P14s Gen
-5, so the revert may bring that back.
-Could you ack the revert, or would you rather replace it with a fixed
-build? I'm happy to test one.
+[1] https://lore.kernel.org/r/20261222215457.2646267-1-julius@bairaktaris.de
 
-Other reports: https://bugzilla.kernel.org/show_bug.cgi?id=222492
-
-Regards,
-Gary
+Julius
 
