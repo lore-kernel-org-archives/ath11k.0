@@ -2,80 +2,81 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B041860A5BFC
-	for <ath11k@archiver.kernel.org>; Mon, 28 Dec 2026 13:15:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC14760A5BFC
+	for <ath11k@archiver.kernel.org>; Mon, 28 Dec 2026 13:15:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ue+Yyrox;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=OlEUZtzF
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oac0vOCW;
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=X2qyAUFJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Ai4B4Au1F1WkKc4i5ZuUzKqRXq0O0vpWW0GcQwwf1FQ=; b=Ue+YyroxDSvZ/6
-	6wueAalZ7WIEP/W3+KsVJUeFNU1RUF1Qu9CpR5OsuhBCcUEHpdEZ3mCMUjfsTz3cjCGyTJ359nQgY
-	BsumfWTyUsvFznSF09xyu6C2/rSJtZVB3bWpTXNoQP0JgsPdh45B3Spx/V5EmCOW8KjBU7W0O7l1K
-	5ysYsd+kbj0sk0JcxeD+szVhVCOoJrwxVHtNKukuhYeFhmDWcErq1rktUDtk7AIubFfHklu76b1uL
-	WNOfl6llZTBfAA5oh1LS5T9bWfWOhlHCx1dZGrMKE66Jq52bFLkYKlv6WIuYyYg+c0LrfLnmHDlHE
-	u64umTax29WNfJHyGyvw==;
+	List-Owner; bh=R5k8EIvzb6RD+vfVEfvH52+WVV99A4RXtwbLrR9LNiE=; b=oac0vOCWQdiPoq
+	Ysnl11+9Nih+zAVzhWUSrpLGa6NP6LVv7ILayUgrzBqlLG+TQnKV2af6Q3B2W5C/BsQsi8t9UKFxV
+	nheRxzghe8sA35LayMzG5deGTFtxuEOflkmZDP6SWs7w9SXFDLJyKTGK0DVl5IFUFgUQKBPdn1I7Z
+	aIF5OiUgQqB5RUt8LGHY2m2BNUbXRWZkCRMf6GE9nLO7zAVjL7mCSqCYWjlxELboaFagdkFCfpJiy
+	ySc4zq4PLB+XpGVEx4oWqY0WExQRb2NeWP5iYX5rEfwJCNmrlaDA72LhxOYl2IkSLNLKp/YiqemM3
+	hs9fU/BeNOOI8klZivPg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiAZo-00000002Jck-15Vt;
-	Mon, 28 Dec 2026 13:15:48 +0000
-Received: from mail-ej1-x62a.google.com ([2a00:1450:4864:20::62a])
+	id 1xiAZp-00000002Jde-0ZFc;
+	Mon, 28 Dec 2026 13:15:49 +0000
+Received: from mail-ej1-x62e.google.com ([2a00:1450:4864:20::62e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiAZh-00000002JM8-3lgh
+	id 1xiAZj-00000002JOA-1JBr
 	for ath11k@lists.infradead.org;
-	Mon, 28 Dec 2026 13:15:43 +0000
-Received: by mail-ej1-x62a.google.com with SMTP id a640c23a62f3a-c5235be7be9so613376466b.2
-        for <ath11k@lists.infradead.org>; Mon, 28 Dec 2026 05:15:41 -0800 (PST)
+	Mon, 28 Dec 2026 13:15:44 +0000
+Received: by mail-ej1-x62e.google.com with SMTP id a640c23a62f3a-c59da68672dso834728966b.3
+        for <ath11k@lists.infradead.org>; Mon, 28 Dec 2026 05:15:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1798463740; x=1799068540; darn=lists.infradead.org;
+        d=bairaktaris.de; s=google; t=1798463742; x=1799068542; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Ai4B4Au1F1WkKc4i5ZuUzKqRXq0O0vpWW0GcQwwf1FQ=;
-        b=OlEUZtzF53P7yxIx4N1W1n3X0U6xP8QNqk4i4woAGG0ufUXqo9q2Hwvry6PY2auylB
-         9H0SAKEFNDZ5sFHKKnwdrB661ljIbN2d5JWlaGCIIDUoym9oPtapvUFD7mzmnMhuWKXC
-         3eAGgu4y2MZAGpR9SMQeKEZIIj5z/9II5D+k5sPaeXPbdmOEYsJM5oJiuHVFIiYvuqVx
-         mZw/kBxQ+8u77Koiucs/EfPKTvRrn5UQl5qdpOY9Oj0wrq3XaDi8yiHO8GtjYg4LH2en
-         HehxE9pfHCGXeelrzWWpMToh4LqzhOsiSZk1q0FhDS1F1XNfDati5IPhBSYpCr9Bh4SZ
-         09Vg==
+        bh=R5k8EIvzb6RD+vfVEfvH52+WVV99A4RXtwbLrR9LNiE=;
+        b=X2qyAUFJd5hFUMiOGRJQG3zwbcdKFM36Bmg3qfliLUlAnQxSoBva/XYOLCA1vCM+gk
+         QFAB2dhWRpHlI+oj++QthX2waAi+Gaw2yDbKYyJSZ3hE8kPDCf3r4DrMZ4+KF41KWfax
+         Vr994Bem9H+u7StnIr5/JNhjqFj6zgGjtosLGn7RvP3OYVDb9rsQEMxKY7dTfsdes/Hj
+         UNVBDeSl23v9aOcwLO6kTG8WjL4HiSLcffxDQT19GWCOCuQcoQP/JwslzfC9mjgeVAVj
+         khNcDXSR8l2Xi6oPSKZYQocXqXQP92enIQBBCD/Aiz4Hd5+VV1kq8fNS+ZHGeshoicOA
+         Q/+Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798463740; x=1799068540;
+        d=1e100.net; s=20260707; t=1798463742; x=1799068542;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ai4B4Au1F1WkKc4i5ZuUzKqRXq0O0vpWW0GcQwwf1FQ=;
-        b=VgYjwWaDsLj6M0cUAemJv8RNVhtfLIFc17REunrBXxID5M/sdIo94VHy7PeBBpHL7T
-         iXMNj+gOXiBOyUXBqUUCZmpBkzz5dOMBjc8543Da00DPqQaj1zAMsvKcKO1M0FpAaACD
-         HpJE8lH3qYwhauP6I325cr2y+9JZWyPeo8IyvZdVlfq3APZlQMnDe+uA7c+P6+SSXLJu
-         o+r35nUQjP2qc9mmPEmuky8vUesGFktPy8WlXTHRkU1QZ8LPQuKA+Jg6+H6c0n8yACrW
-         Cmb3jL612GGlglveigpYlzViM6NNsrsiUODb/s21VPIQCEoi6h4QOIYVsUO0ThxUP6/f
-         JTmA==
-X-Forwarded-Encrypted: i=1; AL+hErFD8ImrRI2q/sm1cIIUPvwmLtifGFvxbD6/aZhIELMf3USfW7KdX3siw/gT2RDPZTsdbemMAY4=@lists.infradead.org
-X-Gm-Message-State: AB4q+uE2OXeUtIZg7tfWF69vU6o8q17R9IrFCLhhDNH+G18NBSyIW9UC
-	YuITPy5SqvlZv5Du9owkKHeTLonVsTrrOfl3mhW0hZr/tjFoe6SC1kHAE4J+GIZrLg==
-X-Gm-Gg: AZFdTZcaZ8fk7dyBqRJ+BnS6ub23+gBrJ6X6P3r1gH47CPGrtRAJuVKkc4JllDnjf9P
-	yL8m3sFGrNb2lcz+mUDTntFQvdaDaOLsuWMAFh+S6X9gLUYt7otVUPZUYNpUDPLkJzVc5r3Yy5G
-	U+9aKuncFMdtrJVCgIf0Q7jCWpvGskIWW8H8mHmktd+bOg6prl79R4r28drWoJeY5l92k7w3Yuj
-	g8TKWMZlsFW/FKhPIc70xbKZDF0AvxRI0p1a17j13y56lo98g36xe1Gh5NU6Bsji+6f6vJmDg51
-	i7M7MmdzfS8fNEdnaQOLodTXwQ3oIJ4N/E9wKfBRCPIjvbfEa9odh3TILCQgB93uct8TvRxSJY9
-	zPHmODfZLojQ4Gd/3Op3qEEsoNBvmDYMJjM/8ZLtoxNiMcor/uvrhURhPyj/5tJ5At2011H6tpR
-	Eu4NVIFOHj2Q8mxUQCEdyS5Wrc1J0ziHCLWhAaqxIFEH7VoGHlBy6XeiluAweT/gZ7Aetkg5vBp
-	88+/+unrzX7onokLqD4X+EokMq/LROfiC8vyoJswyq2Y48PWFxeSH/mA+xaD6kWCb3JxmCxqHDj
-	Ug9vGZOTyYoqzMK+6FqaSnDYlLMbx7WgeaV6TD32eaJt/17fDGGJsNYgjWPE7mIiEZnTmXqnAMA
-	MSaUoEl+iF7LsIa7Wx7fCBIjFZU6YytdWCtrY9jXDR79r0Hem1+DGAOFoOLfFjip7YqlfvYGJZg
-	xiFyjVVyO1L/1/qGzaKY1kRlyIGq7oD6l0w1i/oeRuHw7ia8kwkR4n1M6XeuwQ8uqKH/U6l9/uN
-	NItjV+IZIyAU7nz+CdI7t70Ys3yDJ4YXyKymQiOzz0zdwk3RvZaUjciHAMmBcAsXtB5XqzoklMt
-	rKMtpqTX/5Re8VAnniDR/Eb+K5wVo3r5x3ER4pGOPsvZTKIq6dYI5+DVBU9YDqQ=
-X-Received: by 2002:a17:907:e8f:b0:c59:b602:7c94 with SMTP id a640c23a62f3a-c59ea81622dmr1136361666b.22.1798463740209;
-        Mon, 28 Dec 2026 05:15:40 -0800 (PST)
+        bh=R5k8EIvzb6RD+vfVEfvH52+WVV99A4RXtwbLrR9LNiE=;
+        b=rLMzbEzQJbdeB8zpBJpWm6iSwQuY+HNJdFarzQQuD2xBHgud0OX+zwguk71LhmrteW
+         AmptN67YZLIkG1OHpfCQecPigvoTGOnuX/dllxHXKFQav4tNBrgM+ezoWV+xARrjEwP3
+         QHpHjqV4FVLWuIrLmgmkLcoX8/jEfEUHTB0xIJcjzMdX3KcwMd8rzHrb07r64Lu8x3kH
+         OjmWEFiyZJpf6pXtMi4Az+B5p8qyGotrifMv3VysdUaZiwSLjis+SZkVyZ67Z+ailiyC
+         Zhg240Pg0VRv2ZMHi47BW+qUHWkVe0ZaRdii2qYai+tlKDLTisIwoNbddGx95up8+G8i
+         UOLg==
+X-Forwarded-Encrypted: i=1; AL+hErFUEl0dJg5w97hRO/c5cH/l89O5U6OIC6Thxb0xb7YEYVFaYr5M1pAvsJdHZSo5Rqm/KPE1Jxs=@lists.infradead.org
+X-Gm-Message-State: AB4q+uFEBe5h5FC/SF3zbg4KTPCNhs+WWprO8iagIOYbvt8pzhByJS2U
+	C9URs1fTjpbR/7GnkXT3rnyby1aa5p8GvFTNL5NpfaiXCULryIbWsbh8+OIDOMqz2g==
+X-Gm-Gg: AZFdTZe3Y4C2SHjb1nNgopy2WtjCeiigUHLUzLve7StTreMJ8MkMBn+luI8z2AhrsNw
+	BDxZ2yVCght/Ase/mBqSJblPpGq7s7Ezlp6rQSkbfDdm0i8r7Fq0Ad/eNUWyBX1tBFsU1fhr+zH
+	rgDHts+MBrEvRi6cBI99X/R7QfQut6fK6ohr9O9ZDKLmPg9wRH7rHetpx50/+6yENRn+MKZ6R1L
+	8ak7vDQOVxeA59dqOC5r0p4JqncWn8jb3+FHRF6kx+UJvdF2aGVNpVhI58FCpAyz8pdqByj9B4+
+	tVDFIOs//9qa39kZ5kpIVKwhmi6c6OUU/Kh1efY+D2FE57JPQcaFWASdXdHyOT+PD8fE+vCarOA
+	VeSPRGsmVeahHtoaZt1uSxj50HR7s5iie64UNboESZSBFOsLeCJzDrGL0VYdYVJ6huxieI+Xfzd
+	tMwbUO2vw4uCDMCDpSR5Gu8Peeo4BsHJ4AdDZ9huR0jLxCSxKC/lpxji9PgWKfeDI6MAl8u+eD7
+	biTTJs3XXfkqPDKzMCtpamN+kBjpDKDg5coK2PDeW9nK2HzJKQmtK2iw4SP3vTCEtZTxUwKawYr
+	vqOLUYhbj8HHx+m7dPfJ2fjvWLWY+ZVBNoPOkl+1Ki3YbAJolCPMQTVITDoZgzmbi08NzpIkBwX
+	qdlM9rDWZJDoNZnJrwI7vBo/Fi0n+8f9RISEqLag1PzXFV2Bux/CMQcbW3NuekovGzUy8zVSyVU
+	kcVjQAwQWsLzjzeIS7mpPzh93MZJj3ItTfHAqdmxeQi8CEAYJPzZIQ+J1QFr0i2lW4qV1VXLHAs
+	slZq7D+L3gYYq/dJJYvWEadaNB3GCF096jJ5gyTCByY5LJt1A7aNNdMQYReCwfy2KqLXJ524wDn
+	1vl7whT0s3WD0Kz/SEJly+yS3sBet9fRG0XYXBqliWdlRFXs+cHhInCrKAlEj8QOsbqr/4aA2Vd
+	9I02uIFb2
+X-Received: by 2002:a17:907:d405:b0:c55:90dd:4ab9 with SMTP id a640c23a62f3a-c59ea5fc976mr1123005666b.5.1798463741482;
+        Mon, 28 Dec 2026 05:15:41 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net (pd9513ab7.dip0.t-ipconnect.de. [217.81.58.183])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a440027sm784844066b.1.2026.12.28.05.15.39
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a440027sm784844066b.1.2026.12.28.05.15.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 05:15:39 -0800 (PST)
+        Mon, 28 Dec 2026 05:15:41 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: linux-wireless@vger.kernel.org,
@@ -100,9 +101,9 @@ Cc: linux-wireless@vger.kernel.org,
 	Balamurugan Selvarajan <quic_bselvara@quicinc.com>,
 	P Praneesh <praneesh.p@oss.qualcomm.com>,
 	Wei Zhang <wei.zhang@oss.qualcomm.com>
-Subject: [PATCH ath-next 07/12] wifi: ath12k: keep the 4-address mode of a station over a restart
-Date: Mon, 28 Dec 2026 14:15:27 +0100
-Message-ID: <ee76e58887ba085b44af4390d25858b596c8a53b.1798033252.git.julius@bairaktaris.de>
+Subject: [PATCH ath-next 08/12] wifi: ath11k: keep the HE settings of a BSS over a restart
+Date: Mon, 28 Dec 2026 14:15:28 +0100
+Message-ID: <da74f31a944438a4bfe0cd8f2002fdd2a2903dca.1798033252.git.julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1798033252.git.julius@bairaktaris.de>
 References: <cover.1798033252.git.julius@bairaktaris.de>
@@ -110,8 +111,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_051542_044591_E902F1B8 
-X-CRM114-Status: GOOD (  15.12  )
+X-CRM114-CacheID: sfid-20261228_051543_467709_34A5928E 
+X-CRM114-Status: GOOD (  11.68  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: ath11k@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -126,77 +127,78 @@ Sender: "ath11k" <ath11k-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-mac80211 tells the driver once that a station uses the 4-address format,
-when the station joins a 4-address AP VLAN or when our own 4-address
-interface associates. After a firmware restart it adds the station again
-without repeating this, and ath12k clears its copy when the station is
-added. The new peer is left in 3-address mode.
+mac80211 passes the BSS color, the OBSS PD thresholds, TWT and FILS
+discovery or unsolicited probe responses to the driver when an AP starts
+or when they change. ieee80211_reconfig() repeats none of them after
+a firmware restart, and the new firmware does not know them. The AP then
+sends its HE frames without the BSS color its beacons announce, and it
+has lost spatial reuse, TWT and, on 6 GHz, the frames that make it
+discoverable. As a client, BSS color collision detection and TWT are
+gone.
 
-Keep the setting when the station is added again and send it for the new
-peer. The private data of a new station is zeroed by mac80211, so the
-setting survives only for a station that had it.
+mac80211 still holds all of them in the BSS configuration. Take them
+from there while the interfaces are added again.
 
-Fixes: 2f57f737dbf3 ("wifi: ath12k: Add support for 4-address mode")
+Fixes: 6d293d447670 ("ath11k: add TWT support")
+Fixes: 3f8be640077a ("ath11k: add spatial reuse support")
+Fixes: beb2f77297b0 ("ath11k: add handling for BSS color")
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- drivers/net/wireless/ath/ath12k/core.h | 5 +++--
- drivers/net/wireless/ath/ath12k/mac.c  | 8 +++++++-
- 2 files changed, 10 insertions(+), 3 deletions(-)
+ drivers/net/wireless/ath/ath11k/mac.c | 29 +++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
 
-diff --git a/drivers/net/wireless/ath/ath12k/core.h b/drivers/net/wireless/ath/ath12k/core.h
-index cdb464b91dc86..9de271a55f279 100644
---- a/drivers/net/wireless/ath/ath12k/core.h
-+++ b/drivers/net/wireless/ath/ath12k/core.h
-@@ -538,6 +538,9 @@ struct ath12k_link_sta {
- };
+diff --git a/drivers/net/wireless/ath/ath11k/mac.c b/drivers/net/wireless/ath/ath11k/mac.c
+index 0dd59651880fc..9d1e15aa6c876 100644
+--- a/drivers/net/wireless/ath/ath11k/mac.c
++++ b/drivers/net/wireless/ath/ath11k/mac.c
+@@ -3554,6 +3554,32 @@ static bool ath11k_mac_supports_station_tpc(struct ath11k *ar,
+ 		chandef->chan->band == NL80211_BAND_6GHZ;
+ }
  
- struct ath12k_sta {
-+	/* mac80211 does not repeat it after a restart, must be first */
-+	bool enable_4addr;
++/*
++ * The settings of a BSS that mac80211 passes when they are made or change, but does
++ * not repeat after a firmware restart.
++ */
++static u64 ath11k_mac_bss_lost_on_restart(struct ieee80211_vif *vif,
++					  struct ieee80211_bss_conf *info)
++{
++	u64 changed = 0;
 +
- 	struct ath12k_vif *ahvif;
- 	enum hal_pn_type pn_type;
- 	struct ath12k_link_sta deflink;
-@@ -551,8 +554,6 @@ struct ath12k_sta {
- 
- 	enum ieee80211_sta_state state;
- 
--	bool enable_4addr;
--
- 	bool is_authorized;
- };
- 
-diff --git a/drivers/net/wireless/ath/ath12k/mac.c b/drivers/net/wireless/ath/ath12k/mac.c
-index 5f5b77f07d997..74dba647661e7 100644
---- a/drivers/net/wireless/ath/ath12k/mac.c
-+++ b/drivers/net/wireless/ath/ath12k/mac.c
-@@ -8010,7 +8010,7 @@ int ath12k_mac_op_sta_state(struct ieee80211_hw *hw,
- 	 */
- 	if (old_state == IEEE80211_STA_NOTEXIST &&
- 	    new_state == IEEE80211_STA_NONE) {
--		memset(ahsta, 0, sizeof(*ahsta));
-+		memset_after(ahsta, 0, enable_4addr);
- 		ahsta->free_logical_link_idx_map = U16_MAX;
- 
- 		arsta = &ahsta->deflink;
-@@ -8159,6 +8159,12 @@ int ath12k_mac_op_sta_state(struct ieee80211_hw *hw,
- 			prev_ab = ab;
- 		}
- 	}
++	/* the setting is one of the radio, leave it alone when this BSS has no TWT */
++	if (info->twt_requester || info->twt_responder)
++		changed |= BSS_CHANGED_TWT;
 +
-+	/* The station had it before a restart, mac80211 does not repeat it */
-+	if (old_state == IEEE80211_STA_AUTH &&
-+	    new_state == IEEE80211_STA_ASSOC && ahsta->enable_4addr)
-+		ath12k_mac_sta_set_4addr(hw->wiphy, ahsta);
++	if (vif->type == NL80211_IFTYPE_AP && info->he_support)
++		changed |= BSS_CHANGED_HE_OBSS_PD;
 +
- 	/* IEEE80211_STA_NONE -> IEEE80211_STA_NOTEXIST:
- 	 * Remove the station from driver (handle ML sta here since that
- 	 * needs special handling. Normal sta will be handled in generic
++	if (info->he_bss_color.enabled)
++		changed |= BSS_CHANGED_HE_BSS_COLOR;
++
++	if (info->fils_discovery.max_interval ||
++	    info->unsol_bcast_probe_resp_interval)
++		changed |= BSS_CHANGED_FILS_DISCOVERY;
++
++	return changed;
++}
++
+ static void ath11k_mac_op_bss_info_changed(struct ieee80211_hw *hw,
+ 					   struct ieee80211_vif *vif,
+ 					   struct ieee80211_bss_conf *info,
+@@ -3576,6 +3602,9 @@ static void ath11k_mac_op_bss_info_changed(struct ieee80211_hw *hw,
+ 
+ 	mutex_lock(&ar->conf_mutex);
+ 
++	if (ar->state == ATH11K_STATE_RESTARTED)
++		changed |= ath11k_mac_bss_lost_on_restart(vif, info);
++
+ 	if (changed & BSS_CHANGED_BEACON_INT) {
+ 		arvif->beacon_interval = info->beacon_int;
+ 
 -- 
 2.53.0
 
