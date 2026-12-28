@@ -2,81 +2,80 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DE7A60A3811
-	for <ath11k@archiver.kernel.org>; Mon, 28 Dec 2026 13:15:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A5AA60A3818
+	for <ath11k@archiver.kernel.org>; Mon, 28 Dec 2026 13:15:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2zcjNJK/;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=wBqFbVQ+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LSnv+kjD;
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=ze9IZOjI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=VJ/DJUWGdn0PHQY/GDFdDEt3hJG/SBwJc/vesI7KDIY=; b=2zcjNJK/iynkup
-	RCtNABWB1FkwdvxUJkQdtfuqE0hpvpeFk4AuqQ4TytgATwTDn1wekra13oLv1FysSGuE9/Pjjd2gf
-	FUiHzGcsZq/rqzULI2hGOL1Q9xuc1XRiiOAgkgilT0Uh12IctgPY/OLz6rECJhAy+T1/bQjgXUmOm
-	jeE+fhdvSnkXrGqTx13LLEKw+S9uy6M1lBadf/G39FJ/qenU5n9ySLWflSDWlIoW+1pD1OKykSdWC
-	gUEO5k7pMq9VNYiMivMLOUV+wETM2L1UWhyo6k+Lg0I3XTUcWsfIjR0BTfQuQCkH2AGzTw1vNawEU
-	ZENeVQu4o6bJoJbfZCVQ==;
+	List-Owner; bh=avMNmcCLddlKG3vg1btkNPQ2H168nXpjEsTJipevFd0=; b=LSnv+kjDTNkCse
+	uNTVVMe85gYIPf+J0/ChxxYwJNUOCfaBE0/BVD8y9yoPvEjJPmKoYHJnfQAgfkbi+J8jv3JVuSXg8
+	0YkG24ZmPjnexsmEfiNqRuzV4fcBGDXLlmim/wj8qM7mr5BG9AbNXDZa/u9bOYXwDdzM+Qt8ckZyw
+	w2loF241gI4MRXWSBfZ1DaCU3pajWk2jccl3TOuJ7ntZ7O4TWBKVvhoBt7Iq/G570A7vGJCdSfzA/
+	+3FXZ5a7T4blt3iX0M5G/7/pXIPMWUtjytN+WhnimW5T2sozG9WH98A4hOUrJT3LtGOtlPOCQV47g
+	52HeoHbZVk4NPCVKfQWg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiAZi-00000002JOk-2fcB;
-	Mon, 28 Dec 2026 13:15:42 +0000
-Received: from mail-ed1-x536.google.com ([2a00:1450:4864:20::536])
+	id 1xiAZj-00000002JRc-3g21;
+	Mon, 28 Dec 2026 13:15:43 +0000
+Received: from mail-ej1-x636.google.com ([2a00:1450:4864:20::636])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiAZe-00000002JJ6-3Qcj
+	id 1xiAZg-00000002JKG-0ns7
 	for ath11k@lists.infradead.org;
-	Mon, 28 Dec 2026 13:15:40 +0000
-Received: by mail-ed1-x536.google.com with SMTP id 4fb4d7f45d1cf-6d30bdc64cdso6147072a12.2
-        for <ath11k@lists.infradead.org>; Mon, 28 Dec 2026 05:15:38 -0800 (PST)
+	Mon, 28 Dec 2026 13:15:41 +0000
+Received: by mail-ej1-x636.google.com with SMTP id a640c23a62f3a-c559e9bf774so675951066b.2
+        for <ath11k@lists.infradead.org>; Mon, 28 Dec 2026 05:15:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1798463737; x=1799068537; darn=lists.infradead.org;
+        d=bairaktaris.de; s=google; t=1798463738; x=1799068538; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VJ/DJUWGdn0PHQY/GDFdDEt3hJG/SBwJc/vesI7KDIY=;
-        b=wBqFbVQ+MpPhiqiP+7HDX+OK6yUnUR/7eXte3Lc49zouejw7Y04ON8nkGR2amapAa+
-         CpOHu5UGraC6/n2UETpqDkAKCrvtZC0uixFxgsvSM9TLcBZCgq2aLEvLrqsdkrFmcxND
-         Bl1xfHGQol5DFcDb+0GlW+h1AZBaKAk0mHl0trBF9XE/KSUBFZryIQgOk4rQoMFEiKOM
-         MTCP0V3tvnkroNff2xHkEb3gOvs/4KaQ314GIhXXdLSHW0iNzf+RIlFfwF1sXayyDS2f
-         8OrZXWL31Gt0LilxWEuMI9NX2AWNEEusXRJ0aS/QKNYLr4RUH55g1MxltrPgZXWzl2JV
-         mBAQ==
+        bh=avMNmcCLddlKG3vg1btkNPQ2H168nXpjEsTJipevFd0=;
+        b=ze9IZOjIMmFWkEQsS8SA1GuJsmFZcpK+GQ6j4ZnOjF2lMKQpLMvIp0G7KYHN26Wsxy
+         zq8FowA6apwuV9pqdal0TGBT/jIJMGuEeD4gQVCYCJIBBO5iTuzWfp4ZKX/q6FSXxuMX
+         ckLIO5gYZmAkjUUCnOnc/Ygmruelzh/twao61jYNWuY8T7XtZQrYyFM6drxk5nLm4daO
+         YxkXbfiPMVKHnSy+dCAMSJAtOe9qRu1FavHELd7jg5Oghaq5lHc1LTTq7j6OxlaolFjg
+         19vFSku5ePj+I/BceDP36nyYeZ1elvD8e8jXmbhaaa5xPMYTUBxogDwy93iA4XffPkZa
+         FMrQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798463737; x=1799068537;
+        d=1e100.net; s=20260707; t=1798463738; x=1799068538;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VJ/DJUWGdn0PHQY/GDFdDEt3hJG/SBwJc/vesI7KDIY=;
-        b=WZMy36xUnyV0JPaAZPFeIL7T6y0rxv5gxsWJLrIK1TGZ2g/i3cKJSwNT5z321yibhf
-         Ff6LITgifyUglSpFHj0692CP3QEcrAZ5/ICkn8/qRrgByIbUFASfV43KeeaZE3yRx5zc
-         MaV4uAzcFkAYnXoEOY4e+Ct3u7A8OiyDjihU8VTptbs14uClMiGGvK4awCuTfPEV8tXz
-         Tqvk2he6gjeYABMrPqIlcaBIb/spxZRnKZofDRXawpIAH0ZZs7G8h2j4uVsAMRZ27/Wt
-         Zd8oScKYmVzUXj3j2PfkLJbk5rLoylcyCq4KOC1hnC2QhROgjAw9c3Y/IjcT6BMWlm1V
-         z10A==
-X-Forwarded-Encrypted: i=1; AL+hErEje4Cae7YXBgdbKBSegHRldy5Dkvi2snvCqZTM2P7JujSN+7Qb0q2XNeDIyd3EZJLiYAJsGGE=@lists.infradead.org
-X-Gm-Message-State: AB4q+uFZ7Kfr1ovSx+JM9uZn4emxCaPpsXyUQ0Q94qHaskF5h9V9W5I3
-	7wj1u/BpwuCrAwoOtfhvJd97d+o193Znl/KDsrp/FR27tfKM4R4BuzKwUEclOCORxQ==
-X-Gm-Gg: AZFdTZdG22CveltsfMFd9a1qXSrn76d1HiqJbXK960W1yAABn0x6IK2pmkkk8zDW1WT
-	fIRQQHOu3KKAcYj/INVprhSZIgUdPzr04yxHhxdiCCZeS3+WorsPhy3tGH6u49xesa4ct2CUTfj
-	2ChpjWccGIqPjClYyw1xEGdXvzbE5YrmYemGBGuSlzM9mnZze8jNvaOPh+kRSk/049tWcPf3xg9
-	1U7i+SezuQ05u0i+txy3YuLv75giyGQAjB9r6sUkjGRoGthwdEQWrL4JgKzBpjQ7HNVggC8WjHu
-	Oxr3RQ+RC7ZNTob/YjU4xZiaXk9rZnDq1/Akvb8u24wgjUf79CYBAKxBAaqmaSwmIRc2Mt7V0qQ
-	iRxo39CZHRObRnExT6f4IbkFfN7JtxgGufYaFrviAUEN+9IzItyOsptSSlFp+//lxNdCQGICMOW
-	RJNiC6xKHNNPI3af2SNyD+CzT7syJV4xG46DMkqBo2fvFT1GYQzi6GQ3luLiuJneZnvLqoykEGd
-	6lQiZNt1sIeMYjlk8EbXCQ9AMmJ11AEMmslPGpQf7kn5G9bCiYSAn6PDEC7QsG+1L2fr4cNcvaZ
-	PHo0uhfk8GAPjj1SVowTv470fLZA3o2H7jvkM6YZfxOtUM5XC8rw3ACV+5vYrxboZwv7Cs7qeCf
-	SJia2nm/T3R3bgRBvRwaPUQvycTZK6UEqSrt7wqTiwkUi6r+7XcaFxW0A0crDom3yXPT7u0XUXr
-	HN6O9JO+oqFFj6Gc9JlKJrCBgCI1J+VWqKa93WAqGhck3z0HopfxVWpRNR1cMjRMNclSUxZI7jC
-	66oyPmln/DrC36jLw+jI5byCJCJ1friVPBfsWPTb99Q8kGQ1C555e5qaR+0VPNMgFpXZOuVuY8B
-	yHV6f/LPAsx9pZQYEkFqRGrhBxMylHjjc33gxjiSTZQxKwD0RPeSIoMvcr92SrRyuRLu4E3ubTs
-	DfJkbpWyQ
-X-Received: by 2002:a17:907:859c:b0:c56:9465:ea0d with SMTP id a640c23a62f3a-c59ea5fd6f6mr1101504466b.4.1798463736757;
-        Mon, 28 Dec 2026 05:15:36 -0800 (PST)
+        bh=avMNmcCLddlKG3vg1btkNPQ2H168nXpjEsTJipevFd0=;
+        b=MCUW/29uBlxp/AtB3csKnVltH7oAqoeNXvoRpYbmSOAb1zisrUgZqlOz5oRdt84ezF
+         y4Uj6/YFRrITkJFG6KOFiRzLkuZkOau8QX6wPgeaz+ISfkMXxQ1pCBMx6CmPx1NfII4R
+         o5oY4IcAgbB9ZtHOGZ94MHxaQYs4w2Q5SkfXL11zEp10h4Lb5bWsd2U3Dhw5pgC/nyXf
+         7JTABJS15NnnCzF8rloIuPo75HIdttECjfUJ/hd17KUDmeFigVrF3TYUEIQDdg6cWxXt
+         WORUjUkyhnngrbUGMr+h+dhey0Nl5LZpMOuJQXB++EDSmSTkIzkHxUO+jX74aLrQPEFB
+         tJRQ==
+X-Forwarded-Encrypted: i=1; AL+hErF2upXcs5rkVj+5Vm9wC49WyRAXsDKrOgZvyF+23e67End442AdxGm1yDSjxI6i4igO8casfhQ=@lists.infradead.org
+X-Gm-Message-State: AB4q+uHTgW6Mayq00EQk+x801Fv77Q0doODv4WsWSs6aoORoo+orfk+f
+	PS/Ndql7XIx5zFL7qBNHbmKx6fGG5lXtAsQT6cKR5KKcun8tjRVopuJIH1NYniypJA==
+X-Gm-Gg: AZFdTZdnpIFzb9MCO490gSo/R4ckscP5Bv4pQ8wXvLw2dosW8CvsWWu8obon6HJkGw2
+	9QrzI6pB7Ojg022T8x6+HZiwG+cPbGnPE5EGuhqnmGQ+jRwGTqiB+r59tZTFMqGlOWsZ6RZa9vY
+	PyuBochEjI2uYt2GDZ7v/vq6Dd2maO2ZVai2/D8rtP/Sa/qIh2J7gHY30ZDx5cNMlMDIuDvB5s/
+	oX4POST8qf9uRYHzYGYPY1ezu5SgDaBFSB9xUrqDJGOh1KVPtacAJ2sUZk3WGVi8xsQWlNSTyBw
+	Ht9mZZBcChc8Iphw5MeeUNn4A+SrAtLUo/OBeIWpkVT9FYaTGQglJPGwAtnu0Se9nxccHxWz+WF
+	iwZtP1vyPdlipV1l4AawX583RC0V3rn8deZvJVjzPRHug3QZxn/Z9w9SLZ5eKmV2CxJRyXNMWNG
+	uQqnl+0V5qKegXY6sFqGqwwf36GtMa5ez82yCDYW5VSnafH00NxdaRtn4voNU0Idrbl92cZzoeq
+	oj5pRp39bBHot8popzy10WaeN478zOvxhwWVY/WJxf4LqiPSRuglPnO1R0bAXvIXjITFkr2DFXL
+	r89R0NG6vLJOwgzSA4vGqlD7xEz/IqdQMxtzza2Lb39VD9gWYS4HVDLHCAdAt7GMy8jSEF4Sios
+	bZiHzJ3J1cGUls2ZvgjiMyxakeuGV2o2YrQ+wXqLlWPbB/h5Zg0DCqqzoMoc75D3NFyf4/hf2uF
+	86/SzjFjyI+MMkxXd/ywGzJypdotpCVHqkH7Jsj4IP9L7fLu8pJEFmm5N8NrDBpOJYkzVJKexjB
+	L+06n6tvMdCRM2alPnWeS9GPQ4yHMIMozWl7gVlBxp6gzIq8P4HHB5khw6YZjRqusdAaRQcOhyj
+	Jn75igOn2ZU9+G1w15f/L9G1o8ATqhU/CMzzHYKgYI8/58IQiNjD2zB4ojy66jg=
+X-Received: by 2002:a17:907:180a:b0:c51:f6:216a with SMTP id a640c23a62f3a-c59ea81c3camr1134425466b.37.1798463737611;
+        Mon, 28 Dec 2026 05:15:37 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net (pd9513ab7.dip0.t-ipconnect.de. [217.81.58.183])
         by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a440027sm784844066b.1.2026.12.28.05.15.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 05:15:36 -0800 (PST)
+        Mon, 28 Dec 2026 05:15:37 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: linux-wireless@vger.kernel.org,
@@ -101,9 +100,9 @@ Cc: linux-wireless@vger.kernel.org,
 	Balamurugan Selvarajan <quic_bselvara@quicinc.com>,
 	P Praneesh <praneesh.p@oss.qualcomm.com>,
 	Wei Zhang <wei.zhang@oss.qualcomm.com>
-Subject: [PATCH ath-next 03/12] wifi: ath11k: keep the TX power limit of a station over a restart
-Date: Mon, 28 Dec 2026 14:15:23 +0100
-Message-ID: <c24d5ac8418c977f32ea08de5c751b61ed827555.1798033252.git.julius@bairaktaris.de>
+Subject: [PATCH ath-next 04/12] wifi: ath12k: keep the TX power limit of a station over a restart
+Date: Mon, 28 Dec 2026 14:15:24 +0100
+Message-ID: <583ffac84287569a251475d4e737bb217ad7a3fb.1798033252.git.julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1798033252.git.julius@bairaktaris.de>
 References: <cover.1798033252.git.julius@bairaktaris.de>
@@ -111,8 +110,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_051538_911687_096F6FF3 
-X-CRM114-Status: GOOD (  15.54  )
+X-CRM114-CacheID: sfid-20261228_051540_313142_189A8C62 
+X-CRM114-Status: GOOD (  15.14  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: ath11k@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -134,113 +133,128 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 User space can limit the TX power towards a station ("iw dev <dev> station
 set <mac> txpwr limit <dBm>"). mac80211 passes the limit on once, when it
-is set, and ath11k sends it to the firmware as a parameter of the peer.
+is set, and ath12k sends it to the firmware as a parameter of the peer.
 After a firmware restart mac80211 adds the station again, but does not
 repeat the limit. The new peer is served without it.
 
 The limit is still in the station data of mac80211. Send it again when the
 station associates.
 
-Fixes: 64f1d7e94daa ("ath11k: add support for controlling tx power to a station")
+Fixes: d889913205cf ("wifi: ath12k: driver for Qualcomm Wi-Fi 7 devices")
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- drivers/net/wireless/ath/ath11k/mac.c | 60 +++++++++++++++++----------
- 1 file changed, 37 insertions(+), 23 deletions(-)
+ drivers/net/wireless/ath/ath12k/mac.c | 67 +++++++++++++++------------
+ 1 file changed, 37 insertions(+), 30 deletions(-)
 
-diff --git a/drivers/net/wireless/ath/ath11k/mac.c b/drivers/net/wireless/ath/ath11k/mac.c
-index e2948463cd595..013647eb41cde 100644
---- a/drivers/net/wireless/ath/ath11k/mac.c
-+++ b/drivers/net/wireless/ath/ath11k/mac.c
-@@ -3105,6 +3105,32 @@ static bool ath11k_mac_vif_recalc_sta_he_txbf(struct ath11k *ar,
- 	return true;
+diff --git a/drivers/net/wireless/ath/ath12k/mac.c b/drivers/net/wireless/ath/ath12k/mac.c
+index 1186379ee09a8..e74f8437e36a7 100644
+--- a/drivers/net/wireless/ath/ath12k/mac.c
++++ b/drivers/net/wireless/ath/ath12k/mac.c
+@@ -4056,6 +4056,33 @@ static int ath12k_mac_peer_assoc(struct ath12k *ar,
+ 	return 0;
  }
  
-+static int ath11k_mac_set_sta_txpwr(struct ath11k *ar, struct ath11k_vif *arvif,
-+				    struct ieee80211_sta *sta)
++static int ath12k_mac_set_sta_txpwr(struct ath12k *ar, struct ath12k_link_vif *arvif,
++				    struct ath12k_link_sta *arsta,
++				    const struct ieee80211_sta_txpwr *limit)
 +{
 +	s16 txpwr = 0;
 +	int ret;
 +
-+	lockdep_assert_held(&ar->conf_mutex);
++	lockdep_assert_wiphy(ath12k_ar_to_hw(ar)->wiphy);
 +
-+	if (sta->deflink.txpwr.type != NL80211_TX_POWER_AUTOMATIC) {
-+		txpwr = sta->deflink.txpwr.power;
++	if (limit->type != NL80211_TX_POWER_AUTOMATIC) {
++		txpwr = limit->power;
 +		if (!txpwr)
 +			return -EINVAL;
 +	}
 +
-+	if (txpwr > ATH11K_TX_POWER_MAX_VAL || txpwr < ATH11K_TX_POWER_MIN_VAL)
++	if (txpwr > ATH12K_TX_POWER_MAX_VAL || txpwr < ATH12K_TX_POWER_MIN_VAL)
 +		return -EINVAL;
 +
-+	ret = ath11k_wmi_set_peer_param(ar, sta->addr, arvif->vdev_id,
++	ret = ath12k_wmi_set_peer_param(ar, arsta->addr, arvif->vdev_id,
 +					WMI_PEER_USE_FIXED_PWR, txpwr);
 +	if (ret)
-+		ath11k_warn(ar->ab, "failed to set tx power for station ret: %d\n",
++		ath12k_warn(ar->ab, "failed to set tx power for station ret: %d\n",
 +			    ret);
 +
 +	return ret;
 +}
 +
- static void ath11k_bss_assoc(struct ieee80211_hw *hw,
- 			     struct ieee80211_vif *vif,
+ static void ath12k_bss_assoc(struct ath12k *ar,
+ 			     struct ath12k_link_vif *arvif,
  			     struct ieee80211_bss_conf *bss_conf)
-@@ -3161,6 +3187,10 @@ static void ath11k_bss_assoc(struct ieee80211_hw *hw,
+@@ -4152,6 +4179,10 @@ static void ath12k_bss_assoc(struct ath12k *ar,
  		return;
  	}
  
 +	/* mac80211 does not repeat the limit after a firmware restart */
-+	if (ap_sta->deflink.txpwr.type != NL80211_TX_POWER_AUTOMATIC)
-+		ath11k_mac_set_sta_txpwr(ar, arvif, ap_sta);
++	if (link_sta->txpwr.type != NL80211_TX_POWER_AUTOMATIC)
++		ath12k_mac_set_sta_txpwr(ar, arvif, arsta, &link_sta->txpwr);
 +
- 	ret = ath11k_setup_peer_smps(ar, arvif, bss_conf->bssid,
- 				     &ap_sta->deflink.ht_cap,
- 				     le16_to_cpu(ap_sta->deflink.he_6ghz_capa.capa));
-@@ -4938,6 +4968,10 @@ static int ath11k_station_assoc(struct ath11k *ar,
- 	if (reassoc)
- 		return 0;
+ 	ret = ath12k_setup_peer_smps(ar, arvif, bss_conf->bssid,
+ 				     &link_sta->ht_cap, &link_sta->he_6ghz_capa);
+ 	if (ret) {
+@@ -6806,6 +6837,10 @@ static int ath12k_mac_station_assoc(struct ath12k *ar,
+ 		return ret;
+ 	}
  
 +	/* mac80211 does not repeat the limit after a firmware restart */
-+	if (sta->deflink.txpwr.type != NL80211_TX_POWER_AUTOMATIC)
-+		ath11k_mac_set_sta_txpwr(ar, arvif, sta);
++	if (link_sta->txpwr.type != NL80211_TX_POWER_AUTOMATIC)
++		ath12k_mac_set_sta_txpwr(ar, arvif, arsta, &link_sta->txpwr);
 +
- 	ret = ath11k_setup_peer_smps(ar, arvif, sta->addr,
- 				     &sta->deflink.ht_cap,
- 				     le16_to_cpu(sta->deflink.he_6ghz_capa.capa));
-@@ -5279,32 +5313,12 @@ static int ath11k_mac_op_sta_set_txpwr(struct ieee80211_hw *hw,
+ 	ret = ath12k_setup_peer_smps(ar, arvif, arsta->addr,
+ 				     &link_sta->ht_cap, &link_sta->he_6ghz_capa);
+ 	if (ret) {
+@@ -8161,13 +8196,10 @@ int ath12k_mac_op_sta_set_txpwr(struct ieee80211_hw *hw,
+ 				struct ieee80211_sta *sta)
  {
- 	struct ath11k *ar = hw->priv;
- 	struct ath11k_vif *arvif = ath11k_vif_to_arvif(vif);
--	int ret = 0;
+ 	struct ath12k_sta *ahsta = ath12k_sta_to_ahsta(sta);
+-	struct ath12k *ar;
+ 	struct ath12k_vif *ahvif = ath12k_vif_to_ahvif(vif);
+ 	struct ath12k_link_vif *arvif;
+ 	struct ath12k_link_sta *arsta;
+ 	u8 link_id;
+-	int ret;
 -	s16 txpwr;
--
+ 
+ 	lockdep_assert_wiphy(hw->wiphy);
+ 
+@@ -8177,33 +8209,8 @@ int ath12k_mac_op_sta_set_txpwr(struct ieee80211_hw *hw,
+ 	arvif = wiphy_dereference(hw->wiphy, ahvif->link[link_id]);
+ 	arsta = wiphy_dereference(hw->wiphy, ahsta->link[link_id]);
+ 
 -	if (sta->deflink.txpwr.type == NL80211_TX_POWER_AUTOMATIC) {
 -		txpwr = 0;
 -	} else {
 -		txpwr = sta->deflink.txpwr.power;
--		if (!txpwr)
--			return -EINVAL;
+-		if (!txpwr) {
+-			ret = -EINVAL;
+-			goto out;
+-		}
 -	}
 -
--	if (txpwr > ATH11K_TX_POWER_MAX_VAL || txpwr < ATH11K_TX_POWER_MIN_VAL)
--		return -EINVAL;
-+	int ret;
- 
- 	mutex_lock(&ar->conf_mutex);
+-	if (txpwr > ATH12K_TX_POWER_MAX_VAL || txpwr < ATH12K_TX_POWER_MIN_VAL) {
+-		ret = -EINVAL;
+-		goto out;
+-	}
 -
--	ret = ath11k_wmi_set_peer_param(ar, sta->addr, arvif->vdev_id,
+-	ar = arvif->ar;
+-
+-	ret = ath12k_wmi_set_peer_param(ar, arsta->addr, arvif->vdev_id,
 -					WMI_PEER_USE_FIXED_PWR, txpwr);
 -	if (ret) {
--		ath11k_warn(ar->ab, "failed to set tx power for station ret: %d\n",
+-		ath12k_warn(ar->ab, "failed to set tx power for station ret: %d\n",
 -			    ret);
 -		goto out;
 -	}
 -
 -out:
-+	ret = ath11k_mac_set_sta_txpwr(ar, arvif, sta);
- 	mutex_unlock(&ar->conf_mutex);
-+
- 	return ret;
+-	return ret;
++	return ath12k_mac_set_sta_txpwr(arvif->ar, arvif, arsta,
++					&sta->deflink.txpwr);
  }
+ EXPORT_SYMBOL(ath12k_mac_op_sta_set_txpwr);
  
 -- 
 2.53.0
