@@ -2,123 +2,96 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF073606A31F
-	for <ath11k@archiver.kernel.org>; Tue, 29 Dec 2026 04:04:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22AF0606A330
+	for <ath11k@archiver.kernel.org>; Tue, 29 Dec 2026 05:33:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xG/kWi4/;
-	dkim=pass (2048-bit key, unprotected) header.d=heerink.com header.i=@heerink.com header.a=rsa-sha256 header.s=fm1 header.b=MW2FClD2;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=K9W2SgbU
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oSSAjnDH;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rr3fXN44
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Subject:References:In-Reply-To:Message-Id:Cc:To:From:Date:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=KQObetxpL7m2ma5tGCIFbbqZCaln1z7zKcqbTYY4xYc=; b=xG/kWi4/D4ID8a
-	7ZYg1wzSp9e9aw6ytpV46vqlYsG95whSOjEhLspYT7LU5vcPMNQr9sU3QAAoi99vlzQWJUF0x39oP
-	xQidWv52A6fFlI6yUylMQrAE63uazfDh0WwSXtypLAcVUfqFQRI9TGHtE1SaVleIkX84Zrd/GFv/4
-	ti3DGMsF/fqja3t8F46XBvYTDeAD9A+cE9aeCJ+kRVNUstWWnbiM9O3IdErl7mekxMWHu5CyTqkQ4
-	K4wWpjNNy2z1I5MxBqEIA9anrb5+gO9+sf73PDLlYEv3huBddDDSDtjGArO55txaavRlMGe4ogTpU
-	9skZ6QLypOzEAYoziIHQ==;
+	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=VG1vlCfjAJ5Twum8kkiwMDnJ4Z8xxe4t6p5HC/Ydpt4=; b=oSSAjnDHZHlQEdY+scEMYxGlgm
+	2BgkPP/IJSJzZoNlBJzXTXdFTxw9LOtkl7zcSAQMud2uWAJzzyY4Za2R4nMJ9YpoJAasLZ01GakSx
+	P3fOYcgJtlRxUk8xu9IGF+7V63rEhrilNUajPNOGFxaFiJecLYiVI4NmPbY4txVWne11pBd2HarbM
+	RHGmIDNAjF4aw5tCSHqjXd7l3YB3zCihPobdJMdDLu67GvR+d+eU5xuDfJnEN9mXwCAYO/NEXFPbb
+	0c+7NEnn4tNLKUBCd4Cp4q9w+nqc/Jvy7CquwtK+vTAxQ8Dm72gsAJXWPkiUZnknLXpPAx0foZqtK
+	YtANvKwg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiOS9-00000003Nf0-3PmA;
-	Tue, 29 Dec 2026 04:04:49 +0000
-Received: from fhigh-b3-smtp.messagingengine.com ([202.12.124.154])
+	id 1xiPpg-00000003RLq-3Ekl;
+	Tue, 29 Dec 2026 05:33:12 +0000
+Received: from mail-pl1-x62b.google.com ([2607:f8b0:4864:20::62b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiOS6-00000003NdI-0rld
+	id 1xiPpe-00000003RLV-1toK
 	for ath11k@lists.infradead.org;
-	Tue, 29 Dec 2026 04:04:47 +0000
-Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 5FBB77A0181
-	for <ath11k@lists.infradead.org>; Mon, 28 Dec 2026 23:04:44 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-01.internal (MEProxy); Mon, 28 Dec 2026 23:04:44 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=heerink.com; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1798517082;
-	 x=1798603482; bh=KQObetxpL7m2ma5tGCIFbbqZCaln1z7zKcqbTYY4xYc=; b=
-	MW2FClD21gTVkE6RUE5XM84idz7+OaSxzOqSWJ3T6k3VGI/IfDPfBuuSM8F3lAKX
-	WSRpOB7yV5rfYoWwvhTErkqpH1GL/4KRwSIOoG5d4ErrsNcy11G935U4DHHgLG/3
-	3K46WhPZhfife/+m/PV+ZtfHFSa4SEvjqosAbBTzECRLD3DB3l5kO3AnRXN+29K5
-	kVySPPI6JTnk9wLHaXuAuUROQi/z/OXDhX2R7VaGpdFlp3TamlIGhTYTEvCuHHr3
-	wlCxty0DYKoaU7NsxKGURZq8OKHUxnKcJalnoUabQQSc5+OR7jSWnpNZaaUojuvJ
-	KiKuqpuNF13qT3PSUqWCqQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1798517082; x=
-	1798603482; bh=KQObetxpL7m2ma5tGCIFbbqZCaln1z7zKcqbTYY4xYc=; b=K
-	9W2SgbUaDTeRNrGHS0IMY6HjVrsljXUfgqepx5proLwsHx61LY2McKOaYClK+wJa
-	WxWqXcmslxMTC7FpQPJlrl0kfPEs/aOZ9tz0cUYFDHGvREJj5bJ0qF1ZIACwSlng
-	CNUlKNIpGjIv/Poxst7pHkSR99SOfxa47znMNNMHBJ6BlIc1G88Jf98qvkFGWuA+
-	yxKAU+xqS6V8xek9bpQa1wwA8fRI8kZe9r6rnBmRt4J7sMSbWIJHl+xHYfeq3efc
-	3b+LWe2oWEgt6QYcv+J2IusjFUrsSNhEyBfq2HnLQScq9j8rrDpCpMJh6Hh1QuF8
-	p8zNK9Tiy3mNj7/8SeEIg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=heerink.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798517082; d=heerink.com;
-	mf=PGJyYW1AaGVlcmluay5jb20+;
-	rt=PGF0aDExa0BsaXN0cy5pbmZyYWRlYWQub3JnPg==;
-	s=fm1:rsa-sha256:fNWk7z5zplNHVaDNUJJMriBgsRZveoX5CVv8+pECSbf7r+U
-	XxKSVx6bDwkqJvm2M/pFvglf0x5H4n1MrVD6ZYiTAQbSxe7E9qGnWC9r/L2dKK4I
-	dGv9aGc7RsORwQAInnNZreRiJkmTo5RzJZ2Dc+9VDuZW4BMpL07GiW5G3qOOYZEE
-	qsyAl4WKiIObamezzQalph3DZooneMGI7PWur59YODlBIExGIC3JROXRGt+k41yW
-	XhAztxMkJ/U000/6xbSYBBIfzab0a+QzOUyj9VcBS3tJsxHEoWYnMC5rGeSvaG4l
-	jhQoxM1UWQNafYVDzuhBjZnztmi/TVK/LA8lQEQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:3B9JQfcr71UnH/3cjgJLPIDO8H+ROb3CDPzKeP0XOL8=:89dEVrEeDX2gMVuj6IsT6DaF2AsHeEhE0sKn8N/bDwU=;
-X-ME-Sender: <xms:VzEzawFwI5YGKhgeEemC60VBUz8zcFQOJSzqrtt1tWHx4oDJuq2w9Q>
-    <xme:VzEza0JqMr4cWOk_QE-D2C4VMzw9_BHzD9alWxX62jf3v1sQFLPOTy6bYwlHZacwY
-    isiq9BwtH8KbohHHYZp7LZHrJS9cVlM2XT3lSxB-GoBV3oNzyla>
-X-ME-Proxy-Cause: dmFkZTE1RXe/weyASSVJtKmi5009KwLeuxP6w+Ni6DFvSSkNc1Y0mxP1wA5hQaCEYZflu5
-    y7f3LOoOJrzRHUUHMMpxgsVOSI6almH1N0E/EBpivFrE7sL98YzWo6i6sarvMI1K7XvI0U
-    CnNPyg7VV87oFOqTh24DRhTL9VtT6L++hTlXkQJzZJSig23IK9JfFpDBFnrGiF1kBu68LC
-    GvVfSsXWi3vmTHoX06iI4UlN7ly6UH0RekNsKfFiRKhRz2IRvf0F2vV4xtNLaP6+hzNW0x
-    yCywPxAbBAjn+I89/jF9PArfELop1MMaEsi1UybWNP6gqb6BtvSijurUJ4tEFKMnbR0xh+
-    scTTl8yQJmA+Jj21ZjS5k39Wrc8pHe76r7UGz2QC4m+pDn6ynl2t5jFfrVk9dGVotvQ5O9
-    fmGSbHqtHOhs8OK4wXouKKre6VjfuEJG9ADLe55kmFlhhO3E9fSMEDbRxWVNTeaIWaTVR0
-    aVXkrtI/WrzzFJJb5h55terNvW8QpReCK8+0vH+UPk/302T+KYEewCmZnOqMfrUur49oHx
-    oO03a9uVo8MYnzn2CRrrPFVtkB6w1dbOV1+OdiGJddoJvf9c9sSLqh3lY+yLfooTDIfluI
-    DiWt/x0XK9BmWwcUOeOolQZAsABhvvKzJTQEhu37E5bgImcrR16Vnff+R7lA
-X-ME-Proxy: <xmx:WDEzaycZ2BguwtBsGgmLdT5E3n4uFH8pQftkNa4DRywdmI1292rfCQ>
-    <xmx:WDEza84tP0u5i9cSmhciaZj0u7myKwG8rjOYCRxi3k6TX5nXRONM4Q>
-    <xmx:WDEzaxtpqvJmxFeCGrF6LMmK1k5W-wlWIpPKbSWc08_ILo5W4-9inw>
-    <xmx:WDEza0hiLg6zF1lnSHYTlIbKky8QobeT6CcbQfnwNC_IAzES4LX8vA>
-    <xmx:WjEzazmBml2j8RSfOFTdKgI5UPrIohK0KvPaMFCGo3fDcDu40iE_MQpd>
-Feedback-ID: i498840e3:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 4611832A009C; Mon, 28 Dec 2026 23:04:39 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	Tue, 29 Dec 2026 05:33:11 +0000
+Received: by mail-pl1-x62b.google.com with SMTP id d9443c01a7336-2f402a8ae66so11841715ad.2
+        for <ath11k@lists.infradead.org>; Mon, 28 Dec 2026 21:33:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798522389; x=1799127189; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VG1vlCfjAJ5Twum8kkiwMDnJ4Z8xxe4t6p5HC/Ydpt4=;
+        b=Rr3fXN44cZFZxfjekrcjr70oFRe8O49+mBywPJTcRkvC1+2ZJY2qVypzPX/gf8TYJG
+         9F9oNSPYpPDJwVnm67Ic1CPAg4faQbbilceOXlf4WuE2wkQ+46QmLwC/rIgctJIK8BxU
+         o3T/8FERHg0ib8yDZzYRjlPuo8/Fg6z0Ty1h03zjbjE37JCtLABuGgcu2Io+hGTwIuM/
+         1VuvLC62k+az040grPOgxvmtEdhzwip233akfW0LZVIx9vT5BEhldpkRlZ5vuUrCGRY3
+         muIQk5nsXkqj4Lz5u0rhR48WLgsiL0hCuwi/JoUDDXemXOPhIYrq1t7efqgdbmcRIWLM
+         i6Yw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798522389; x=1799127189;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VG1vlCfjAJ5Twum8kkiwMDnJ4Z8xxe4t6p5HC/Ydpt4=;
+        b=uxGpSH+N4u6KNLGP2zMLH3nkUQZVn7JdFYuc5xAq2WS1jrDxB3/9eZWp/QYo74x3Gu
+         hlsWGL4rtzL0c3ODvyy4p3bDeSSHF3RDa3noS7J8vgYg3XcdAIDULIIwXbPFt5L1S292
+         NvkWP+9ItBJhWx+AgC6cuJI5p0jyAsjlNUhyyJ2Qe7gLtvSBOSAqQK8fNz3nxW1n+IrH
+         wCI5sAzYAL/6Ak+hmOtwcdDQ01HoSJkZzsH15NVlOuzdKv1dYGPNZFt+jznqxzvvEGf4
+         aBURcfdUFgWxRZlZwKUu3pSwA9IBPQ1ugwcMuNiq5UJUGbT6BJ1DxRRtFzTm7V2JD718
+         vb0g==
+X-Forwarded-Encrypted: i=1; AL+hErFs5R6TP3ZBzEIj8FHOXgguX3TrNRNi5Haexi7Er39RsxOP+9pQT+nUow9LUhAaiHuZKt390D0=@lists.infradead.org
+X-Gm-Message-State: AB4q+uGq7Vq59u9Vdiv3lw02+XrYJrm5zPK/FC2kGvd+j4NifVax1q/k
+	FdrlhDUfRrFkH+LY+qZj/QH/QKUhsQdLtnpnnnCR9SgUYr7WMHPKudw1nD1mkNznyBo=
+X-Gm-Gg: AZFdTZdFwmxveLqgblE+1MQ9tTKRKfkgGBB3FcIMKQsPlpk7xZFz+xUvy2EF0CmJsr5
+	DP9AWmXkyjsSLg/Mpp6IOmv8o0hX/qKLIPz/EhXBCMD72T0F3ft6Bg+SI6w6k68vv3LtlWUIP0J
+	xP7giJI+cbp4fYfBTlh/yUXyoj/jhn4ma5/sZ60HodkicZfYpBycK3QA18rlJXfG598QwMf/w5t
+	GpQ6WbvnKTTLI0Ypwqaqw5wJYgRwjBvXtsQCDcIU9GPu/ho0Ke12mCB0BaKmkOqRO1HyIYnkU6a
+	9CKBCJJiH6+OkUjqLgL5BEtVgjKuZZ3XlEQyEMsu7TIjN4KYBxAbOoKcSIsotUpKBwOrvHpEHPf
+	XScAs1gstnxcudYfRtWAlZfcNpuDtfpS1G1R+RMGOE5+6xHvHmfgsZ33H7z6kioa+pwwyTPGl3u
+	pohhYt9FQHjeWbBwltagH0MxudeyHzmM0F8Q8Nm2TZPWzN0nfaGXOs68eXcGnmXovCrKQ/GpeMh
+	xKyseg65Ke9untTTcEXYi/6swj6dsvM6+UbejO7ObtpKgSE/6su4fIl4PTWN/KQbIMSCjJMtZGH
+	T93sMjMjN6L87xT0a5YaDOmxIXelR7ZCVm5aJ8CvIPCPzgTz6JkhKUy3LueEjw==
+X-Received: by 2002:a17:90b:4b89:b0:3b0:9e2c:9b55 with SMTP id 98e67ed59e1d1-3bbbaf64feamr30581109a91.2.1798522388957;
+        Mon, 28 Dec 2026 21:33:08 -0800 (PST)
+Received: from gmail.com ([219.142.237.12])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bcaa9cb2bfsm4244547a91.3.2026.12.28.21.33.05
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 28 Dec 2026 21:33:08 -0800 (PST)
+From: Ziyu Zhang <ziyuzhang201@gmail.com>
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: Hari Chandrakanthan <quic_haric@quicinc.com>,
+	Kalle Valo <kvalo@kernel.org>,
+	ath11k@lists.infradead.org,
+	linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	baijiaju1990@gmail.com,
+	Ziyu Zhang <ziyuzhang201@gmail.com>
+Subject: [PATCH] wifi: ath11k: Skip spectral disable command during crash recovery
+Date: Tue, 29 Dec 2026 13:32:59 +0800
+Message-Id: <20261229053259.48979-1-ziyuzhang201@gmail.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 23:03:35 -0500
-From: "Bram Heerink" <bram@heerink.com>
-To: pietro.terrizzi@suse.com, ath11k@lists.infradead.org
-Cc: linux-firmware@kernel.org, linux-wireless@vger.kernel.org,
- "Jeff Johnson" <jeff.johnson@oss.qualcomm.com>,
- "Baochen Qiang" <baochen.qiang@oss.qualcomm.com>
-Message-Id: <fc59a213-183e-4d21-8e46-a3a9eb7fe19b@slotai03m01>
-In-Reply-To: <c9da28c7-51b3-4ae8-94e6-4ca8aab41fdc@app.fastmail.com>
-References: <CAKWy_t_ncmork6mB7+-gWauVg1KG8FfrSOTzCjOWMJB-1Wiosw@mail.gmail.com>
- <c9da28c7-51b3-4ae8-94e6-4ca8aab41fdc@app.fastmail.com>
-Subject: Re: [REGRESSION] ath11k: WCN6855 hw2.1 fails MHI power-up (-110) with
- linux-firmware 20261224 on ThinkPad P14s Gen 4
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_200446_415327_D6641E96 
-X-CRM114-Status: UNSURE (   9.50  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261228_213310_523246_C83FBF5E 
+X-CRM114-Status: GOOD (  11.21  )
+X-Spam-Score: 0.8 (/)
 X-BeenThere: ath11k@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -129,61 +102,152 @@ List-Help: <mailto:ath11k-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/ath11k>,
  <mailto:ath11k-request@lists.infradead.org?subject=subscribe>
 Sender: "ath11k" <ath11k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,FSL_HELO_FAKE,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-One more data point that may help find the cause. I went through the
-history of ath11k/WCN6855/hw2.0/amss.bin in linux-firmware and read the
-IMAGE_VARIANT_STRING of every version:
+During hardware restart, ath11k_mac_op_start() holds ar->conf_mutex and
+waits up to 10 seconds for ab->reconfigure_complete. However,
+ath11k_core_restart() only completes ab->reconfigure_complete after
+ath11k_core_reconfigure_on_crash() returns, and that path calls
+ath11k_spectral_deinit(), which takes ar->conf_mutex to send a spectral
+disable WMI command:
 
-  2022-03-07  36f2ea9f7931  3.6510      eval_v2_TOQ
-  2022-04-24  be63fc0c6ca9  3.6510.7    eval_v2_TOQ
-  2022-05-30  82b0ef7166e2  3.6510.9    eval_v2_TOQ
-  2023-02-15  c7a57ef688f7  3.6510.23   eval_v2_TOQ
-  2023-12-21  17509e53b97b  3.6510.36   eval_v2_TOQ
-  2024-01-30  5217b76bed90  3.6510.37   eval_v2_TOQ
-  2024-08-13  c362cc882ea7  3.6510.41   eval_v2_TOQ
-  2026-12-15  d2f64dafe28f  3.6510.45   eval_v1_TOQ
+  ath11k_mac_op_start              ath11k_core_restart
+  -------------------              -------------------
+  mutex_lock(&ar->conf_mutex)
+  ath11k_mac_wait_reconfigure()
+    wait_for_completion_timeout(
+        &ab->reconfigure_complete)
+                                   ath11k_core_reconfigure_on_crash()
+                                     ath11k_spectral_deinit()
+                                       mutex_lock(&ar->conf_mutex)
+                                   complete_all(&ab->reconfigure_complete)
 
-Every earlier version is a v2 build (HASTINGSPRIME_V2). 3.6510.45 is the
-first and only v1 build (HASTINGSPRIME), with an older QuRT kernel
-(03.01.27.06.00.00.03 vs .08) and a different segment layout (about 210 KB
-smaller). It looks as if the v1 variant was shipped in place of the v2 one.
+During crash recovery the firmware has already been reset and
+ath11k_core_halt() has cleared ar->arvifs, so sending a spectral
+disable WMI command is unnecessary. Pass a fw_reset flag to
+ath11k_spectral_deinit() and skip taking ar->conf_mutex and calling
+ath11k_spectral_scan_config() during crash recovery. Leave sp->mode
+untouched under sp->lock (it is protected by ar->conf_mutex,
+ath11k_spectral_get_mode() already returns ATH11K_SPECTRAL_DISABLED
+once sp->enabled is cleared, and ath11k_spectral_init() resets
+sp->mode before re-enabling).
 
-Bram
+Fixes: 161c64de239c ("ath11k: disable spectral scan during spectral deinit")
+Signed-off-by: Ziyu Zhang <ziyuzhang201@gmail.com>
+---
+ drivers/net/wireless/ath/ath11k/core.c     | 11 ++++++++---
+ drivers/net/wireless/ath/ath11k/spectral.c | 18 +++++++++++++-----
+ drivers/net/wireless/ath/ath11k/spectral.h |  4 ++--
+ 3 files changed, 23 insertions(+), 10 deletions(-)
 
-On 2026-12-29T09:58:06+07:00, Bram Heerink wrote:
-> On Mon, 28 Dec 2026, pietro.terrizzi@suse.com wrote:
->> Wi-Fi stopped working on my ThinkPad P14s Gen 4 after updating
->> linux-firmware-atheros from 20261124 to 20261224.
->
-> Same here on another model, with the same card:
->
->   Machine:   Lenovo ThinkPad T14 Gen 5 AMD (21MC003FTH)
->   BIOS:      R2LET43W (1.24 )
->   Wi-Fi:     QCNFA765 / WCN6855 hw2.1 [17cb:1103] (rev 01),
->              subsystem 17aa:9309, ath11k_pci
->   Distro:    NixOS 26.11 (linux-firmware 20261224)
->
-> Same MHI timeout after about 20 seconds, on every boot, also after a cold
-> boot. The amss.bin hashes match yours exactly (.45: 3557a7dd..., .41:
-> e12b23dd...).
->
-> Swapping only ath11k/WCN6855/hw2.0/amss.bin back to 3.6510.41, with the
-> rest of linux-firmware 20261224 and kernel 7.4.0 unchanged, restores
-> Wi-Fi:
->
->   fw_build_id WLAN.HSP.1.1-03125-QCAHSPSWPL_V1_V2_SILICONZ_LITE-3.6510.41
->
-> So on this machine too it is the firmware, not the kernel (7.3.7 and
-> 7.4.0 both work with .41).
->
-> Happy to test a candidate firmware as well.
->
-> Thanks,
-> Bram Heerink
+diff --git a/drivers/net/wireless/ath/ath11k/core.c b/drivers/net/wireless/ath/ath11k/core.c
+index b58dce133244..a17856886553 100644
+--- a/drivers/net/wireless/ath/ath11k/core.c
++++ b/drivers/net/wireless/ath/ath11k/core.c
+@@ -2070,7 +2070,7 @@ static int ath11k_core_pdev_create(struct ath11k_base *ab)
+ 	return 0;
+ 
+ err_spectral_unregister:
+-	ath11k_spectral_deinit(ab);
++	ath11k_spectral_deinit(ab, false);
+ err_thermal_unregister:
+ 	ath11k_thermal_unregister(ab);
+ err_mac_unregister:
+@@ -2121,7 +2121,7 @@ static void ath11k_core_pdev_suspend_target(struct ath11k_base *ab)
+ static void ath11k_core_pdev_destroy(struct ath11k_base *ab)
+ {
+ 	ath11k_cfr_deinit(ab);
+-	ath11k_spectral_deinit(ab);
++	ath11k_spectral_deinit(ab, false);
+ 	ath11k_thermal_unregister(ab);
+ 	ath11k_mac_unregister(ab);
+ 	ath11k_core_pdev_suspend_target(ab);
+@@ -2336,7 +2336,12 @@ static int ath11k_core_reconfigure_on_crash(struct ath11k_base *ab)
+ 	ath11k_thermal_unregister(ab);
+ 	ath11k_dp_pdev_free(ab);
+ 	ath11k_cfr_deinit(ab);
+-	ath11k_spectral_deinit(ab);
++	/*
++	 * The firmware has been reset and has no spectral state to clear.
++	 * Sending a disable command would take ar->conf_mutex, which
++	 * ath11k_mac_op_start() holds while waiting for recovery to finish.
++	 */
++	ath11k_spectral_deinit(ab, true);
+ 	ath11k_ce_cleanup_pipes(ab);
+ 	ath11k_wmi_detach(ab);
+ 	ath11k_dp_pdev_reo_cleanup(ab);
+diff --git a/drivers/net/wireless/ath/ath11k/spectral.c b/drivers/net/wireless/ath/ath11k/spectral.c
+index 03af39071839..e01cda7f1f8f 100644
+--- a/drivers/net/wireless/ath/ath11k/spectral.c
++++ b/drivers/net/wireless/ath/ath11k/spectral.c
+@@ -897,7 +897,13 @@ void ath11k_spectral_reset_buffer(struct ath11k *ar)
+ 		relay_reset(ar->spectral.rfs_scan);
+ }
+ 
+-void ath11k_spectral_deinit(struct ath11k_base *ab)
++/**
++ * ath11k_spectral_deinit() - tear down spectral support
++ * @ab: the ath11k base
++ * @fw_reset: true during crash recovery when the firmware has already been
++ *	reset and must not be sent a disable WMI command
++ */
++void ath11k_spectral_deinit(struct ath11k_base *ab, bool fw_reset)
+ {
+ 	struct ath11k *ar;
+ 	struct ath11k_spectral *sp;
+@@ -910,9 +916,11 @@ void ath11k_spectral_deinit(struct ath11k_base *ab)
+ 		if (!sp->enabled)
+ 			continue;
+ 
+-		mutex_lock(&ar->conf_mutex);
+-		ath11k_spectral_scan_config(ar, ATH11K_SPECTRAL_DISABLED);
+-		mutex_unlock(&ar->conf_mutex);
++		if (!fw_reset) {
++			mutex_lock(&ar->conf_mutex);
++			ath11k_spectral_scan_config(ar, ATH11K_SPECTRAL_DISABLED);
++			mutex_unlock(&ar->conf_mutex);
++		}
+ 
+ 		spin_lock_bh(&sp->lock);
+ 		sp->enabled = false;
+@@ -1034,7 +1042,7 @@ int ath11k_spectral_init(struct ath11k_base *ab)
+ 	return 0;
+ 
+ deinit:
+-	ath11k_spectral_deinit(ab);
++	ath11k_spectral_deinit(ab, false);
+ 	return ret;
+ }
+ 
+diff --git a/drivers/net/wireless/ath/ath11k/spectral.h b/drivers/net/wireless/ath/ath11k/spectral.h
+index b582f2c36c08..5c85c80692d0 100644
+--- a/drivers/net/wireless/ath/ath11k/spectral.h
++++ b/drivers/net/wireless/ath/ath11k/spectral.h
+@@ -42,7 +42,7 @@ struct ath11k_spectral {
+ #ifdef CONFIG_ATH11K_SPECTRAL
+ 
+ int ath11k_spectral_init(struct ath11k_base *ab);
+-void ath11k_spectral_deinit(struct ath11k_base *ab);
++void ath11k_spectral_deinit(struct ath11k_base *ab, bool fw_reset);
+ int ath11k_spectral_vif_stop(struct ath11k_vif *arvif);
+ void ath11k_spectral_reset_buffer(struct ath11k *ar);
+ enum ath11k_spectral_mode ath11k_spectral_get_mode(struct ath11k *ar);
+@@ -55,7 +55,7 @@ static inline int ath11k_spectral_init(struct ath11k_base *ab)
+ 	return 0;
+ }
+ 
+-static inline void ath11k_spectral_deinit(struct ath11k_base *ab)
++static inline void ath11k_spectral_deinit(struct ath11k_base *ab, bool fw_reset)
+ {
+ }
+ 
+-- 
+2.34.1
+
 
