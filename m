@@ -2,101 +2,95 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7C0C606A31F
-	for <ath11k@archiver.kernel.org>; Tue, 29 Dec 2026 12:03:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 565D2606A31F
+	for <ath11k@archiver.kernel.org>; Wed, 30 Dec 2026 02:10:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ymCod/S0;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x7gN1Yfg
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vD+NeTLW;
+	dkim=pass (2048-bit key, unprotected) header.d=segob.gob.mx header.i=@segob.gob.mx header.a=rsa-sha256 header.s=TM-DKIM-20210529143418 header.b=YK12JFr6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=D7hRXCTjER/PgHz3+yJZCNV6YCptC7X4YYIel7lnNkk=; b=ymCod/S0QBgjrO
-	vf+KKoMMnej+ILzMY7boRITzh6I8WuQciYDgCaD607K/ytiIQOskK08xE5SgtQTpMZ08PhxM4MRiU
-	btFnMuk3+fablBiW1VQVSCtyoo5qmLCtCIWw/+2hMCWZwiDjwajHUGh9n9pOr5nPxwZVYXRKMOhdH
-	76rAvU58RLpQ6HATtzxUCYY01uAu+xBAnyB6o7Pj/UAROocfs7RD930X6TxBuEEg3U2gAA1HfxmK0
-	Qibwb0Ho5iKV/BnWS51n5Ig2Mq6eTD2F8uOF1WK0SNHULuonHCj61ngCQJBtkD64pQQ2mhE2xcSCx
-	AxDQz4mTh9yP3XFSncRw==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:Message-ID:Date:Subject:To:From:Cc:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=Mj/DakdU0ezb6sU/1T84a3CHrnDLvDKALTKRZpb23Iw=; b=vD+NeTLWP/QZ4AwnIy6Gi0cp0J
+	+Aou+h0y+JDUx+kZOuF1pJYIl6+1hKSle63oYilpO1Mq1JWs32GKduIzGFbwZ2t6A/J/ervnpsvnj
+	57KKd8RuEr3rJwhCSPQHS5QL8lJ+GqZa2iOribIsUCFd+YO5OSPo5AQRTjbE5Hlg5pz6ALmI8ZyMj
+	d4TLJ1WKnSfela2jfalYIRhoPUZxeKx48SmeFCalG9UNtqH730TQ6Npc12i1RiMyztlkGK62OkjpD
+	NBKVvy+tlrQCOnTKbugs09ABbFlv7bhXBkaZMgPVhT64ueY6TGhAhK7pX0zyaJVaZSE1hQYCQa4DZ
+	MXRT22+g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiVvD-00000003v2v-2WUY;
-	Tue, 29 Dec 2026 12:03:19 +0000
-Received: from mail-lj1-x235.google.com ([2a00:1450:4864:20::235])
+	id 1xij9S-00000004v4D-2LKn;
+	Wed, 30 Dec 2026 02:10:54 +0000
+Received: from repost01.tmes.trendmicro.com ([18.208.22.148])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiVvA-00000003v2Y-1bu7
+	id 1xij9P-00000004v34-3zD5
 	for ath11k@lists.infradead.org;
-	Tue, 29 Dec 2026 12:03:17 +0000
-Received: by mail-lj1-x235.google.com with SMTP id 38308e7fff4ca-3c33e7716b3so43659441fa.1
-        for <ath11k@lists.infradead.org>; Tue, 29 Dec 2026 04:03:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798545794; x=1799150594; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=D7hRXCTjER/PgHz3+yJZCNV6YCptC7X4YYIel7lnNkk=;
-        b=x7gN1YfgfbnaPR+wYiSqTYqJHmc5iNt30tdiabn3YW+g/yCwgOx+S+CLSHw4PQZO5B
-         n5ss0yds/9eNfY/wrjB1o/++SLbY2Cko79F0CHLc3yKMT06wQhSaubA/JnXp2h5myC75
-         qszl4nP6k4U2oHEUlCrMbemX52UyT5QEAeZqHV2F2vJrZMyr/MSX60pbpIOyvIpSGLKb
-         6v6CsOJ1CKhox0NeBM3+gC9flIOCpDvkkOHRs2VPEys1z58nzke65BsQVdyHbI2b9OYE
-         +IGUZPsw+mLgNlZXghH8kEppdvmgNLrrRIB2POmaA82SAlJGJbxDEE1LY52bRc8szIzB
-         kUJA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798545794; x=1799150594;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=D7hRXCTjER/PgHz3+yJZCNV6YCptC7X4YYIel7lnNkk=;
-        b=rT4s7F7bVWP6kevOU0onkHV/YtEXpjj3c5d7A9bxYw/GRVziTqi+GBK7eNkBIpQxpu
-         /xq+8YHTq4hfK/kyGFOurpO4GY41iMFEP791qQLvnLDoRAJ0U4YWXEGqXVmNeTlWKj/d
-         rYKfY694XOTq3QGIlmB2Cw8k9pHVT7T1UlZ3uXZd+4paUCU19HDng2roBPwZB8mPpygm
-         h5RrDZV25tTlTyYe06VpyUuFmOeoYf2XKLVSKAzYDt33ECAGSSdDRtnHDZBZ2IpbyZkP
-         OeBjWj/Dzdetdjpqcz77anxiL2GqMca6xgLtK8RU4uzyld/i8cl8cAyzdo4pBar0AUxL
-         k4PA==
-X-Forwarded-Encrypted: i=1; AL+hErGrbMGiVEt/Sslm306rIlhHPHt3G33zRr2e7w06BBLsIlIf2DkThRjQHk0ej+i8imEKrhisg2E=@lists.infradead.org
-X-Gm-Message-State: AB4q+uEmFZpyp5n9q02od9fpidCuI98ZvYCEvWZKwQPgHvxXLnc4jXK6
-	rdVZyEpnLuDiXA2v5SH5VbU3ZezJqY9gIHWA6U5Kh0Ykg6pwXcDIFI8ZDwGc/NjAqYBcxQ==
-X-Gm-Gg: AZFdTZfu34XGbaF6Niszw8WDbH5w8B2Mkt0Y5EqJ393YAYumxR5newuXoheVaYJfdS3
-	KKLxSbSg8NnVKlMFU4ruGNkRTS/0k+UvPgbbYd0/CASkBZmp/lyLgS8byln/JflMfsi3bOka+qX
-	Ef0w6npJ4cxC+wF1vs/ZQwI7KUER+YLM4Ws/sEuLFEJjSS259ywA7I3VnoHlOqv+HeC/SweZxGq
-	owb9R3YZVDUBdXFYUMTIU1NEkr+VKcZtOfhjyJIwNukZf9XA7IhP9xNw/hXWeog3dE/aIs7e07B
-	jyZg/Ze3SphF4HJK71XE7zUfe+IYoG/ofXaXrg/RwnDAnI3D/DIjh76SuUtpcjn+ADlow0l/MhS
-	QLLU1rSVhHC9cMhLA45yBIwsx8OaoCFTIxHPXkeToTFIetOMsPSqmn5a98r536lFuw5i2AwYWVL
-	KZ0RJKRrDxWdKYrwIO6T7I6k4rFDHBL+OKCGenr49Veh+PezcoIiHQF84BCHNrMNtgtnxtRZ/wm
-	RIxPm0tqnhwFnpsGwyU+WJAP5VtTHrisOv5sFiG41WAV6YOc+/zwtzunM9sXPXJ6Wu6otvKj+re
-	tT4YXMFDnJvFr1C5db8Ged5k64KzTR6RxdGi8V1MH18qgNzYCYrTcoWP3+2ek/E5D+bU/K3cTKB
-	zPE05LzDKcA==
-X-Received: by 2002:a2e:be09:0:b0:3b5:24b7:28ec with SMTP id 38308e7fff4ca-3c2519f4247mr42427981fa.1.1798545793534;
-        Tue, 29 Dec 2026 04:03:13 -0800 (PST)
-Received: from [192.168.1.68] (host-93-124-126-216.dsl.sura.ru. [93.124.126.216])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c6a0bf3e2csm33377141fa.29.2026.12.29.04.03.12
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 29 Dec 2026 04:03:12 -0800 (PST)
-Message-ID: <03ce69c8-352e-4229-a91f-db11b8fab6dc@gmail.com>
-Date: Tue, 29 Dec 2026 15:03:11 +0300
+	Wed, 30 Dec 2026 02:10:53 +0000
+Received: from 187.218.29.253_.trendmicro.com (unknown [192.168.171.195])
+	by repost01.tmes.trendmicro.com (Postfix) with SMTP id 40448C000550
+	for <ath11k@lists.infradead.org>; Wed, 30 Dec 2026 02:10:49 +0000 (UTC)
+X-TM-MAIL-RECEIVED-TIME: 1798596643.152000
+X-TM-MAIL-UUID: 0a5b9aab-934a-48ad-bc8c-016de9b9dcac
+Received: from correoweb.segob.gob.mx (unknown [187.218.29.253])
+	by repre01.tmes.trendmicro.com (Trend Micro Email Security) with ESMTPS id 25417C000428
+	for <ath11k@lists.infradead.org>; Wed, 30 Dec 2026 02:10:42 +0000 (UTC)
+Received: from SGCEI-MBX03.secgob.gob.mx (10.2.56.22) by
+ SGCEI-MBX02.secgob.gob.mx (10.2.56.21) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.1748.39; Tue, 29 Dec 2026 19:41:51 -0600
+Received: from [10.0.10.83] (10.2.56.14) by correoweb.segob.gob.mx
+ (10.2.56.22) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
+ Transport; Tue, 29 Dec 2026 19:41:50 -0600
+From: Sarah Lancashire <www@segob.gob.mx>
+To: <ath11k@lists.infradead.org>
+Subject: =?utf-8?b?4KS14KS/4KS34KSvOiDgpIbgpKrgpJXgpYsg4KSt4KWB4KSX4KSk4KS+?=
+ =?utf-8?b?4KSoIOCkleClhyDgpLjgpILgpKzgpILgpKcg4KSu4KWH4KSCLCDgpLXgpL/gpLU=?=
+ =?utf-8?b?4KSw4KSjIOCkleClhyDgpLLgpL/gpI8g4KSJ4KSk4KWN4KSk4KSwIOCkpuClhw==?=
+ =?utf-8?b?4KSC4KWk?=
+Date: Wed, 30 Dec 2026 02:41:53 +0100
+Message-ID: <179859491352.1124.14195520353454419546@segob.gob.mx>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] ath11k: WCN6855 hw2.1 fails MHI power-up (-110) with
- linux-firmware 20261224 on ThinkPad P14s Gen 4
-To: pietro.terrizzi@suse.com, ath11k@lists.infradead.org
-Cc: linux-firmware@kernel.org, linux-wireless@vger.kernel.org,
- Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
- Baochen Qiang <baochen.qiang@oss.qualcomm.com>
-References: <CAKWy_t_ncmork6mB7+-gWauVg1KG8FfrSOTzCjOWMJB-1Wiosw@mail.gmail.com>
-Content-Language: en-US
-From: =?UTF-8?B?0JzQsNC60YHQuNC8?= <detopuse@gmail.com>
-In-Reply-To: <CAKWy_t_ncmork6mB7+-gWauVg1KG8FfrSOTzCjOWMJB-1Wiosw@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+X-TM-AS-ERS: 187.218.29.253-0.0.0.0
+X-TMASE-Version: StarCloud-1.3-9.2.1014-30412.003
+X-TMASE-Result: 10-3.176300-4.500000
+X-TMASE-MatchedRID: NdUk2cVEpTYUBk6bcjLh2tVqhd6k0DmdyfjF8MS6pxVBRmUI+A4g/LWL
+	IdIxkpCPsmznRYeE6hqNfczRoWaFQ7hhbcg8GUOa0Gn0wMvcnm9WPx536TZMQP05USGGnYJJ+cK
+	0urbXUvViyuQOZndK/eaOLqeqLSisrIb1ErZspKx3m+zkUX5nnC77SjLif/8NnUMd2b0ZX2VhPh
+	Lr6FkJ2A==
+X-TMASE-XGENCLOUD: 90f68ab2-2246-4aef-bdcd-13a41ec44b8e-0-0-200-0
+X-TM-Deliver-Signature: EC3197BDCAF78E5550AF19E4FD774282
+X-TM-Addin-Auth: ZHsY4XTCiaRMAOC6OY4yml2hRPpW4xzVj7vc+qDUsLlGcoaVbFjN/kp4b6N
+	1UUMAmEOG6xnCwUi7zWaBWCWIFms/C52wMbBurtVpYuHKa3wUCcbNBGu8lKJrLvf3pOzwNIm9xb
+	YKBwFUWTtL4nuc+rV65AZlml0jaopkCCK5BDX19XtD8jd8fVMPD6AG5gFGV2LzWQtIhioKhyMVd
+	SsIEQSOrFoF0SLj62XskpyJ/sQ3ezH+4b7QTJDhCXLoQ4oglB1mz2hvcqOp6Gd3c8jlo66vOdRI
+	2WmW3L5+cmsAhyRrKf4rl8KRRftqkKbZBgHs.sbux2xkfDG3qC2A0pRo/lto6x0tz2zbC3TDiz6
+	byZAuj8tDrIXZDnEYYDkfDMiatCIkj8nOAccT+5H6athXGpFPu29Ia5/3n2kg6q7OQm2wR8CLPB
+	CU+iKoYs5YpLHt0n9GXUb+BuA2MJKtLGCdWdNx6EujLmVta7WmOuszzyIkMmo9pZP/dXV/i/rx7
+	b9VMGBBhpAbTcQitgFtVyD+K9mOZ5LFGJ3HWIvvIIiKxEQndRM0zDGGU2KbMbLsy2/yBxDSIRa2
+	fprPfrF6qZkHGoKUfO1yLnbPncn7YsqmFQSYxPTyYF32bKjKrNwWc3pOaTThj+R1Fm5xZ9/jzZp
+	tz3w==
+X-TM-Addin-ProductCode: EMS
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=segob.gob.mx;
+	s=TM-DKIM-20210529143418; t=1798596649;
+	bh=Mj/DakdU0ezb6sU/1T84a3CHrnDLvDKALTKRZpb23Iw=; l=2748;
+	h=From:To:Date;
+	b=YK12JFr696NkNcaEhogJT21lmD2L5bZ92kqMrdMoXXen1ONALM9FrH9lQJXI3P3We
+	 EO8uLqWtZVXD6T/tGW7xtmJrH7zHf/TTcQqZ/uRLTPI8yQC/vT0u4wlRrdaKwEE+NW
+	 W1nIteDNguYki0Cg3qIdl6aeAFissxWVb0NEYsrKXuHVPJ55npW6Bg2p9UiwDLOYcM
+	 AppXjyC2OqdEBnnbNW3Geyw6aVJLQFOCroeCeuGc7OurnBRwjhJ2pCZGhX+GN3KCMZ
+	 lf3Ybf+NGPuVKCQc5nmW67FfxnriSTdMrN3vGC0AtWBxGdhIHCcqhTVpJwVTmAfUYt
+	 1SAKx6SPeGq/w==
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261229_040316_431202_4107A610 
-X-CRM114-Status: UNSURE (   4.42  )
+X-CRM114-CacheID: sfid-20261229_181052_064329_B7C95A44 
+X-CRM114-Status: UNSURE (   0.69  )
 X-CRM114-Notice: Please train this message.
-X-Spam-Score: -1.1 (-)
+X-Spam-Score: -0.2 (/)
 X-BeenThere: ath11k@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -106,30 +100,49 @@ List-Post: <mailto:ath11k@lists.infradead.org>
 List-Help: <mailto:ath11k-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/ath11k>,
  <mailto:ath11k-request@lists.infradead.org?subject=subscribe>
+Reply-To: Sarah Lancashire <carlocasa@i-ken.org>
 Sender: "ath11k" <ath11k-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-3.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FORGED_GMAIL_RCVD,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,LOTS_OF_MONEY,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
- >   ath11k_pci 0000:02:00.0: failed to power up mhi: -110
-
-I can confirm the same failure on an HONOR BMH-WDX9 running Arch Linux
-with a Qualcomm QCNFA765 (17cb:1103, subsystem 105b:e0cc), WCN6855 hw2.1.
-
-Wi-Fi kept working after upgrading linux-firmware-atheros from
-20261124-1 to 20261224-1. It first failed on resume from s2idle
-on 7.3.6-zen1-1-zen. The same MHI timeout then occurred at boot
-on both 7.3.11-zen1-2-zen and 6.18.71-2-lts.
-
-Downgrading only linux-firmware-atheros to 20261124-1 and rebooting
-was not enough. After a full shutdown and power-on, Wi-Fi worked
-again on 7.3.11-zen1-2-zen. The kernel log confirms that firmware
-3.6510.41 loaded successfully.
-
-Thanks!
-
+4KS14KS/4KS34KSvOiDgpIbgpKrgpJXgpYsg4KSt4KWB4KSX4KSk4KS+4KSoIOCkleClhyDgpLjg
+pILgpKzgpILgpKcg4KSu4KWH4KSCLCDgpLXgpL/gpLXgpLDgpKMg4KSV4KWHIOCksuCkv+CkjyDg
+pIngpKTgpY3gpKTgpLAg4KSm4KWH4KSC4KWkCgrgpLDgpYfgpKvgpLDgpYfgpILgpLgg4KSo4KSC
+4KSs4KSwOiBDUC9XQi1GUi8yMC1FVTgKCuCkuOClgeCkquCljeCksOCkreCkvuCkpCwKCuCkueCk
+ruClh+CkgiDgpKrgpJXgpY3gpJXgpL4g4KSo4KS54KWA4KSCIOCkquCkpOCkviDgpJXgpL8g4KSG
+4KSq4KSV4KWLIOCkueCkruCkvuCksOCkviDgpKrgpL/gpJvgpLLgpL4g4KSF4KSC4KSX4KWN4KSw
+4KWH4KSc4KS84KWAIOCkuOCkguCkpuClh+CktiDgpK7gpL/gpLLgpL4g4KSv4KS+IOCkqOCkueCl
+gOCkgiwg4KSy4KWH4KSV4KS/4KSoIOCkueCkriDgpIfgpLgg4KSu4KS+4KSn4KWN4KSv4KSuIOCk
+uOClhyDgpIbgpKrgpJXgpYsg4KSs4KSn4KS+4KSIIOCkpuClh+CkqOCkviDgpJrgpL7gpLngpKTg
+pYcg4KS54KWI4KSCIOCklOCksCDgpLjgpYLgpJrgpL/gpKQg4KSV4KSw4KSo4KS+IOCkmuCkvuCk
+ueCkpOClhyDgpLngpYjgpIIg4KSV4KS/IOCkteCkv+CkreCkv+CkqOCljeCkqCDgpLjgpILgpJfg
+pKDgpKjgpYvgpIIg4KSU4KSwIOCkteCkv+CkpOCljeCkpOClgOCkryDgpLjgpILgpLjgpY3gpKXg
+pL7gpKjgpYvgpIIg4KSu4KWH4KSCIOCkruCljOCknOClguCkpiDgpLjgpK3gpYAg4KSy4KS+4KS1
+4KS+4KSw4KS/4KS4IOCkq+CkguCkoeCli+CkgiDgpJXgpYAg4KSX4KS54KSoIOCkuOCkruClgOCk
+leCljeCkt+CkviDgpJTgpLAg4KSv4KWC4KSw4KWL4KSq4KWA4KSvIOCkuOCkguCkmCAoRXVyb3Bl
+YW4gVW5pb24pIOCkleClhyDgpJHgpKHgpL/gpJ/gpLAg4KSV4KWAIOCkruClguCksuCljeCkr+Ck
+vuCkguCkleCkqCDgpLDgpL/gpKrgpYvgpLDgpY3gpJ8g4KSV4KWHIOCkhuCkp+CkvuCksCDgpKrg
+pLAsIOCkhuCkquCkleCkviDgpIjgpK7gpYfgpLIg4KS14KS/4KS14KSw4KSjIOCkueCkruCkvuCk
+sOClhyDgpJXgpL7gpLDgpY3gpK/gpL7gpLLgpK8g4KSV4KWLIOCkreClh+CknOCkviDgpJfgpK/g
+pL4g4KS54KWI4KWkIOCkh+CkuOCkleClhyDgpKTgpLngpKQsIOKCrDEsODUwLDAwMC4wMCBFVVIg
+4KSV4KWAIOCksOCkvuCktuCkvyDgpIbgpKrgpJXgpYcg4KSm4KWH4KS2IOCkruClh+CkgiDgpIbg
+pKrgpJXgpYcg4KSs4KWI4KSC4KSVIOCkluCkvuCkpOClhyDgpK7gpYfgpIIg4KSk4KWB4KSw4KSC
+4KSkIOCkn+CljeCksOCkvuCkguCkuOCkq+CksCDgpJXgpYAg4KSc4KS+4KSo4KWAIOCkueCliOCl
+pAoK4oKsMSw4NTAsMDAwLjAwIEVVUiDgpJXgpYAg4KSv4KS5IOCksOCkvuCktuCkvyDgpKTgpYHg
+pLDgpILgpKQg4KSq4KWN4KSw4KS+4KSq4KWN4KSkIOCkleCksOCkqOClhyDgpJXgpYcg4KSy4KS/
+4KSPLCDgpJXgpYPgpKrgpK/gpL4g4KSG4KScIOCkueClgCDgpIXgpKrgpKjgpYAg4KSq4KS44KSC
+4KSm4KWA4KSm4KS+IOCkreCkvuCkt+CkviDgpK7gpYfgpIIg4KSF4KSq4KSo4KS+IOCkn+Clh+Ck
+suClgOCkq+Cli+CkqCDgpKjgpILgpKzgpLAg4KSy4KS/4KSW4KSV4KSwIOCkueCkruClh+CkgiDg
+pIngpKTgpY3gpKTgpLAg4KSm4KWH4KSC4KWkIOCkh+CkuOCkuOClhyDgpLngpK7gpL7gpLDgpYAg
+4KSq4KWH4KSu4KWH4KSC4KSfIOCkoeCkvuCkr+CksOClh+CkleCljeCkn+CksCwg4KS24KWN4KSw
+4KWA4KSu4KSk4KWAIOCkruCkvuCksOCljeCkl+CksOClh+CknyDgpLLgpYfgpLXgpYfgpJ8sIOCk
+huCkquCkuOClhyDgpLjgpYDgpKfgpYcg4KS44KSC4KSq4KSw4KWN4KSVIOCkleCksCDgpLjgpJXg
+pYfgpILgpJfgpYDgpaQKCuCkj+CklSDgpKzgpL7gpLAg4KSr4KS/4KSwLCDgpKzgpKfgpL7gpIgg
+4KS54KWLIQoK4KS44KS+4KSm4KSwLArgpKvgpL7gpIfgpKjgpYfgpILgpLbgpL/gpK/gpLIg4KS4
+4KSw4KWN4KS14KS/4KS44KWH4KScLCDgpK/gpYLgpKjgpL7gpIfgpJ/gpYfgpKEg4KSV4KS/4KSC
+4KSX4KSh4KSuCg==
 
